@@ -1,0 +1,21 @@
+{
+  "checkedAt": "2026-11-28T22:52:49.110Z",
+  "scope": "Synthetic loopback RSA handshake and response signature/AES checks. No real client authentication or gameplay.",
+  "checks": [
+    {
+      "name": "Matching local RSA key: Queuing_GetCryptoKeys",
+      "passed": true
+    },
+    {
+      "name": "Matching local RSA key: Queuing_GetAuthTicket",
+      "passed": true
+    },
+    {
+      "name": "Original client public key: reproduces application error 500",
+      "passed": true
+    }
+  ],
+  "clientFilesModified": false,
+  "clientLoginPassed": false,
+  "battleCompleted": false
+}
