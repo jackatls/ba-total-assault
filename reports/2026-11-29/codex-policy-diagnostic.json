@@ -1,0 +1,67 @@
+{
+  "dateLocal": "2026-11-29",
+  "timezone": "Asia/Shanghai",
+  "surface": "Codex VS Code extension",
+  "sessionCliVersion": "0.171.0-alpha.13.2",
+  "extensionDirectoryVersion": "26.1120.50957-win32-x64",
+  "windowsVersion": "10.0.19045",
+  "denials": [
+    {
+      "timeLocal": "2026-11-29 05:22:42 +08:00",
+      "callId": "call_c4f9b01447af4ab38ec95afd66ab4a84",
+      "action": "Start local instrumented game launcher and read local server season list",
+      "error": "exec_command failed: CreateProcess ... rejected: blocked by policy",
+      "approvalPolicy": "never",
+      "sandboxMode": "danger-full-access"
+    },
+    {
+      "timeLocal": "2026-11-29 05:36:50 +08:00",
+      "callId": "call_6748c3eeaf2741399c70287e08060469",
+      "action": "Read local platform config, run metadata and SDK routing scripts, start instrumented Steam launcher",
+      "error": "exec_command failed: CreateProcess ... rejected: blocked by policy",
+      "approvalPolicy": "never",
+      "sandboxMode": "danger-full-access"
+    }
+  ],
+  "separateSandboxSetupFailure": {
+    "timeLocal": "2026-11-29 02:20:44 +08:00",
+    "code": "helper_firewall_policy_access_failed",
+    "message": "INetFwPolicy2::LocalPolicyModifyState failed: HRESULT(0x800706D9)",
+    "configuredLegacyImplementation": "unelevated",
+    "firewallServiceAtInspection": "MpsSvc stopped and disabled; BFE running",
+    "causalConnectionToLaterDenials": "Not established"
+  },
+  "findings": [
+    "Original tool outputs confirm two execution rejections, but contain no specific rule ID or reviewer rationale.",
+    "Both recorded turns already had never approvals and danger-full-access sandbox mode.",
+    "Official Auto-review documentation says never does not create interactive approval reviews; therefore classifying these errors as confirmed Auto-review denials was unsupported.",
+    "The inspected user/project rules directories and common local managed-config directories contained no files; remote or other policy layers have not been ruled out.",
+    "No matching approval, guardian, rejection, or exec-policy explanation was found in the local logs database during the relevant time window.",
+    "No policy, firewall service, permission setting, or client file was changed during this investigation."
+  ],
+  "supportedRecovery": [
+    "For an actual recorded Auto-review denial, supported Codex interfaces expose /approve to select one denial for one reviewed retry. Availability varies by interface; the documented TUI supports this.",
+    "If no corresponding denial is listed, /approve is not established as applicable. Provide exact rejected commands, timestamps, version, and sandbox diagnostics to OpenAI Support privately.",
+    "Resolve any managed command rule through its owner or administrator; do not change command wrappers or disable controls to evade a denial."
+  ],
+  "references": [
+    "https://learn.chatgpt.com/docs/sandboxing/auto-review",
+    "https://learn.chatgpt.com/docs/reference/slash-commands",
+    "https://learn.chatgpt.com/docs/windows/windows-sandbox",
+    "https://community.openai.com/t/windows-codex-rejected-blocked-by-policy-how-can-i-identify-what-blocked-it/1404871/2"
+  ],
+  "rawEvidenceLocalOnly": "E:/bawork/analysis/policy-denials-local.json",
+  "sourceFollowUp": {
+    "sourceCommit": "065e18b04021008e2e7d504db8dc50275f589f73",
+    "observedCommandFeatures": "Both rejected PowerShell command strings contain Start-Process, an HTTP URL used for a separate local health/config request, and a pipeline.",
+    "classificationMechanism": "Published Windows command-safety code does not classify pipelined scripts as independent literal commands. Its opaque-command check returns dangerous when both a URL and Start-Process occur in the token set.",
+    "approvalMechanism": "Published exec_policy.rs maps a dangerous command to Forbidden under Never, or Prompt under OnRequest. DangerousCommandMatch::Other renders the exact phrase blocked by policy.",
+    "assessment": "Strong source-level explanation for a conservative compound-command rejection, rather than evidence of an Auto-review judgment about client modification. The installed binary's precise matching branch has not been instrumented or reproduced.",
+    "supportedNextStep": "Use the product UI to select an interactive Ask for approval mode. An approval request can then be reviewed if this heuristic is the only blocker. This is not a guarantee of approval and does not override managed forbidden rules. Do not modify policy databases or hide the rejected command in another wrapper.",
+    "references": [
+      "https://github.com/openai/codex/blob/065e18b04021008e2e7d504db8dc50275f589f73/codex-rs/shell-command/src/command_safety/windows_dangerous_commands.rs",
+      "https://github.com/openai/codex/blob/065e18b04021008e2e7d504db8dc50275f589f73/codex-rs/core/src/exec_policy.rs"
+    ]
+  },
+  "limitation": "The original rejected commands have not been rerun. No user approval override event has been received; a chat message containing /approve alone is not proof of approval."
+}
