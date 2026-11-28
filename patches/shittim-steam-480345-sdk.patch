@@ -1,0 +1,280 @@
+diff --git a/Shittim-Server.Tests/ClientPatchStartupModeTests.cs b/Shittim-Server.Tests/ClientPatchStartupModeTests.cs
+new file mode 100644
+index 0000000..0e3fa8c
+--- /dev/null
++++ b/Shittim-Server.Tests/ClientPatchStartupModeTests.cs
+@@ -0,0 +1,35 @@
++using Microsoft.Extensions.DependencyInjection;
++using Microsoft.Extensions.Hosting;
++using Shittim.CLI;
++using Xunit;
++
++namespace Shittim_Server.Tests;
++
++public class ClientPatchStartupModeTests
++{
++    [Fact]
++    public void SkipModeRegistersNoClientMutationServices()
++    {
++        var services = new ServiceCollection();
++        GameServer.ConfigureClientPatches(services, skipClientPatches: true);
++        Assert.Empty(services);
++    }
++
++    [Fact]
++    public void DefaultModePreservesAllExistingStartupPatchers()
++    {
++        var services = new ServiceCollection();
++        GameServer.ConfigureClientPatches(services, skipClientPatches: false);
++        var names = services.Where(s => s.ServiceType == typeof(IHostedService))
++            .Select(s => s.ImplementationType!.Name).Order().ToArray();
++        Assert.Equal(new[]
++        {
++            "ClientCatalogPatchService", "ClientExcelBannerPatchService",
++            "ClientExcelCharacterSyncService", "ClientGrap64ManagementService",
++            "ClientInfaceConfigPatchService", "ClientMetadataPatchService",
++            "ClientNativeIasPatchService", "ClientRegionLabelPatchService",
++            "ClientSteamOfflinePatchService", "ClientStoreUrlPatchService",
++            "WorldRaidSyncService"
++        }, names);
++    }
++}
+diff --git a/Shittim-Server.Tests/Steam480345SdkTests.cs b/Shittim-Server.Tests/Steam480345SdkTests.cs
+new file mode 100644
+index 0000000..500479b
+--- /dev/null
++++ b/Shittim-Server.Tests/Steam480345SdkTests.cs
+@@ -0,0 +1,88 @@
++using System.Net;
++using System.Text.Json;
++using Microsoft.AspNetCore.Builder;
++using Microsoft.AspNetCore.Hosting;
++using Microsoft.Extensions.DependencyInjection;
++using Microsoft.Extensions.Logging;
++using Schale.Crypto;
++using Shittim_Server.Controllers.SDK;
++using Xunit;
++
++namespace Shittim_Server.Tests;
++
++// Exercise the real MVC routes and response bytes without the game server's
++// startup patchers, account database, or a running Steam client.
++public sealed class Steam480345SdkTests : IAsyncLifetime
++{
++    private WebApplication app = null!;
++    private HttpClient client = null!;
++
++    public async Task InitializeAsync()
++    {
++        var builder = WebApplication.CreateBuilder(new WebApplicationOptions
++        {
++            EnvironmentName = "Testing"
++        });
++        builder.Logging.ClearProviders();
++        builder.WebHost.UseUrls("http://127.0.0.1:0");
++        builder.Services.AddControllers().AddApplicationPart(typeof(ToySDKController).Assembly);
++        app = builder.Build();
++        app.MapControllers();
++        await app.StartAsync();
++        client = new HttpClient(new HttpClientHandler { UseProxy = false })
++        {
++            BaseAddress = new Uri(app.Urls.Single())
++        };
++    }
++
++    [Fact]
++    public async Task CountryReturnsEncryptedSuccessWithClientLocaleMapping()
++    {
++        using var response = await client.PostAsync("/toy/sdk/getCountry.nx", new StringContent(""));
++        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
++        Assert.Equal("0", Assert.Single(response.Headers.GetValues("errorcode")));
++        Assert.Equal("text/html", response.Content.Headers.ContentType?.MediaType);
++        var bytes = await response.Content.ReadAsByteArrayAsync();
++        using var json = JsonDocument.Parse(NXCrypto.PreGatewayAesDecrypt(bytes));
++        Assert.Equal(0, json.RootElement.GetProperty("errorCode").GetInt32());
++        var country = json.RootElement.GetProperty("result");
++        Assert.Equal("PH", country.GetProperty("country").GetString());
++        // 608 is the numeric mapping in client 1.96.480345, not enum ordinal 175.
++        Assert.Equal(608, country.GetProperty("countryCode").GetInt32());
++    }
++
++    [Fact]
++    public async Task EnterToyUsesSameCountryAndLocalGameTableWithoutMissingTerms()
++    {
++        using var response = await client.PostAsync("/toy/sdk/enterToy.nx", new StringContent(""));
++        response.EnsureSuccessStatusCode();
++        using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
++        Assert.Equal(0, json.RootElement.GetProperty("errorCode").GetInt32());
++        var result = json.RootElement.GetProperty("result");
++        Assert.Equal("PH", result.GetProperty("country").GetString());
++        Assert.Equal(JsonValueKind.Array, result.GetProperty("termsAgree").ValueKind);
++        var table = new Uri(result.GetProperty("gtable_url").GetString()!);
++        Assert.Equal(client.BaseAddress!.Authority, table.Authority);
++        Assert.Equal("/gid/2079.json", table.AbsolutePath);
++    }
++
++    [Fact]
++    public async Task PlatformConfigIsAvailableOnTheNewSdkPath()
++    {
++        using var response = await client.GetAsync("/pcc/gid/2079.json");
++        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
++        Assert.Equal("application/json", response.Content.Headers.ContentType?.MediaType);
++        using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
++        var config = json.RootElement;
++        Assert.Equal("2079", config.GetProperty("gid").GetString());
++        Assert.Equal(2079, config.GetProperty("toy_service_id").GetInt32());
++        Assert.Equal(59754, config.GetProperty("arena_product_id").GetInt32());
++        Assert.Equal(1050768977, config.GetProperty("na_service_id").GetInt32());
++    }
++
++    public async Task DisposeAsync()
++    {
++        client?.Dispose();
++        if (app is not null) await app.DisposeAsync();
++    }
++}
+diff --git a/Shittim-Server/CLI/Arguments.cs b/Shittim-Server/CLI/Arguments.cs
+index 52841e3..cad8100 100644
+--- a/Shittim-Server/CLI/Arguments.cs
++++ b/Shittim-Server/CLI/Arguments.cs
+@@ -5,10 +5,11 @@ namespace Shittim.CLI
+         public static async Task RunServerAsync(
+             bool update = false,
+             bool console = false,
+-            long? id = null
++            long? id = null,
++            bool skipClientPatches = false
+         )
+         {
+-            await GameServer.Run(update, console, id);
++            await GameServer.Run(update, console, id, skipClientPatches);
+         }
+     }
+ }
+diff --git a/Shittim-Server/CLI/GameServer.cs b/Shittim-Server/CLI/GameServer.cs
+index 9a0d5ed..aa6cd66 100644
+--- a/Shittim-Server/CLI/GameServer.cs
++++ b/Shittim-Server/CLI/GameServer.cs
+@@ -25,7 +25,7 @@ namespace Shittim.CLI
+ {
+     public class GameServer
+     {
+-        public static async Task Run(bool update, bool console, long? id)
++        public static async Task Run(bool update, bool console, long? id, bool skipClientPatches = false)
+         {
+             // Prevent console freezes: disables QuickEdit mode on Windows and replaces Console.Out with a non-blocking async writer so that pipe buffer saturation can never block request threads.
+             ConsoleHelper.Harden();
+@@ -96,17 +96,9 @@ namespace Shittim.CLI
+                 builder.Services.AddHexaMapService();
+                 builder.Services.AddSharedDataCache();
+ 
+-                builder.Services.AddHostedService<ClientMetadataPatchService>();
+-                builder.Services.AddHostedService<ClientSteamOfflinePatchService>();
+-                builder.Services.AddHostedService<ClientGrap64ManagementService>();
+-                builder.Services.AddHostedService<ClientInfaceConfigPatchService>();
+-                builder.Services.AddHostedService<ClientNativeIasPatchService>();
+-                builder.Services.AddHostedService<ClientExcelBannerPatchService>();
+-                builder.Services.AddHostedService<ClientExcelCharacterSyncService>();
+-                builder.Services.AddHostedService<ClientCatalogPatchService>();
+-                builder.Services.AddHostedService<ClientRegionLabelPatchService>();
+-                builder.Services.AddHostedService<ClientStoreUrlPatchService>();
+-                builder.Services.AddHostedService<WorldRaidSyncService>();
++                ConfigureClientPatches(builder.Services, skipClientPatches);
++                if (skipClientPatches)
++                    Log.Information("Client startup patch services are disabled (--skip-client-patches)");
+                 builder.Services.AddGameClient();
+                 builder.Services.AddManagers();
+                 builder.Services.AddHandlers();
+@@ -206,7 +198,7 @@ namespace Shittim.CLI
+                     AccountInitializationService.Initialize(excelService, parcelHandler);
+ 
+                     // A client update replaces ExcelDB.db and takes the forced dates with it, so re-apply whatever the operator left switched on. The cached world raid manifest rides the same pass.
+-                    if (Shittim_Server.Services.EventScheduleService.Configured || Shittim_Server.Services.WorldRaidService.Manifest != null)
++                    if (!skipClientPatches && (Shittim_Server.Services.EventScheduleService.Configured || Shittim_Server.Services.WorldRaidService.Manifest != null))
+                     {
+                         try { Shittim_Server.Services.EventScheduleService.Apply(excelService); }
+                         catch (Exception ex) { Log.Warning(ex, "Could not re-apply the event schedule override"); }
+@@ -264,6 +256,24 @@ namespace Shittim.CLI
+             }
+         }
+ 
++        internal static void ConfigureClientPatches(IServiceCollection services, bool skipClientPatches)
++        {
++            if (skipClientPatches) return;
++
++            services.AddHostedService<ClientMetadataPatchService>();
++            services.AddHostedService<ClientSteamOfflinePatchService>();
++            services.AddHostedService<ClientGrap64ManagementService>();
++            services.AddHostedService<ClientInfaceConfigPatchService>();
++            services.AddHostedService<ClientNativeIasPatchService>();
++            services.AddHostedService<ClientExcelBannerPatchService>();
++            services.AddHostedService<ClientExcelCharacterSyncService>();
++            services.AddHostedService<ClientCatalogPatchService>();
++            services.AddHostedService<ClientRegionLabelPatchService>();
++            services.AddHostedService<ClientStoreUrlPatchService>();
++            // Coordinator updates also rewrite dates in the client's ExcelDB.
++            services.AddHostedService<WorldRaidSyncService>();
++        }
++
+         private static int ParsePort(string value, int fallback, string configName)
+         {
+             if (int.TryParse(value, out var port) && port > 0 && port <= ushort.MaxValue)
+diff --git a/Shittim-Server/Controllers/SDK/PlatformConfigController.cs b/Shittim-Server/Controllers/SDK/PlatformConfigController.cs
+new file mode 100644
+index 0000000..3416d92
+--- /dev/null
++++ b/Shittim-Server/Controllers/SDK/PlatformConfigController.cs
+@@ -0,0 +1,13 @@
++using Microsoft.AspNetCore.Mvc;
++
++namespace Shittim_Server.Controllers.SDK;
++
++[ApiController]
++public class PlatformConfigController : ControllerBase
++{
++    // Same platform configuration as redirect_server.py, also available for direct loopback clients.
++    [HttpGet("pcc/gid/2079.json")]
++    public IActionResult GetPlatformConfig() => Content("""
++        {"toy_service_id":2079,"arena_product_id":59754,"game_client_id":null,"portal_game_code":"1000158","krpc_game_code":74280,"jppc_game_code":null,"na_service_id":1050768977,"na_region_host":null,"krpc_service_code":null,"eve_gameinfo_id":null,"twitch_game_id":"1571205119","chzzk_game_id":"Blue_Archive","project_id":"d8e6e343","guss_service_code":null,"guid":"guid","world_id":null,"gcid":null,"krpc_member_access_code":"2000088010","jppc_gm":null,"google_oauth_billing_client_redirect_uri":null,"krpc_product_type":null,"jppc_product_type":null,"coin_type":null,"alltem_code":"bluearchive","nisms_code":null,"nxshop_code":null,"google_oauth_billing_client_id":null,"google_oauth_billing_client_secret":null,"arena_service_code":null,"str_env_type":"LIVE","game_release_status":"released","nemo_service_id":null,"game_name_ko":"Blue Archive","game_name_en":"Blue Archive","gid":"2079","last_modified":{"modify_date":"2026-02-26T10:07:48.478Z","admin_no":333},"krpc_alltem_code":"bluearchive","created":{"create_date":"2021-10-28T07:35:22.366Z","admin_no":2}}
++        """, "application/json");
++}
+diff --git a/Shittim-Server/Controllers/SDK/ToySDKController.cs b/Shittim-Server/Controllers/SDK/ToySDKController.cs
+index e32a4c9..1b505cc 100644
+--- a/Shittim-Server/Controllers/SDK/ToySDKController.cs
++++ b/Shittim-Server/Controllers/SDK/ToySDKController.cs
+@@ -11,17 +11,22 @@ namespace Shittim_Server.Controllers.SDK
+     [Route("/toy/sdk/")]
+     public class ToySDKController : ControllerBase
+     {
++        // Local SDK locale, shared with enterToy. Client 1.96.480345 maps PH to
++        // ISO numeric 608 in NXLocale.getCountryCodeNumber (enum ordinal is 175).
++        private const string LocalCountry = "PH";
++        private const int LocalCountryCode = 608;
++
+         [HttpPost("getCountry.nx")]
+         public IResult GetCountry()
+         {
+             var res = new
+             {
+-                errorCode = -2,
+-                result = new { },
+-                errorText = "Missing request parameters or incorrect format.",
++                errorCode = 0,
++                result = new { country = LocalCountry, countryCode = LocalCountryCode },
++                errorText = "Success",
+                 errorDetail = ""
+             };
+-            Response.Headers["errorcode"] = "-2";
++            Response.Headers["errorcode"] = "0";
+             Response.Headers["access-control-allow-origin"] = "*";
+             var encryptedBytes = Utils.PreGatewayAesEncrypt(JsonSerializer.Serialize(res));
+             return Results.Bytes(encryptedBytes, contentType: "text/html; charset=UTF-8");
+@@ -117,7 +122,7 @@ namespace Shittim_Server.Controllers.SDK
+                     endBanner = new Dictionary<string, object>(),
+                     // NXPToyTermsManager.UpdateTerms throws on a null list, so the key has to be here even empty or the enter-toy callback never completes.
+                     termsAgree = Array.Empty<object>(),
+-                    country = "PH",
++                    country = LocalCountry,
+                     idfa = new
+                     {
+                         dialog = new List<object>(),
