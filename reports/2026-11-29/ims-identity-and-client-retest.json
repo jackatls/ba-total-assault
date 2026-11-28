@@ -1,0 +1,291 @@
+{
+  "recordedAt": "2026-11-28T22:49:41.085Z",
+  "upstreamBase": "5f3910ea44a8798c213ea12a3e85f182194f92c6",
+  "previousAdaptation": "def6c050ef75d795d8fb1bb3aa6c0e5fcfdc0480",
+  "fixCommit": "2cd45b638a9e27d35ca4fb29938b55077c82a5b4",
+  "problem": "Primary account lookup and account verification discarded the IAS login identity. Bare IMS requests also ignored x-ias-ticket.",
+  "change": "Reuse the established session by web token or ticket for primary/verify responses, retaining identity, GUID, web token and ticket.",
+  "before": {
+    "total": 5,
+    "executed": 5,
+    "passed": 0,
+    "failed": 5,
+    "error": 0,
+    "timeout": 0,
+    "aborted": 0,
+    "inconclusive": 0,
+    "passedButRunAborted": 0,
+    "notRunnable": 0,
+    "notExecuted": 0,
+    "disconnected": 0,
+    "warning": 0,
+    "completed": 0,
+    "inProgress": 0,
+    "pending": 0
+  },
+  "after": {
+    "total": 12,
+    "executed": 12,
+    "passed": 12,
+    "failed": 0,
+    "error": 0,
+    "timeout": 0,
+    "aborted": 0,
+    "inconclusive": 0,
+    "passedButRunAborted": 0,
+    "notRunnable": 0,
+    "notExecuted": 0,
+    "disconnected": 0,
+    "warning": 0,
+    "completed": 0,
+    "inProgress": 0,
+    "pending": 0
+  },
+  "deployment": {
+    "dllSha256": "c4d94deb4f078edc615c517b82517e4d746f0334e48d6d65c734c6ad6e6cd404",
+    "skipClientPatches": true
+  },
+  "imsChecks": {
+    "checkedAt": "2026-11-28T22:46:06.372Z",
+    "scope": "Synthetic local IAS/IMS HTTP identity continuity; no Steam authentication or client gameplay tested",
+    "checks": [
+      {
+        "name": "GET /ims/public/v1/link/account/platform/primary (web-header)",
+        "passed": true
+      },
+      {
+        "name": "POST /ims/public/v1/v1/link/account/platform/primary (web-body)",
+        "passed": true
+      },
+      {
+        "name": "GET /ims/public (ticket)",
+        "passed": true
+      },
+      {
+        "name": "GET /ims/public/v1/link/account/platform/primary (ticket)",
+        "passed": true
+      },
+      {
+        "name": "POST /ias/live/public/v1/link/account/platform/primary (web-query)",
+        "passed": true
+      },
+      {
+        "name": "GET /ias/live/public/v1/link/verify/account (ticket)",
+        "passed": true
+      },
+      {
+        "name": "POST /ias/live/public/v1/link/verify/account (web-body)",
+        "passed": true
+      },
+      {
+        "name": "Issue ticket and game token retains primary GUID",
+        "passed": true
+      }
+    ]
+  },
+  "serverChecks": {
+    "checkedAt": "2026-11-28T22:45:32.559Z",
+    "scope": "Local HTTP service and response structure only; does not validate client login or gameplay",
+    "checks": [
+      {
+        "name": "Server status",
+        "passed": true,
+        "detail": {
+          "gameVersion": "1.96.480345"
+        }
+      },
+      {
+        "name": "Platform config",
+        "passed": true,
+        "detail": {
+          "gid": "2079"
+        }
+      },
+      {
+        "name": "Game table",
+        "passed": true,
+        "detail": {
+          "gid": "2079"
+        }
+      },
+      {
+        "name": "SDK enterToy response and linked table",
+        "passed": true,
+        "detail": {
+          "table": "/gid/2079.json",
+          "termsArray": true
+        }
+      },
+      {
+        "name": "SDK promotion response",
+        "passed": true,
+        "detail": {
+          "bannerCount": 0
+        }
+      },
+      {
+        "name": "SDK country response",
+        "passed": true,
+        "detail": {}
+      },
+      {
+        "name": "Time synchronization response",
+        "passed": true,
+        "detail": {
+          "clockWithin30Seconds": true
+        }
+      },
+      {
+        "name": "Selected local account initialized",
+        "passed": true,
+        "detail": {
+          "nickname": "RaidLocal",
+          "characterCount": 7,
+          "level": 1
+        }
+      },
+      {
+        "name": "Total Assault seasons",
+        "passed": true,
+        "detail": {
+          "count": 91
+        }
+      }
+    ]
+  },
+  "gatewayChecks": {
+    "checkedAt": "2026-11-28T22:46:17.034Z",
+    "scope": "Local server protocol checks only; no Unity gameplay or battle simulation",
+    "checks": [
+      {
+        "name": "Account_CheckNexon",
+        "passed": true,
+        "detail": {
+          "localAccountId": 2
+        }
+      },
+      {
+        "name": "Account_Auth",
+        "passed": true,
+        "detail": {
+          "currentVersion": 480345
+        }
+      },
+      {
+        "name": "Account_LoginSync",
+        "passed": true,
+        "detail": {
+          "responseFields": 32
+        }
+      },
+      {
+        "name": "Character_List",
+        "passed": true,
+        "detail": {
+          "characters": [
+            {
+              "id": 13010,
+              "level": 1
+            },
+            {
+              "id": 16003,
+              "level": 1
+            },
+            {
+              "id": 13003,
+              "level": 1
+            },
+            {
+              "id": 26000,
+              "level": 1
+            },
+            {
+              "id": 13008,
+              "level": 90
+            },
+            {
+              "id": 26003,
+              "level": 90
+            },
+            {
+              "id": 26001,
+              "level": 90
+            }
+          ]
+        }
+      },
+      {
+        "name": "Echelon_List",
+        "passed": true,
+        "detail": {
+          "echelons": 1
+        }
+      },
+      {
+        "name": "Raid_Lobby",
+        "passed": true,
+        "detail": {
+          "seasonId": 1
+        }
+      },
+      {
+        "name": "Raid_CreateBattle practice",
+        "passed": true,
+        "detail": {
+          "stageId": 1,
+          "bossHp": 300000,
+          "practice": true
+        }
+      },
+      {
+        "name": "Raid_EnterBattle practice",
+        "passed": true,
+        "detail": {
+          "serverResponseValid": true,
+          "unityBattleEntered": false
+        }
+      },
+      {
+        "name": "Practice cleanup",
+        "passed": true,
+        "detail": {
+          "activeRaids": 0
+        }
+      }
+    ]
+  },
+  "clientAttempt": {
+    "executable": "Original Steam BlueArchive.exe -steam",
+    "clientVersion": "1.96.480345",
+    "route": "Process-scoped mitmproxy, installed trusted CA, service endpoint routing only; no client file modifications or security-service stubs",
+    "actualRequests": [
+      "GET server_config/480345_Live_*.json: HTTP 200",
+      "POST nxm-th-bagl.nexon.com/api/gateway: HTTP 200, application error 500"
+    ],
+    "observedFailure": "Unpacking game resources: Failed to retrieve the necessary data",
+    "gatewayDiagnostic": {
+      "typeConversion": 50002,
+      "keyLength": 0,
+      "ivLength": 0,
+      "decodedLengthPrefix": 512,
+      "gzipDecodedButNeitherJsonNorDecryptable": true
+    },
+    "keyComparison": {
+      "embeddedOfficialChunks": [
+        true,
+        true,
+        true
+      ],
+      "officialPublicSha256": "12e9ddfe77d3f38d113754c286302509026bb47b159a1a6796df9cc465faa8b0",
+      "localPublicSha256": "57dfbc2339a28ccb39147e0f754180302bca54b5ede9fbf1c97d6d79c4804bf8",
+      "localPairMatches": true,
+      "clientAndLocalKeyMatch": false
+    },
+    "conclusion": "Traffic reaches the private server. The first encrypted gateway request fails before IMS login. The original client retains the official RSA key, while the local server has a different key pair; this is a separate incompatibility from the fixed IAS/IMS session loss.",
+    "error140001": "Client IMSErrorCode maps 140001 to IMSInvalidParameter; this run did not reach IMS and does not establish that the identity fix resolves the historical error.",
+    "clientLoginPassed": false,
+    "battleEntered": false,
+    "battleCompleted": false,
+    "resultSaved": false
+  }
+}

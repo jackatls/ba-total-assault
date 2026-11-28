@@ -1,0 +1,147 @@
+diff --git a/Shittim-Server.Tests/Steam480345SdkTests.cs b/Shittim-Server.Tests/Steam480345SdkTests.cs
+index 500479b..5e9f12f 100644
+--- a/Shittim-Server.Tests/Steam480345SdkTests.cs
++++ b/Shittim-Server.Tests/Steam480345SdkTests.cs
+@@ -1,4 +1,5 @@
+ using System.Net;
++using System.Net.Http.Json;
+ using System.Text.Json;
+ using Microsoft.AspNetCore.Builder;
+ using Microsoft.AspNetCore.Hosting;
+@@ -80,6 +81,51 @@ public sealed class Steam480345SdkTests : IAsyncLifetime
+         Assert.Equal(1050768977, config.GetProperty("na_service_id").GetInt32());
+     }
+ 
++    [Theory]
++    [InlineData("GET", "/ims/public/v1/link/account/platform/primary", "web-header")]
++    [InlineData("POST", "/ims/public/v1/v1/link/account/platform/primary", "web-body")]
++    [InlineData("GET", "/ims/public", "ticket")]
++    [InlineData("GET", "/ims/public/v1/link/account/platform/primary", "ticket")]
++    [InlineData("POST", "/ias/live/public/v1/link/account/platform/primary", "web-query")]
++    [InlineData("GET", "/ias/live/public/v1/link/verify/account", "ticket")]
++    [InlineData("POST", "/ias/live/public/v1/link/verify/account", "web-body")]
++    public async Task PrimaryLinkKeepsTheLoggedInIdentityAndTicket(string method, string route, string credential)
++    {
++        const string platformUser = "fixture-steam-user";
++        using var loginResponse = await client.PostAsJsonAsync("/ias/live/public/v2/login/link", new
++        {
++            gid = "2079", link_platform_type = "STEAM", link_platform_user_id = platformUser,
++            link_platform_token = "fixture-" + Guid.NewGuid().ToString("N")
++        });
++        loginResponse.EnsureSuccessStatusCode();
++        using var login = JsonDocument.Parse(await loginResponse.Content.ReadAsStringAsync());
++        var webToken = login.RootElement.GetProperty("web_token").GetString()!;
++        var ticket = login.RootElement.GetProperty("ticket").GetString()!;
++        var guid = login.RootElement.GetProperty("links")[0].GetProperty("guid").GetString();
++
++        if (credential == "web-query") route += "?web_token=" + Uri.EscapeDataString(webToken);
++        using var request = new HttpRequestMessage(new HttpMethod(method), route);
++        if (credential == "web-header") request.Headers.Add("x-ias-web-token", webToken);
++        if (credential == "ticket") request.Headers.Add("x-ias-ticket", ticket);
++        if (credential == "web-body") request.Content = JsonContent.Create(new { web_token = webToken });
++        using var primaryResponse = await client.SendAsync(request);
++        primaryResponse.EnsureSuccessStatusCode();
++        using var primary = JsonDocument.Parse(await primaryResponse.Content.ReadAsStringAsync());
++        var result = primary.RootElement;
++        Assert.Equal(platformUser, result.GetProperty("primary_platform_user_id").GetString());
++        Assert.Equal("STEAM", result.GetProperty("primary_platform_type").GetString());
++        Assert.Equal(guid, result.GetProperty("primary_platform_guid").GetString());
++        if (route.Contains("/link/verify/account"))
++        {
++            Assert.True(result.GetProperty("is_valid").GetBoolean());
++            return;
++        }
++        Assert.Equal(platformUser, result.GetProperty("local_session_user_id").GetString());
++        Assert.Equal(guid, result.GetProperty("guid").GetString());
++        Assert.Equal(webToken, result.GetProperty("web_token").GetString());
++        Assert.Equal(ticket, result.GetProperty("ticket").GetString());
++    }
++
+     public async Task DisposeAsync()
+     {
+         client?.Dispose();
+diff --git a/Shittim-Server/Controllers/SDK/IasController.cs b/Shittim-Server/Controllers/SDK/IasController.cs
+index 852eff9..4d73c59 100644
+--- a/Shittim-Server/Controllers/SDK/IasController.cs
++++ b/Shittim-Server/Controllers/SDK/IasController.cs
+@@ -258,7 +258,9 @@ namespace Shittim_Server.Controllers.SDK
+             if (!string.IsNullOrWhiteSpace(payload))
+                 logger.LogDebug("[IMS LinkVerifyAccount] {Payload}", payload);
+ 
+-            var primary = BuildPrimaryLinkDetails();
++            var session = FindSession(payload, ReadRequestWebToken(payload))
++                ?? RememberSession(payload, CreateWebToken(), ResolveIdentity(payload, ""));
++            var primary = BuildPrimaryLinkDetails(session.Identity);
+             return Results.Json(new
+             {
+                 status = "success",
+@@ -444,13 +446,16 @@ namespace Shittim_Server.Controllers.SDK
+         [HttpPost("ims/pre/public/v1/link/account/platform/primary")]
+         [HttpGet("ims/pre/public/v1/v1/link/account/platform/primary")]
+         [HttpPost("ims/pre/public/v1/v1/link/account/platform/primary")]
+-        public IResult LinkAccountPrimary()
++        public async Task<IResult> LinkAccountPrimary()
+         {
++            var payload = await ReadBody();
++            var session = FindSession(payload, ReadRequestWebToken(payload))
++                ?? RememberSession(payload, CreateWebToken(), ResolveIdentity(payload, ""));
+             var prefix = Request.Path.Value?.StartsWith("/ims", StringComparison.OrdinalIgnoreCase) == true
+                 ? "IMS"
+                 : "IAS";
+             logger.LogInformation("[{Prefix} LinkAccountPrimary]", prefix);
+-            var response = BuildPrimaryLinkResponse(CreateDefaultSession());
++            var response = BuildPrimaryLinkResponse(session);
+             // Guarded so the body is not serialized at all unless Debug is on.
+             if (logger.IsEnabled(LogLevel.Debug))
+                 logger.LogDebug("[{Prefix} LinkAccountPrimary Response] {Response}", prefix, JsonSerializer.Serialize(response));
+@@ -635,7 +640,7 @@ namespace Shittim_Server.Controllers.SDK
+                 return LinkAccountStateNonce();
+ 
+             if (route.EndsWith("link/account/platform/primary") || route.Contains("/link/account/platform/primary"))
+-                return LinkAccountPrimary();
++                return await LinkAccountPrimary();
+ 
+             if (route.Contains("user-meta/game/user-info"))
+                 return UserMetaGameUserInfo();
+@@ -685,7 +690,9 @@ namespace Shittim_Server.Controllers.SDK
+             var isIms = Request.Path.Value?.StartsWith("/ims", StringComparison.OrdinalIgnoreCase) == true;
+             if (isIms)
+             {
+-                var imsSession = CreateDefaultSession();
++                var payload = await ReadBody();
++                var imsSession = FindSession(payload, ReadRequestWebToken(payload))
++                    ?? RememberSession(payload, CreateWebToken(), ResolveIdentity(payload, ""));
+                 // isPrimary makes no difference on this path - it was toggled both ways and neither value affects the stall.
+                 var imsResponse = BuildPrimaryLinkResponse(imsSession);
+                 logger.LogInformation("[IMS get_primary_link fallback] {Path} -> primary-link shape", Request.Path.Value);
+@@ -867,6 +874,15 @@ namespace Shittim_Server.Controllers.SDK
+             if (!string.IsNullOrWhiteSpace(webToken) && SessionsByWebToken.TryGetValue(webToken, out var session))
+                 return session;
+ 
++            // Native IMS requests carry the login ticket instead of the web token.
++            var ticket = Request.Headers["x-ias-ticket"].FirstOrDefault();
++            if (!string.IsNullOrWhiteSpace(ticket))
++            {
++                session = SessionsByWebToken.Values.FirstOrDefault(x => x.Ticket == ticket);
++                if (session != null)
++                    return session;
++            }
++
+             var gid = ReadString(payload, "gid");
+             if (!string.IsNullOrWhiteSpace(gid) && SessionsByGid.TryGetValue(gid, out session))
+                 return session;
+@@ -1027,14 +1043,6 @@ namespace Shittim_Server.Controllers.SDK
+             return $"ias:gt:{DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}:{DefaultUid}@{Guid.NewGuid()}@{session.Identity.LocalSessionType}:ANA";
+         }
+ 
+-        private static IasSession CreateDefaultSession()
+-        {
+-            return new IasSession(
+-                CreateWebToken(),
+-                CreateTicket(),
+-                new SessionIdentity(DefaultLocalSessionType, DefaultLocalSessionUserId));
+-        }
+-
+         private static object[] BuildLinks(SessionIdentity identity)
+         {
+             var platformType = string.IsNullOrWhiteSpace(identity.LocalSessionType)
