@@ -1,0 +1,50 @@
+{
+  "checkedAt": "2026-11-29T06:20:50.4376131+08:00",
+  "certificateInstalled": true,
+  "store": "LocalMachine/Root",
+  "subject": "O=mitmproxy, CN=mitmproxy",
+  "thumbprint": "C7CABD6F56EB2E77B718C702BD74D3B0FA491017",
+  "certificateVerified": true,
+  "installationFreezeObserved": false,
+  "httpsProbeStatus": 200,
+  "windowsCertificateValidation": true,
+  "systemProxyChanged": false,
+  "systemProxy": "127.0.0.1:7877",
+  "gameClientModified": false,
+  "gameTrafficIntercepted": false,
+  "testProxiesStopped": true,
+  "upstreamProxyContract": {
+    "checkedAt": "2026-11-29T06:20:14.0047106+08:00",
+    "scope": "Explicit PowerShell HTTPS requests through the upstream proxy; no game interception or client patching",
+    "windowsCertificateValidation": true,
+    "systemProxyChanged": false,
+    "ngsPassthrough": true,
+    "checks": [
+      {
+        "name": "PCC via upstream proxy",
+        "passed": true,
+        "httpStatus": 200
+      },
+      {
+        "name": "GTable via upstream proxy",
+        "passed": true,
+        "httpStatus": 200
+      },
+      {
+        "name": "SDK time sync via upstream proxy",
+        "passed": true,
+        "httpStatus": 200
+      },
+      {
+        "name": "SDK country via upstream proxy",
+        "passed": true,
+        "httpStatus": 200
+      }
+    ]
+  },
+  "notes": [
+    "certutil reported success; the first wrapper incorrectly treated a null Process.ExitCode as failure. Subsequent store lookup, certutil verification and HTTPS validation confirmed success.",
+    "No certificate/private-key file is included in the repository record.",
+    "Prior automatic-review denial of client modification and instrumented restart remains distinct from the newly authorized certificate installation."
+  ]
+}
