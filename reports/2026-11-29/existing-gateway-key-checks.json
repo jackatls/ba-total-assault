@@ -1,0 +1,30 @@
+{
+  "checkedAt": "2026-11-28T22:54:31.635Z",
+  "scope": "Existing local gateway key pairs only; private key contents omitted",
+  "results": [
+    {
+      "directory": "runtime/server/Config",
+      "pairValid": true,
+      "matchesClient": false,
+      "publicFingerprint": "57dfbc2339a28ccb39147e0f754180302bca54b5ede9fbf1c97d6d79c4804bf8"
+    },
+    {
+      "directory": "Shittim-Server/Shittim-Server/config",
+      "pairValid": true,
+      "matchesClient": false,
+      "publicFingerprint": "57dfbc2339a28ccb39147e0f754180302bca54b5ede9fbf1c97d6d79c4804bf8"
+    },
+    {
+      "directory": "analysis/extract-raid/bin/Debug/net10.0/config",
+      "pairValid": true,
+      "matchesClient": false,
+      "publicFingerprint": "57dfbc2339a28ccb39147e0f754180302bca54b5ede9fbf1c97d6d79c4804bf8"
+    },
+    {
+      "directory": "analysis/separate-raid/bin/Debug/net10.0/config",
+      "pairValid": true,
+      "matchesClient": false,
+      "publicFingerprint": "57dfbc2339a28ccb39147e0f754180302bca54b5ede9fbf1c97d6d79c4804bf8"
+    }
+  ]
+}
