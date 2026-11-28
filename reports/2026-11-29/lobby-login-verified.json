@@ -1,0 +1,70 @@
+{
+  "checkedAt": "2026-11-28T23:42:37.667Z",
+  "clientVersion": "1.96.480345",
+  "accountName": "RaidLocal",
+  "status": "Private-server lobby visually verified; Total Assault gameplay and settlement not yet verified.",
+  "clientLoginPassed": true,
+  "lobbyRendered": true,
+  "battleEntered": false,
+  "battleCompleted": false,
+  "resultSaved": false,
+  "rootCause5001": {
+    "symptom": "Invalid authentication.(5001) after successful native SDK sign-in and game-token issuance.",
+    "readOnlyRuntimeEvidence": [
+      "Game-token callback errorCode=0 and token length=78.",
+      "Policy-list callback returned 5001.",
+      "Policy destination was https://public.api.nexon.com/toy/sdk/getPolicyList.nx.",
+      "Game had an established connection to system HTTP proxy 127.0.0.1:7877; the policy request was absent from local routing logs."
+    ],
+    "fix": "Backed up HKCU Internet Settings ProxyOverride, appended only public.api.nexon.com, refreshed WinINet settings, then restarted the game through Steam. ProxyEnable and ProxyServer were preserved.",
+    "verification": [
+      "enterToy.nx, getPolicyList.nx and getUserInfo.nx now appear in the local route log with HTTP 200.",
+      "Original Steam game displays RaidLocal level 1 in the lobby with Yuuka rendered."
+    ],
+    "rejectedHypothesis": "Game-token format was suspected, but its successful runtime callback ruled it out for this failure."
+  },
+  "gatewayAdaptation": {
+    "target": "BlueArchive_Data/il2cpp_data/Metadata/global-metadata.dat",
+    "backup": "Local-only backup retained; not uploaded.",
+    "originalSha256": "dabc629e989728a8083ec9eac551e07aa41406d55facd535c071a4dd860ce3b0",
+    "patchedSha256": "194f38160694e6fa1f23d7b270d656332e36438dfd09aeb0530e2c048b5fefd0",
+    "bytes": 36297232,
+    "chunks": [
+      {
+        "offset": 22430504,
+        "length": 272
+      },
+      {
+        "offset": 19134296,
+        "length": 272
+      },
+      {
+        "offset": 22430936,
+        "length": 255
+      }
+    ],
+    "scope": "Three gateway public-key chunks only; normal Steam startup; no GameAssembly or SDK binary changes",
+    "appliedAt": "2026-11-28T23:15:17.533Z"
+  },
+  "runtime": {
+    "server": "Local Shittim-Server, --skip-client-patches",
+    "proxy": "mitmdump --mode local:BlueArchive.exe --no-http2 -s runtime/route-game-services.py",
+    "steamAppId": 3557620,
+    "gameAssemblyChanged": false,
+    "sdkBinaryChanged": false,
+    "diagnostics": "Temporary callback observers detached before the successful restarted client."
+  },
+  "rollback": {
+    "proxy": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File E:\\bawork\\runtime\\set-game-proxy-exception.ps1 -Restore",
+    "metadata": "node runtime/apply-gateway-key.cjs --restore"
+  },
+  "remaining": [
+    "Verify all required students and formation in the client.",
+    "Enter a Total Assault battle in Unity.",
+    "Complete battle and verify settlement persistence."
+  ],
+  "userPreference": "Do not activate the game window or simulate foreground input while the user chats. Continue background diagnostics; user performs UI actions when available.",
+  "exclusions": [
+    "No private keys, SQLCipher key, account tokens, game binaries, or raw wire logs uploaded."
+  ]
+}
