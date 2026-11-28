@@ -1,0 +1,28 @@
+{
+  "framework": "net10.0/xUnit",
+  "scope": "Targeted SDK HTTP and startup service tests; not the full suite or gameplay",
+  "passed": 5,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "Shittim_Server.Tests.ClientPatchStartupModeTests.SkipModeRegistersNoClientMutationServices",
+      "outcome": "Passed"
+    },
+    {
+      "name": "Shittim_Server.Tests.Steam480345SdkTests.PlatformConfigIsAvailableOnTheNewSdkPath",
+      "outcome": "Passed"
+    },
+    {
+      "name": "Shittim_Server.Tests.Steam480345SdkTests.EnterToyUsesSameCountryAndLocalGameTableWithoutMissingTerms",
+      "outcome": "Passed"
+    },
+    {
+      "name": "Shittim_Server.Tests.ClientPatchStartupModeTests.DefaultModePreservesAllExistingStartupPatchers",
+      "outcome": "Passed"
+    },
+    {
+      "name": "Shittim_Server.Tests.Steam480345SdkTests.CountryReturnsEncryptedSuccessWithClientLocaleMapping",
+      "outcome": "Passed"
+    }
+  ]
+}

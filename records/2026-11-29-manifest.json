@@ -1,0 +1,42 @@
+[
+  {
+    "path": "records/2026-11-29-progress.json",
+    "size": 6430,
+    "sha256": "df6c69448b9c7baaf24259aacf29a2c5fcebc06d304589b56d7394e4a6ab6803"
+  },
+  {
+    "path": "reports/2026-11-29/client-rollback.json",
+    "size": 1751,
+    "sha256": "b9b40abfcc826201ad193f5b5cebf03285b2550af4927e592514fe12c843345b"
+  },
+  {
+    "path": "reports/2026-11-29/gateway-protocol-checks.json",
+    "size": 1865,
+    "sha256": "702ff7b1dcb9e838bee7329fd986eb844651112ec68cc2fa8af9f2dbd9c11a88"
+  },
+  {
+    "path": "reports/2026-11-29/sdk-tests.json",
+    "size": 917,
+    "sha256": "d963a13d857225617a550086070a4a800fd9a188f55fe191e0cfc75a0f44864e"
+  },
+  {
+    "path": "reports/2026-11-29/server-http-checks.json",
+    "size": 1381,
+    "sha256": "98375fd06d183dbc8fd08a7dee045fa235ed7c462ba22cc3299c51df1a091df0"
+  },
+  {
+    "path": "reports/2026-11-29/verification.json",
+    "size": 1390,
+    "sha256": "1b23ce92ece9d1c8cdee1f2c62b4bfe1b5421f5edaef8571dbc9adf21fd5907a"
+  },
+  {
+    "path": "tools/check-gateway.mjs",
+    "size": 4841,
+    "sha256": "18b27b5687134ebc932da6155cb00774bcd70397a4ac1f7dbdb3301bb48476a5"
+  },
+  {
+    "path": "tools/check-server.mjs",
+    "size": 3413,
+    "sha256": "2cbd8891df24fe9e0f79bb1951b29725ccf72c5ae92b5944d34a5fbb81315eb9"
+  }
+]

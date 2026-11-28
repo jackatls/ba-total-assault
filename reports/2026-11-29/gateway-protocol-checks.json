@@ -1,0 +1,101 @@
+{
+  "checkedAt": "2026-11-28T22:08:06.328Z",
+  "scope": "Local server protocol checks only; no Unity gameplay or battle simulation",
+  "checks": [
+    {
+      "name": "Account_CheckNexon",
+      "passed": true,
+      "detail": {
+        "localAccountId": 2
+      }
+    },
+    {
+      "name": "Account_Auth",
+      "passed": true,
+      "detail": {
+        "currentVersion": 480345
+      }
+    },
+    {
+      "name": "Account_LoginSync",
+      "passed": true,
+      "detail": {
+        "responseFields": 32
+      }
+    },
+    {
+      "name": "Character_List",
+      "passed": true,
+      "detail": {
+        "characters": [
+          {
+            "id": 13010,
+            "level": 1
+          },
+          {
+            "id": 16003,
+            "level": 1
+          },
+          {
+            "id": 13003,
+            "level": 1
+          },
+          {
+            "id": 26000,
+            "level": 1
+          },
+          {
+            "id": 13008,
+            "level": 90
+          },
+          {
+            "id": 26003,
+            "level": 90
+          },
+          {
+            "id": 26001,
+            "level": 90
+          }
+        ]
+      }
+    },
+    {
+      "name": "Echelon_List",
+      "passed": true,
+      "detail": {
+        "echelons": 1
+      }
+    },
+    {
+      "name": "Raid_Lobby",
+      "passed": true,
+      "detail": {
+        "seasonId": 1
+      }
+    },
+    {
+      "name": "Raid_CreateBattle practice",
+      "passed": true,
+      "detail": {
+        "stageId": 1,
+        "bossHp": 300000,
+        "practice": true
+      }
+    },
+    {
+      "name": "Raid_EnterBattle practice",
+      "passed": true,
+      "detail": {
+        "serverResponseValid": true,
+        "unityBattleEntered": false
+      }
+    },
+    {
+      "name": "Practice cleanup",
+      "passed": true,
+      "detail": {
+        "activeRaids": 0
+      }
+    }
+  ]
+}

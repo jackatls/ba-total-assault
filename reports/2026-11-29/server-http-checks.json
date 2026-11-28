@@ -1,0 +1,70 @@
+{
+  "checkedAt": "2026-11-28T21:53:44.292Z",
+  "scope": "Local HTTP service and response structure only; does not validate client login or gameplay",
+  "checks": [
+    {
+      "name": "Server status",
+      "passed": true,
+      "detail": {
+        "gameVersion": "1.96.480345"
+      }
+    },
+    {
+      "name": "Platform config",
+      "passed": true,
+      "detail": {
+        "gid": "2079"
+      }
+    },
+    {
+      "name": "Game table",
+      "passed": true,
+      "detail": {
+        "gid": "2079"
+      }
+    },
+    {
+      "name": "SDK enterToy response and linked table",
+      "passed": true,
+      "detail": {
+        "table": "/gid/2079.json",
+        "termsArray": true
+      }
+    },
+    {
+      "name": "SDK promotion response",
+      "passed": true,
+      "detail": {
+        "bannerCount": 0
+      }
+    },
+    {
+      "name": "SDK country response",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "Time synchronization response",
+      "passed": true,
+      "detail": {
+        "clockWithin30Seconds": true
+      }
+    },
+    {
+      "name": "Selected local account initialized",
+      "passed": true,
+      "detail": {
+        "nickname": "RaidLocal",
+        "characterCount": 7,
+        "level": 1
+      }
+    },
+    {
+      "name": "Total Assault seasons",
+      "passed": true,
+      "detail": {
+        "count": 91
+      }
+    }
+  ]
+}

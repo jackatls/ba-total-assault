@@ -1,0 +1,41 @@
+{
+  "baseline": "Steam-installed original client; not a separate Valve depot integrity verification",
+  "compared": 35849,
+  "restored": [
+    {
+      "path": "BlueArchive_Data/il2cpp_data/Metadata/global-metadata.dat",
+      "sha256": "dabc629e989728a8083ec9eac551e07aa41406d55facd535c071a4dd860ce3b0"
+    },
+    {
+      "path": "BlueArchive_Data/Plugins/x86_64/gamescale.core.dll",
+      "sha256": "9445ce5428aefc09d1afebd1a3ebd988e797353039f1d9ba95a2c6343b32d999"
+    },
+    {
+      "path": "BlueArchive_Data/Plugins/x86_64/grap/grap-communicator64.log",
+      "sha256": "3203781f5e4b5eedb6781954e5bbd08c9b378d9e242bc112bb3b387d32e5f5fe"
+    },
+    {
+      "path": "BlueArchive_Data/Plugins/x86_64/grap/grap-core64.log",
+      "sha256": "86f1dd15f109be636f0ad3ea23e052d9676d003ef05ae73118f9f9a5b553ca86"
+    },
+    {
+      "path": "BlueArchive_Data/Plugins/x86_64/grap64.dll",
+      "sha256": "d988b0650ea7577be453d6ad7d23a6d4cbb770fd368d8e30483672be957cd339"
+    }
+  ],
+  "removedExtras": [
+    "BlueArchive_Data/il2cpp_data/Metadata/global-metadata.dat.before-local-routing",
+    "BlueArchive_Data/il2cpp_data/Metadata/global-metadata.dat.shittim_patch.json",
+    "BlueArchive_Data/Plugins/x86_64/gamescale.core.dll.shittim_native_ias_patch.json",
+    "BlueArchive_Data/Plugins/x86_64/grap64.dll.bak",
+    "steam_appid.txt"
+  ],
+  "complete": true,
+  "completedAt": "2026-11-28T22:02:57.661Z",
+  "scope": "All file SHA-256 hashes matched at rollback completion. Later normal Steam launch can update runtime logs/cache.",
+  "steamLaunchOptionsCleared": true,
+  "autoClientPatchOptionsDisabled": 7,
+  "clientPatchAndInstrumentedLaunchScriptsArchived": true,
+  "originalClashProxyPreserved": "127.0.0.1:7877",
+  "gameRelatedSystemHostsEntries": 0
+}
