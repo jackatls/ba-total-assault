@@ -1,0 +1,69 @@
+{
+  "date": "2026-11-29",
+  "timezone": "Asia/Shanghai",
+  "status": "development-checkpoint",
+  "inputBackend": "Windows.SendInput",
+  "decisionInput": "timer screenshot and fixed plan",
+  "audit": "read-only native events; stop on divergence",
+  "runs": [
+    {
+      "name": "windows-fixed-six01",
+      "seed": 393,
+      "plannedSteps": 10,
+      "inputsDispatched": 10,
+      "skillsObserved": 10,
+      "allInputsMatched": true,
+      "firstDivergence": null,
+      "finalFrame": 1156,
+      "errors": [],
+      "pauseConfirmed": true,
+      "inputTraceSha256": "1a90836d49f6223c44c912e78554624b953b02ae937361f13760e5e3bebcdbde",
+      "auditSha256": "0d9dcc17a8ab1aad97b6ac9c58e8d593fd71a98761eeecc351cc09de4e7b4026"
+    },
+    {
+      "name": "windows-full01",
+      "seed": 996,
+      "plannedSteps": 62,
+      "inputsDispatched": 28,
+      "skillsObserved": 28,
+      "allInputsMatched": false,
+      "firstDivergence": null,
+      "finalFrame": 2825,
+      "errors": [
+        "TIMER_LOST",
+        "PAUSE_NOT_CONFIRMED"
+      ],
+      "pauseConfirmed": false,
+      "inputTraceSha256": "ffc0965ee2eaa6460d404de60dfca5f0cd5e943a804ae58b8ff038212f1c751d",
+      "auditSha256": "86e570f9c70a897a09de5c6adc7a33e602860a07ccd14cbc18199de7ac41b362"
+    },
+    {
+      "name": "windows-full02",
+      "seed": 39,
+      "plannedSteps": 62,
+      "inputsDispatched": 28,
+      "skillsObserved": 28,
+      "allInputsMatched": false,
+      "firstDivergence": null,
+      "finalFrame": 2849,
+      "errors": [
+        "TIMER_LOST",
+        "GAME_NOT_FOREGROUND"
+      ],
+      "pauseConfirmed": false,
+      "inputTraceSha256": "705a9f1d2d189cf00d277e87520031d9647d6fc57b10c245f19af14c8a0acc50",
+      "auditSha256": "ad6f14fcd9940d8d90b9832e3f5e5e6dc925c13de01d5fe9cf4abffc8bf48e9a"
+    }
+  ],
+  "tests": {
+    "command": "node --test --test-isolation=none portable-kit/tools/ba-control/vision-timeline.test.cjs",
+    "passed": 8,
+    "failed": 0
+  },
+  "fullWindowsReplayVerified": false,
+  "openingSkipVerified": false,
+  "transitionSkipVerified": false,
+  "arbitraryLiveWorldRestore": false,
+  "stableAcrossRuns": false,
+  "win11FallbackImplemented": false
+}

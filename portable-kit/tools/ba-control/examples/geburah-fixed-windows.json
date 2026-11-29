@@ -1,0 +1,855 @@
+{
+  "schemaVersion": 1,
+  "inputBackend": "Windows.SendInput",
+  "width": 1280,
+  "height": 720,
+  "durationMs": 240000,
+  "timeoutMs": 480000,
+  "timer": {
+    "roi": {
+      "x": 1101,
+      "y": 23,
+      "width": 106,
+      "height": 27
+    },
+    "confidence": 0.9
+  },
+  "source": {
+    "kind": "recorded_ui_axis",
+    "seed": 459,
+    "stageId": "1122106",
+    "note": "Fixed slots and screen targets from a previously executed axis. Runtime reads timer only; audit does not select actions.",
+    "sha256": "19c6d61633bfe8c00df750667bc1300ed864b4302fdb6784b176284dc6cf3ec7",
+    "initialSkillOrder": [
+      "10105",
+      "20027",
+      "20040",
+      "10112",
+      "16016",
+      "10106"
+    ],
+    "verification": "Windows input path under validation; see run reports, not the earlier virtual-input result."
+  },
+  "steps": [
+    {
+      "id": 0,
+      "characterId": "10105",
+      "remainingMs": 236100,
+      "key": 49,
+      "target": {
+        "x": 360,
+        "y": 610
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 123
+    },
+    {
+      "id": 1,
+      "characterId": "20027",
+      "remainingMs": 232233,
+      "key": 50,
+      "target": {
+        "x": 1001,
+        "y": 343
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 236
+    },
+    {
+      "id": 2,
+      "characterId": "20040",
+      "remainingMs": 222033,
+      "key": 51,
+      "target": {
+        "x": 1001,
+        "y": 343
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 543
+    },
+    {
+      "id": 3,
+      "characterId": "10106",
+      "remainingMs": 221133,
+      "key": 51,
+      "target": {
+        "x": 1001,
+        "y": 343
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 570
+    },
+    {
+      "id": 4,
+      "characterId": "10112",
+      "remainingMs": 220967,
+      "key": 49,
+      "target": {
+        "x": 1001,
+        "y": 343
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 575
+    },
+    {
+      "id": 5,
+      "characterId": "10105",
+      "remainingMs": 217500,
+      "key": 51,
+      "target": {
+        "x": 342,
+        "y": 618
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 680
+    },
+    {
+      "id": 6,
+      "characterId": "20040",
+      "remainingMs": 214700,
+      "key": 51,
+      "target": {
+        "x": 1001,
+        "y": 343
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 763
+    },
+    {
+      "id": 7,
+      "characterId": "16016",
+      "remainingMs": 205567,
+      "key": 50,
+      "target": {
+        "x": 711,
+        "y": 505
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 1038
+    },
+    {
+      "id": 8,
+      "characterId": "20027",
+      "remainingMs": 203700,
+      "key": 49,
+      "target": {
+        "x": 1001,
+        "y": 343
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 1094
+    },
+    {
+      "id": 9,
+      "characterId": "10105",
+      "remainingMs": 201733,
+      "key": 49,
+      "target": {
+        "x": 311,
+        "y": 631
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 1156
+    },
+    {
+      "id": 10,
+      "characterId": "20040",
+      "remainingMs": 198967,
+      "key": 49,
+      "target": {
+        "x": 987,
+        "y": 348
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 1235
+    },
+    {
+      "id": 11,
+      "characterId": "10106",
+      "remainingMs": 197600,
+      "key": 51,
+      "target": {
+        "x": 987,
+        "y": 348
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 1277
+    },
+    {
+      "id": 12,
+      "characterId": "10112",
+      "remainingMs": 197200,
+      "key": 50,
+      "target": {
+        "x": 987,
+        "y": 348
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 1288
+    },
+    {
+      "id": 13,
+      "characterId": "10105",
+      "remainingMs": 194367,
+      "key": 50,
+      "target": {
+        "x": 325,
+        "y": 625
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 1373
+    },
+    {
+      "id": 14,
+      "characterId": "20040",
+      "remainingMs": 190300,
+      "key": 50,
+      "target": {
+        "x": 995,
+        "y": 345
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 1498
+    },
+    {
+      "id": 15,
+      "characterId": "20027",
+      "remainingMs": 186300,
+      "key": 51,
+      "target": {
+        "x": 517,
+        "y": 535
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 1614
+    },
+    {
+      "id": 16,
+      "characterId": "16016",
+      "remainingMs": 184967,
+      "key": 49,
+      "target": {
+        "x": 708,
+        "y": 502
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 1655
+    },
+    {
+      "id": 17,
+      "characterId": "10105",
+      "remainingMs": 181533,
+      "key": 49,
+      "target": {
+        "x": 302,
+        "y": 635
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 1762
+    },
+    {
+      "id": 18,
+      "characterId": "10112",
+      "remainingMs": 175700,
+      "key": 51,
+      "target": {
+        "x": 977,
+        "y": 352
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 1933
+    },
+    {
+      "id": 19,
+      "characterId": "20027",
+      "remainingMs": 173067,
+      "key": 51,
+      "target": {
+        "x": 977,
+        "y": 352
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 2012
+    },
+    {
+      "id": 20,
+      "characterId": "20040",
+      "remainingMs": 168033,
+      "key": 49,
+      "target": {
+        "x": 977,
+        "y": 352
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 2162
+    },
+    {
+      "id": 21,
+      "characterId": "10106",
+      "remainingMs": 167700,
+      "key": 50,
+      "target": {
+        "x": 977,
+        "y": 352
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 2173
+    },
+    {
+      "id": 22,
+      "characterId": "10105",
+      "remainingMs": 165533,
+      "key": 49,
+      "target": {
+        "x": 312,
+        "y": 630
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 2238
+    },
+    {
+      "id": 23,
+      "characterId": "10112",
+      "remainingMs": 163733,
+      "key": 50,
+      "target": {
+        "x": 977,
+        "y": 352
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 2293
+    },
+    {
+      "id": 24,
+      "characterId": "20040",
+      "remainingMs": 158700,
+      "key": 50,
+      "target": {
+        "x": 977,
+        "y": 352
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 2443
+    },
+    {
+      "id": 25,
+      "characterId": "20027",
+      "remainingMs": 151667,
+      "key": 49,
+      "target": {
+        "x": 977,
+        "y": 352
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 2654
+    },
+    {
+      "id": 26,
+      "characterId": "10105",
+      "remainingMs": 149900,
+      "key": 49,
+      "target": {
+        "x": 312,
+        "y": 630
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 2707
+    },
+    {
+      "id": 27,
+      "characterId": "10106",
+      "remainingMs": 148367,
+      "key": 50,
+      "target": {
+        "x": 977,
+        "y": 352
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 2754
+    },
+    {
+      "id": 28,
+      "characterId": "20040",
+      "remainingMs": 143400,
+      "key": 50,
+      "target": {
+        "x": 1011,
+        "y": 334
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 2904
+    },
+    {
+      "id": 29,
+      "characterId": "20027",
+      "remainingMs": 139300,
+      "key": 50,
+      "target": {
+        "x": 1008,
+        "y": 335
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 3025
+    },
+    {
+      "id": 30,
+      "characterId": "10105",
+      "remainingMs": 133700,
+      "key": 50,
+      "target": {
+        "x": 368,
+        "y": 555
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 3193
+    },
+    {
+      "id": 31,
+      "characterId": "10112",
+      "remainingMs": 130967,
+      "key": 49,
+      "target": {
+        "x": 1008,
+        "y": 335
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 3276
+    },
+    {
+      "id": 32,
+      "characterId": "20040",
+      "remainingMs": 129233,
+      "key": 49,
+      "target": {
+        "x": 1008,
+        "y": 335
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 3326
+    },
+    {
+      "id": 33,
+      "characterId": "10106",
+      "remainingMs": 128900,
+      "key": 50,
+      "target": {
+        "x": 1008,
+        "y": 335
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 3337
+    },
+    {
+      "id": 34,
+      "characterId": "10105",
+      "remainingMs": 124167,
+      "key": 50,
+      "target": {
+        "x": 368,
+        "y": 555
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 3479
+    },
+    {
+      "id": 35,
+      "characterId": "16016",
+      "remainingMs": 123167,
+      "key": 51,
+      "target": {
+        "x": 632,
+        "y": 424
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 3509
+    },
+    {
+      "id": 36,
+      "characterId": "20040",
+      "remainingMs": 120067,
+      "key": 51,
+      "target": {
+        "x": 1008,
+        "y": 335
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 3604
+    },
+    {
+      "id": 37,
+      "characterId": "20027",
+      "remainingMs": 111000,
+      "key": 49,
+      "target": {
+        "x": 1008,
+        "y": 335
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 3873
+    },
+    {
+      "id": 38,
+      "characterId": "10105",
+      "remainingMs": 109267,
+      "key": 49,
+      "target": {
+        "x": 368,
+        "y": 555
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 3926
+    },
+    {
+      "id": 39,
+      "characterId": "10112",
+      "remainingMs": 107200,
+      "key": 50,
+      "target": {
+        "x": 1008,
+        "y": 335
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 3989
+    },
+    {
+      "id": 40,
+      "characterId": "20040",
+      "remainingMs": 105067,
+      "key": 50,
+      "target": {
+        "x": 1008,
+        "y": 335
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 4052
+    },
+    {
+      "id": 41,
+      "characterId": "10106",
+      "remainingMs": 104667,
+      "key": 51,
+      "target": {
+        "x": 1008,
+        "y": 335
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 4064
+    },
+    {
+      "id": 42,
+      "characterId": "20027",
+      "remainingMs": 96933,
+      "key": 50,
+      "target": {
+        "x": 1008,
+        "y": 335
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 4296
+    },
+    {
+      "id": 43,
+      "characterId": "16016",
+      "remainingMs": 95967,
+      "key": 49,
+      "target": {
+        "x": 609,
+        "y": 382
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 4326
+    },
+    {
+      "id": 44,
+      "characterId": "20040",
+      "remainingMs": 94367,
+      "key": 49,
+      "target": {
+        "x": 1008,
+        "y": 335
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 4374
+    },
+    {
+      "id": 45,
+      "characterId": "10105",
+      "remainingMs": 88033,
+      "key": 51,
+      "target": {
+        "x": 368,
+        "y": 555
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 4564
+    },
+    {
+      "id": 46,
+      "characterId": "10112",
+      "remainingMs": 83233,
+      "key": 50,
+      "target": {
+        "x": 1008,
+        "y": 335
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 4707
+    },
+    {
+      "id": 47,
+      "characterId": "20027",
+      "remainingMs": 65100,
+      "key": 51,
+      "target": {
+        "x": 524,
+        "y": 493
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 5251
+    },
+    {
+      "id": 48,
+      "characterId": "20040",
+      "remainingMs": 64467,
+      "key": 51,
+      "target": {
+        "x": 1008,
+        "y": 335
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 5269
+    },
+    {
+      "id": 49,
+      "characterId": "10106",
+      "remainingMs": 63200,
+      "key": 49,
+      "target": {
+        "x": 1008,
+        "y": 335
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 5309
+    },
+    {
+      "id": 50,
+      "characterId": "10105",
+      "remainingMs": 59733,
+      "key": 51,
+      "target": {
+        "x": 368,
+        "y": 555
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 5413
+    },
+    {
+      "id": 51,
+      "characterId": "10112",
+      "remainingMs": 56800,
+      "key": 49,
+      "target": {
+        "x": 1008,
+        "y": 335
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 5501
+    },
+    {
+      "id": 52,
+      "characterId": "20040",
+      "remainingMs": 54733,
+      "key": 49,
+      "target": {
+        "x": 1008,
+        "y": 335
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 5561
+    },
+    {
+      "id": 53,
+      "characterId": "16016",
+      "remainingMs": 52700,
+      "key": 50,
+      "target": {
+        "x": 612,
+        "y": 345
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 5623
+    },
+    {
+      "id": 54,
+      "characterId": "10105",
+      "remainingMs": 49467,
+      "key": 50,
+      "target": {
+        "x": 368,
+        "y": 555
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 5724
+    },
+    {
+      "id": 55,
+      "characterId": "20027",
+      "remainingMs": 48700,
+      "key": 51,
+      "target": {
+        "x": 1008,
+        "y": 335
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 5746
+    },
+    {
+      "id": 56,
+      "characterId": "10112",
+      "remainingMs": 45633,
+      "key": 50,
+      "target": {
+        "x": 1008,
+        "y": 335
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 5837
+    },
+    {
+      "id": 57,
+      "characterId": "20040",
+      "remainingMs": 42600,
+      "key": 51,
+      "target": {
+        "x": 1008,
+        "y": 335
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 5927
+    },
+    {
+      "id": 58,
+      "characterId": "10106",
+      "remainingMs": 40567,
+      "key": 49,
+      "target": {
+        "x": 1008,
+        "y": 335
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 5988
+    },
+    {
+      "id": 59,
+      "characterId": "10105",
+      "remainingMs": 38533,
+      "key": 51,
+      "target": {
+        "x": 368,
+        "y": 555
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 6049
+    },
+    {
+      "id": 60,
+      "characterId": "20027",
+      "remainingMs": 35467,
+      "key": 49,
+      "target": {
+        "x": 1008,
+        "y": 335
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 6139
+    },
+    {
+      "id": 61,
+      "characterId": "20040",
+      "remainingMs": 32467,
+      "key": 49,
+      "target": {
+        "x": 1008,
+        "y": 335
+      },
+      "selectDelayMs": 100,
+      "maxLateMs": 450,
+      "referenceAcceptedFrame": 6230
+    }
+  ],
+  "verifyNative": true,
+  "start": [
+    {
+      "op": "key",
+      "key": 82
+    },
+    {
+      "waitMs": 800
+    },
+    {
+      "op": "key",
+      "key": 32
+    }
+  ]
+}

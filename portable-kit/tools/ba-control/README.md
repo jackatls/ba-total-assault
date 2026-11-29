@@ -2,6 +2,8 @@
 
 控制正在运行的 Steam 1.96.480345 私服客户端。战斗、伤害、费用、抽牌与目标判定仍由游戏计算。当前支持的客户端由 `native.cjs` 中的 GameAssembly 哈希限定。
 
+真实 Windows 键鼠与截图倒计时回放参见 [WINDOWS-REPLAY.md](WINDOWS-REPLAY.md)。该路径与下文游戏内输入是不同后端；当前检查点尚未验证完整转场和 62 步回放。
+
 ## 开发环境运行
 
 需要 Node.js 和 Frida Node 模块（本机实测 Node 26.13.1、Frida 17.28.1）。可以用 `BA_FRIDA_MODULE` 指定模块路径，用 `BA_GAME_DIRECTORY` 指定游戏目录；未指定游戏目录时读取启动器配置。源码包不包含 Node/Frida 运行库；这不是旧启动器 ZIP 的免安装替代品。

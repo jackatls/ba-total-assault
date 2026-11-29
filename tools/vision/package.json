@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "onnxruntime-node": "^1.23.2",
+    "pngjs": "^7.0.0"
+  }
+}
