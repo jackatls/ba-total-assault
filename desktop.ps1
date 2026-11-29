@@ -5,6 +5,7 @@ Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
 [Windows.Forms.Application]::EnableVisualStyles()
 $root=$PSScriptRoot;$work=Join-Path $root '.local'
+. (Join-Path $root 'tools\desktop-state.ps1')
 $isRelease=Test-Path -LiteralPath (Join-Path $root 'release-manifest.json')
 if(-not $SmokeTest){
  $identity=[Security.Principal.WindowsIdentity]::GetCurrent()
@@ -80,6 +81,18 @@ if(Test-Path -LiteralPath $existingFile){
 $script:job=$null;$script:jobLog=$null;$script:jobErr=$null;$script:action=$null
 $buttons=@($start,$stop,$check,$prepare,$read,$configure,$browse)
 if($import){$buttons+=@($import)}
+function Refresh-SetupState {
+ $state=Get-DesktopSetupState $root
+ $start.Text=if($state.stage -eq 'Ready'){'一键启动'}elseif($isRelease){'一键初始化并启动'}else{'完成首次配置后启动'}
+ $read.Enabled=$state.stage -ne 'Prepare'
+ $configure.Enabled=$state.stage -in @('Configure','Ready')
+ $stop.Enabled=(Test-Path -LiteralPath $existingFile) -or (Test-Path -LiteralPath (Join-Path $work 'install.json'))
+ if($import){$import.Enabled=$state.stage -eq 'Ready' -and -not(Test-Path -LiteralPath $existingFile)}
+ if(Test-Path -LiteralPath $existingFile){$advanced.Enabled=$false}
+ if($state.stage -ne 'Ready'){$hint.Text=if($isRelease){'首次启动会自动准备运行时和本机配置，并导入默认满配账号。若 Steam/游戏弹出确认，请手动确认。'}else{$state.message}}
+ return $state
+}
+$initialState=Refresh-SetupState;$status.Text=$initialState.message
 function Begin-Action([string]$Action){
  if($script:job){return}
  if($Action -in @('Prepare','Start') -and (-not $game.Text -or -not(Test-Path -LiteralPath (Join-Path $game.Text 'BlueArchive.exe')))){$status.Text='目录不正确：请选择含 BlueArchive.exe 的文件夹。';return}
@@ -111,8 +124,9 @@ $timer.Add_Tick({
   $status.Text=if($ok){'操作完成。'}else{'操作未完成，请看下方原因；现有存档保留。'}
   $script:job.Dispose();$script:job=$null;foreach($b in $buttons){$b.Enabled=$true}
   if(Test-Path -LiteralPath $existingFile){$advanced.Enabled=$false}
+  $next=Refresh-SetupState;if($ok -and $next.stage -ne 'Ready'){$status.Text=$next.message}
  }
 })
 $form.Add_FormClosing({param($sender,$e) if($script:job){$e.Cancel=$true;$status.Text='操作仍在执行，请完成后再关闭控制台。'}})
-if($SmokeTest){@{controls=$form.Controls.Count;buttons=$buttons.Count;windowed=$true;canSelectDirectory=$true;showsWindow=$false}|ConvertTo-Json;$timer.Dispose();$form.Dispose();return}
+if($SmokeTest){@{controls=$form.Controls.Count;buttons=$buttons.Count;windowed=$true;canSelectDirectory=$true;showsWindow=$false;setupStage=$initialState.stage;primaryButton=$start.Text;nextAction=$initialState.action}|ConvertTo-Json;$timer.Dispose();$form.Dispose();return}
 $timer.Start();try{[void]$form.ShowDialog()}finally{$timer.Stop();$timer.Dispose();$form.Dispose()}

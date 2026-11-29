@@ -26,6 +26,10 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Desktop UI smoke test failed.' }
     & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'tests\desktop.test.ps1')
     if ($LASTEXITCODE -ne 0) { throw 'Desktop lifecycle tests failed.' }
+    & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'tests\desktop-state.test.ps1')
+    if ($LASTEXITCODE -ne 0) { throw 'Desktop first-run tests failed.' }
+    & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'tests\first-run.test.ps1')
+    if ($LASTEXITCODE -ne 0) { throw 'Automatic initialization tests failed.' }
     & $Node --test --test-reporter=tap (Join-Path $PSScriptRoot 'tests\portable.test.cjs')
     if ($LASTEXITCODE -ne 0) { throw 'Portable deployment regression tests failed.' }
     $helperOutput=Join-Path $PSScriptRoot '.local\kit-config'

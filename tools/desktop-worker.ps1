@@ -3,6 +3,8 @@ param([Parameter(Mandatory=$true)][string]$RequestFile,[switch]$FunctionsOnly)
 $ErrorActionPreference='Stop'
 [Console]::OutputEncoding=New-Object Text.UTF8Encoding($false)
 $root=Split-Path $PSScriptRoot -Parent
+. (Join-Path $PSScriptRoot 'desktop-state.ps1')
+. (Join-Path $PSScriptRoot 'first-run.ps1')
 $work=Join-Path $root '.local'
 $request=Get-Content -Raw -Encoding UTF8 -LiteralPath $RequestFile | ConvertFrom-Json
 $profileFile=Join-Path $work 'desktop-existing.json'
@@ -101,8 +103,10 @@ try {
  try{$locked=$mutex.WaitOne(0)}catch [Threading.AbandonedMutexException]{$locked=$true}
  if(-not $locked){throw '另一项控制台操作正在执行，请等待完成。'}
  [void](New-Item -ItemType Directory -Force -Path (Join-Path $work 'logs'))
+ if($request.action -ne 'Start'){Assert-DesktopActionReady $root $request.action}
  switch($request.action){
   'Start'{
+   Ensure-FirstRun
    Resolve-Game
    if($existing){Start-Existing}else{
     try{Run-Setup 'Check'}catch{Run-Setup 'Start'}
@@ -110,11 +114,12 @@ try {
    Launch-Game
   }
   'Stop'{
+   if(-not $existing -and -not(Test-Path -LiteralPath (Join-Path $work 'install.json'))){Write-Output '此目录尚未配置，也没有由它启动的服务，无需关闭。';break}
    Resolve-Game
    Wait-GameClosed
    if($existing){foreach($kind in @('proxy','server')){foreach($p in (Find-Existing $kind)){& "$env:SystemRoot\System32\taskkill.exe" /PID $p.ProcessId /T /F | Out-Null;if($LASTEXITCODE -ne 0){throw '停止本地服务失败。'}}};Write-Output '游戏、本地服务和代理已关闭。'}else{Run-Setup 'Stop'}
   }
-  'Check'{if($existing){Check-Existing}else{Run-Setup 'Check'};Write-Output ('游戏运行：'+[bool](Get-Process BlueArchive -ErrorAction SilentlyContinue))}
+  'Check'{$state=Get-DesktopSetupState $root;if($state.stage -ne 'Ready'){Write-Output $state.message;break};if($existing){Check-Existing}else{Run-Setup 'Check'};Write-Output ('游戏运行：'+[bool](Get-Process BlueArchive -ErrorAction SilentlyContinue))}
   'Prepare'{if($existing){throw '本机已有可用配置，无需重复首次准备。'};Run-Setup 'Prepare'}
   'ReadKey'{if($existing){throw '本机数据已配置，无需重复读取。'};Run-Setup 'ReadKey'}
   'Configure'{if($existing){throw '本机已有可用配置，无需重复配置。'};Run-Setup 'Configure'}

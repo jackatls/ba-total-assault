@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-29",
+  "problem": "Freshly extracted GUI Start read .local/install.json before preparation existed.",
+  "fix": "First-run state detection and automatic Prepare, original Steam launch, key readiness polling, normal game close, Configure, default max account import, then private-service launch.",
+  "accountPolicy": "Default max snapshot imported once for new automatic initialization. Completed or adopted existing accounts are preserved on subsequent Start calls.",
+  "runtime": "Reuse installed .NET 10 and ASP.NET Core 10, otherwise download official Windows x64 archives into .local/runtime after SHA512 validation. No SDK, Git or Node installation required.",
+  "validation": {
+    "setupStateAssertions": 10,
+    "automaticFirstRunScenarios": 6,
+    "lifecycleScenarios": 7,
+    "realMicrosoftRuntimeDownloadAndValidation": "passed: .NET 10.0.15 and ASP.NET Core 10.0.15 in an isolated directory",
+    "currentMachineAdoption": "GUI reused the original verified runtime/profile without copying credentials into the distributable ZIP",
+    "fullAutomaticSteamFlowOnFreshPhysicalComputer": "not yet verified"
+  },
+  "manualInteraction": "Steam login or game confirmation dialogs must be confirmed by the user. Original-client readiness times out after three minutes and can be retried."
+}

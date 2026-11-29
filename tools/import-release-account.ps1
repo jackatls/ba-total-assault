@@ -11,4 +11,5 @@ if(-not $selected.selectedAccountId){throw 'No initialized local account selecte
 & (Join-Path $root 'setup.ps1') -Phase Stop
 & $install.dotnet (Join-Path $root 'payload\max-profile\max-profile.dll') bundle import (Join-Path $root '.local\server\shittim.sqlite3') $selected.selectedAccountId (Join-Path $root 'accounts\RaidLocal-480345.b64')
 if($LASTEXITCODE -ne 0){throw 'Account import failed. Services remain stopped; inspect the log.'}
+@{accountId=$selected.selectedAccountId;importedAt=[DateTime]::UtcNow.ToString('o')}|ConvertTo-Json|Set-Content -Encoding UTF8 -LiteralPath (Join-Path $root '.local\account-imported.json')
 Write-Output 'Account imported with backup. Click Start to start services and the game.'

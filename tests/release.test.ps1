@@ -12,6 +12,10 @@ try{
 }finally{$archive.Dispose()}
 [IO.Compression.ZipFile]::ExtractToDirectory($Zip,$fixture)
 $release=(Get-ChildItem -LiteralPath $fixture -Directory|Select-Object -First 1).FullName
+$freshUi=& powershell.exe -NoProfile -ExecutionPolicy Bypass -STA -File (Join-Path $release 'desktop.ps1') -SmokeTest
+if($LASTEXITCODE -ne 0){throw 'Fresh GUI construction failed.'}
+$fresh=$freshUi|ConvertFrom-Json
+if($fresh.setupStage -ne 'Prepare'){throw 'Unconfigured release did not identify its first-run state.'}
 $runtime=Join-Path $fixture 'runtime-only'
 [void](New-Item -ItemType Directory -Path $runtime)
 Copy-Item -LiteralPath (Join-Path $DotnetRoot 'dotnet.exe') -Destination $runtime
