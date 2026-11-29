@@ -1,0 +1,10 @@
+.local/
+**/bin/
+**/obj/
+__pycache__/
+*.sqlite3*
+*.db
+*.pem
+*.p12
+*.log
+!reports/*.json

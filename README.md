@@ -1,0 +1,168 @@
+# Blue Archive Steam 本地私服：480345 复现步骤
+
+当前机器已实际进入 `RaidLocal` 私服账号大厅，显示优香。这里保存成功方案的服务端补丁和换电脑部署工具。**总力战进场、战斗完成、结算存档尚未验证；完整的第二台电脑端到端验收也尚未完成。** 自动检查通过代表服务和配置就绪，不能代替游戏画面的验收。
+
+本方案保留 Steam 正常启动，只替换客户端 metadata 中三个网关 RSA 公钥片段，并把指定游戏服务请求导向本机。服务端以 `--skip-client-patches` 运行，避免上游其他自动客户端修改混入这套方案。
+
+## 固定版本与准备条件
+
+| 项目 | 本次验证组合 |
+| --- | --- |
+| 平台 | Windows x64，Steam 正常运行，拥有管理员权限 |
+| 游戏 | Steam app `3557620`，build `26858948`，客户端 `1.96.480345` |
+| 原始 metadata SHA-256 | `dabc629e989728a8083ec9eac551e07aa41406d55facd535c071a4dd860ce3b0` |
+| 上游 | [Neoexm/Shittim-Server](https://github.com/Neoexm/Shittim-Server)，固定提交 `5f3910ea44a8798c213ea12a3e85f182194f92c6` |
+| .NET SDK | `10.0.404`，需要 SDK，不只是 Runtime |
+| Node.js | 本机 `26.13.1`，脚本最低要求 22 |
+| mitmproxy / mitmdump | `12.2.3`，需要支持 Windows 的 `local:BlueArchive.exe` 捕获模式 |
+| Git | Git for Windows |
+
+请从各工具官方发行渠道安装上述工具，并让 `git`、`dotnet`、`node`、`mitmdump` 可在 PowerShell 中运行。首次构建需要联网访问 GitHub 和 NuGet。游戏需完整下载，先保留一份自己合法安装的匹配版本原始文件。**新电脑下载的最新版若已不同，本脚本会拒绝修改，不能用改版本号的方法混过检查。** 本仓库不包含游戏本体、游戏数据、数据表密钥或证书私钥。
+
+进入 Steam 游戏“管理 → 浏览本地文件”得到 `BlueArchive.exe` 所在目录。新部署使用独立仓库目录，不要覆盖本机正在运行的旧 `runtime`。
+
+```powershell
+git clone https://github.com/jackatls/ba-total-assault.git
+cd ba-total-assault
+```
+
+仓库是私有的，克隆时使用有权限的 GitHub 账号。后续在仓库根目录执行命令。使用**运行 Steam 的同一个 Windows 用户**打开管理员 PowerShell；不要切换成另一个管理员账号，否则修改的是另一个人的系统代理设置。脚本不会自动切换游戏窗口。
+
+## 1. 准备服务端、资源和本机密钥对
+
+把路径换成自己的游戏目录：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1 -Phase Prepare -GameDirectory 'D:\SteamLibrary\steamapps\common\BlueArchive'
+```
+
+工具未加入 PATH 时，可在同一条 `Prepare` 命令后追加自己的可执行文件路径：
+
+```powershell
+-Git 'D:\Tools\Git\cmd\git.exe' -Dotnet 'D:\Tools\dotnet\dotnet.exe' -Node 'D:\Tools\node\node.exe' -Mitmdump 'D:\Tools\mitmproxy\mitmdump.exe'
+```
+
+Prepare 会固定上游提交，依次应用本仓库两个补丁，编译服务端和只读密钥提取工具，生成本机专用 RSA-4096 密钥对，并从游戏复制以下四个必要资源到 `.local/server/Resources/Custom`：
+
+```text
+BlueArchive_Data/StreamingAssets/PUB/Resource/
+  Preload/TableBundles/ExcelDB.db
+  Preload/TableBundles/Excel.zip
+  GameData/TableBundles/HexaMap.zip
+  GameData/TableBundles/TableBoardMapData.zip
+```
+
+它还配置本机 API `5000`、网关 `5100`、版本 `480345-local`、自定义数据表，以及各地区到本机的地址。此步骤不安装证书、不写游戏目录、不改系统代理。
+
+## 2. 从本机运行中的原始游戏读取数据表密钥
+
+先通过 Steam 启动**原始游戏**，等到标题或账号关联界面，让初始化完成。此时不要启动本地捕获代理，也不要先改公钥。在管理员 PowerShell 执行：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1 -Phase ReadKey
+```
+
+工具复用上游 `Tools/ExcelDbKeyTool/RunningClient.cs`，只读访问游戏进程，并使用游戏自己的 ExcelDB 验证结果。密钥保存在 `.local/private/exceldb-key.txt`，不会输出值。看到 `Key validated` 后，**正常退出游戏**。
+
+如果提示找不到密钥对象，让游戏继续完成初始化后重试；确认读取工具和游戏属于同一用户，并以管理员身份运行。若机器无法正常运行匹配的原始客户端，此步骤尚未满足，不能跳过后继续。已经自行保留的同版本有效密钥也可放入该文件，由服务端启动时验证。
+
+## 3. 配置证书、公钥和代理例外
+
+确保游戏已退出，执行：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1 -Phase Configure
+```
+
+脚本会：
+
+1. 检查客户端版本和公钥替换计划，保存完整原始 metadata 备份。
+2. 在 `.local/mitmproxy` 生成这台部署专用的代理 CA，将其公共证书导入本机受信任根证书库，并记录是否原先已存在。
+3. 按上游方法替换 `global-metadata.dat` 中长度为 `272 / 272 / 255` 的三个公钥片段；应用后校验完整文件哈希。
+4. 在当前 Windows 用户 `ProxyOverride` 中加入 `public.api.nexon.com`，保存原值，刷新 WinINet 设置。保留 `ProxyEnable`、`ProxyServer`。
+
+最后一步是这次 **Invalid authentication (5001)** 的关键：原先部分 Unity 请求绕过游戏进程捕获，经系统代理到达官方 `getPolicyList.nx`，官方无法接受本地会话。加入例外并重启游戏后，`enterToy.nx`、`getPolicyList.nx`、`getUserInfo.nx` 才实际到达本地服务，随后进入大厅。
+
+若使用 PAC、TUN 或其他代理软件且仍绕过捕获，还需在该软件规则中让 `public.api.nexon.com` 走 DIRECT；这类环境不在本机已验证组合内。以代理日志是否出现上述请求为判断依据。
+
+## 4. 启动并进入私服
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1 -Phase Start
+```
+
+脚本后台启动服务端和 mitmdump，检测端口占用，等待服务可用。如果还没有选定账号，会创建或复用 `RaidLocal`，调用完整账号初始化并选定真实 ID，验证至少存在初始角色。不会把本机的账号 ID `2` 写死给其他电脑。
+
+看到 `Running. Selected local account...` 后，**自己从 Steam 启动游戏**。如果出现账号关联页面，选择 **Play without Account Linking**。出现地区选项时可选 Asia；本地配置中的这些地区都指向同一台本地服务，并不是连接对应地区的官方账号。
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1 -Phase Check
+```
+
+Check 只读检查服务状态、选中账号和初始角色、公钥匹配、证书信任及代理例外，保存 `.local/check.json`。它不会发送模拟登录请求重置游戏会话。验收应看到：实际进入选中账号大厅、角色正常显示；总力战还需另行验证进场、操作、结算和重新登录后的存档。
+
+重新登录：正常退出游戏，再从 Steam 启动；服务端和代理保持运行。平时开机后，管理员 PowerShell 执行 `Start` 即可，不必重做 Prepare、ReadKey 或 Configure。
+
+## 5. 停止、恢复和迁移
+
+先退出游戏，再停止本套脚本启动的进程：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1 -Phase Stop
+```
+
+返回官方环境前执行完整恢复：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1 -Phase Restore
+```
+
+Restore 停止本套服务，用原始备份恢复 metadata，只在当前文件仍匹配已知哈希时写入；还原代理例外，并移除本套安装、此前不存在的 CA 信任。它保留本地账号、密钥和备份。再次使用私服时执行 `Configure` → `Start`。
+
+如果 Steam 更新或其他工具改过 metadata，恢复会拒绝覆盖未知文件；先保留现场，再通过 Steam 校验获取当前官方原始文件。若代理例外被别的程序改动，脚本会保留现状并报错，可依据 `.local/private/proxy-exception.json` 手工撤销本次添加的单个域名，再继续恢复。
+
+换电脑时重新执行本文件的 1—4 步，使用该电脑上的游戏路径和新生成的 CA/RSA 密钥。需要迁移角色存档时，**两边服务都停止后**备份旧 `.local/server/shittim.sqlite3` 及其尚存的 `-wal`、`-shm` 文件，再成套复制到新服务器对应目录。先完成新机首次部署验证，再替换存档；不要只在服务运行中复制主数据库文件。
+
+`.local/` 含存档、数据表密钥、CA 私钥、RSA 私钥、原始游戏文件备份和日志，已加入 gitignore；不要提交或打包公开上传。不要重新 `dotnet publish` 覆盖已初始化的 server 目录，否则上游随构建复制的默认公钥可能和客户端失配。
+
+## 修改青辉石（可选，本地账号）
+
+本次当前机器的 `RaidLocal` 已设置并读回验证为 `99,999,999`。新部署不会自动获得这个数。需要同样设置时，服务运行后在 PowerShell 执行：
+
+```powershell
+$base = 'http://127.0.0.1:5000/api/admin'
+$selected = Invoke-RestMethod "$base/account/selected"
+$body = @{accountServerId=$selected.selectedAccountId; currencyType=4; amount=99999999} | ConvertTo-Json
+Invoke-RestMethod "$base/currency/set" -Method Post -ContentType 'application/json' -Body $body
+Invoke-RestMethod "$base/account/$($selected.selectedAccountId)/currencies"
+```
+
+`Gem=4` 是总青辉石类型；服务端同时设置免费/付费分量，避免下一次刷新又被重新计算覆盖。退出游戏后重新从 Steam 启动，刷新客户端显示。
+
+## 出错时检查什么
+
+| 表现 | 检查方向 |
+| --- | --- |
+| Prepare 报不支持 metadata | 版本必须匹配原始 SHA；不能用其他版本或以前改过的 metadata |
+| Unpacking 卡住 | 客户端公钥与 `.local/server/Config/GatewayPublicKey.pem` 是否配对；API/网关和本地捕获是否运行 |
+| Invalid authentication / 5001 | `.local/logs/proxy.stdout.log` 是否实际看到 `getPolicyList.nx`、`enterToy.nx`；检查代理例外并彻底重启游戏 |
+| game table not loaded | 四个资源是否完整且同版本；ReadKey 是否成功；server 日志是否通过 ExcelDB 验证和表加载 |
+| 10009 / 140001 | 仅凭编号无法确定根因；先检查 Check、证书、端口与该次请求是否出现在代理日志 |
+| 账号关联界面 | 选择不关联；若循环返回，查看本地 SDK 请求和服务器日志，不要反复绑定官方账号 |
+| Start 报端口占用 | 先停止旧实例；不要同时运行旧 runtime 和新部署，脚本不会强杀占用者 |
+| 读取进程/安装证书被拒绝 | 使用同一 Windows 用户的管理员 PowerShell；受管理电脑仍可能限制这些操作 |
+
+日志目录是 `.local/logs`，服务端自己的日志在 `.local/server/Logs`。分享问题时只提供错误行及请求路径，不分享原始 token、数据库密钥、私钥或完整 wire dump。
+
+## 与上游的差异和证据
+
+服务端补丁顺序：
+
+1. [`patches/shittim-steam-480345-sdk.patch`](patches/shittim-steam-480345-sdk.patch)：480345 平台配置、Toy SDK 响应适配和 `--skip-client-patches` 启动模式，含对应测试。
+2. [`patches/shittim-steam-480345-ims-identity.patch`](patches/shittim-steam-480345-ims-identity.patch)：IMS 身份和本地会话链一致性修复，含对应测试。
+
+部署层：[`setup.ps1`](setup.ps1)、[`tools/configure-local.cjs`](tools/configure-local.cjs)、[`tools/apply-gateway-key.cjs`](tools/apply-gateway-key.cjs)、[`tools/set-game-proxy-exception.ps1`](tools/set-game-proxy-exception.ps1)、[`tools/route-game-services.py`](tools/route-game-services.py)。运行时不需要 Frida；之前临时的只读观察工具仅用于定位 5001，没有纳入启动链。
+
+本机实际大厅记录：[`reports/2026-11-29/lobby-login-verified.json`](reports/2026-11-29/lobby-login-verified.json)。自动化部署工具的验收范围见 [`reports/portable-kit-validation.json`](reports/portable-kit-validation.json)。旧 `tools/check-*.mjs` 是此前本机诊断脚本，可能包含固定路径或模拟登录；新部署使用 `setup.ps1 -Phase Check`。
+
+代理机制参考官方文档：[Local Capture](https://docs.mitmproxy.org/stable/concepts/modes/)、[mitmproxy 证书](https://docs.mitmproxy.org/stable/concepts/certificates/)。

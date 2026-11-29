@@ -1,0 +1,18 @@
+{
+    "date":  "2026-11-29",
+    "existingMachine":  {
+                            "actualClientLobbyVerified":  true,
+                            "account":  "RaidLocal",
+                            "gemAmountWrittenAndReadBack":  99999999,
+                            "totalAssaultBattleAndSettlementVerified":  false
+                        },
+    "portableKit":  {
+                        "powershellSyntaxChecked":  true,
+                        "cleanPinnedSourceAndBothPatchesApplied":  true,
+                        "isolatedPrepareBuild":  "passed: pinned source, both patches, server and key-reader published, four resources copied, local key pair generated",
+                        "freshMachineEndToEndVerified":  false,
+                        "certificateAndRegistryPhasesExecutedByNewKit":  false,
+                        "note":  "New scripts package the successful manual setup. Existing game, certificate and foreground window were not changed during packaging.",
+                        "metadataBackupApplyIdempotenceCheckRestore":  "passed on isolated original-metadata fixture"
+                    }
+}
