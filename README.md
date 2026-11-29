@@ -154,6 +154,28 @@ Invoke-RestMethod "$base/account/$($selected.selectedAccountId)/currencies"
 
 日志目录是 `.local/logs`，服务端自己的日志在 `.local/server/Logs`。分享问题时只提供错误行及请求路径，不分享原始 token、数据库密钥、私钥或完整 wire dump。
 
+## 重跑自动化测试
+
+先完成 `Prepare`，然后使用自己保留的 **480345 原始 metadata** 执行：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\test.ps1 -OriginalMetadata 'D:\Backup\global-metadata.dat'
+```
+
+如果已经执行过 `Configure`，本套保存的原始备份可直接使用：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\test.ps1 -OriginalMetadata '.\.local\private\original-global-metadata.dat'
+```
+
+工具不在 PATH 时追加 `-Node '实际的node.exe路径' -Dotnet '实际的dotnet.exe路径'`。上游源码默认使用 Prepare 生成的 `.local/source`，也可用 `-SourceDirectory` 指定已经按顺序应用两个补丁的源码目录。
+
+测试入口 [`test.ps1`](test.ps1) 会检查 PowerShell 语法，执行 [`tests/portable.test.cjs`](tests/portable.test.cjs) 的 8 项部署回归，再运行两个补丁中的 `Steam480345SdkTests` 和 `ClientPatchStartupModeTests`。失败会返回非零退出码。服务端测试使用独立进程和随机本地端口，不登录现有游戏账号；部署测试只写 `.local/test-fixtures` 下的副本，不改真实客户端、证书或注册表。
+
+部署回归覆盖备份/恢复、只改公钥片段、重复执行、错误版本、过期计划、损坏备份、修改后的客户端、公钥失配、账号与存档保留、四个资源复制及缺失资源拒绝。资源复制测试使用合成文件，存档保留测试使用哨兵文件，**不代表真实 ExcelDB 解密、真实数据库迁移或战斗存档已通过**。服务端测试覆盖实际 MVC 路由、加密国家响应、平台配置、IMS 身份一致性和禁用自动客户端修改。
+
+服务端 TRX 结果保存在 `.local/test-results/steam-480345.trx`。隔离测试副本留在 `.local/test-fixtures` 便于复查，包含本地原始 metadata 副本和临时 RSA 密钥，不要上传。本仓库只提交脱敏测试摘要，原始游戏 fixture 由运行者自己提供。
+
 ## 与上游的差异和证据
 
 服务端补丁顺序：

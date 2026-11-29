@@ -13,6 +13,31 @@
                         "freshMachineEndToEndVerified":  false,
                         "certificateAndRegistryPhasesExecutedByNewKit":  false,
                         "note":  "New scripts package the successful manual setup. Existing game, certificate and foreground window were not changed during packaging.",
-                        "metadataBackupApplyIdempotenceCheckRestore":  "passed on isolated original-metadata fixture"
+                        "metadataBackupApplyIdempotenceCheckRestore":  "passed on isolated original-metadata fixture",
+                        "automatedRegression":  {
+                                                    "buildWarnings":  "Pinned upstream emitted NuGet advisories and existing compiler warnings; no build errors.",
+                                                    "entrypoint":  "test.ps1",
+                                                    "portable":  {
+                                                                     "failed":  0,
+                                                                     "skipped":  0,
+                                                                     "total":  8,
+                                                                     "passed":  8
+                                                                 },
+                                                    "server":  {
+                                                                   "filter":  "Steam480345SdkTests | ClientPatchStartupModeTests",
+                                                                   "failed":  0,
+                                                                   "skipped":  0,
+                                                                   "total":  12,
+                                                                   "passed":  12
+                                                               },
+                                                    "scopeExclusions":  [
+                                                                            "Fresh-machine full login",
+                                                                            "CA and registry mutation through new setup script",
+                                                                            "Actual ExcelDB decryption by deployment tests",
+                                                                            "Real database migration",
+                                                                            "Total Assault battle and settlement"
+                                                                        ],
+                                                    "fixture":  "Original 480345 metadata copied to isolated directories; synthetic resource and database sentinel files for packaging/preservation tests"
+                                                }
                     }
 }

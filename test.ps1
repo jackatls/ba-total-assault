@@ -1,0 +1,32 @@
+[CmdletBinding()]
+param(
+    [Parameter(Mandatory=$true)][string]$OriginalMetadata,
+    [string]$SourceDirectory,
+    [string]$Node = 'node',
+    [string]$Dotnet = 'dotnet'
+)
+$ErrorActionPreference = 'Stop'
+if (-not $SourceDirectory) { $SourceDirectory = Join-Path $PSScriptRoot '.local\source' }
+$resultDirectory = Join-Path $PSScriptRoot '.local\test-results'
+[void](New-Item -ItemType Directory -Force -Path $resultDirectory)
+$savedMetadata = $env:BA_TEST_METADATA
+$savedSource = $env:BA_TEST_SOURCE
+try {
+    $env:BA_TEST_METADATA = (Resolve-Path -LiteralPath $OriginalMetadata).Path
+    $env:BA_TEST_SOURCE = (Resolve-Path -LiteralPath $SourceDirectory).Path
+    foreach ($file in @('setup.ps1','test.ps1','tools\run-server.ps1','tools\set-game-proxy-exception.ps1')) {
+        $tokens=$null; $errors=$null
+        [void][Management.Automation.Language.Parser]::ParseFile((Join-Path $PSScriptRoot $file),[ref]$tokens,[ref]$errors)
+        if ($errors.Count) { throw "PowerShell syntax failed: $file : $($errors.Message -join '; ')" }
+    }
+    & $Node --test --test-reporter=tap (Join-Path $PSScriptRoot 'tests\portable.test.cjs')
+    if ($LASTEXITCODE -ne 0) { throw 'Portable deployment regression tests failed.' }
+    & $Dotnet test (Join-Path $SourceDirectory 'Shittim-Server.Tests\Shittim-Server.Tests.csproj') -c Release `
+        --filter 'FullyQualifiedName~Steam480345SdkTests|FullyQualifiedName~ClientPatchStartupModeTests' `
+        --logger 'trx;LogFileName=steam-480345.trx' --results-directory $resultDirectory
+    if ($LASTEXITCODE -ne 0) { throw 'Service regression tests failed.' }
+    Write-Output 'Deployment and service regressions passed. Actual second-PC login and battle settlement still require separate acceptance.'
+} finally {
+    $env:BA_TEST_METADATA = $savedMetadata
+    $env:BA_TEST_SOURCE = $savedSource
+}
