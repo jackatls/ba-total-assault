@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-29",
+  "clientVersion": "1.96.480345",
+  "accountId": 2,
+  "nickname": "RaidLocal",
+  "applied": true,
+  "accountLevel": 90,
+  "releasedStudentsUnlockedAndMaxed": 270,
+  "studentLevel": 90,
+  "starGrade": 5,
+  "favorRank": 100,
+  "skills": {"ex": 5, "public": 10, "passive": 10, "extraPassive": 10},
+  "potential": {"maxHP": 25, "attackPower": 25, "healPower": 25},
+  "weapon": {"starGrade": 4, "level": 60, "nextStarLockedByTable": true},
+  "equipment": {"tier": 10, "level": 70, "slotsPerStudent": 3},
+  "studentsWithAvailableTier2Gear": 66,
+  "inventoryItemTypesAtTableStackLimit": 939,
+  "equipmentInventoryTypesAtTableStackLimit": 119,
+  "currencyModifiedByProfileTool": false,
+  "backup": "SQLite online backup created and integrity_check passed before live transaction; stored privately",
+  "verification": {
+    "allPlannedRowsAndBindingsReadBack": true,
+    "liveAdminApiConfirmedAccount90And270Students": true,
+    "copyApplyTwiceLogicalDatabaseIdentical": true,
+    "copyOtherAccountsAndCurrenciesUnchanged": true,
+    "postProfileClientLobbyConfirmed": false,
+    "postProfileLoginIssue": "Client security module initialization failure 140/0 before account/inventory protocol requests; investigation ongoing",
+    "totalAssaultEntered": false,
+    "totalAssaultDeferredForUserInspection": true
+  },
+  "excluded": ["NPC/test/unreleased students", "Expired items", "Immediate-use parcels", "Locked weapon star levels"],
+  "clientBaseStatsOrSkillMultipliersModified": false
+}

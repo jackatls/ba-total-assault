@@ -176,6 +176,36 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\test.ps1 -OriginalMetadata
 
 服务端 TRX 结果保存在 `.local/test-results/steam-480345.trx`。隔离测试副本留在 `.local/test-fixtures` 便于复查，包含本地原始 metadata 副本和临时 RSA 密钥，不要上传。本仓库只提交脱敏测试摘要，原始游戏 fixture 由运行者自己提供。
 
+## 全角色解锁与当前版本合法满配
+
+[`tools/max-profile`](tools/max-profile) 将选定本地账号养成到 **480345 数据表定义的上限**，不改攻击力、生命值、技能倍率或游戏表。当前机器已应用并通过数据库及在线管理 API 读回；客户端画面留待用户重新登录检查，总力战未自动进场。
+
+本次结果：账号 90 级；270 名已发布可用学生全部解锁，90 级、5 星、好感 100、技能 5/10/10/10、三项潜能各 25；每人三个装备槽 T10/70 级，专武按 `Unlock` 标志到 4 星/60 级；66 名学生有可用爱用品，提升到 T2。939 种已发布、未过期、可入库存道具及 119 种装备库存按 `StackableMax` 补满。过期活动物品、立即使用型物品、NPC、测试/未发布学生不加入。货币不由此工具改动，此前另设的青辉石余额不被重置，游戏内正常消费仍会扣除。
+
+当前限制：应用后用户重新启动遇到安全模块初始化 `140/0`，日志停在 SDK 登录之后，尚未发出账号和背包读取请求。满配数据已通过读回校验，但本次满配后的实际客户端大厅尚未确认；安全模块问题正在排查，不能把数据库测试当作端到端登录成功。
+
+与上游 `max` 命令不同，此工具从实际表读取上限；装备沿合法升阶链选择末级，专武不进入 `Unlock=false` 的预留星级。`ConstCommon` 属于客户端 `FlatData` 命名空间，原始 getter 和解密 getter 成对，布尔字段只有公开 getter；工具按当前 metadata 的公开字段顺序读取所需常量，并与等级表交叉核对。这解决了直接使用上游常量模型时的字段错位。
+
+完成 Prepare、ReadKey 且已启动过服务器初始化数据库后，编译：
+
+```powershell
+dotnet publish .\tools\max-profile\max-profile.csproj -c Release -o .\.local\max-profile
+```
+
+先退出游戏，读取当前账号 ID，再生成计划和执行副本回归。以下示例假设服务器是本套 `.local/server`，密钥是 `.local/private/exceldb-key.txt`：
+
+```powershell
+$uid = (Invoke-RestMethod 'http://127.0.0.1:5000/api/admin/account/selected').selectedAccountId
+dotnet .\.local\max-profile\max-profile.dll .\.local\server .\.local\private\exceldb-key.txt $uid .\.local\profile plan
+dotnet .\.local\max-profile\max-profile.dll .\.local\server .\.local\private\exceldb-key.txt $uid .\.local\profile test
+dotnet .\.local\max-profile\max-profile.dll .\.local\server .\.local\private\exceldb-key.txt $uid .\.local\profile apply
+dotnet .\.local\max-profile\max-profile.dll .\.local\server .\.local\private\exceldb-key.txt $uid .\.local\profile check
+```
+
+每一步必须返回成功才继续。`plan` 只读取表并输出计划；`test` 用 SQLite 在线备份 API 创建独立存档副本，在副本连续应用两次，验证完整角色/武器/装备绑定、所有上限、重复执行后逻辑数据一致、其他账号与货币数据不变；`apply` 再备份实际数据库，在单一事务中写入并校验后提交；`check` 只读复核。应用完成后从 Steam 重新进入游戏刷新显示。
+
+备份 `before-max-*.sqlite3` 和详细计划保存在指定输出目录，包含个人存档或游戏数据，不要上传。恢复需要先关闭游戏并停止服务端，保留当前数据库及 sidecar 文件，再用需要的完整备份恢复数据库；不要在服务运行时覆盖数据库。脱敏结果见 [`reports/max-profile-2026-11-29.json`](reports/max-profile-2026-11-29.json)。
+
 ## 与上游的差异和证据
 
 服务端补丁顺序：
