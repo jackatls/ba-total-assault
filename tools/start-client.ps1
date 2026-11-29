@@ -1,5 +1,5 @@
-[CmdletBinding()]
-param([string]$SteamExe,[switch]$Plan)
+﻿[CmdletBinding()]
+param([string]$SteamExe,[ValidateRange(800,3840)][int]$Width=1280,[ValidateRange(600,2160)][int]$Height=720,[switch]$Plan)
 $ErrorActionPreference='Stop'
 $root=Split-Path $PSScriptRoot -Parent
 $work=Join-Path $root '.local'
@@ -13,7 +13,7 @@ if(-not $SteamExe -or -not (Test-Path -LiteralPath $SteamExe)) {throw 'Steam exe
 $SteamExe=(Resolve-Path -LiteralPath $SteamExe).Path
 $log=Join-Path $work 'logs\client-current.log'
 if($log.Contains('"')) {throw 'Invalid path'}
-$arguments='-applaunch 3557620 -logFile "'+$log+'"'
+$arguments='-applaunch 3557620 -screen-fullscreen 0 -screen-width '+$Width+' -screen-height '+$Height+' -logFile "'+$log+'"'
 if($Plan) {
     @{steam=$SteamExe;arguments=$arguments;game=$install.gameDirectory;log=$log;startsGame=$false} | ConvertTo-Json
     return

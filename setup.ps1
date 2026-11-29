@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [Parameter(Mandatory=$true)]
     [ValidateSet('Prepare','ReadKey','Configure','Start','Check','Stop','Restore')][string]$Phase,
@@ -117,6 +117,12 @@ function Check-Client {
 }
 
 if ($Phase -eq 'Prepare') {
+    $patchNames=@('shittim-steam-480345-sdk.patch','shittim-steam-480345-ims-identity.patch','shittim-steam-480345-permanent-raid.patch')
+    $patchRevision=($patchNames | ForEach-Object {(Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $root ('patches\'+$_))).Hash}) -join ':'
+    $sourceMarker = Join-Path $work 'source-ready.json'
+    if ((Test-Path -LiteralPath $sourceMarker) -and (Read-Json $sourceMarker).patchRevision -ne $patchRevision) {
+        throw 'This installation was prepared with another patch revision. Use a fresh checkout and import the account snapshot; existing keys, configuration and saves have not been changed.'
+    }
     if (-not $GameDirectory) { throw 'Prepare requires -GameDirectory, the Steam BlueArchive directory.' }
     $game = (Resolve-Path -LiteralPath $GameDirectory).Path
     if (-not (Test-Path -LiteralPath (Join-Path $game 'BlueArchive.exe'))) { throw 'BlueArchive.exe missing in GameDirectory.' }
@@ -137,7 +143,7 @@ if ($Phase -eq 'Prepare') {
     if (-not (Test-Path -LiteralPath $sourceMarker)) {
         if (-not (Test-Path -LiteralPath $source)) { Run $install.git @('clone','--no-checkout','--',$SourceRepository,$source) }
         Run $install.git @('-C',$source,'checkout','--detach',$pinned)
-        foreach ($name in @('shittim-steam-480345-sdk.patch','shittim-steam-480345-ims-identity.patch')) {
+        foreach ($name in $patchNames) {
             $patch = Join-Path $root ('patches\' + $name)
             $savedPreference = $ErrorActionPreference
             try {
@@ -149,7 +155,7 @@ if ($Phase -eq 'Prepare') {
             Run $install.git @('-C',$source,'apply','--check',$patch)
             Run $install.git @('-C',$source,'apply',$patch)
         }
-        Write-Json @{commit=$pinned; patchesApplied=$true} $sourceMarker
+        Write-Json @{commit=$pinned; patchesApplied=$true; patchRevision=$patchRevision} $sourceMarker
     }
     if (-not (Test-Path -LiteralPath (Join-Path $work 'server-published.json'))) {
         if (Test-Path -LiteralPath (Join-Path $private 'gateway-key-generated.json')) { throw 'Key pair already initialized. Refusing to publish over it.' }

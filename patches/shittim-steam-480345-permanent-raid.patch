@@ -1,0 +1,416 @@
+diff --git a/Schale/Data/GameModel/ServerModel/ContentInfoDB.cs b/Schale/Data/GameModel/ServerModel/ContentInfoDB.cs
+index 6f3a185..6637565 100644
+--- a/Schale/Data/GameModel/ServerModel/ContentInfoDB.cs
++++ b/Schale/Data/GameModel/ServerModel/ContentInfoDB.cs
+@@ -11,6 +11,7 @@ namespace Schale.Data.GameModel
+         public EliminateRaidDataInfo EliminateRaidDataInfo { get; set; } = new();
+         public ArenaDataInfo ArenaDataInfo { get; set; } = new();
+         public MultiFloorRaidDataInfo MultiFloorRaidDataInfo { get; set; } = new();
++        public PermanentRaidDataInfo PermanentRaidDataInfo { get; set; } = new();
+ 
+         // EventContentId -> claimed EventContentStageTotalRewardExcel row ids. Lives in the ContentInfo JSON column so no schema change is needed.
+         public Dictionary<long, List<long>> ReceivedEventStageTotalRewards { get; set; } = [];
+diff --git a/b/Schale/Data/GameModel/ServerModel/PermanentRaidDataInfo.cs b/Schale/Data/GameModel/ServerModel/PermanentRaidDataInfo.cs
+new file mode 100644
+index 0000000..d6504bc
+--- /dev/null
++++ b/Schale/Data/GameModel/ServerModel/PermanentRaidDataInfo.cs
+@@ -0,0 +1,24 @@
++using Schale.MX.GameLogic.DBModel;
++using Schale.MX.Logic.Battles.Summary;
++
++namespace Schale.Data.GameModel;
++
++// Persisted inside the existing ContentInfo JSON column; older accounts default cleanly.
++public class PermanentRaidDataInfo
++{
++    public PermanentRaidBattleHistoryDB? Current { get; set; }
++    public Dictionary<long, PermanentRaidBestScoreHistoryDB> BestScores { get; set; } = [];
++    public List<PermanentRaidBattleRecord> Battles { get; set; } = [];
++    public long ElapsedFrames { get; set; }
++    public string? LastSummaryDigest { get; set; }
++    public RaidScoreInfo LastScore { get; set; } = new();
++}
++
++public class PermanentRaidBattleRecord
++{
++    public DateTime Time { get; set; }
++    public long StageId { get; set; }
++    public int EchelonId { get; set; }
++    public BattleSummary Summary { get; set; } = new();
++    public RaidScoreInfo Score { get; set; } = new();
++}
+diff --git a/Schale/MX/GameLogic/DBModel/DBModel.cs b/Schale/MX/GameLogic/DBModel/DBModel.cs
+index df7ec37..dc73527 100644
+--- a/Schale/MX/GameLogic/DBModel/DBModel.cs
++++ b/Schale/MX/GameLogic/DBModel/DBModel.cs
+@@ -1840,6 +1840,8 @@ namespace Schale.MX.GameLogic.DBModel
+         public RaidBattleDB? RaidBattleDB { get; set; }
+         public List<RaidBossDB>? RaidBossDBs { get; set; }
+         public List<long>? ParticipateCharacterServerIds { get; set; }
++        public List<long>? ParticipateCharacterUniqueIds { get; set; }
++        public long AssistCharacterDBId { get; set; }
+         public ClanAssistUseInfo? AssistUseInfo { get; set; }
+     }
+ 
+diff --git a/Shittim-Server/Core/NetworkProtocol/Handlers/PermanentRaidHandler.cs b/Shittim-Server/Core/NetworkProtocol/Handlers/PermanentRaidHandler.cs
+index 4743c76..028d65e 100644
+--- a/Shittim-Server/Core/NetworkProtocol/Handlers/PermanentRaidHandler.cs
++++ b/Shittim-Server/Core/NetworkProtocol/Handlers/PermanentRaidHandler.cs
+@@ -4,6 +4,10 @@ using Schale.FlatData;
+ using Schale.MX.GameLogic.DBModel;
+ using Schale.MX.NetworkProtocol;
+ using Shittim_Server.Core;
++using Microsoft.EntityFrameworkCore;
++using Shittim_Server.Services;
++using Shittim.Services;
++using Shittim_Server.GameClient;
+ 
+ namespace Shittim_Server.Core.NetworkProtocol.Handlers;
+ 
+@@ -33,7 +37,8 @@ public class PermanentRaidHandler : ProtocolHandlerBase
+         response.BossManageDBs = _excelService.GetTable<PermanentRaidManageExcelT>()
+             .Select(x => new PermanentRaidBossManageDB { GroupType = x.Type, LockStartDate = DateTime.MaxValue, LockEndDate = DateTime.MaxValue })
+             .ToList();
+-        response.BestScoreHistoryDBs = [];
++        response.BestScoreHistoryDBs = account.ContentInfo.PermanentRaidDataInfo.BestScores.Values.ToList();
++        response.BattleHistoryDB = account.ContentInfo.PermanentRaidDataInfo.Current is { Status: RaidStatus.Playing } current ? current : null;
+ 
+         return response;
+     }
+@@ -47,29 +52,17 @@ public class PermanentRaidHandler : ProtocolHandlerBase
+         var account = await _sessionService.GetAuthenticatedUser(db, request.SessionKey);
+         var now = account.GameSettings.ServerDateTime();
+ 
+-        response.BattleHistoryDB = new PermanentRaidBattleHistoryDB
+-        {
+-            StageId = request.StageId,
+-            StartDate = now,
+-            EndDate = DateTime.MaxValue,
+-            Status = RaidStatus.Playing
+-        };
+-
+         if (request.AssistUseInfo != null)
+         {
+-            response.AssistCharacterDB = new AssistCharacterDB
+-            {
+-                AccountId = account.ServerId,
+-                ServerId = request.AssistUseInfo.CharacterDBId,
+-                UniqueId = 10000,
+-                SlotNumber = 1,
+-                Level = 1,
+-                StarGrade = 3,
+-                CombatStyleIndex = request.AssistUseInfo.CombatStyleIndex,
+-                IsMulligan = request.AssistUseInfo.IsMulligan,
+-                IsTSAInteraction = request.AssistUseInfo.IsTSAInteraction
+-            };
++            response.AssistCharacterDB = RaidService.FinishingAssistCharacterInfo(
++                SchaleService.GetAssistCharacter(request.AssistUseInfo.EchelonType)
++                    .FirstOrDefault(x => x.AssistCharacterServerId == request.AssistUseInfo.CharacterDBId), request.AssistUseInfo);
+         }
++        var stage = _excelService.GetTable<RaidStageExcelT>().Single(x => x.Id == request.StageId);
++        response.BattleHistoryDB = PermanentRaidService.Enter(account, stage,
++            _excelService.GetTable<CharacterStatExcelT>(), now, request.AssistUseInfo);
++        db.Entry(account).Property(x => x.ContentInfo).IsModified = true;
++        await db.SaveChangesAsync();
+ 
+         return response;
+     }
+@@ -83,14 +76,14 @@ public class PermanentRaidHandler : ProtocolHandlerBase
+         var account = await _sessionService.GetAuthenticatedUser(db, request.SessionKey);
+         var now = account.GameSettings.ServerDateTime();
+ 
+-        // Nothing permanent-raid-shaped is persisted yet, so no score is banked and the history just closes out the battle the client reported.
+-        response.ScoreInfo = new RaidScoreInfo();
+-        response.BattleHistoryDB = new PermanentRaidBattleHistoryDB
+-        {
+-            StartDate = now,
+-            EndDate = now,
+-            Status = RaidStatus.Close
+-        };
++        var state = account.ContentInfo.PermanentRaidDataInfo;
++        var stageId = state.Current?.StageId ?? throw new InvalidOperationException("No active mock raid");
++        var stage = _excelService.GetTable<RaidStageExcelT>().Single(x => x.Id == stageId);
++        response.ScoreInfo = PermanentRaidService.Settle(account, stage,
++            _excelService.GetTable<CharacterStatExcelT>(), request.Summary ?? throw new InvalidDataException("Missing summary"), request.EchelonId, now);
++        response.BattleHistoryDB = state.Current;
++        db.Entry(account).Property(x => x.ContentInfo).IsModified = true;
++        await db.SaveChangesAsync();
+ 
+         return response;
+     }
+@@ -101,7 +94,10 @@ public class PermanentRaidHandler : ProtocolHandlerBase
+         PermanentRaidGiveUpRequest request,
+         PermanentRaidGiveUpResponse response)
+     {
+-        await _sessionService.GetAuthenticatedUser(db, request.SessionKey);
++        var account = await _sessionService.GetAuthenticatedUser(db, request.SessionKey);
++        PermanentRaidService.GiveUp(account, account.GameSettings.ServerDateTime());
++        db.Entry(account).Property(x => x.ContentInfo).IsModified = true;
++        await db.SaveChangesAsync();
+         return response;
+     }
+ }
+diff --git a/b/Shittim-Server/Services/PermanentRaidService.cs b/Shittim-Server/Services/PermanentRaidService.cs
+new file mode 100644
+index 0000000..602794d
+--- /dev/null
++++ b/Shittim-Server/Services/PermanentRaidService.cs
+@@ -0,0 +1,125 @@
++using System.Security.Cryptography;
++using System.Text;
++using System.Text.Json;
++using Schale.Data.GameModel;
++using Schale.FlatData;
++using Schale.MX.GameLogic.DBModel;
++using Schale.MX.Logic.Battles.Summary;
++using Schale.MX.Logic.Data;
++
++namespace Shittim_Server.Services;
++
++public static class PermanentRaidService
++{
++    public static void GiveUp(AccountDBServer account, DateTime now)
++    {
++        if (account.ContentInfo.PermanentRaidDataInfo.Current is { Status: RaidStatus.Playing } current)
++        {
++            current.Status = RaidStatus.Close; current.EndDate = now;
++        }
++    }
++
++    public static PermanentRaidBattleHistoryDB Enter(AccountDBServer account, RaidStageExcelT stage,
++        IReadOnlyList<CharacterStatExcelT> stats, DateTime now, ClanAssistUseInfo? assist)
++    {
++        var state = account.ContentInfo.PermanentRaidDataInfo;
++        if (state.Current is { Status: RaidStatus.Playing } current)
++        {
++            if (current.StageId != stage.Id) throw new InvalidOperationException("Give up the current mock raid before choosing another stage");
++            current.AssistCharacterDBId = assist?.CharacterDBId ?? 0;
++            return current;
++        }
++        if (stage.BossCharacterId == null || stage.BossCharacterId.Count == 0)
++            throw new InvalidDataException("Raid stage has no bosses");
++        var bosses = stage.BossCharacterId.Select((id, index) => new RaidBossDB
++        {
++            ContentType = ContentType.PermanentRaid, BossIndex = index,
++            BossCurrentHP = stats.Single(x => x.CharacterId == id).MaxHP100
++        }).ToList();
++        if (bosses.Any(x => x.BossCurrentHP <= 0)) throw new InvalidDataException("Invalid boss HP");
++        var members = new RaidMemberCollection();
++        members.Add(new() { AccountId = account.ServerId, AccountName = account.Nickname,
++            CharacterId = account.RepresentCharacterServerId, DamageCollection = new() });
++        state.Current = new()
++        {
++            StageId = stage.Id, StartDate = now,
++            EndDate = now.AddMilliseconds(stage.RaidRoomLifeTime > 0 ? stage.RaidRoomLifeTime : 3600000),
++            Status = RaidStatus.Playing, RaidBossDBs = bosses, ParticipateCharacterUniqueIds = [],
++            AssistCharacterDBId = assist?.CharacterDBId ?? 0,
++            RaidBattleDB = new()
++            {
++                ContentType = ContentType.PermanentRaid, RaidUniqueId = stage.Id,
++                CurrentBossHP = bosses[0].BossCurrentHP, RaidBossIndex = 0,
++                CurrentBossAIPhase = stage.BattleReadyTimelinePhaseStart?.FirstOrDefault() ?? 0,
++                SubPartsHPs = [], RaidMembers = members
++            }
++        };
++        state.ElapsedFrames = 0; state.LastSummaryDigest = null; state.LastScore = new();
++        return state.Current;
++    }
++
++    public static RaidScoreInfo Settle(AccountDBServer account, RaidStageExcelT stage,
++        IReadOnlyList<CharacterStatExcelT> stats, BattleSummary summary, int echelonId, DateTime now)
++    {
++        var state = account.ContentInfo.PermanentRaidDataInfo;
++        var history = state.Current ?? throw new InvalidOperationException("No active mock raid");
++        var digest = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(JsonSerializer.Serialize(summary))));
++        if (state.LastSummaryDigest == digest) return state.LastScore;
++        if (history.Status != RaidStatus.Playing || history.StageId != stage.Id)
++            throw new InvalidOperationException("Mock raid is not active");
++        if (summary.EndFrame < 0 || (summary.StageId != 0 && summary.StageId != stage.Id))
++            throw new InvalidDataException("Battle summary does not match mock raid");
++        var results = summary.RaidSummary?.RaidBossResults ?? throw new InvalidDataException("Missing boss results");
++        var bosses = history.RaidBossDBs!;
++        foreach (var r in results)
++            if (r.RaidDamage == null || r.RaidDamage.Index < 0 || r.RaidDamage.Index >= bosses.Count || r.RaidDamage.GivenDamage < 0)
++                throw new InvalidDataException("Invalid boss result");
++        var battle = history.RaidBattleDB!;
++        foreach (var r in results.OrderBy(x => x.RaidDamage.Index))
++        {
++            var boss = bosses[r.RaidDamage.Index];
++            boss.BossCurrentHP = Math.Max(0, boss.BossCurrentHP - Math.Min(boss.BossCurrentHP, r.RaidDamage.GivenDamage));
++            boss.BossGroggyPoint = Math.Max(0, r.RaidDamage.GivenGroggyPoint);
++            if (boss.BossCurrentHP > 0)
++            {
++                battle.CurrentBossAIPhase = r.AIPhase; battle.SubPartsHPs = r.SubPartsHPs ?? [];
++            }
++        }
++        var next = bosses.FirstOrDefault(x => x.BossCurrentHP > 0);
++        battle.RaidBossIndex = next?.BossIndex ?? bosses.Count - 1;
++        battle.CurrentBossHP = next?.BossCurrentHP ?? 0;
++        battle.CurrentBossGroggy = next?.BossGroggyPoint ?? 0;
++        if (next != null && !results.Any(r => r.RaidDamage.Index == next.BossIndex))
++        {
++            battle.CurrentBossAIPhase = stage.BattleReadyTimelinePhaseStart?.ElementAtOrDefault(next.BossIndex) ?? 0;
++            battle.SubPartsHPs = [];
++        }
++        var heroes = (summary.Group01Summary?.Heroes?.AsEnumerable() ?? [])
++            .Concat(summary.Group01Summary?.Supporters?.AsEnumerable() ?? []);
++        history.ParticipateCharacterUniqueIds = history.ParticipateCharacterUniqueIds!
++            .Concat(heroes.Select(x => x.CharacterId).Where(x => x > 0)).Distinct().ToList();
++        state.ElapsedFrames = checked(state.ElapsedFrames + summary.EndFrame);
++        var clear = next == null && !summary.IsAbort && !summary.IsDefeatBattle;
++        battle.IsClear = clear;
++        var totalHp = stage.BossCharacterId.Sum(id => (decimal)stats.Single(s => s.CharacterId == id).MaxHP100);
++        var remainingHp = bosses.Sum(x => (decimal)x.BossCurrentHP);
++        var score = new RaidScoreInfo
++        {
++            HPPercentScorePoint = (long)(stage.HPPercentScore * Math.Clamp(1m - remainingHp / totalHp, 0m, 1m)),
++            DefaultClearPoint = clear ? stage.DefaultClearScore : 0,
++            ClearTimePoint = clear ? Math.Max(0, stage.MaximumScore - (long)(state.ElapsedFrames / 30m * stage.PerSecondMinusScore)) : 0
++        };
++        score.RankingPoint = score.HPPercentScorePoint + score.DefaultClearPoint + score.ClearTimePoint;
++        score.BestRankingPoint = state.BestScores.GetValueOrDefault(stage.Id)?.Score ?? 0;
++        if (clear)
++        {
++            history.Status = RaidStatus.Clear; history.EndDate = now;
++            score.BestRankingPoint = Math.Max(score.BestRankingPoint, score.RankingPoint);
++            if (!state.BestScores.ContainsKey(stage.Id) || state.BestScores[stage.Id].Score < score.RankingPoint)
++                state.BestScores[stage.Id] = new() { StageId = stage.Id, Score = score.RankingPoint, ClearDeckDBs = [] };
++        }
++        state.LastSummaryDigest = digest; state.LastScore = score;
++        state.Battles.Add(new() { Time = now, StageId = stage.Id, EchelonId = echelonId, Summary = summary, Score = score });
++        return score;
++    }
++}
+diff --git a/b/Shittim-Server.Tests/PermanentRaid480345Tests.cs b/Shittim-Server.Tests/PermanentRaid480345Tests.cs
+new file mode 100644
+index 0000000..2b0e32e
+--- /dev/null
++++ b/Shittim-Server.Tests/PermanentRaid480345Tests.cs
+@@ -0,0 +1,126 @@
++using System.Text.Json;
++using Microsoft.EntityFrameworkCore;
++using Schale.Data;
++using Schale.Data.GameModel;
++using Schale.FlatData;
++using Schale.MX.GameLogic.DBModel;
++using Schale.MX.Logic.Battles.Summary;
++using Schale.MX.Logic.Data;
++using Schale.MX.NetworkProtocol;
++using Shittim_Server.Services;
++using Xunit;
++
++namespace Shittim_Server.Tests;
++
++public class PermanentRaid480345Tests
++{
++    static readonly DateTime Now = new(2026, 11, 29, 9, 0, 0);
++    static RaidStageExcelT Stage() => new() { Id = 27, BossCharacterId = [11, 12], RaidRoomLifeTime = 3600000,
++        BattleReadyTimelinePhaseStart = [0, 7], MaximumScore = 10000, PerSecondMinusScore = 10,
++        DefaultClearScore = 2000, HPPercentScore = 3000 };
++    static List<CharacterStatExcelT> Stats() => [new() { CharacterId = 11, MaxHP100 = 1000 }, new() { CharacterId = 12, MaxHP100 = 2000 }];
++    static AccountDBServer Account() => new(100) { ServerId = 2, Nickname = "test" };
++    static BattleSummary Summary(params (int index, long damage)[] damage)
++    {
++        var results = new RaidBossResultCollection();
++        foreach (var d in damage) results.Add(new() { RaidDamage = new() { Index = d.index, GivenDamage = d.damage }, SubPartsHPs = [] });
++        return new() { StageId = 27, EndFrame = 300, RaidSummary = new() { RaidBossResults = results } };
++    }
++
++    [Fact]
++    public void EnterContainsEvery480345BattleDependency()
++    {
++        var h = PermanentRaidService.Enter(Account(), Stage(), Stats(), Now, null);
++        Assert.NotNull(h.RaidBattleDB); Assert.Equal(2, h.RaidBossDBs!.Count);
++        Assert.NotNull(h.ParticipateCharacterUniqueIds); Assert.Equal(1000, h.RaidBattleDB.CurrentBossHP);
++        Assert.NotNull(h.RaidBattleDB.RaidMembers); Assert.NotNull(h.RaidBattleDB.SubPartsHPs);
++        Assert.Equal(27, h.RaidBattleDB.RaidUniqueId); Assert.True(h.EndDate > h.StartDate);
++        var wire = Newtonsoft.Json.JsonConvert.SerializeObject(new PermanentRaidEnterBattleResponse { BattleHistoryDB = h });
++        Assert.Contains("\"ParticipateCharacterUniqueIds\":[]", wire);
++        Assert.Contains("\"RaidBattleDB\":{", wire);
++    }
++
++    [Fact]
++    public void ExistingAccountsDefaultToEmptyState()
++    {
++        var content = JsonSerializer.Deserialize<ContentInfoDB>("{}")!;
++        Assert.NotNull(content.PermanentRaidDataInfo); Assert.Empty(content.PermanentRaidDataInfo.BestScores);
++    }
++
++    [Fact]
++    public void PartialBattleAdvancesBossAndResumesWithoutClaimingWin()
++    {
++        var a = Account(); var h = PermanentRaidService.Enter(a, Stage(), Stats(), Now, null);
++        PermanentRaidService.Settle(a, Stage(), Stats(), Summary((0, 1000)), 1, Now.AddMinutes(1));
++        Assert.Equal(RaidStatus.Playing, h.Status); Assert.False(h.RaidBattleDB!.IsClear);
++        Assert.Equal(1, h.RaidBattleDB.RaidBossIndex); Assert.Equal(7, h.RaidBattleDB.CurrentBossAIPhase);
++        Assert.Equal(2000, h.RaidBattleDB.CurrentBossHP); Assert.Empty(a.ContentInfo.PermanentRaidDataInfo.BestScores);
++        Assert.Same(h, PermanentRaidService.Enter(a, Stage(), Stats(), Now, null));
++    }
++
++    [Fact]
++    public void ClearRecordsScoreAndDuplicateEndIsIdempotent()
++    {
++        var a = Account(); PermanentRaidService.Enter(a, Stage(), Stats(), Now, null);
++        var summary = Summary((0, 1000), (1, 2000));
++        var score = PermanentRaidService.Settle(a, Stage(), Stats(), summary, 1, Now.AddSeconds(10));
++        Assert.Equal(14900, score.RankingPoint); Assert.Equal(RaidStatus.Clear, a.ContentInfo.PermanentRaidDataInfo.Current!.Status);
++        PermanentRaidService.Settle(a, Stage(), Stats(), summary, 1, Now.AddSeconds(11));
++        Assert.Single(a.ContentInfo.PermanentRaidDataInfo.Battles); Assert.Equal(300, a.ContentInfo.PermanentRaidDataInfo.ElapsedFrames);
++        Assert.Equal(14900, a.ContentInfo.PermanentRaidDataInfo.BestScores[27].Score);
++    }
++
++    [Fact]
++    public void RejectedBossResultDoesNotMutateProgress()
++    {
++        var a = Account(); PermanentRaidService.Enter(a, Stage(), Stats(), Now, null);
++        var before = JsonSerializer.Serialize(a.ContentInfo);
++        Assert.Throws<InvalidDataException>(() => PermanentRaidService.Settle(a, Stage(), Stats(), Summary((0, 500), (5, 50)), 1, Now));
++        Assert.Equal(before, JsonSerializer.Serialize(a.ContentInfo));
++    }
++
++    [Fact]
++    public void AnotherStageCannotOverwriteUnfinishedBattle()
++    {
++        var a = Account(); PermanentRaidService.Enter(a, Stage(), Stats(), Now, null);
++        var other = Stage(); other.Id = 28;
++        Assert.Throws<InvalidOperationException>(() => PermanentRaidService.Enter(a, other, Stats(), Now, null));
++        Assert.Equal(27, a.ContentInfo.PermanentRaidDataInfo.Current!.StageId);
++    }
++
++    [Fact]
++    public void StateSurvivesActualSqliteReload()
++    {
++        var file = Path.Combine(Path.GetTempPath(), "permanent-raid-" + Guid.NewGuid().ToString("N") + ".sqlite3");
++        var options = new DbContextOptionsBuilder<SchaleDataContext>().UseSqlite("Data Source=" + file).Options;
++        try
++        {
++            using (var db = new SchaleDataContext(options))
++            {
++                db.Database.EnsureCreated(); var a = Account(); db.Accounts.Add(a);
++                PermanentRaidService.Enter(a, Stage(), Stats(), Now, null);
++                PermanentRaidService.Settle(a, Stage(), Stats(), Summary((0, 100)), 1, Now);
++                db.SaveChanges();
++            }
++            using (var db = new SchaleDataContext(options))
++            {
++                var a = db.Accounts.Single(); var state = a.ContentInfo.PermanentRaidDataInfo;
++                Assert.Equal(900, state.Current!.RaidBattleDB!.CurrentBossHP);
++                Assert.Single(state.Battles); Assert.Single(state.Current.RaidBattleDB.RaidMembers!);
++                Assert.NotNull(state.Current.ParticipateCharacterUniqueIds);
++            }
++        }
++        finally { Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools(); File.Delete(file); }
++    }
++
++    [Fact]
++    public void GiveUpClosesBattleAndAllowsFreshEntry()
++    {
++        var a = Account(); var old = PermanentRaidService.Enter(a, Stage(), Stats(), Now, null);
++        PermanentRaidService.GiveUp(a, Now.AddMinutes(1));
++        Assert.Equal(RaidStatus.Close, old.Status); Assert.Empty(a.ContentInfo.PermanentRaidDataInfo.BestScores);
++        var fresh = PermanentRaidService.Enter(a, Stage(), Stats(), Now.AddMinutes(2), null);
++        Assert.NotSame(old, fresh); Assert.Equal(1000, fresh.RaidBattleDB!.CurrentBossHP);
++        Assert.Empty(fresh.ParticipateCharacterUniqueIds!);
++    }
++}

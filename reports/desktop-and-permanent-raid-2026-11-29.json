@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-29",
+  "clientVersion": "1.96.480345",
+  "desktop": {
+    "entry": "Launch-BA-Local.cmd",
+    "directoryPicker": true,
+    "defaultWindow": "1280x720",
+    "firstSetup": ["Prepare", "ReadKey", "Configure"],
+    "uiConstructionSmokeTest": "passed, no window shown",
+    "lifecycleIsolatedTests": 7,
+    "liveCheck": "passed: existing server, proxy, selected account and running game detected",
+    "liveRepeatedStart": "passed: reused current processes, did not launch another game",
+    "liveStopAndColdStart": "pending at commit time",
+    "shutdown": "CloseMainWindow, wait game and its security child, then stop owned services; timeout retains services"
+  },
+  "regressions": {
+    "portableDeployment": 8,
+    "serviceTests": 24,
+    "failed": 0,
+    "patchApplication": "permanent raid patch applied to baseline copies; output matches tested source"
+  },
+  "permanentRaid": {
+    "entry": "user confirmed actual battle; EnterBattle HTTP 200",
+    "abortSettlement": "actual EndBattle HTTP 200, stage 27, frame 144, IsAbort true; no false victory",
+    "giveUp": "actual GiveUp HTTP 200",
+    "fix": "480345 nested battle history contract, character unique IDs, persistent partial battle state, score validation and duplicate settlement handling",
+    "victorySettlement": "not yet verified in actual client",
+    "secondComputerAcceptance": "not yet verified",
+    "intermittentStartupLoading": "unresolved; no claim that window mode or diagnostic logging fixes NGS"
+  }
+}
