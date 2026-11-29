@@ -110,10 +110,50 @@ function Check-ProxyException {
     if ('public.api.nexon.com' -notin @($settings.ProxyOverride -split ';')) { throw 'Game host proxy exception is missing; run Configure.' }
 }
 function Check-Client {
-    Run $install.node @((Join-Path $root 'tools\apply-gateway-key.cjs'),'--check')
+    Run-Gateway '--check'
     Check-Certificate
     Check-ProxyException
     Require-Key
+}
+function Run-Gateway([string]$Mode) {
+    if ($install.releaseMode) { Run $install.dotnet @((Join-Path $root 'payload\kit-config\kit-config.dll'),'gateway',$root,$Mode) }
+    else { Run $install.node @((Join-Path $root 'tools\apply-gateway-key.cjs'),$Mode) }
+}
+
+if ($Phase -eq 'Prepare' -and (Test-Path -LiteralPath (Join-Path $root 'release-manifest.json'))) {
+    Require-GameClosed
+    if (-not $GameDirectory) { throw 'Select the folder containing BlueArchive.exe first.' }
+    $game=(Resolve-Path -LiteralPath $GameDirectory).Path
+    if (-not (Test-Path -LiteralPath (Join-Path $game 'BlueArchive.exe'))) { throw 'BlueArchive.exe missing in selected directory.' }
+    $dotnetPath=Resolve-Tool $Dotnet
+    $runtimes=& $dotnetPath --list-runtimes
+    if ($LASTEXITCODE -ne 0 -or -not ($runtimes -match '^Microsoft.NETCore.App 10\.') -or -not ($runtimes -match '^Microsoft.AspNetCore.App 10\.')) {
+        throw 'Install .NET Runtime 10 x64 AND ASP.NET Core Runtime 10 x64 from https://dotnet.microsoft.com/download/dotnet/10.0 . No SDK required.'
+    }
+    if ((Get-Tracked 'server') -or (Get-Tracked 'proxy')) { throw 'Stop this kit before Prepare.' }
+    if (Test-Path -LiteralPath $installFile) {
+        $prior=Read-Json $installFile
+        if ($prior.gameDirectory -ne $game) { throw 'This kit belongs to another client. Use a new extracted directory.' }
+    }
+    $manifest=Read-Json (Join-Path $root 'release-manifest.json')
+    foreach ($entry in $manifest.files) {
+        $path=Join-Path $root $entry.path
+        if (-not (Test-Path -LiteralPath $path) -or (Get-FileHash -Algorithm SHA256 -LiteralPath $path).Hash -ne $entry.sha256) { throw ('Release file missing or changed: '+$entry.path+'. Extract a fresh copy of the ZIP.') }
+    }
+    foreach ($dir in @($work,$private,$logs)) { [void](New-Item -ItemType Directory -Force -Path $dir) }
+    $install=@{gameDirectory=$game;dotnet=$dotnetPath;mitmdump=(Join-Path $root 'payload\mitmdump.exe');apiPort=5000;gatewayPort=5100;proxyPort=18080;releaseMode=$true;sourceCommit=$pinned;windowsUser=[Security.Principal.WindowsIdentity]::GetCurrent().User.Value}
+    Write-Json $install $installFile
+    if (-not (Test-Path -LiteralPath (Join-Path $work 'release-prepared.json'))) {
+        if (Test-Path -LiteralPath (Join-Path $private 'gateway-key-generated.json')) { throw 'Existing keys found without release marker; refusing to overwrite server.' }
+        [void](New-Item -ItemType Directory -Force -Path $server)
+        Copy-Item -Path (Join-Path $root 'payload\server\*') -Destination $server -Recurse -Force
+        [void](New-Item -ItemType Directory -Force -Path (Join-Path $work 'key-reader'))
+        Copy-Item -Path (Join-Path $root 'payload\key-reader\*') -Destination (Join-Path $work 'key-reader') -Recurse -Force
+        Write-Json @{releaseId=$manifest.releaseId} (Join-Path $work 'release-prepared.json')
+    } elseif ((Read-Json (Join-Path $work 'release-prepared.json')).releaseId -ne $manifest.releaseId) { throw 'Release changed. Use a new extracted directory to preserve keys and saves.' }
+    Run $install.dotnet @((Join-Path $root 'payload\kit-config\kit-config.dll'),'configure',$root)
+    Write-Output 'Prepared without Git, Node.js or an SDK. Launch the original game from Steam to its title/account screen, then use ReadKey.'
+    return
 }
 
 if ($Phase -eq 'Prepare') {
@@ -181,7 +221,7 @@ switch ($Phase) {
     'Configure' {
         Require-Admin; Require-GameClosed; Require-Key
         if ((Get-Tracked 'server') -or (Get-Tracked 'proxy')) { throw 'Stop this kit before Configure.' }
-        Run $install.node @((Join-Path $root 'tools\apply-gateway-key.cjs'),'--plan')
+        Run-Gateway '--plan'
         $caDir = Join-Path $work 'mitmproxy'
         [void](New-Item -ItemType Directory -Force -Path $caDir)
         $caFile = Join-Path $caDir 'mitmproxy-ca-cert.cer'
@@ -203,7 +243,7 @@ switch ($Phase) {
         if (-not (Test-Path -LiteralPath "Cert:\LocalMachine\Root\$($cert.Thumbprint)")) {
             Import-Certificate -FilePath $caFile -CertStoreLocation 'Cert:\LocalMachine\Root' | Out-Null
         }
-        Run $install.node @((Join-Path $root 'tools\apply-gateway-key.cjs'),'--apply')
+        Run-Gateway '--apply'
         & (Join-Path $root 'tools\set-game-proxy-exception.ps1')
         Check-Client
         Write-Output 'Configured. Run Start before launching the game through Steam.'
@@ -254,7 +294,7 @@ switch ($Phase) {
     'Restore' {
         Require-Admin; Require-GameClosed
         Stop-Tracked 'proxy'; Stop-Tracked 'server'; Stop-Tracked 'ca-init'
-        Run $install.node @((Join-Path $root 'tools\apply-gateway-key.cjs'),'--restore')
+        Run-Gateway '--restore'
         & (Join-Path $root 'tools\set-game-proxy-exception.ps1') -Restore
         $certStateFile = Join-Path $private 'certificate.json'
         if (Test-Path -LiteralPath $certStateFile) {

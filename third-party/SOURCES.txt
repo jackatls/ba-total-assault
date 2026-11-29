@@ -1,0 +1,10 @@
+Shittim-Server source: https://github.com/Neoexm/Shittim-Server
+Pinned upstream: 5f3910ea44a8798c213ea12a3e85f182194f92c6
+Local changes: patches/*.patch (plus distribution-only conditional copying of absent development keys).
+No game installation or local credentials are distributed.
+
+mitmdump 12.2.3: https://github.com/mitmproxy/mitmproxy/releases/tag/v12.2.3
+License: mitmproxy-LICENSE.txt. Bundled executable retains its embedded dependencies/notices.
+
+.NET / ASP.NET Core 10 runtime downloads (not bundled): https://dotnet.microsoft.com/download/dotnet/10.0
+Service NuGet dependencies and versions: source/Shittim-Server/Shittim-Server/Shittim-Server.csproj and source/Shittim-Server/Schale/Schale.csproj.

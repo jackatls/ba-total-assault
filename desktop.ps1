@@ -5,6 +5,7 @@ Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
 [Windows.Forms.Application]::EnableVisualStyles()
 $root=$PSScriptRoot;$work=Join-Path $root '.local'
+$isRelease=Test-Path -LiteralPath (Join-Path $root 'release-manifest.json')
 if(-not $SmokeTest){
  $identity=[Security.Principal.WindowsIdentity]::GetCurrent()
  if(-not([Security.Principal.WindowsPrincipal]$identity).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)){
@@ -36,15 +37,35 @@ $names=@('SteamExe','Git','Dotnet','Node','Mitmdump');$captions=@('Steam','Git',
 for($i=0;$i -lt $names.Count;$i++){
  $l=New-Object Windows.Forms.Label;$l.Text=$captions[$i];$l.SetBounds(14,28+$i*30,92,24);$advanced.Controls.Add($l)
  $t=New-Object Windows.Forms.TextBox;$t.SetBounds(110,25+$i*30,570,27);$advanced.Controls.Add($t);$inputs[$names[$i]]=$t
+ if($isRelease -and $names[$i] -in @('Git','Node')){$l.Visible=$false;$t.Visible=$false}
+ if($isRelease -and $names[$i] -eq 'Dotnet'){$l.Text='.NET 运行时'}
+}
+if($isRelease){
+ $runtimeLink=New-Object Windows.Forms.Button;$runtimeLink.Text='缺少运行时？打开微软 .NET 10 安装页面';$runtimeLink.SetBounds(110,55,570,27);$advanced.Controls.Add($runtimeLink)
+ $runtimeLink.Add_Click({Start-Process 'https://dotnet.microsoft.com/download/dotnet/10.0'})
+ $runtimeNote=New-Object Windows.Forms.Label;$runtimeNote.Text='需要 .NET Runtime 和 ASP.NET Core Runtime，均选择 Windows x64。';$runtimeNote.SetBounds(110,115,570,30);$advanced.Controls.Add($runtimeNote)
 }
 $prepare=New-Object Windows.Forms.Button;$prepare.Text='1. 准备文件';$prepare.SetBounds(704,26,192,42);$advanced.Controls.Add($prepare)
 $read=New-Object Windows.Forms.Button;$read.Text='2. 读取本机数据';$read.SetBounds(704,82,192,42);$advanced.Controls.Add($read)
 $configure=New-Object Windows.Forms.Button;$configure.Text='3. 完成配置';$configure.SetBounds(704,138,192,42);$advanced.Controls.Add($configure)
 $hint=Label '首次流程：准备文件 → 从 Steam 启动原版至登录页 → 读取本机数据 → 关闭游戏 → 完成配置。' 28 507 910 45
+$import=$null
+if($isRelease){
+ $hint.Width=670
+ $import=Button '导入满配账号' 716 507 226
+ $import.Add_Click({if([Windows.Forms.MessageBox]::Show('会先备份，再将当前本地账号的养成、库存、货币和编队替换为仓库快照。请先退出游戏。继续吗？','导入账号','YesNo','Question') -eq 'Yes'){Begin-Action 'ImportAccount'}})
+}
 $output=New-Object Windows.Forms.TextBox;$output.SetBounds(28,556,914,150);$output.Multiline=$true;$output.ScrollBars='Vertical';$output.ReadOnly=$true;$output.Font=New-Object Drawing.Font 'Consolas',9;$form.Controls.Add($output)
 $stateFile=Join-Path $work 'desktop-fields.json'
 if(Test-Path -LiteralPath $stateFile){$saved=Get-Content -Raw -Encoding UTF8 -LiteralPath $stateFile|ConvertFrom-Json;$game.Text=$saved.gameDirectory;foreach($n in $names){$inputs[$n].Text=$saved.$n}}
 foreach($n in @('Git','Dotnet','Node','Mitmdump')){if(-not $inputs[$n].Text){$command=Get-Command $n -CommandType Application -ErrorAction SilentlyContinue|Select-Object -First 1;if($command){$inputs[$n].Text=$command.Source}else{$inputs[$n].Text=$n.ToLower()}}}
+if($isRelease){
+ $inputs.Mitmdump.Text=Join-Path $root 'payload\mitmdump.exe';$inputs.Mitmdump.ReadOnly=$true
+ if($inputs.Dotnet.Text -eq 'dotnet'){
+  $registered=(Get-ItemProperty 'HKLM:\SOFTWARE\dotnet\Setup\InstalledVersions\x64' -ErrorAction SilentlyContinue).InstallLocation
+  foreach($candidate in @((Join-Path "$env:ProgramFiles" 'dotnet\dotnet.exe'),$(if($registered){Join-Path $registered 'dotnet.exe'}))){if($candidate -and (Test-Path -LiteralPath $candidate)){$inputs.Dotnet.Text=$candidate;break}}
+ }
+}
 if(-not $inputs.SteamExe.Text){$inputs.SteamExe.Text=(Get-ItemProperty 'HKCU:\Software\Valve\Steam' -ErrorAction SilentlyContinue).SteamExe}
 $existingFile=Join-Path $work 'desktop-existing.json'
 if(Test-Path -LiteralPath $existingFile){
@@ -58,6 +79,7 @@ if(Test-Path -LiteralPath $existingFile){
 }
 $script:job=$null;$script:jobLog=$null;$script:jobErr=$null;$script:action=$null
 $buttons=@($start,$stop,$check,$prepare,$read,$configure,$browse)
+if($import){$buttons+=@($import)}
 function Begin-Action([string]$Action){
  if($script:job){return}
  if($Action -in @('Prepare','Start') -and (-not $game.Text -or -not(Test-Path -LiteralPath (Join-Path $game.Text 'BlueArchive.exe')))){$status.Text='目录不正确：请选择含 BlueArchive.exe 的文件夹。';return}

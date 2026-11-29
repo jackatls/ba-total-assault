@@ -41,7 +41,10 @@ function fixture(name) {
   return {dir, work, game, target};
 }
 function invoke(f, script, args = [], errorPattern) {
-  const result = spawnSync(process.execPath, [path.join(f.dir, 'tools', script), ...args], {encoding:'utf8', timeout:30000});
+  const helper = process.env.BA_TEST_HELPER;
+  const exe = helper ? process.env.BA_TEST_DOTNET : process.execPath;
+  const command = helper ? [helper, script === 'configure-local.cjs' ? 'configure' : 'gateway', f.dir, ...args] : [path.join(f.dir, 'tools', script), ...args];
+  const result = spawnSync(exe, command, {encoding:'utf8', timeout:30000});
   assert.ifError(result.error);
   if (errorPattern) {
     assert.notEqual(result.status, 0, 'Invalid input must fail');

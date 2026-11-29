@@ -118,6 +118,7 @@ try {
   'Prepare'{if($existing){throw '本机已有可用配置，无需重复首次准备。'};Run-Setup 'Prepare'}
   'ReadKey'{if($existing){throw '本机数据已配置，无需重复读取。'};Run-Setup 'ReadKey'}
   'Configure'{if($existing){throw '本机已有可用配置，无需重复配置。'};Run-Setup 'Configure'}
+  'ImportAccount'{if($existing){throw '当前已接入原有账号，不自动覆盖；新电脑分发版才提供此入口。'};& (Join-Path $root 'tools\import-release-account.ps1')}
   default{throw '未知操作。'}
  }
  exit 0

@@ -6,6 +6,16 @@
 
 ## 桌面控制台：选择目录，一键开关
 
+群内分发请使用 `build-release.ps1` 生成的 Windows x64 ZIP，先读 `RELEASE-README.txt`。ZIP 附带已编译的服务端、账号导入工具、mitmdump 和打好补丁的上游源码，不要求接收者安装 Git、Node.js 或 .NET SDK；需要 .NET Runtime 10 x64 和 ASP.NET Core Runtime 10 x64。分发版 GUI 提供运行时下载入口与「导入满配账号」，缺少运行时会明确提示。以下 Git/SDK/Node.js 步骤供源码构建者使用。
+
+维护者构建分发包：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\build-release.ps1 -Dotnet 'dotnet' -Git 'git' -Mitmdump '实际的mitmdump.exe路径' -OutputDirectory 'D:\BA-releases'
+```
+
+构建使用 `.local/source` 中已应用三个补丁的源码。发布脚本不复制已使用的 `.local`、原始数据库或私钥，服务密钥和代理 CA 由收件人在首次配置时生成。源码副本位于 ZIP 的 `source/Shittim-Server`，固定上游版本和补丁可追溯；账号导入只使用随包白名单快照。解压后可检查 `release-manifest.json` 的文件校验值。
+
 双击仓库根目录的 `Launch-BA-Local.cmd`。控制台会申请管理员权限，请使用运行 Steam 的同一 Windows 用户。
 
 - 在 BA 安装目录框粘贴路径，或点击「选择目录」，选择包含 `BlueArchive.exe` 的文件夹。

@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-29",
+  "platform": "Windows x64",
+  "clientVersion": "1.96.480345",
+  "delivery": "ZIP with precompiled server, key reader, account importer, configuration helper, mitmdump 12.2.3, patched upstream source and sanitized account snapshot",
+  "notRequiredByRecipient": ["Git", "Node.js", ".NET SDK", "source compilation"],
+  "requiredRuntimes": ["Microsoft.NETCore.App 10.x x64", "Microsoft.AspNetCore.App 10.x x64"],
+  "excluded": [".local", "original account database", "Steam/Nexon login credentials", "CA and RSA private keys", "game installation", "SDK", "Node executable", "Git executable"],
+  "validation": {
+    "configurationHelperIsolationTests": 8,
+    "desktopLifecycleIsolationTests": 7,
+    "originalDeploymentTests": 8,
+    "serviceRegressionTests": 24,
+    "freshZipExtraction": true,
+    "runtimeOnlyHostWithNoSdk": true,
+    "freshAndRepeatedPreparation": true,
+    "releasedGuiConstruction": true,
+    "releasedHelperApplyCheckRestore": true,
+    "releasedMitmdumpVersionExecution": true,
+    "privateMaterialArchiveScan": true,
+    "syntheticResourceFixtures": "Only preparation/layout is tested with synthetic table resources. No claim of successful game table loading from those fixtures.",
+    "secondPhysicalComputer": "not yet verified",
+    "realVictorySettlement": "not yet verified"
+  }
+}
