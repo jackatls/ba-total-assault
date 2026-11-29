@@ -1,0 +1,45 @@
+{
+  "sourceName": "BV1DN1bzhETg - adapted Geburah Insane",
+  "stageId": "1122106",
+  "durationSeconds": 240,
+  "windowFrames": 600,
+  "targets": {
+    "10105": {
+      "entityName": "EN0010_Heater_Outdoor_LightArmor_Insane"
+    },
+    "10106": {
+      "boss": true
+    },
+    "10112": {
+      "boss": true
+    },
+    "16016": {
+      "self": true
+    },
+    "20027": {
+      "boss": true
+    },
+    "20040": {
+      "boss": true
+    }
+  },
+  "overrides": {
+    "15": {
+      "target": {
+        "entityName": "EN0010_IcepProp_Outdoor_LightArmor_Insane"
+      },
+      "reason": "break first ice pillar near shield expiry"
+    },
+    "47": {
+      "target": {
+        "entityName": "EN0010_IcepProp_Outdoor_LightArmor_Insane"
+      },
+      "reason": "break later ice pillar"
+    }
+  },
+  "start": {
+    "uiSuffix": "/UIPause/Center/Popup/RaidSet/Btn_Retry",
+    "confirmUiSuffix": "/UIPopup_System/Center/Popup/Btn_2/Btn_Ok"
+  },
+  "requireWin": false
+}

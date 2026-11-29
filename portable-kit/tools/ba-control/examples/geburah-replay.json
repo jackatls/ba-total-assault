@@ -1,0 +1,1210 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "bvid": "BV1DN1bzhETg",
+    "analysisFile": "BV1DN1bzhETg_p1_2026-11-29T03-50-10.632550600Z.json",
+    "targets": "user-specified: Mari heals heater, movement skills center on their caster, others target boss",
+    "timing": "OCR remaining battle time converted at 30 logic frames/s; initial acceptance window 60 frames",
+    "verified": false,
+    "limitations": [
+      "Video recognition is not ground truth.",
+      "Current account keeps its existing max build; video equipment and bond are not matched.",
+      "Initial automatic casts are currently issued manually at the observed times."
+    ],
+    "validation": {
+      "uiAcceptedSteps": 62,
+      "uiOutcome": "TimeOut",
+      "bossRemainingHP": "8690372",
+      "note": "Candidate03 UI replay verified all inputs, not a win or exact video reproduction"
+    }
+  },
+  "stageId": "1122106",
+  "maxStartFrame": 100,
+  "timeoutMs": 600000,
+  "requireWin": false,
+  "pauseOnFailure": true,
+  "start": {
+    "uiSuffix": "/UIPause/Center/Popup/RaidSet/Btn_Retry",
+    "confirmUiSuffix": "/UIPopup_System/Center/Popup/Btn_2/Btn_Ok"
+  },
+  "steps": [
+    {
+      "id": 0,
+      "atFrame": 113,
+      "latestFrame": 713,
+      "card": {
+        "characterId": "10105"
+      },
+      "target": {
+        "entityName": "EN0010_Heater_Outdoor_LightArmor_Insane"
+      },
+      "evidence": {
+        "videoFrame": 722,
+        "remainingTime": "03:56.233",
+        "role": "玛丽（偶像）",
+        "auto": "on",
+        "cost": null
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 1,
+      "atFrame": 229,
+      "latestFrame": 829,
+      "card": {
+        "characterId": "20027"
+      },
+      "target": {
+        "boss": true
+      },
+      "evidence": {
+        "videoFrame": 817,
+        "remainingTime": "03:52.367",
+        "role": "白子（泳装）",
+        "auto": "on",
+        "cost": 3
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 2,
+      "atFrame": 539,
+      "latestFrame": 1139,
+      "card": {
+        "characterId": "20040"
+      },
+      "target": {
+        "boss": true
+      },
+      "evidence": {
+        "videoFrame": 1093,
+        "remainingTime": "03:42.033",
+        "role": "皋月",
+        "auto": "off",
+        "cost": 10.3
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 3,
+      "atFrame": 555,
+      "latestFrame": 1155,
+      "card": {
+        "characterId": "10106"
+      },
+      "target": {
+        "boss": true
+      },
+      "evidence": {
+        "videoFrame": 1123,
+        "remainingTime": "03:41.500",
+        "role": "樱子（偶像）",
+        "auto": "off",
+        "cost": 5.7
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 4,
+      "atFrame": 564,
+      "latestFrame": 1164,
+      "card": {
+        "characterId": "10112"
+      },
+      "target": {
+        "boss": true
+      },
+      "evidence": {
+        "videoFrame": 1140,
+        "remainingTime": "03:41.200",
+        "role": "明日奈（制服）",
+        "auto": "off",
+        "cost": 4
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 5,
+      "atFrame": 675,
+      "latestFrame": 1275,
+      "card": {
+        "characterId": "10105"
+      },
+      "target": {
+        "entityName": "EN0010_Heater_Outdoor_LightArmor_Insane"
+      },
+      "evidence": {
+        "videoFrame": 1286,
+        "remainingTime": "03:37.500",
+        "role": "玛丽（偶像）",
+        "auto": "off",
+        "cost": 3.7
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 6,
+      "atFrame": 759,
+      "latestFrame": 1359,
+      "card": {
+        "characterId": "20040"
+      },
+      "target": {
+        "boss": true
+      },
+      "evidence": {
+        "videoFrame": 1392,
+        "remainingTime": "03:34.700",
+        "role": "皋月",
+        "auto": "off",
+        "cost": 6.6
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 7,
+      "atFrame": 1033,
+      "latestFrame": 1633,
+      "card": {
+        "characterId": "16016"
+      },
+      "target": {
+        "self": true
+      },
+      "evidence": {
+        "videoFrame": 1658,
+        "remainingTime": "03:25.567",
+        "role": "美祢（偶像）",
+        "auto": "off",
+        "cost": 9.5
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 8,
+      "atFrame": 1089,
+      "latestFrame": 1689,
+      "card": {
+        "characterId": "20027"
+      },
+      "target": {
+        "boss": true
+      },
+      "evidence": {
+        "videoFrame": 1762,
+        "remainingTime": "03:23.700",
+        "role": "白子（泳装）",
+        "auto": "off",
+        "cost": 9.3
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 9,
+      "atFrame": 1147,
+      "latestFrame": 1747,
+      "card": {
+        "characterId": "10105"
+      },
+      "target": {
+        "entityName": "EN0010_Heater_Outdoor_LightArmor_Insane"
+      },
+      "evidence": {
+        "videoFrame": 1844,
+        "remainingTime": "03:21.767",
+        "role": "玛丽（偶像）",
+        "auto": "off",
+        "cost": 8.1
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 10,
+      "atFrame": 1231,
+      "latestFrame": 1831,
+      "card": {
+        "characterId": "20040"
+      },
+      "target": {
+        "boss": true
+      },
+      "evidence": {
+        "videoFrame": 2046,
+        "remainingTime": "03:18.967",
+        "role": "皋月",
+        "auto": "off",
+        "cost": 9.8
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 11,
+      "atFrame": 1272,
+      "latestFrame": 1872,
+      "card": {
+        "characterId": "10106"
+      },
+      "target": {
+        "boss": true
+      },
+      "evidence": {
+        "videoFrame": 2061,
+        "remainingTime": "03:17.600",
+        "role": "樱子（偶像）",
+        "auto": "off",
+        "cost": 5.2
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 12,
+      "atFrame": 1283,
+      "latestFrame": 1883,
+      "card": {
+        "characterId": "10112"
+      },
+      "target": {
+        "boss": true
+      },
+      "evidence": {
+        "videoFrame": 2077,
+        "remainingTime": "03:17.233",
+        "role": "明日奈（制服）",
+        "auto": "off",
+        "cost": 3.7
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 13,
+      "atFrame": 1369,
+      "latestFrame": 1969,
+      "card": {
+        "characterId": "10105"
+      },
+      "target": {
+        "entityName": "EN0010_Heater_Outdoor_LightArmor_Insane"
+      },
+      "evidence": {
+        "videoFrame": 2242,
+        "remainingTime": "03:14.367",
+        "role": "玛丽（偶像）",
+        "auto": "off",
+        "cost": 4.6
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 14,
+      "atFrame": 1490,
+      "latestFrame": 2090,
+      "card": {
+        "characterId": "20040"
+      },
+      "target": {
+        "boss": true
+      },
+      "evidence": {
+        "videoFrame": 2386,
+        "remainingTime": "03:10.333",
+        "role": "皋月",
+        "auto": "off",
+        "cost": 6.4
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 15,
+      "atFrame": 1611,
+      "latestFrame": 2211,
+      "card": {
+        "characterId": "20027"
+      },
+      "target": {
+        "entityName": "EN0010_IcepProp_Outdoor_LightArmor_Insane"
+      },
+      "evidence": {
+        "videoFrame": 2523,
+        "remainingTime": "03:06.300",
+        "role": "白子（泳装）",
+        "auto": "off",
+        "cost": 4.4
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 16,
+      "atFrame": 1650,
+      "latestFrame": 2250,
+      "card": {
+        "characterId": "16016"
+      },
+      "target": {
+        "self": true
+      },
+      "evidence": {
+        "videoFrame": 2621,
+        "remainingTime": "03:05.000",
+        "role": "美祢（偶像）",
+        "auto": "off",
+        "cost": 3.7
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 17,
+      "atFrame": 1753,
+      "latestFrame": 2353,
+      "card": {
+        "characterId": "10105"
+      },
+      "target": {
+        "entityName": "EN0010_Heater_Outdoor_LightArmor_Insane"
+      },
+      "evidence": {
+        "videoFrame": 2754,
+        "remainingTime": "03:01.567",
+        "role": "玛丽（偶像）",
+        "auto": "off",
+        "cost": 5
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 18,
+      "atFrame": 1929,
+      "latestFrame": 2529,
+      "card": {
+        "characterId": "10112"
+      },
+      "target": {
+        "boss": true
+      },
+      "evidence": {
+        "videoFrame": 2965,
+        "remainingTime": "02:55.700",
+        "role": "明日奈（制服）",
+        "auto": "off",
+        "cost": 9.2
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 19,
+      "atFrame": 2008,
+      "latestFrame": 2608,
+      "card": {
+        "characterId": "20027"
+      },
+      "target": {
+        "boss": true
+      },
+      "evidence": {
+        "videoFrame": 3131,
+        "remainingTime": "02:53.067",
+        "role": "白子（泳装）",
+        "auto": "off",
+        "cost": 8.1
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 20,
+      "atFrame": 2159,
+      "latestFrame": 2759,
+      "card": {
+        "characterId": "20040"
+      },
+      "target": {
+        "boss": true
+      },
+      "evidence": {
+        "videoFrame": 3333,
+        "remainingTime": "02:48.033",
+        "role": "皋月",
+        "auto": "off",
+        "cost": 10
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 21,
+      "atFrame": 2169,
+      "latestFrame": 2769,
+      "card": {
+        "characterId": "10106"
+      },
+      "target": {
+        "boss": true
+      },
+      "evidence": {
+        "videoFrame": 3354,
+        "remainingTime": "02:47.700",
+        "role": "樱子（偶像）",
+        "auto": "off",
+        "cost": 4.4
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 22,
+      "atFrame": 2234,
+      "latestFrame": 2834,
+      "card": {
+        "characterId": "10105"
+      },
+      "target": {
+        "entityName": "EN0010_Heater_Outdoor_LightArmor_Insane"
+      },
+      "evidence": {
+        "videoFrame": 3471,
+        "remainingTime": "02:45.533",
+        "role": "玛丽（偶像）",
+        "auto": "off",
+        "cost": 3.5
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 23,
+      "atFrame": 2288,
+      "latestFrame": 2888,
+      "card": {
+        "characterId": "10112"
+      },
+      "target": {
+        "boss": true
+      },
+      "evidence": {
+        "videoFrame": 3548,
+        "remainingTime": "02:43.733",
+        "role": "明日奈（制服）",
+        "auto": "off",
+        "cost": 3.3
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 24,
+      "atFrame": 2439,
+      "latestFrame": 3039,
+      "card": {
+        "characterId": "20040"
+      },
+      "target": {
+        "boss": true
+      },
+      "evidence": {
+        "videoFrame": 3763,
+        "remainingTime": "02:38.700",
+        "role": "皋月",
+        "auto": "off",
+        "cost": 5.2
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 25,
+      "atFrame": 2650,
+      "latestFrame": 3250,
+      "card": {
+        "characterId": "20027"
+      },
+      "target": {
+        "boss": true
+      },
+      "evidence": {
+        "videoFrame": 4096,
+        "remainingTime": "02:31.666",
+        "role": "白子（泳装）",
+        "auto": "off",
+        "cost": 7.1
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 26,
+      "atFrame": 2702,
+      "latestFrame": 3302,
+      "card": {
+        "characterId": "10105"
+      },
+      "target": {
+        "entityName": "EN0010_Heater_Outdoor_LightArmor_Insane"
+      },
+      "evidence": {
+        "videoFrame": 4162,
+        "remainingTime": "02:29.933",
+        "role": "玛丽（偶像）",
+        "auto": "off",
+        "cost": 6.8
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 27,
+      "atFrame": 2748,
+      "latestFrame": 3348,
+      "card": {
+        "characterId": "10106"
+      },
+      "target": {
+        "boss": true
+      },
+      "evidence": {
+        "videoFrame": 4229,
+        "remainingTime": "02:28.400",
+        "role": "樱子（偶像）",
+        "auto": "off",
+        "cost": 6.4
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 28,
+      "atFrame": 2894,
+      "latestFrame": 3494,
+      "card": {
+        "characterId": "20040"
+      },
+      "target": {
+        "boss": true
+      },
+      "evidence": {
+        "videoFrame": 4788,
+        "remainingTime": "02:23.533",
+        "role": "皋月",
+        "auto": "off",
+        "cost": 9.3
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 29,
+      "atFrame": 3021,
+      "latestFrame": 3621,
+      "card": {
+        "characterId": "20027"
+      },
+      "target": {
+        "boss": true
+      },
+      "evidence": {
+        "videoFrame": 4933,
+        "remainingTime": "02:19.300",
+        "role": "白子（泳装）",
+        "auto": "off",
+        "cost": 7.5
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 30,
+      "atFrame": 3189,
+      "latestFrame": 3789,
+      "card": {
+        "characterId": "10105"
+      },
+      "target": {
+        "entityName": "EN0010_Heater_Outdoor_LightArmor_Insane"
+      },
+      "evidence": {
+        "videoFrame": 5132,
+        "remainingTime": "02:13.700",
+        "role": "玛丽（偶像）",
+        "auto": "off",
+        "cost": 9.9
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 31,
+      "atFrame": 3271,
+      "latestFrame": 3871,
+      "card": {
+        "characterId": "10112"
+      },
+      "target": {
+        "boss": true
+      },
+      "evidence": {
+        "videoFrame": 5263,
+        "remainingTime": "02:10.966",
+        "role": "明日奈（制服）",
+        "auto": "off",
+        "cost": 10.6
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 32,
+      "atFrame": 3322,
+      "latestFrame": 3922,
+      "card": {
+        "characterId": "20040"
+      },
+      "target": {
+        "boss": true
+      },
+      "evidence": {
+        "videoFrame": 5405,
+        "remainingTime": "02:09.266",
+        "role": "皋月",
+        "auto": "off",
+        "cost": 10.1
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 33,
+      "atFrame": 3333,
+      "latestFrame": 3933,
+      "card": {
+        "characterId": "10106"
+      },
+      "target": {
+        "boss": true
+      },
+      "evidence": {
+        "videoFrame": 5418,
+        "remainingTime": "02:08.900",
+        "role": "樱子（偶像）",
+        "auto": "off",
+        "cost": 4.5
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 34,
+      "atFrame": 3475,
+      "latestFrame": 4075,
+      "card": {
+        "characterId": "10105"
+      },
+      "target": {
+        "entityName": "EN0010_Heater_Outdoor_LightArmor_Insane"
+      },
+      "evidence": {
+        "videoFrame": 5627,
+        "remainingTime": "02:04.166",
+        "role": "玛丽（偶像）",
+        "auto": "off",
+        "cost": 6.2
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 35,
+      "atFrame": 3505,
+      "latestFrame": 4105,
+      "card": {
+        "characterId": "16016"
+      },
+      "target": {
+        "self": true
+      },
+      "evidence": {
+        "videoFrame": 5728,
+        "remainingTime": "02:03.166",
+        "role": "美祢（偶像）",
+        "auto": "off",
+        "cost": 4.1
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 36,
+      "atFrame": 3597,
+      "latestFrame": 4197,
+      "card": {
+        "characterId": "20040"
+      },
+      "target": {
+        "boss": true
+      },
+      "evidence": {
+        "videoFrame": 5868,
+        "remainingTime": "02:00.100",
+        "role": "皋月",
+        "auto": "off",
+        "cost": 6.1
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 37,
+      "atFrame": 3869,
+      "latestFrame": 4469,
+      "card": {
+        "characterId": "20027"
+      },
+      "target": {
+        "boss": true
+      },
+      "evidence": {
+        "videoFrame": 6226,
+        "remainingTime": "01:51.033",
+        "role": "白子（泳装）",
+        "auto": "off",
+        "cost": 10.2
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 38,
+      "atFrame": 3921,
+      "latestFrame": 4521,
+      "card": {
+        "characterId": "10105"
+      },
+      "target": {
+        "entityName": "EN0010_Heater_Outdoor_LightArmor_Insane"
+      },
+      "evidence": {
+        "videoFrame": 6320,
+        "remainingTime": "01:49.300",
+        "role": "玛丽（偶像）",
+        "auto": "off",
+        "cost": 9.8
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 39,
+      "atFrame": 3983,
+      "latestFrame": 4583,
+      "card": {
+        "characterId": "10112"
+      },
+      "target": {
+        "boss": true
+      },
+      "evidence": {
+        "videoFrame": 6425,
+        "remainingTime": "01:47.233",
+        "role": "明日奈（制服）",
+        "auto": "off",
+        "cost": 10
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 40,
+      "atFrame": 4048,
+      "latestFrame": 4648,
+      "card": {
+        "characterId": "20040"
+      },
+      "target": {
+        "boss": true
+      },
+      "evidence": {
+        "videoFrame": 6559,
+        "remainingTime": "01:45.066",
+        "role": "皋月",
+        "auto": "off",
+        "cost": 10.1
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 41,
+      "atFrame": 4059,
+      "latestFrame": 4659,
+      "card": {
+        "characterId": "10106"
+      },
+      "target": {
+        "boss": true
+      },
+      "evidence": {
+        "videoFrame": 6574,
+        "remainingTime": "01:44.700",
+        "role": "樱子（偶像）",
+        "auto": "off",
+        "cost": 4.4
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 42,
+      "atFrame": 4292,
+      "latestFrame": 4892,
+      "card": {
+        "characterId": "20027"
+      },
+      "target": {
+        "boss": true
+      },
+      "evidence": {
+        "videoFrame": 6821,
+        "remainingTime": "01:36.933",
+        "role": "白子（泳装）",
+        "auto": "off",
+        "cost": 10
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 43,
+      "atFrame": 4321,
+      "latestFrame": 4921,
+      "card": {
+        "characterId": "16016"
+      },
+      "target": {
+        "self": true
+      },
+      "evidence": {
+        "videoFrame": 6885,
+        "remainingTime": "01:35.966",
+        "role": "美祢（偶像）",
+        "auto": "off",
+        "cost": 7.8
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 44,
+      "atFrame": 4368,
+      "latestFrame": 4968,
+      "card": {
+        "characterId": "20040"
+      },
+      "target": {
+        "boss": true
+      },
+      "evidence": {
+        "videoFrame": 6954,
+        "remainingTime": "01:34.400",
+        "role": "皋月",
+        "auto": "off",
+        "cost": 7.6
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 45,
+      "atFrame": 4559,
+      "latestFrame": 5159,
+      "card": {
+        "characterId": "10105"
+      },
+      "target": {
+        "entityName": "EN0010_Heater_Outdoor_LightArmor_Insane"
+      },
+      "evidence": {
+        "videoFrame": 7209,
+        "remainingTime": "01:28.033",
+        "role": "玛丽（偶像）",
+        "auto": "off",
+        "cost": 5.4
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 46,
+      "atFrame": 4703,
+      "latestFrame": 5303,
+      "card": {
+        "characterId": "10112"
+      },
+      "target": {
+        "boss": true
+      },
+      "evidence": {
+        "videoFrame": 7401,
+        "remainingTime": "01:23.233",
+        "role": "明日奈（制服）",
+        "auto": "off",
+        "cost": 9.7
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 47,
+      "atFrame": 4777,
+      "latestFrame": 5377,
+      "card": {
+        "characterId": "20027"
+      },
+      "target": {
+        "entityName": "EN0010_IcepProp_Outdoor_LightArmor_Insane"
+      },
+      "evidence": {
+        "videoFrame": 7513,
+        "remainingTime": "01:20.766",
+        "role": "白子（泳装）",
+        "auto": "off",
+        "cost": 9.3
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 48,
+      "atFrame": 4896,
+      "latestFrame": 5496,
+      "card": {
+        "characterId": "20040"
+      },
+      "target": {
+        "boss": true
+      },
+      "evidence": {
+        "videoFrame": 7760,
+        "remainingTime": "01:16.800",
+        "role": "皋月",
+        "auto": "off",
+        "cost": 10
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 49,
+      "atFrame": 4907,
+      "latestFrame": 5507,
+      "card": {
+        "characterId": "10106"
+      },
+      "target": {
+        "boss": true
+      },
+      "evidence": {
+        "videoFrame": 7772,
+        "remainingTime": "01:16.433",
+        "role": "樱子（偶像）",
+        "auto": "off",
+        "cost": 4.4
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 50,
+      "atFrame": 4986,
+      "latestFrame": 5586,
+      "card": {
+        "characterId": "10105"
+      },
+      "target": {
+        "entityName": "EN0010_Heater_Outdoor_LightArmor_Insane"
+      },
+      "evidence": {
+        "videoFrame": 7888,
+        "remainingTime": "01:13.800",
+        "role": "玛丽（偶像）",
+        "auto": "off",
+        "cost": 4
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 51,
+      "atFrame": 5081,
+      "latestFrame": 5681,
+      "card": {
+        "characterId": "10112"
+      },
+      "target": {
+        "boss": true
+      },
+      "evidence": {
+        "videoFrame": 8027,
+        "remainingTime": "01:10.633",
+        "role": "明日奈（制服）",
+        "auto": "off",
+        "cost": 5.2
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 52,
+      "atFrame": 5147,
+      "latestFrame": 5747,
+      "card": {
+        "characterId": "20040"
+      },
+      "target": {
+        "boss": true
+      },
+      "evidence": {
+        "videoFrame": 8123,
+        "remainingTime": "01:08.433",
+        "role": "皋月",
+        "auto": "off",
+        "cost": 5.3
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 53,
+      "atFrame": 5295,
+      "latestFrame": 5895,
+      "card": {
+        "characterId": "16016"
+      },
+      "target": {
+        "self": true
+      },
+      "evidence": {
+        "videoFrame": 8283,
+        "remainingTime": "01:03.500",
+        "role": "美祢（偶像）",
+        "auto": "off",
+        "cost": 5.1
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 54,
+      "atFrame": 5483,
+      "latestFrame": 6083,
+      "card": {
+        "characterId": "10105"
+      },
+      "target": {
+        "entityName": "EN0010_Heater_Outdoor_LightArmor_Insane"
+      },
+      "evidence": {
+        "videoFrame": 8483,
+        "remainingTime": "00:57.233",
+        "role": "玛丽（偶像）",
+        "auto": "off",
+        "cost": 9.6
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 55,
+      "atFrame": 5522,
+      "latestFrame": 6122,
+      "card": {
+        "characterId": "20027"
+      },
+      "target": {
+        "boss": true
+      },
+      "evidence": {
+        "videoFrame": 8544,
+        "remainingTime": "00:55.933",
+        "role": "白子（泳装）",
+        "auto": "off",
+        "cost": 8.7
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 56,
+      "atFrame": 5620,
+      "latestFrame": 6220,
+      "card": {
+        "characterId": "10112"
+      },
+      "target": {
+        "boss": true
+      },
+      "evidence": {
+        "videoFrame": 8721,
+        "remainingTime": "00:52.666",
+        "role": "明日奈（制服）",
+        "auto": "off",
+        "cost": 10
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 57,
+      "atFrame": 5714,
+      "latestFrame": 6314,
+      "card": {
+        "characterId": "20040"
+      },
+      "target": {
+        "boss": true
+      },
+      "evidence": {
+        "videoFrame": 8844,
+        "remainingTime": "00:49.533",
+        "role": "皋月",
+        "auto": "off",
+        "cost": 10
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 58,
+      "atFrame": 5725,
+      "latestFrame": 6325,
+      "card": {
+        "characterId": "10106"
+      },
+      "target": {
+        "boss": true
+      },
+      "evidence": {
+        "videoFrame": 8859,
+        "remainingTime": "00:49.166",
+        "role": "樱子（偶像）",
+        "auto": "off",
+        "cost": 4.3
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 59,
+      "atFrame": 5759,
+      "latestFrame": 6359,
+      "card": {
+        "characterId": "10105"
+      },
+      "target": {
+        "entityName": "EN0010_Heater_Outdoor_LightArmor_Insane"
+      },
+      "evidence": {
+        "videoFrame": 8936,
+        "remainingTime": "00:48.033",
+        "role": "玛丽（偶像）",
+        "auto": "off",
+        "cost": 3.4
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 60,
+      "atFrame": 5816,
+      "latestFrame": 6416,
+      "card": {
+        "characterId": "20027"
+      },
+      "target": {
+        "boss": true
+      },
+      "evidence": {
+        "videoFrame": 9012,
+        "remainingTime": "00:46.133",
+        "role": "白子（泳装）",
+        "auto": "off",
+        "cost": 3.3
+      },
+      "timeoutMs": 3000
+    },
+    {
+      "id": 61,
+      "atFrame": 5993,
+      "latestFrame": 6593,
+      "card": {
+        "characterId": "20040"
+      },
+      "target": {
+        "boss": true
+      },
+      "evidence": {
+        "videoFrame": 9266,
+        "remainingTime": "00:40.233",
+        "role": "皋月",
+        "auto": "off",
+        "cost": 6
+      },
+      "timeoutMs": 3000
+    }
+  ]
+}

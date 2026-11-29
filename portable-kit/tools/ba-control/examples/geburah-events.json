@@ -1,0 +1,252 @@
+{
+  "events": [
+    {
+      "characterId": "10105",
+      "remainingSeconds": 236.233
+    },
+    {
+      "characterId": "20027",
+      "remainingSeconds": 232.367
+    },
+    {
+      "characterId": "20040",
+      "remainingSeconds": 222.033
+    },
+    {
+      "characterId": "10106",
+      "remainingSeconds": 221.5
+    },
+    {
+      "characterId": "10112",
+      "remainingSeconds": 221.2
+    },
+    {
+      "characterId": "10105",
+      "remainingSeconds": 217.5
+    },
+    {
+      "characterId": "20040",
+      "remainingSeconds": 214.7
+    },
+    {
+      "characterId": "16016",
+      "remainingSeconds": 205.567
+    },
+    {
+      "characterId": "20027",
+      "remainingSeconds": 203.7
+    },
+    {
+      "characterId": "10105",
+      "remainingSeconds": 201.767
+    },
+    {
+      "characterId": "20040",
+      "remainingSeconds": 198.967
+    },
+    {
+      "characterId": "10106",
+      "remainingSeconds": 197.6
+    },
+    {
+      "characterId": "10112",
+      "remainingSeconds": 197.233
+    },
+    {
+      "characterId": "10105",
+      "remainingSeconds": 194.367
+    },
+    {
+      "characterId": "20040",
+      "remainingSeconds": 190.333
+    },
+    {
+      "characterId": "20027",
+      "remainingSeconds": 186.3
+    },
+    {
+      "characterId": "16016",
+      "remainingSeconds": 185
+    },
+    {
+      "characterId": "10105",
+      "remainingSeconds": 181.567
+    },
+    {
+      "characterId": "10112",
+      "remainingSeconds": 175.7
+    },
+    {
+      "characterId": "20027",
+      "remainingSeconds": 173.067
+    },
+    {
+      "characterId": "20040",
+      "remainingSeconds": 168.033
+    },
+    {
+      "characterId": "10106",
+      "remainingSeconds": 167.7
+    },
+    {
+      "characterId": "10105",
+      "remainingSeconds": 165.533
+    },
+    {
+      "characterId": "10112",
+      "remainingSeconds": 163.733
+    },
+    {
+      "characterId": "20040",
+      "remainingSeconds": 158.7
+    },
+    {
+      "characterId": "20027",
+      "remainingSeconds": 151.666
+    },
+    {
+      "characterId": "10105",
+      "remainingSeconds": 149.933
+    },
+    {
+      "characterId": "10106",
+      "remainingSeconds": 148.4
+    },
+    {
+      "characterId": "20040",
+      "remainingSeconds": 143.533
+    },
+    {
+      "characterId": "20027",
+      "remainingSeconds": 139.3
+    },
+    {
+      "characterId": "10105",
+      "remainingSeconds": 133.7
+    },
+    {
+      "characterId": "10112",
+      "remainingSeconds": 130.966
+    },
+    {
+      "characterId": "20040",
+      "remainingSeconds": 129.266
+    },
+    {
+      "characterId": "10106",
+      "remainingSeconds": 128.9
+    },
+    {
+      "characterId": "10105",
+      "remainingSeconds": 124.166
+    },
+    {
+      "characterId": "16016",
+      "remainingSeconds": 123.166
+    },
+    {
+      "characterId": "20040",
+      "remainingSeconds": 120.1
+    },
+    {
+      "characterId": "20027",
+      "remainingSeconds": 111.033
+    },
+    {
+      "characterId": "10105",
+      "remainingSeconds": 109.3
+    },
+    {
+      "characterId": "10112",
+      "remainingSeconds": 107.233
+    },
+    {
+      "characterId": "20040",
+      "remainingSeconds": 105.066
+    },
+    {
+      "characterId": "10106",
+      "remainingSeconds": 104.7
+    },
+    {
+      "characterId": "20027",
+      "remainingSeconds": 96.933
+    },
+    {
+      "characterId": "16016",
+      "remainingSeconds": 95.966
+    },
+    {
+      "characterId": "20040",
+      "remainingSeconds": 94.4
+    },
+    {
+      "characterId": "10105",
+      "remainingSeconds": 88.033
+    },
+    {
+      "characterId": "10112",
+      "remainingSeconds": 83.233
+    },
+    {
+      "characterId": "20027",
+      "remainingSeconds": 80.766
+    },
+    {
+      "characterId": "20040",
+      "remainingSeconds": 76.8
+    },
+    {
+      "characterId": "10106",
+      "remainingSeconds": 76.433
+    },
+    {
+      "characterId": "10105",
+      "remainingSeconds": 73.8
+    },
+    {
+      "characterId": "10112",
+      "remainingSeconds": 70.633
+    },
+    {
+      "characterId": "20040",
+      "remainingSeconds": 68.433
+    },
+    {
+      "characterId": "16016",
+      "remainingSeconds": 63.5
+    },
+    {
+      "characterId": "10105",
+      "remainingSeconds": 57.233
+    },
+    {
+      "characterId": "20027",
+      "remainingSeconds": 55.933
+    },
+    {
+      "characterId": "10112",
+      "remainingSeconds": 52.666
+    },
+    {
+      "characterId": "20040",
+      "remainingSeconds": 49.533
+    },
+    {
+      "characterId": "10106",
+      "remainingSeconds": 49.166
+    },
+    {
+      "characterId": "10105",
+      "remainingSeconds": 48.033
+    },
+    {
+      "characterId": "20027",
+      "remainingSeconds": 46.133
+    },
+    {
+      "characterId": "20040",
+      "remainingSeconds": 40.233
+    }
+  ]
+}
