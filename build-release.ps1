@@ -35,6 +35,7 @@ Copy-Relative $root $stage 'tools\desktop-state.ps1'
 Copy-Relative $root $stage 'tools\first-run.ps1'
 Copy-Relative $root $stage 'tools\install-runtime.ps1'
 Copy-Relative $root $stage 'tools\install-registry.ps1'
+Copy-Relative $root $stage 'tools\game-window.ps1'
 foreach($folder in @('accounts','patches','reports','tests','tools\kit-config','tools\max-profile','tools\read-client-key')){
  foreach($file in (Get-ChildItem -LiteralPath (Join-Path $root $folder) -Recurse -File | Where-Object {$_.FullName -notmatch '\\(bin|obj)\\'})){
   Copy-Relative $root $stage $file.FullName.Substring($root.Length+1)

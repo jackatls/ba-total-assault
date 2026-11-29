@@ -4,6 +4,8 @@ $fixture=Join-Path $root ('.local\desktop-test-'+[Guid]::NewGuid().ToString('N')
 [void](New-Item -ItemType Directory -Path $fixture)
 '{}'|Set-Content -Encoding UTF8 (Join-Path $fixture 'request.json')
 . (Join-Path $root 'tools\desktop-worker.ps1') -RequestFile (Join-Path $fixture 'request.json') -FunctionsOnly
+function Start-WindowWatch {$script:launchSequence+='Watch'}
+function Set-LaunchWindowPreferences {$script:launchSequence+='Preferences'}
 function Assert($Condition,[string]$Message){if(-not $Condition){throw $Message}}
 $passed=0
 # A single CIM instance must count as one, including its proxy parent/child group.
@@ -21,8 +23,8 @@ $passed=0
 & {
  $script:gamePath='E:\test game';$script:steamPath='steam.exe';$script:clientLog=Join-Path $fixture 'client.log'
  function Get-Process {}
- function Start-Process {param($FilePath,$ArgumentList,$WindowStyle) Assert ($ArgumentList -match '-screen-fullscreen 0 -screen-width 1280 -screen-height 720') 'Missing window mode';Assert ($WindowStyle -eq 'Hidden') 'Visible helper';$script:launched=$true}
- $script:launched=$false;Launch-Game;Assert $script:launched 'No Steam launch'
+ function Start-Process {param($FilePath,$ArgumentList,$WindowStyle) Assert ($ArgumentList -match '-screen-fullscreen 0 -screen-width 1280 -screen-height 720') 'Missing window mode';Assert ($WindowStyle -eq 'Hidden') 'Visible helper';$script:launched=$true;$script:launchSequence+='Steam'}
+ $script:launchSequence=@();$script:launched=$false;Launch-Game;Assert $script:launched 'No Steam launch';Assert (($script:launchSequence -join ',') -eq 'Preferences,Steam,Watch') 'Window preferences/watch not applied on launch'
 };$passed++
 & {
  function Get-Process {[pscustomobject]@{Path='E:\test game\BlueArchive.exe'}}

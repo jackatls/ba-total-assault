@@ -9,6 +9,10 @@
  }
  return [pscustomobject]@{stage='Ready';message='首次配置已完成，可以一键启动；运行时还会检查证书、服务和账号。';action='Start'}
 }
+function Test-DesktopCanStop([string]$Directory) {
+ $local=Join-Path $Directory '.local'
+ return ((Test-Path -LiteralPath (Join-Path $local 'desktop-existing.json')) -or (Test-Path -LiteralPath (Join-Path $local 'install.json')) -or (Test-Path -LiteralPath (Join-Path $local 'desktop-redirect.json')))
+}
 function Assert-DesktopActionReady([string]$Directory,[string]$Action) {
  $state=Get-DesktopSetupState $Directory
  if($Action -in @('Start','ImportAccount') -and $state.stage -ne 'Ready'){throw $state.message}

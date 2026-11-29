@@ -15,4 +15,9 @@ Put 'private\gateway-key-state.json';Expect 'Configure'
 Put 'private\certificate.json';Expect 'Ready'
 Assert-DesktopActionReady $fixture 'Start'
 Put 'desktop-existing.json';Expect 'Ready'
-Write-Output 'Desktop first-run: 10 assertions passed.'
+$redirectOnly=Join-Path $fixture 'redirect-only'
+[void](New-Item -ItemType Directory -Force -Path (Join-Path $redirectOnly '.local'))
+if(Test-DesktopCanStop $redirectOnly){throw 'Unconfigured directory can stop processes'}
+'{}'|Set-Content -LiteralPath (Join-Path $redirectOnly '.local\desktop-redirect.json')
+if(-not(Test-DesktopCanStop $redirectOnly)){throw 'Stop disabled for adopted installation'}
+Write-Output 'Desktop first-run: 12 assertions passed.'

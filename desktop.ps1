@@ -1,5 +1,5 @@
 ﻿[CmdletBinding()]
-param([switch]$SmokeTest)
+param([switch]$SmokeTest,[switch]$NoActivate)
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
@@ -15,7 +15,10 @@ if(-not $SmokeTest){
  }
  [void](New-Item -ItemType Directory -Force -Path $work)
 }
-$form=New-Object Windows.Forms.Form
+if($NoActivate){
+ Add-Type -ReferencedAssemblies System.Windows.Forms -TypeDefinition 'public class BaQuietControlForm : System.Windows.Forms.Form { protected override bool ShowWithoutActivation { get { return true; } } }'
+ $form=New-Object BaQuietControlForm
+}else{$form=New-Object Windows.Forms.Form}
 $form.Text='蔚蓝档案 · 本地控制台';$form.Size=New-Object Drawing.Size 980,760
 $form.MinimumSize=$form.Size;$form.StartPosition='CenterScreen';$form.BackColor=[Drawing.Color]::FromArgb(242,247,252)
 $form.Font=New-Object Drawing.Font 'Microsoft YaHei UI',10
@@ -86,7 +89,7 @@ function Refresh-SetupState {
  $start.Text=if($state.stage -eq 'Ready'){'一键启动'}elseif($isRelease){'一键初始化并启动'}else{'完成首次配置后启动'}
  $read.Enabled=$state.stage -ne 'Prepare'
  $configure.Enabled=$state.stage -in @('Configure','Ready')
- $stop.Enabled=(Test-Path -LiteralPath $existingFile) -or (Test-Path -LiteralPath (Join-Path $work 'install.json'))
+ $stop.Enabled=Test-DesktopCanStop $root
  if($import){$import.Enabled=$state.stage -eq 'Ready' -and -not(Test-Path -LiteralPath $existingFile)}
  if(Test-Path -LiteralPath $existingFile){$advanced.Enabled=$false}
  if($state.stage -ne 'Ready'){$hint.Text=if($isRelease){'首次启动会自动准备运行时和本机配置，并导入默认满配账号。若 Steam/游戏弹出确认，请手动确认。'}else{$state.message}}
@@ -129,4 +132,4 @@ $timer.Add_Tick({
 })
 $form.Add_FormClosing({param($sender,$e) if($script:job){$e.Cancel=$true;$status.Text='操作仍在执行，请完成后再关闭控制台。'}})
 if($SmokeTest){@{controls=$form.Controls.Count;buttons=$buttons.Count;windowed=$true;canSelectDirectory=$true;showsWindow=$false;setupStage=$initialState.stage;primaryButton=$start.Text;nextAction=$initialState.action}|ConvertTo-Json;$timer.Dispose();$form.Dispose();return}
-$timer.Start();try{[void]$form.ShowDialog()}finally{$timer.Stop();$timer.Dispose();$form.Dispose()}
+$timer.Start();try{if($NoActivate){[Windows.Forms.Application]::Run($form)}else{[void]$form.ShowDialog()}}finally{$timer.Stop();$timer.Dispose();$form.Dispose()}

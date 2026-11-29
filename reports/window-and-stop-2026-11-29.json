@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-29",
+  "windowProblem": "Unity received windowed command line arguments but the actual client remained a borderless 2560x1440 window with native-resolution preferences.",
+  "windowFix": "Back up and set only Unity display preferences before each launch. A hidden startup helper verifies the actual game window for up to 90 seconds, adds a standard caption/frame and sizes it to 1280x720 without activation or z-order changes. It does not unminimize the game.",
+  "actualWindowVerification": {"clientWidth":1280,"clientHeight":720,"caption":true,"foregroundUnchanged":true},
+  "restartIntegration": "GUI and CLI launch paths both apply preferences and start the window helper. Launch ordering is covered by lifecycle tests; a complete live game restart was not forced during the user's battle.",
+  "stopButtonProblem": "GUI ignored desktop-redirect.json when computing whether Stop was enabled.",
+  "stopButtonFix": "Adopted deployments enable Stop through the same normal-close workflow; regression covers a redirect-only launcher directory.",
+  "loadingObservation": "During investigation the client was restarted and progressed to Account loading and PermanentRaid_EnterBattle. The intermittent earlier Loading issue is not claimed fixed by the display change."
+}

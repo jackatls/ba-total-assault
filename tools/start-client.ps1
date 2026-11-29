@@ -20,8 +20,11 @@ if($Plan) {
 }
 if(Get-Process BlueArchive -ErrorAction SilentlyContinue) {throw 'Blue Archive is already running. Close it normally first.'}
 & (Join-Path $root 'setup.ps1') -Phase Check
+& (Join-Path $root 'tools\game-window.ps1') -GameDirectory $install.gameDirectory -Width $Width -Height $Height -PreferencesOnly -BackupFile (Join-Path $work 'private\display-preferences-before.json')
 [void](New-Item -ItemType Directory -Force -Path (Split-Path $log -Parent))
 # This command is explicitly invoked by the user to open the game. Background
 # diagnostics never call it automatically or activate an existing game window.
 Start-Process -FilePath $SteamExe -ArgumentList $arguments -WindowStyle Hidden
+$watch=Join-Path $root 'tools\game-window.ps1'
+Start-Process powershell.exe -ArgumentList @('-NoProfile','-ExecutionPolicy','Bypass','-File',('"'+$watch+'"'),'-GameDirectory',('"'+$install.gameDirectory+'"'),'-Width',$Width,'-Height',$Height) -WindowStyle Hidden
 Write-Output "Steam launch requested. Client diagnostic log: $log"

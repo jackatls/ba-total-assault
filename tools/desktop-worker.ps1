@@ -106,13 +106,24 @@ function Launch-Game {
  $running=@(Get-Process BlueArchive -ErrorAction SilentlyContinue)
  if($running.Count){
   foreach($p in $running){if($p.Path -ne (Join-Path $script:gamePath 'BlueArchive.exe')){throw '另一目录的 BA 正在运行，请先退出。'}}
+  Start-WindowWatch
   Write-Output '游戏已经运行，未重复启动。';return
  }
  $steam=$script:steamPath;$log=$script:clientLog
+ Set-LaunchWindowPreferences
  if(Test-Path -LiteralPath $log){Copy-Item -LiteralPath $log -Destination ($log+'.previous') -Force}
  $args='-applaunch 3557620 -screen-fullscreen 0 -screen-width 1280 -screen-height 720 -logFile "'+$log+'"'
  Start-Process -FilePath $steam -ArgumentList $args -WindowStyle Hidden | Out-Null
+ Start-WindowWatch
  Write-Output '已通过 Steam 请求窗口化启动（1280×720）。'
+}
+function Start-WindowWatch {
+ $helper=Join-Path $PSScriptRoot 'game-window.ps1'
+ $id=[Guid]::NewGuid().ToString('N')
+ Start-Process powershell.exe -ArgumentList @('-NoProfile','-ExecutionPolicy','Bypass','-File',('"'+$helper+'"'),'-GameDirectory',('"'+$script:gamePath+'"')) -WindowStyle Hidden -RedirectStandardOutput (Join-Path $work ('logs\window-'+$id+'.stdout.log')) -RedirectStandardError (Join-Path $work ('logs\window-'+$id+'.stderr.log'))|Out-Null
+}
+function Set-LaunchWindowPreferences {
+ & (Join-Path $PSScriptRoot 'game-window.ps1') -GameDirectory $script:gamePath -PreferencesOnly -BackupFile (Join-Path $work 'private\display-preferences-before.json')
 }
 if($FunctionsOnly){return}
 $mutex=New-Object Threading.Mutex($false,'Local\BA-Local-Desktop-Operation')
