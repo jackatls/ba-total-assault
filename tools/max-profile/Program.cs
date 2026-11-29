@@ -7,6 +7,14 @@ using Schale.Crypto;
 using System.Reflection;
 using System.Text;
 
+if(args.Length==5 && args[0]=="inventory-cap") {
+    InventoryCap.Run(Path.GetFullPath(args[1]),long.Parse(args[2]),long.Parse(args[3]),args[4]);
+    return;
+}
+if(args.Length is 5 or 6 && args[0]=="raid-unlock") {
+    RaidUnlock.Run(args[1],args[2],long.Parse(args[3]),args[4],args.Length==6?long.Parse(args[5]):null);
+    return;
+}
 if(args.Length==5 && args[0]=="bundle") {
     SQLitePCL.Batteries_V2.Init();
     var operation=args[1];var database=Path.GetFullPath(args[2]);var uid=long.Parse(args[3]);var file=Path.GetFullPath(args[4]);

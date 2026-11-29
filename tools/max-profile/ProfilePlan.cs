@@ -32,8 +32,9 @@ public sealed record ProfilePlan(int AccountLevel,StudentPlan[] Students,StackPl
         }).ToArray();
         // Expired event tokens and immediate-use parcels are not valid stocked inventory.
         bool Unexpired(string? value)=>string.IsNullOrWhiteSpace(value) || (DateTime.TryParse(value,System.Globalization.CultureInfo.InvariantCulture,System.Globalization.DateTimeStyles.None,out var date) && date>DateTime.UtcNow.AddHours(8));
-        var inventory=items.Where(i=>i.ProductionStep==ProductionStep.Release && !i.ImmediateUse && i.StackableMax>0 && Unexpired(i.ExpirationDateTime)).Select(i=>new StackPlan(i.Id,i.StackableMax)).ToArray();
-        var equipmentInventory=equipment.GetItemEquipment().Where(e=>e.StackableMax>0).Select(e=>new StackPlan(e.Id,e.StackableMax,checked((int)e.TierInit))).ToArray();
+        // Leave room for battle rewards; full stacks block entry client-side.
+        var inventory=items.Where(i=>i.ProductionStep==ProductionStep.Release && !i.ImmediateUse && i.StackableMax>0 && Unexpired(i.ExpirationDateTime)).Select(i=>new StackPlan(i.Id,Math.Min(9999,i.StackableMax))).ToArray();
+        var equipmentInventory=equipment.GetItemEquipment().Where(e=>e.StackableMax>0).Select(e=>new StackPlan(e.Id,Math.Min(9999,e.StackableMax),checked((int)e.TierInit))).ToArray();
         if(students.Length==0 || inventory.Length==0) throw new InvalidDataException("Empty profile");
         return new(common.AccountMaxLevel,students,inventory,equipmentInventory);
     }

@@ -166,7 +166,7 @@ Invoke-RestMethod "$base/account/$($selected.selectedAccountId)/currencies"
 
 本仓库现在包含实际账号快照 [`accounts/RaidLocal-480345.b64`](accounts/RaidLocal-480345.b64) 及其 [校验清单](accounts/RaidLocal-480345.b64.manifest.json)。这是 gzip 压缩 JSON 的 Base64 文本，包含当时的 90 级账号、270 名学生、929 件装备（810 件已穿戴）、270 把专武、66 件爱用品、939 类道具、货币余额及 1 组编队。导出采用字段白名单，不包含 Steam/Nexon 身份、登录令牌、客户端数据表密钥、CA 或 RSA 私钥。
 
-它是养成和库存快照，其他进度由新账号的完整初始化提供；不包含未验证的总力战战绩。不要把快照当作整库或官方账号备份。
+它包含养成、库存及普通任务进度；当前另含从第 1 章至普通 4-3 的 52 条前置路线记录。道具和未穿戴装备的库存已降到每种最多 9,999，为战斗奖励留空间。其他进度由新账号的完整初始化提供，不包含未验证的总力战战绩。不要把快照当作整库或官方账号备份。
 
 新电脑先完成前面的 Prepare → ReadKey → Configure → Start，确保创建了完整的本地账号。然后在游戏关闭状态下执行：
 
@@ -179,11 +179,38 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1 -Phase Start
 powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\start-client.ps1
 ```
 
-导入会先验证 SHA-256、自动备份并在单一事务中写入。当前目标账号的养成、货币、库存和编队会被快照替换，登录身份保留为新电脑本地初始化的身份。学生和装备实例编号会重新映射；已经存在的学生按角色类型匹配，不要求账号 ID 或原始数据库内部编号相同。
+导入会先验证 SHA-256、自动备份并在单一事务中写入。当前目标账号的养成、货币、库存和编队会被快照替换，登录身份保留为新电脑本地初始化的身份。学生和装备实例编号会重新映射；已经存在的学生按角色类型匹配，不要求账号 ID 或原始数据库内部编号相同。普通任务历史按关卡编号合并，保留目标账号其他关卡的进度。
 
 可先执行 `bundle test` 代替 `bundle import`：它只在自动创建的数据库副本中新建另一个账号，测试导入、绑定、货币、重复导入和源账号保持不变。本机此项已通过，测试目标账号 ID 为 4，源账号 ID 为 2。**这仍不能代替另一台物理电脑的 Steam/NGS/证书/代理端到端验证。**
 
 自行更新快照时使用 `bundle export <数据库路径> <账号ID> <目标.b64路径>`，同时保留生成的 `.manifest.json`。不要提交 `.local/server/Backups` 中的原始数据库备份。
+
+## 总力战入口前置进度
+
+480345 客户端要求普通任务 4-1（`1041101`）。上游新账号初始化使用 `Id < 1008001` 的旧编号范围，当前第 1 章已经从 `1011101` 起，导致默认前期记录漏掉。满配角色不会自动补任务进度。
+
+本版客户端的 `CampaignStageHistoryDB.IsClearedEver` 是忽略 JSON 输入的只读属性，实际计算为 `ClearTurnRecord > 0 && FirstClearRewardReceive.HasValue`。仅发送 `IsClearedEver=true` 不足以解锁。当前工具按 `CampaignChapterExcel.PreChapterId` 追溯前置章节，按 `NormalCampaignStageId` 顺序补至 4-1，共 46 条普通路线记录，并填写这两个必要字段；不修改客户端，不发放通关奖励，不写入总力战战果。首次通关奖励标记为已领取，因此这些补齐关卡不会再次领取首次奖励。
+
+用户已确认修复后能进入总力战。随后按用户要求把普通任务进度继续补到 4-3（`1041103`），共 52 条。导入最新快照已经包含这些记录。对既有账号单独修复，退出游戏后执行（路径与 `$uid` 同前）：
+
+```powershell
+dotnet .\.local\max-profile\max-profile.dll raid-unlock .\.local\server .\.local\private\exceldb-key.txt $uid plan 1041103
+dotnet .\.local\max-profile\max-profile.dll raid-unlock .\.local\server .\.local\private\exceldb-key.txt $uid test 1041103
+dotnet .\.local\max-profile\max-profile.dll raid-unlock .\.local\server .\.local\private\exceldb-key.txt $uid apply 1041103
+```
+
+省略末尾关卡编号只补至 4-1。`test` 只修改数据库副本，验证完整前置链、客户端实际通关条件、重复执行不重复建记录，以及其他关卡/账号/学生/装备/道具/货币不变。`apply` 先保存到服务器 `Backups/raid-unlock`，再以单一事务写入。重新登录或请求 `Campaign_List` 后刷新；数据库修复不等同于总力战实战验收，赛季、战斗、结算仍需分别确认。
+
+## 为战斗奖励保留库存空间
+
+旧版满配把材料堆叠到 `StackableMax=999999`，客户端在出击前检查奖励时提示 `Insufficient inventory space`。最新快照及满配工具改为每种最多 9,999；较小的表上限仍遵守。对旧存档，退出游戏后执行：
+
+```powershell
+dotnet .\.local\max-profile\max-profile.dll inventory-cap .\.local\server\shittim.sqlite3 $uid 9999 test
+dotnet .\.local\max-profile\max-profile.dll inventory-cap .\.local\server\shittim.sqlite3 $uid 9999 apply
+```
+
+此命令只降低超过目标的道具和未绑定装备堆叠，保留低于目标的数量；不动已穿戴装备、角色养成、专武、爱用品及货币。先自动备份，再事务写入，重登或重新请求物品列表后刷新显示。
 
 ## 重跑自动化测试
 
@@ -211,7 +238,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\test.ps1 -OriginalMetadata
 
 [`tools/max-profile`](tools/max-profile) 将选定本地账号养成到 **480345 数据表定义的上限**，不改攻击力、生命值、技能倍率或游戏表。当前机器已应用并通过数据库及在线管理 API 读回；用户已确认大厅和学生列表正常，总力战尚未完成实战验证。
 
-本次结果：账号 90 级；270 名已发布可用学生全部解锁，90 级、5 星、好感 100、技能 5/10/10/10、三项潜能各 25；每人三个装备槽 T10/70 级，专武按 `Unlock` 标志到 4 星/60 级；66 名学生有可用爱用品，提升到 T2。939 种已发布、未过期、可入库存道具及 119 种装备库存按 `StackableMax` 补满。过期活动物品、立即使用型物品、NPC、测试/未发布学生不加入。货币不由此工具改动，此前另设的青辉石余额不被重置，游戏内正常消费仍会扣除。
+本次结果：账号 90 级；270 名已发布可用学生全部解锁，90 级、5 星、好感 100、技能 5/10/10/10、三项潜能各 25；每人三个装备槽 T10/70 级，专武按 `Unlock` 标志到 4 星/60 级；66 名学生有可用爱用品，提升到 T2。939 种已发布、未过期、可入库存道具及 119 种装备库存现在按 `min(StackableMax, 9999)` 配给；最初堆到表上限导致奖励入库空间不足，已按用户要求降低。过期活动物品、立即使用型物品、NPC、测试/未发布学生不加入。货币不由此工具改动，此前另设的青辉石余额不被重置，游戏内正常消费仍会扣除。
 
 本次重登曾出现安全模块初始化 `140/0`，失败时还没有发出账号和背包读取请求。关闭游戏、执行游戏自带 `NGService.exe -install` 重新注册后，一次普通启动仍卡住；随后使用正常 Steam 启动并增加 Unity 日志参数，账号认证、LoginSync、背包及大厅协议均成功，用户确认“大厅和学生列表正常”。不能据此认定日志参数是修复原因，也不能把 NGS 服务处于 Stopped 单独当作故障证据——成功这次它也处于 Stopped。总力战尚未进场，按用户要求等待检查完再继续。
 

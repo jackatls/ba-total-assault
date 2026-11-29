@@ -12,7 +12,8 @@ public sealed record SavedRow<T>(long SourceId,T Value);
 public sealed record SavedAccount(string Nickname,string? CallName,int Level,long Exp,long RepresentativeCharacter);
 public sealed record SavedBundle(int Format,string Version,SavedAccount Account,Dictionary<CurrencyTypes,long> Currencies,
     SavedRow<CharacterDBServer>[] Characters,SavedRow<EquipmentDBServer>[] Equipment,SavedRow<WeaponDBServer>[] Weapons,
-    SavedRow<GearDBServer>[] Gears,SavedRow<ItemDBServer>[] Items,EchelonDBServer[] Echelons);
+    SavedRow<GearDBServer>[] Gears,SavedRow<ItemDBServer>[] Items,EchelonDBServer[] Echelons,
+    CampaignStageHistoryDBServer[]? CampaignStages=null);
 
 public static class AccountBundle {
     static readonly Dictionary<Type,string[]> Allowed=new() {
@@ -21,6 +22,7 @@ public static class AccountBundle {
         [typeof(WeaponDBServer)]="UniqueId Level Exp StarGrade BoundCharacterServerId".Split(' '),
         [typeof(GearDBServer)]="UniqueId Level Exp Tier SlotIndex BoundCharacterServerId".Split(' '),
         [typeof(ItemDBServer)]="UniqueId StackCount".Split(' '),
+        [typeof(CampaignStageHistoryDBServer)]="StoryUniqueId ChapterUniqueId StageUniqueId TacticClearCountWithRankSRecord ClearTurnRecord BestStarRecord Star1Flag Star2Flag Star3Flag LastPlay TodayPlayCount TodayPurchasePlayCountHardStage FirstClearRewardReceive StarRewardReceive IsClearedEver TodayPlayCountForUI".Split(' '),
         [typeof(EchelonDBServer)]="EchelonType EchelonNumber ExtensionType LeaderServerId MainSlotCount SupportSlotCount MainSlotServerIds SupportSlotServerIds TSSInteractionServerId UsingFlag IsUsing AllCharacterServerIds AllCharacterWithoutTSSServerIds AllCharacterWithEmptyServerIds BattleCharacterServerIds SkillCardMulliganCharacterIds CombatStyleIndex".Split(' ')
     };
     static JsonSerializerOptions Options() {
@@ -44,7 +46,8 @@ public static class AccountBundle {
             db.Weapons.Where(x=>x.AccountServerId==uid).OrderBy(x=>x.ServerId).AsEnumerable().Select(x=>new SavedRow<WeaponDBServer>(x.ServerId,x)).ToArray(),
             db.Gears.Where(x=>x.AccountServerId==uid).OrderBy(x=>x.ServerId).AsEnumerable().Select(x=>new SavedRow<GearDBServer>(x.ServerId,x)).ToArray(),
             db.Items.Where(x=>x.AccountServerId==uid).OrderBy(x=>x.UniqueId).AsEnumerable().Select(x=>new SavedRow<ItemDBServer>(x.ServerId,x)).ToArray(),
-            db.Echelons.Where(x=>x.AccountServerId==uid).OrderBy(x=>x.EchelonType).ThenBy(x=>x.EchelonNumber).ToArray());
+            db.Echelons.Where(x=>x.AccountServerId==uid).OrderBy(x=>x.EchelonType).ThenBy(x=>x.EchelonNumber).ToArray(),
+            db.CampaignStageHistories.Where(x=>x.AccountServerId==uid).OrderBy(x=>x.StageUniqueId).ToArray());
     }
     public static void Export(string database,long uid,string file) {
         var bundle=Read(database,uid);var json=JsonSerializer.SerializeToUtf8Bytes(bundle,Options());
@@ -52,7 +55,7 @@ public static class AccountBundle {
         using(var zip=new GZipStream(buffer,CompressionLevel.SmallestSize,true)) zip.Write(json);
         Directory.CreateDirectory(Path.GetDirectoryName(file)!);
         File.WriteAllText(file,Convert.ToBase64String(buffer.ToArray())+"\n");
-        var summary=new{format="gzip-base64-json-v1",version=bundle.Version,sha256=Convert.ToHexString(SHA256.HashData(buffer.ToArray())).ToLowerInvariant(),account=bundle.Account.Nickname,level=bundle.Account.Level,characters=bundle.Characters.Length,equipment=bundle.Equipment.Length,weapons=bundle.Weapons.Length,gears=bundle.Gears.Length,items=bundle.Items.Length,echelons=bundle.Echelons.Length,containsLoginTokens=false,containsPublisherIdentity=false,scope="Account level, students, equipment, weapons, gear, items, currency balances and teams; freshly initialized account supplies other progress"};
+        var summary=new{format="gzip-base64-json-v1",version=bundle.Version,sha256=Convert.ToHexString(SHA256.HashData(buffer.ToArray())).ToLowerInvariant(),account=bundle.Account.Nickname,level=bundle.Account.Level,characters=bundle.Characters.Length,equipment=bundle.Equipment.Length,weapons=bundle.Weapons.Length,gears=bundle.Gears.Length,items=bundle.Items.Length,echelons=bundle.Echelons.Length,campaignStages=bundle.CampaignStages?.Length??0,containsLoginTokens=false,containsPublisherIdentity=false,scope="Account level, students, equipment, weapons, gear, items, currency balances, teams and campaign stage histories; freshly initialized account supplies other progress"};
         File.WriteAllText(file+".manifest.json",JsonSerializer.Serialize(summary,new JsonSerializerOptions{WriteIndented=true}));
         Console.WriteLine(JsonSerializer.Serialize(summary));
     }
@@ -111,6 +114,11 @@ public static class AccountBundle {
             e.AllCharacterWithEmptyServerIds=e.AllCharacterWithEmptyServerIds.Select(Character).ToList();e.BattleCharacterServerIds=e.BattleCharacterServerIds.Select(Character).ToList();
             e.IsUsing=false;e.UsingFlag=EchelonDBServer.EchelonStatusFlag.None;db.Echelons.Add(e);
         }
+        var histories=db.CampaignStageHistories.Where(x=>x.AccountServerId==uid).ToDictionary(x=>x.StageUniqueId);
+        foreach(var h in bundle.CampaignStages??[]) {
+            if(histories.TryGetValue(h.StageUniqueId,out var target)) {h.ServerId=target.ServerId;h.AccountServerId=uid;db.Entry(target).CurrentValues.SetValues(h);}
+            else {h.ServerId=0;h.AccountServerId=uid;db.CampaignStageHistories.Add(h);}
+        }
         a.RepresentCharacterServerId=Character(bundle.Account.RepresentativeCharacter);
         db.SaveChanges();transaction.Commit();
         Console.WriteLine($"Imported {bundle.Characters.Length} students and inventory into local account {uid}; local identity retained. Backup saved.");
@@ -136,10 +144,14 @@ public static class AccountBundle {
             foreach(var id in row.Value.EquipmentServerIds.Where(id=>id!=0)) if(equipment[id].BoundCharacterServerId!=row.SourceId) throw new InvalidDataException("Equipment reference mismatch");
         }
         if(!expected.Currencies.OrderBy(x=>x.Key).SequenceEqual(imported.Currencies.OrderBy(x=>x.Key))) throw new InvalidDataException("Currency mismatch");
+        foreach(var stage in expected.CampaignStages??[]) {
+            var actual=(imported.CampaignStages??[]).Single(x=>x.StageUniqueId==stage.StageUniqueId);
+            if(JsonSerializer.Serialize(stage,Options())!=JsonSerializer.Serialize(actual,Options()))throw new InvalidDataException("Campaign history mismatch");
+        }
         if(originalAccount!=JsonSerializer.Serialize(Read(copy,sourceUid),Options())) throw new InvalidDataException("Source account changed during import");
         Import(copy,uid,file);
         var repeated=Read(copy,uid);
-        if(repeated.Equipment.Length!=imported.Equipment.Length || repeated.Weapons.Length!=imported.Weapons.Length || repeated.Gears.Length!=imported.Gears.Length || repeated.Characters.Length!=imported.Characters.Length) throw new InvalidDataException("Repeat import duplicated rows");
+        if(repeated.Equipment.Length!=imported.Equipment.Length || repeated.Weapons.Length!=imported.Weapons.Length || repeated.Gears.Length!=imported.Gears.Length || repeated.Characters.Length!=imported.Characters.Length || repeated.CampaignStages?.Length!=imported.CampaignStages?.Length) throw new InvalidDataException("Repeat import duplicated rows");
         Console.WriteLine($"PASS: isolated bundle import into account {uid}, counts, levels, bindings and balances verified.");
     }
 }

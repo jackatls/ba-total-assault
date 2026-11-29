@@ -1,0 +1,22 @@
+{
+  "clientVersion": "1.96.480345",
+  "requiredStage": 1041101,
+  "requiredChapter": 104,
+  "raidPrerequisiteRouteRecords": 46,
+  "userRequestedThroughStage": 1041103,
+  "userRequestedNormalRouteRecords": 52,
+  "source": "OpenConditionExcel, CampaignChapterExcel and installed client's read-only getter inspection",
+  "clientClearPredicate": "ClearTurnRecord > 0 && FirstClearRewardReceive.HasValue",
+  "jsonIsClearedEverIgnoredByClient": true,
+  "upstreamInitializationOldUpperBound": 1008001,
+  "currentFirstChapterStage": 1011101,
+  "isolatedTestsPassed": true,
+  "repeatedApplyHasNoDuplicateHistory": true,
+  "unrelatedHistoriesAndProfilePreserved": true,
+  "liveAppliedWithBackup": true,
+  "rewardsGranted": false,
+  "prerequisiteFirstRewardsMarkedConsumed": true,
+  "clientRaidEntryVerified": true,
+  "clientConfirmation": "User confirmed able to enter Total Assault after completing the required fields and predecessor chain",
+  "actualRaidBattleAndSettlementVerified": false
+}

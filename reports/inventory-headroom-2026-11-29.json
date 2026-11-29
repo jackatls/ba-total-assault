@@ -1,0 +1,15 @@
+{
+  "accountId": 2,
+  "requestedCap": 9999,
+  "reducedItemStacks": 939,
+  "reducedUnboundEquipmentStacks": 119,
+  "reason": "User reported Insufficient inventory space when trying Total Assault with max stacks",
+  "isolatedTestPassed": true,
+  "repeatApplyStable": true,
+  "wornEquipmentBindingsAndProfilePreserved": true,
+  "currencyPreserved": true,
+  "otherAccountsPreserved": true,
+  "liveAppliedWithBackup": true,
+  "maxProfileDefaultsUpdated": true,
+  "battleEntryAfterReductionVerified": false
+}

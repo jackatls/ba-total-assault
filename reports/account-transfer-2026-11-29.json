@@ -11,6 +11,9 @@
     "differentAccountIdImport": true,
     "characterAndEquipmentInstanceIdsRemapped": true,
     "levelsBindingsCountsAndBalancesMatched": true,
+    "campaignStageHistoriesMatched": true,
+    "throughNormal43Included": true,
+    "inventoryStacksAtMost9999": true,
     "repeatImportDidNotDuplicateRows": true,
     "sourceAccountUnchanged": true,
     "backgroundWindowCaptureDidNotChangeForeground": true
