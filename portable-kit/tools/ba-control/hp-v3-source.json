@@ -1,0 +1,31 @@
+{
+  "repository": "jackatls/ba-throw-e2e-handoff",
+  "ref": "codex/windows-desktop-port",
+  "commit": "8d272207bdd7741517179fedfbe9164cc34605b2",
+  "model": "hp_current_v3",
+  "assetDirectory": "apps/total_assault_video_to_text_android/app/src/main/assets/models/hud_v1",
+  "files": [
+    {
+      "name": "hp_slash.onnx",
+      "sha256": "26e2f1618fbf8b4ae3dfde8c7ccac459a217f0eabc75a54b0dcf53e9e1989c12",
+      "bytes": 167366
+    },
+    {
+      "name": "hp_slash_patch.onnx",
+      "sha256": "8ab9a05205d98a2adc73c053f4bca576c70fda92a2d6dc3e0756cc204ed43d28",
+      "bytes": 298146
+    },
+    {
+      "name": "hp_digit_length.onnx",
+      "sha256": "4dc5556333b32c78bba68f49224efed28e5357d1c042f46ff4f7f575364ee332",
+      "bytes": 6088761
+    },
+    {
+      "name": "hp_ranker.bin",
+      "sha256": "c9e89b2c79a45db3c0d69f33c6c4bed5e4e9246d77751f2a31993df131175429",
+      "bytes": 766424
+    }
+  ],
+  "status": "selected; inference integration pending",
+  "steamClientValidated": false
+}

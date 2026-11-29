@@ -36,9 +36,9 @@ public static class BAWindowsInput {
  public static void Focus(){if(cancelled)throw new Exception("F9_CANCELLED");if(IsIconic(window))ShowWindow(window,9);SetForegroundWindow(window);Thread.Sleep(150);Guard();}
  static void Send(INPUT i){if(SendInput(1,new INPUT[]{i},Marshal.SizeOf(typeof(INPUT)))!=1)throw new Exception("SENDINPUT_FAILED_"+Marshal.GetLastWin32Error());}
  static void Move(int x,int y){var g=Geometry();if(x<0||y<0||x>=g[2]||y>=g[3])throw new Exception("OUTSIDE_CLIENT");POINT p=new POINT{X=g[0]+x,Y=g[1]+y};if(GetAncestor(WindowFromPoint(p),2)!=window)throw new Exception("TARGET_OCCLUDED");int l=GetSystemMetrics(76),t=GetSystemMetrics(77),w=GetSystemMetrics(78),h=GetSystemMetrics(79);INPUT i=new INPUT();i.data.mouse.dx=(int)Math.Round((p.X-l)*65535.0/(w-1));i.data.mouse.dy=(int)Math.Round((p.Y-t)*65535.0/(h-1));i.data.mouse.dwFlags=0x8000|0x4000|1;Send(i);}
- public static void Click(int x,int y){Guard();lock(sync){Guard();Move(x,y);}Thread.Sleep(20);lock(sync){Guard();INPUT i=new INPUT();i.data.mouse.dwFlags=2;Send(i);mouseHeld=true;}Thread.Sleep(40);lock(sync){INPUT i=new INPUT();i.data.mouse.dwFlags=4;Send(i);mouseHeld=false;}Guard();}
+ public static void Click(int x,int y,int holdMs){if(holdMs<20||holdMs>500)throw new Exception("INVALID_HOLD_DURATION");Guard();lock(sync){Guard();Move(x,y);}Thread.Sleep(20);lock(sync){Guard();INPUT i=new INPUT();i.data.mouse.dwFlags=2;Send(i);mouseHeld=true;}Thread.Sleep(holdMs);lock(sync){INPUT i=new INPUT();i.data.mouse.dwFlags=4;Send(i);mouseHeld=false;}Guard();}
  static INPUT KeyInput(ushort key,bool up){INPUT i=new INPUT();i.type=1;i.data.key.scan=(ushort)MapVirtualKey(key,0);i.data.key.flags=8u|(up?2u:0u);return i;}
- public static void Key(int key){if(key<1||key>254||key==0x78)throw new Exception("INVALID_KEY");Guard();lock(sync){Guard();Send(KeyInput((ushort)key,false));held.Add((ushort)key);}Thread.Sleep(60);lock(sync){Send(KeyInput((ushort)key,true));held.Remove((ushort)key);}Guard();}
+ public static void Key(int key,int holdMs){if(holdMs<20||holdMs>500)throw new Exception("INVALID_HOLD_DURATION");if(key<1||key>254||key==0x78)throw new Exception("INVALID_KEY");Guard();lock(sync){Guard();Send(KeyInput((ushort)key,false));held.Add((ushort)key);}Thread.Sleep(holdMs);lock(sync){Send(KeyInput((ushort)key,true));held.Remove((ushort)key);}Guard();}
  public static void Release(){lock(sync){if(mouseHeld){INPUT i=new INPUT();i.data.mouse.dwFlags=4;Send(i);mouseHeld=false;}foreach(ushort k in held){Send(KeyInput(k,true));}held.Clear();}}
  public static byte[] Capture(int x,int y,int w,int h){Guard();var g=Geometry();if(x<0||y<0||w<=0||h<=0||x+w>g[2]||y+h>g[3])throw new Exception("INVALID_CAPTURE_RECT");using(var b=new Bitmap(w,h,PixelFormat.Format32bppArgb)){using(var graphics=Graphics.FromImage(b)){graphics.CopyFromScreen(g[0]+x,g[1]+y,0,0,new Size(w,h),CopyPixelOperation.SourceCopy);}Guard();var bits=b.LockBits(new Rectangle(0,0,w,h),ImageLockMode.ReadOnly,PixelFormat.Format32bppArgb);try{byte[] bytes=new byte[w*h*4];for(int row=0;row<h;row++)Marshal.Copy(IntPtr.Add(bits.Scan0,row*bits.Stride),bytes,row*w*4,w*4);return bytes;}finally{b.UnlockBits(bits);}}}
  public static void Close(){closed=true;Release();if(watcher!=null)watcher.Join(100);}
@@ -54,8 +54,8 @@ try {
     'guard' {[BAWindowsInput]::Guard();$result=@{ready=$true}}
     'focus' {[BAWindowsInput]::Focus();$result=@{focused=$true}}
     'release' {[BAWindowsInput]::Release();$result=@{released=$true}}
-    'click' {[BAWindowsInput]::Click([int]$q.x,[int]$q.y);$result=@{backend='Windows.SendInput';x=$q.x;y=$q.y}}
-    'key' {[BAWindowsInput]::Key([int]$q.key);$result=@{backend='Windows.SendInput';key=$q.key}}
+    'click' {$hold=if($q.holdMs){[int]$q.holdMs}else{40};[BAWindowsInput]::Click([int]$q.x,[int]$q.y,$hold);$result=@{backend='Windows.SendInput';x=$q.x;y=$q.y}}
+    'key' {$hold=if($q.holdMs){[int]$q.holdMs}else{60};[BAWindowsInput]::Key([int]$q.key,$hold);$result=@{backend='Windows.SendInput';key=$q.key}}
     'capture' {$bytes=[BAWindowsInput]::Capture([int]$q.x,[int]$q.y,[int]$q.width,[int]$q.height);$result=@{width=$q.width;height=$q.height;bgra=[Convert]::ToBase64String($bytes)}}
     default {throw 'UNKNOWN_INPUT_OPERATION'}
    }

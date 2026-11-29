@@ -1,5 +1,7 @@
 # 本地实战控制 CLI（开发中）
 
+后续开发位于 `feature/raid-axis-control`，包含模拟器与加速、真实键鼠、视觉识别和调轴 skill。私服搭建与启动器后续在 `master` 维护。最新未完成项和已选 HP 模型见 [BRANCH-STATUS.md](BRANCH-STATUS.md)。
+
 控制正在运行的 Steam 1.96.480345 私服客户端。战斗、伤害、费用、抽牌与目标判定仍由游戏计算。当前支持的客户端由 `native.cjs` 中的 GameAssembly 哈希限定。
 
 真实 Windows 键鼠与截图倒计时回放参见 [WINDOWS-REPLAY.md](WINDOWS-REPLAY.md)。该路径与下文游戏内输入是不同后端；当前检查点尚未验证完整转场和 62 步回放。
