@@ -95,6 +95,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1 -Phase Start
 
 看到 `Running. Selected local account...` 后，**自己从 Steam 启动游戏**。如果出现账号关联页面，选择 **Play without Account Linking**。出现地区选项时可选 Asia；本地配置中的这些地区都指向同一台本地服务，并不是连接对应地区的官方账号。
 
+建议使用本次成功方式的可迁移启动入口，它从注册表找到 Steam 并保存当前 Unity 日志：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\start-client.ps1
+```
+
+Steam 路径未注册时追加 `-SteamExe '实际的steam.exe路径'`；追加 `-Plan` 只展示启动计划，不开窗口。此入口仅在你主动运行时启动游戏，后台诊断不会自动调用它。它不保证消除偶发的 NGS 140/0，相关验收和排查记录见下文。
+
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1 -Phase Check
 ```
@@ -154,6 +162,29 @@ Invoke-RestMethod "$base/account/$($selected.selectedAccountId)/currencies"
 
 日志目录是 `.local/logs`，服务端自己的日志在 `.local/server/Logs`。分享问题时只提供错误行及请求路径，不分享原始 token、数据库密钥、私钥或完整 wire dump。
 
+## 导入已提交的满配账号快照
+
+本仓库现在包含实际账号快照 [`accounts/RaidLocal-480345.b64`](accounts/RaidLocal-480345.b64) 及其 [校验清单](accounts/RaidLocal-480345.b64.manifest.json)。这是 gzip 压缩 JSON 的 Base64 文本，包含当时的 90 级账号、270 名学生、929 件装备（810 件已穿戴）、270 把专武、66 件爱用品、939 类道具、货币余额及 1 组编队。导出采用字段白名单，不包含 Steam/Nexon 身份、登录令牌、客户端数据表密钥、CA 或 RSA 私钥。
+
+它是养成和库存快照，其他进度由新账号的完整初始化提供；不包含未验证的总力战战绩。不要把快照当作整库或官方账号备份。
+
+新电脑先完成前面的 Prepare → ReadKey → Configure → Start，确保创建了完整的本地账号。然后在游戏关闭状态下执行：
+
+```powershell
+$uid = (Invoke-RestMethod 'http://127.0.0.1:5000/api/admin/account/selected').selectedAccountId
+powershell -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1 -Phase Stop
+dotnet publish .\tools\max-profile\max-profile.csproj -c Release -o .\.local\max-profile
+dotnet .\.local\max-profile\max-profile.dll bundle import .\.local\server\shittim.sqlite3 $uid .\accounts\RaidLocal-480345.b64
+powershell -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1 -Phase Start
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\start-client.ps1
+```
+
+导入会先验证 SHA-256、自动备份并在单一事务中写入。当前目标账号的养成、货币、库存和编队会被快照替换，登录身份保留为新电脑本地初始化的身份。学生和装备实例编号会重新映射；已经存在的学生按角色类型匹配，不要求账号 ID 或原始数据库内部编号相同。
+
+可先执行 `bundle test` 代替 `bundle import`：它只在自动创建的数据库副本中新建另一个账号，测试导入、绑定、货币、重复导入和源账号保持不变。本机此项已通过，测试目标账号 ID 为 4，源账号 ID 为 2。**这仍不能代替另一台物理电脑的 Steam/NGS/证书/代理端到端验证。**
+
+自行更新快照时使用 `bundle export <数据库路径> <账号ID> <目标.b64路径>`，同时保留生成的 `.manifest.json`。不要提交 `.local/server/Backups` 中的原始数据库备份。
+
 ## 重跑自动化测试
 
 先完成 `Prepare`，然后使用自己保留的 **480345 原始 metadata** 执行：
@@ -178,7 +209,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\test.ps1 -OriginalMetadata
 
 ## 全角色解锁与当前版本合法满配
 
-[`tools/max-profile`](tools/max-profile) 将选定本地账号养成到 **480345 数据表定义的上限**，不改攻击力、生命值、技能倍率或游戏表。当前机器已应用并通过数据库及在线管理 API 读回；客户端画面留待用户重新登录检查，总力战未自动进场。
+[`tools/max-profile`](tools/max-profile) 将选定本地账号养成到 **480345 数据表定义的上限**，不改攻击力、生命值、技能倍率或游戏表。当前机器已应用并通过数据库及在线管理 API 读回；用户已确认大厅和学生列表正常，总力战尚未完成实战验证。
 
 本次结果：账号 90 级；270 名已发布可用学生全部解锁，90 级、5 星、好感 100、技能 5/10/10/10、三项潜能各 25；每人三个装备槽 T10/70 级，专武按 `Unlock` 标志到 4 星/60 级；66 名学生有可用爱用品，提升到 T2。939 种已发布、未过期、可入库存道具及 119 种装备库存按 `StackableMax` 补满。过期活动物品、立即使用型物品、NPC、测试/未发布学生不加入。货币不由此工具改动，此前另设的青辉石余额不被重置，游戏内正常消费仍会扣除。
 

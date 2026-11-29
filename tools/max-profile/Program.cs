@@ -7,6 +7,15 @@ using Schale.Crypto;
 using System.Reflection;
 using System.Text;
 
+if(args.Length==5 && args[0]=="bundle") {
+    SQLitePCL.Batteries_V2.Init();
+    var operation=args[1];var database=Path.GetFullPath(args[2]);var uid=long.Parse(args[3]);var file=Path.GetFullPath(args[4]);
+    if(operation=="export") AccountBundle.Export(database,uid,file);
+    else if(operation=="import") AccountBundle.Import(database,uid,file);
+    else if(operation=="test") AccountBundle.Test(database,uid,file);
+    else throw new ArgumentException("bundle export|import|test <database> <account-id> <bundle-file>");
+    return;
+}
 if (args.Length is < 4 or > 6) throw new ArgumentException("Usage: max-profile <server-dir> <key-file> <account-id> <output-dir> [plan|snapshot|test|apply|check] [database-override]");
 var mode=args.Length>=5?args[4]:"plan";
 if(!new[]{"plan","snapshot","test","apply","check"}.Contains(mode)) throw new ArgumentException("Invalid mode");

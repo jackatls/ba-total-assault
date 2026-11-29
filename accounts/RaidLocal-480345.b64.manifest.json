@@ -1,0 +1,16 @@
+{
+  "format": "gzip-base64-json-v1",
+  "version": "1.96.480345",
+  "sha256": "c20d9e5ad74a3083e9681be9013787a7d25bf5ad5a34b1c21b6a5b7f3b6cf8c7",
+  "account": "RaidLocal",
+  "level": 90,
+  "characters": 270,
+  "equipment": 929,
+  "weapons": 270,
+  "gears": 66,
+  "items": 939,
+  "echelons": 1,
+  "containsLoginTokens": false,
+  "containsPublisherIdentity": false,
+  "scope": "Account level, students, equipment, weapons, gear, items, currency balances and teams; freshly initialized account supplies other progress"
+}

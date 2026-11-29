@@ -1,0 +1,21 @@
+{
+  "clientVersion": "1.96.480345",
+  "bundle": "accounts/RaidLocal-480345.b64",
+  "sourceAccountId": 2,
+  "isolatedTargetAccountId": 4,
+  "actualAccountSnapshotIncluded": true,
+  "allowlistedGameplayFieldsOnly": true,
+  "loginIdentityTokensAndKeysExcluded": true,
+  "checks": {
+    "sha256ManifestValidated": true,
+    "differentAccountIdImport": true,
+    "characterAndEquipmentInstanceIdsRemapped": true,
+    "levelsBindingsCountsAndBalancesMatched": true,
+    "repeatImportDidNotDuplicateRows": true,
+    "sourceAccountUnchanged": true,
+    "backgroundWindowCaptureDidNotChangeForeground": true
+  },
+  "physicalSecondComputerLoginVerified": false,
+  "ngs140IntermittentCauseEstablished": false,
+  "totalAssaultBattleVerified": false
+}
