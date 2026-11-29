@@ -30,6 +30,8 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Desktop first-run tests failed.' }
     & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'tests\first-run.test.ps1')
     if ($LASTEXITCODE -ne 0) { throw 'Automatic initialization tests failed.' }
+    & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'tests\install-registry.test.ps1')
+    if ($LASTEXITCODE -ne 0) { throw 'Installation reuse tests failed.' }
     & $Node --test --test-reporter=tap (Join-Path $PSScriptRoot 'tests\portable.test.cjs')
     if ($LASTEXITCODE -ne 0) { throw 'Portable deployment regression tests failed.' }
     $helperOutput=Join-Path $PSScriptRoot '.local\kit-config'

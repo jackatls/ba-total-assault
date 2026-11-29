@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-29",
+  "cause": "A new extraction had no local configuration while the installed client still contained the previous deployment's gateway public key.",
+  "verifiedCurrentClientSha256": "194f38160694e6fa1f23d7b270d656332e36438dfd09aeb0530e2c048b5fefd0",
+  "fix": "Per-Windows-user installation index with game-path and metadata-hash verification. New launcher directories redirect to the matching existing deployment before attempting runtime download or first-run configuration.",
+  "preserved": ["existing account database", "existing keys and certificate", "client metadata", "VPN"],
+  "validation": {
+    "actualCurrentDirectoryAdoption": "passed without launching game",
+    "registryIsolationChecks": 6,
+    "wrongGameOrModifiedMetadata": "rejected",
+    "indexContents": "paths and hashes only; profile contents are not copied"
+  },
+  "note": "Retain the original deployment directory; this is reuse, not save migration."
+}

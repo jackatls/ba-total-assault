@@ -5,11 +5,29 @@ $ErrorActionPreference='Stop'
 $root=Split-Path $PSScriptRoot -Parent
 . (Join-Path $PSScriptRoot 'desktop-state.ps1')
 . (Join-Path $PSScriptRoot 'first-run.ps1')
+. (Join-Path $PSScriptRoot 'install-registry.ps1')
 $work=Join-Path $root '.local'
 $request=Get-Content -Raw -Encoding UTF8 -LiteralPath $RequestFile | ConvertFrom-Json
 $profileFile=Join-Path $work 'desktop-existing.json'
 $existing=$null
 if(Test-Path -LiteralPath $profileFile){$existing=Get-Content -Raw -Encoding UTF8 -LiteralPath $profileFile | ConvertFrom-Json}
+function Use-RegisteredInstallation {
+ if($existing){return}
+ $redirect=Join-Path $work 'desktop-redirect.json'
+ $known=$null
+ if(Test-Path -LiteralPath $redirect){
+  $saved=Get-Content -Raw -Encoding UTF8 -LiteralPath $redirect|ConvertFrom-Json
+  $known=Get-VerifiedInstallation $saved.kitDirectory $request.gameDirectory
+  if(-not $known){throw '原部署目录或游戏文件已变化，无法接入原存档。请保留旧目录并检查配置。'}
+ }elseif((Get-DesktopSetupState $root).stage -ne 'Ready'){$known=Find-RegisteredInstallation $request.gameDirectory}
+ if($known -and $known.kitDirectory -ne $root){
+  $known|ConvertTo-Json|Set-Content -Encoding UTF8 -LiteralPath $redirect
+  $script:root=$known.kitDirectory;$script:work=Join-Path $script:root '.local'
+  $profile=Join-Path $script:work 'desktop-existing.json'
+  $script:existing=if(Test-Path -LiteralPath $profile){Get-Content -Raw -Encoding UTF8 -LiteralPath $profile|ConvertFrom-Json}else{$null}
+  Write-Output ('已接入匹配的原部署和存档：'+$known.kitDirectory+'。请保留该目录。')
+ }
+}
 function Api([string]$Route){
  $req=[Net.HttpWebRequest]::Create('http://127.0.0.1:5000/api/admin/'+$Route);$req.Proxy=$null;$req.Timeout=2500
  $res=$req.GetResponse();try{$reader=New-Object IO.StreamReader($res.GetResponseStream());try{return ($reader.ReadToEnd()|ConvertFrom-Json)}finally{$reader.Dispose()}}finally{$res.Dispose()}
@@ -103,6 +121,7 @@ try {
  try{$locked=$mutex.WaitOne(0)}catch [Threading.AbandonedMutexException]{$locked=$true}
  if(-not $locked){throw '另一项控制台操作正在执行，请等待完成。'}
  [void](New-Item -ItemType Directory -Force -Path (Join-Path $work 'logs'))
+ if($request.action -in @('Start','Stop','Check')){Use-RegisteredInstallation}
  if($request.action -ne 'Start'){Assert-DesktopActionReady $root $request.action}
  switch($request.action){
   'Start'{
@@ -112,6 +131,7 @@ try {
     try{Run-Setup 'Check'}catch{Run-Setup 'Start'}
    }
    Launch-Game
+   try{Register-DesktopInstallation $root $script:gamePath}catch{Write-Output '游戏已请求启动，但未能保存本机安装位置；下次请继续使用本目录。'}
   }
   'Stop'{
    if(-not $existing -and -not(Test-Path -LiteralPath (Join-Path $work 'install.json'))){Write-Output '此目录尚未配置，也没有由它启动的服务，无需关闭。';break}

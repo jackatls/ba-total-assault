@@ -1,5 +1,6 @@
 ﻿function Get-DesktopSetupState([string]$Directory) {
  $local=Join-Path $Directory '.local'
+ if(Test-Path -LiteralPath (Join-Path $local 'desktop-redirect.json')){return [pscustomobject]@{stage='Ready';message='已接入原部署和存档，请保留原部署目录。';action='Start'}}
  if(Test-Path -LiteralPath (Join-Path $local 'desktop-existing.json')){return [pscustomobject]@{stage='Ready';message='已接入本机可用配置，可以一键启动。';action='Start'}}
  if(-not(Test-Path -LiteralPath (Join-Path $local 'install.json')) -or -not(Test-Path -LiteralPath (Join-Path $local 'prepared.json'))){return [pscustomobject]@{stage='Prepare';message='首次使用：选择 BA 目录和 .NET 路径，然后点击「1. 准备文件」。';action='Prepare'}}
  if(-not(Test-Path -LiteralPath (Join-Path $local 'private\exceldb-key.txt'))){return [pscustomobject]@{stage='ReadKey';message='下一步：从 Steam 启动原版至标题/账号页，再点击「2. 读取本机数据」。';action='ReadKey'}}
