@@ -33,6 +33,33 @@ function runtimeData(action,options={}) {
     if(!service)throw Error('DATA_SERVICE_NOT_LOADED');
     const repository=collectionEntries(ref(service,'repositoryDic')).entries.map(e=>e.value).find(o=>typeName(a.objectClass(o))===options.repository);
     if(!repository)throw Error('EXCEL_REPOSITORY_NOT_FOUND');
+    if(options.filters){
+      const predicates=Object.entries(options.filters);
+      if(!predicates.length||predicates.some(([name,values])=>!['Id','PotentialStatGroupId','PotentialLevel','PotentialStatBonusRateType'].includes(name)||!Array.isArray(values)||values.length>256))throw Error('EXCEL_CACHE_FILTER');
+      const source=ref(repository,'cache'),rows=collection(source),get=(row,name)=>simple(invokeMethod(method(a.objectClass(row),'get_'+name,0),a.unbox(row),[]));
+      const selected=rows.filter(row=>predicates.every(([name,values])=>{const value=get(row,name),actual=value?.value??value;return values.some(expected=>String(expected)===String(actual));}));
+      if(!selected.length)throw Error('EXCEL_CACHE_FILTER_EMPTY');
+      const rowClass=a.elementClass(a.objectClass(source)),lookup=arrayAt(ref(repository,'cacheByIndex'),0);
+      const elements=ref(ref(lookup,'lastGrouping'),'elements'),tupleClass=a.elementClass(a.objectClass(elements));
+      const handles=[],keep=o=>{handles.push(a.gcHandle(o,0));return o;};
+      const newArray=api('array_new','pointer',['pointer','uint64']);
+      try{
+        const cache=keep(newArray(rowClass,selected.length)),indexed=keep(newArray(tupleClass,selected.length));
+        const setCache=typedMethod(a.objectClass(cache),'SetValue',['System.Object','System.Int32']);
+        const setIndexed=typedMethod(a.objectClass(indexed),'SetValue',['System.Object','System.Int32']);
+        selected.forEach((row,index)=>{
+          invokeMethod(setCache,cache,[row,val('i32',index)]);
+          const tuple=keep(a.newObject(tupleClass));
+          invokeMethod(method(tupleClass,'.ctor',2),a.unbox(tuple),[a.unbox(row),val('i32',index)]);
+          invokeMethod(setIndexed,indexed,[tuple,val('i32',index)]);
+        });
+        const propertyNames=options.repository.endsWith('CharacterPotentialExcelRepository')?['Id','PotentialStatGroupId','PotentialStatBonusRateType']:['PotentialStatGroupId','PotentialLevel'];
+        return {format:'ba-native-excel-cache-v1',selection:options,sourceRows:rows.length,selectedRows:selected.length,
+          selectedProperties:selected.map(row=>Object.fromEntries(propertyNames.map(name=>[name,get(row,name)]))),
+          cache:exportInitialSetting(cache,{dataRow:true}),indexedRows:exportInitialSetting(indexed,{dataRow:true}),
+          minimalityVerified:false,indexesRebuildRequired:true};
+      }finally{handles.forEach(handle=>a.gcFree(handle));}
+    }
     return {format:'ba-native-excel-cache-v1',selection:options,
       cache:exportInitialSetting(ref(repository,'cache'),{dataRow:true}),
       index:exportInitialSetting(arrayAt(ref(repository,'cacheByIndex'),0),{dataRow:true}),
@@ -78,6 +105,14 @@ function runtimeData(action,options={}) {
     const dictionary=fieldObject(service,options.field);
     if(action==='exportValue')return {...exportInitialSetting(dictionary,{dataRow:true}),selection:{kind:'field',service:options.service,field:options.field}};
     let entries=collectionEntries(dictionary).entries;
+    let missingKeys;
+    if(options.keys){
+      if(!Array.isArray(options.keys)||options.keys.length>256||options.keys.some(k=>!['string','number'].includes(typeof k)))throw Error('DATA_KEY_SELECTION');
+      const wanted=new Set(options.keys.map(String));
+      entries=entries.filter(entry=>wanted.has(String(simple(entry.key))));
+      const found=new Set(entries.map(entry=>String(simple(entry.key))));
+      missingKeys=[...wanted].filter(key=>!found.has(key));
+    }
     if(options.where){
       const predicates=Object.entries(options.where);
       if(predicates.some(([name])=>!/^Item[1-7]$/.test(name)))throw Error('DATA_KEY_FILTER');
@@ -90,6 +125,7 @@ function runtimeData(action,options={}) {
       if(entries.length>256)throw Error('DATA_FIELD_TOO_LARGE_SELECT_ROWS');
       return {format:'ba-managed-data-field-v1',selection:{service:options.service,field:options.field},
         rows:entries.map(entry=>({...exportInitialSetting(entry.value,{dataRow:true}),selection:{service:options.service,field:options.field,key:exportInitialSetting(entry.key,{dataRow:true})}})),
+        ...(missingKeys?{queriedKeys:options.keys,missingKeys}:{}),
         minimalityVerified:false,sensitiveLocalOnly:true};
     }
     const key=options.hashKey===undefined?options.key:scalar(call(cls('MX.Core.Services','XXHashService'),'CalculateHash',null,[a.stringNew(Memory.allocUtf8String(options.hashKey))]));

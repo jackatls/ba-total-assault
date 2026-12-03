@@ -286,7 +286,11 @@ rpc.exports.simulation = (action, options={}) => main(() => {
       invokeMethod(method(a.objectClass(s.battle),'Update',0),s.battle,[],true);calls++;
       // Presentation consumes these normally. They are output events, not save states.
       invoke(s.battle,'PopSnapshot');
-        if(options.observeEveryFrame===true)frameTrace.push(simulationState(s));
+        if(options.observeEveryFrame===true){
+          const state=simulationState(s);
+          if(options.observeBuffs===true){const buffs=simulationBuffs(s);if(buffs.coverage.gaps.length)throw Error('BUFF_OBSERVATION_INCOMPLETE '+JSON.stringify({frame:buffs.frame,gaps:buffs.coverage.gaps}));state.buffs={frame:buffs.frame,entities:buffs.entities};}
+          frameTrace.push(state);
+        }
     }
     s.computeMs+=Date.now()-began;s.updateCalls+=calls;
     return {...simulationState(s), advancedUpdates:calls,

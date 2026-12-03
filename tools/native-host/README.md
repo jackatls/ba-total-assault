@@ -44,6 +44,20 @@ python tools/native-host/compare-checkpoints.py .local/native-baseline-20261203-
 
 上述比较未穷尽内部 Buff/条件效果/随机数状态，也尚未覆盖跨分辨率、真实鼠标输入、UI 子弹时间及其他 Boss。当前只证明这些明确观察字段与测试场景的一致性。
 
+后续已补充种子 876 的逐帧属性 Buff、状态、DoT 及持有者计时对照：`.local/native-buff-reference-02/` 对 `.local/native-buff-standalone-02/`，2756 个状态的上述六组字段加 `buffs` 全部一致。范围与已有 `simulationBuffs` 相同，只含活动角色集合；支持位内部效果、护盾/光环/条件效果的完整对象图和隐藏 RNG 状态仍待扩展。第一次客户端捕获因观测预算不完整而拒绝通过，第二次完整捕获才用于对照。完整读取和导出约 99 MB 参照轨迹；宿主运行约 77.6 秒主要用于观测，不是搜索性能基准。
+
+捕获命令在种子后追加 `buffs`，宿主追加 `--buffs --checkpoint-frames 1 --timeout-seconds 180`，比较字段追加 `buffs`。观测缺项会使测试失败，不能默认为一致。
+
+## 数据依赖缩减记录
+
+原始调试目录 `.local/native-data-rows/` 共 121 个 JSON、72,417,203 字节；候选目录 `.local/native-data-compact-02/` 保留 121 个 JSON、30,097,647 字节。文件数量不变，缩减的是原生表中的无关行和索引，不是游戏规则。
+
+- 技能弹种：5911 行缩到本阵容/Boss 声明的 42 个技能组，19,569,965 字节缩到 32,007 字节；42 个查询键全部存在于客户端原表。
+- 角色潜能映射：834 行筛到六名角色的 18 行，保留原始行值。
+- 潜能属性：1638 行筛到这些映射实际引用的 12 个组、配置中的等级 25，共 12 行。筛选后的索引仍通过原生仓库 `Cache` 重建。
+
+缩减候选通过种子 314159 的 2904 状态对照，以及种子 876 含上述 Buff 的 2756 状态对照。后者加载/回读约 3.56 秒。当前未做全部行/文件的必要性证明，未声明全局最小闭包；换阵容、养成等级、技能或 Boss 必须重新提取依赖并验证。原始目录和失败实验保留，避免缩减后无法追溯。
+
 ```powershell
 node tools/native-host/capture-frame-reference.cjs .local/new-reference .local/native-cast-20261203-01/plan.json 876
 python tools/native-host/run-battle.py --game .local/native-host-runtime --fixture .local/new-reference/fixture.json --data-dir .local/native-data-rows --plan .local/new-reference/plan.json --checkpoint-frames 1 --output .local/new-frame-run

@@ -65,9 +65,10 @@ class NativeBatch:
 
 
 class Observation:
-    def __init__(self, runtime, include_stats=False):
+    def __init__(self, runtime, include_stats=False, include_buffs=False):
         self.r = runtime
         self.include_stats = include_stats
+        self.include_buffs = include_buffs
 
     def call(self, obj, name, args=()):
         klass = self.r.object_class(obj)
@@ -100,6 +101,8 @@ class Observation:
             return str(value) if name in ('Int64', 'UInt64') else value
         if name == 'EntityId':
             return C.c_int32.from_address(r.unbox(obj)).value
+        if name == 'BasisPoint':
+            return {'raw': str(C.c_int64.from_address(r.unbox(obj)).value), 'scale': 10000}
         if name in ('Vector2', 'Vector3'):
             return {axis: self.scalar(self.field(obj, axis)) for axis in ('x', 'y', 'z')[:int(name[-1])]}
         raise RuntimeError('Unsupported observation scalar: ' + name)
@@ -148,6 +151,44 @@ class Observation:
         return [{label: self.scalar(self.field(item, '<' + name + '>k__BackingField'))
                  for label, name in [('frame', 'Frame'), ('characterId', 'CharId'), ('cost', 'Used'), ('level', 'Level')]}
                 for item in self.items(self.call(costs, 'get_CostUseSnapshots'))]
+
+    def buffs(self, battle):
+        def members(obj, names):
+            result = {}
+            for name in names:
+                field = self.r.field(self.r.object_class(obj), ('<' + name + '>k__BackingField').encode())
+                if field:
+                    result[name] = self.scalar(self.field(obj, '<' + name + '>k__BackingField'))
+            return result
+        def holder(obj):
+            row = members(obj, ['Elapsed', 'DurationFrame', 'IsExpired', 'IsRemoved', 'IsDispelled', 'IsExpiredByDuplicate'])
+            row['remaining'] = self.props(obj, ['RemainDuration'])
+            value = self.field(obj, '<Value>k__BackingField')
+            effect = {'type': self.typename(value), **members(value, ['LogicEffectGroupId', 'Category', 'LogicEffectLevel', 'SkillEntityName',
+                'StatType', 'BaseAmount', 'TargetCoefficientAmount', 'CasterStatType', 'CasterCoefficientAmount', 'CasterStatAmount',
+                'StackSameEffectCount', 'ExpireOldIfStackCountOver', 'StatChangeLayer', 'EndCondition', 'EndConditionArgumentFirst', 'EndConditionArgumentSecond',
+                'RemoveCondition', 'RemoveConditionArgumentFirst', 'RemoveConditionArgumentSecond', 'Status', 'IsCrowdControl', 'ParameterNumber', 'ParameterSecond',
+                'DotInvokerEntityId', 'Interval', 'CurrentCount', 'TotalCount', 'StartDelay', 'EndConditionArgument'])}
+            if self.r.field(self.r.object_class(value), b'<Invoker>k__BackingField'):
+                invoker = self.field(value, '<Invoker>k__BackingField')
+                effect['invoker'] = self.props(invoker, ['EntityId', 'Name']) if invoker else None
+            if self.r.field(self.r.object_class(value), b'templateId'):
+                effect['TemplateId'] = self.scalar(self.field(value, 'templateId'))
+            row['effect'] = effect
+            return row
+        entities = []
+        for entity in self.items(self.call(battle, 'get_AllActiveCharacters')):
+            readers = {'stats': self.call(self.field(entity, '<statProcessor>k__BackingField'), 'get_RuntimeEffects'),
+                       'statuses': self.field(self.field(entity, 'Of90ffd1c3f051642392b2315820c9330e7c46ed129ca5ff4257d110d9a1bc1df'), '<runningStatusList>k__BackingField'),
+                       'dots': self.call(entity, 'get_RuntimeDotAbilities')}
+            groups = {}
+            for name, collection in readers.items():
+                if collection and 'Dictionary' in self.typename(collection):
+                    collection = self.call(collection, 'get_Values')
+                values = self.items(collection)
+                groups[name] = {'count': len(values), 'items': [holder(value) for value in values]}
+            entities.append({**self.props(entity, ['EntityId', 'Name']), 'groups': groups})
+        return {'frame': self.scalar(self.call(battle, 'get_CurrentFrame')), 'entities': entities}
 
     def submit_when_ready(self, battle, step):
         manager = self.manager(battle)
@@ -220,6 +261,7 @@ class Observation:
                          for entity in self.items(self.call(battle, 'get_AllActiveCharacters'))],
             'summary': self.props(summary, ['EndType', 'EndFrame', 'Winner']),
             'cards': self.cards(battle), 'skillUses': self.skill_uses(wrapper),
+            'buffs': self.buffs(battle) if self.include_buffs else None,
             'stats': [{'EntityId': self.scalar(self.call(entity, 'get_EntityId')),
                        'Name': self.scalar(self.call(entity, 'get_Name')),
                        'stats': {self.scalar(self.call(pair, 'get_Key'))['label']: self.scalar(self.call(pair, 'get_Value'))
@@ -244,7 +286,7 @@ def worker(args, runtime=None):
             runtime.register_data_row(json.loads(path.read_text(encoding='utf-8')))
     runtime.bootstrap_repository()
     loaded = time.perf_counter()
-    obs = Observation(runtime, args.stats)
+    obs = Observation(runtime, args.stats, args.buffs)
     context = fixture.get('initialRuntimeContext')
     if context:
         card_base = runtime.resolve('MX.Logic.Battles.O77533641b82ba6e89f996bbc3b5e92529689bb22f4cb6de3fd954b660194fff1, BlueArchive')
@@ -375,8 +417,10 @@ if __name__ == '__main__':
     parser.add_argument('--plan', type=Path)
     parser.add_argument('--seed', type=int)
     parser.add_argument('--stats', action='store_true', help='Include expensive full current-stat observations')
+    parser.add_argument('--buffs', action='store_true', help='Observe runtime stat/status/DoT holders, matching bridge scope')
     parser.add_argument('--engine', choices=['python', 'native-batch', 'native-direct'], default='python')
     parser.add_argument('--repeat', type=int, default=1, help='Sequential new battles with shared loaded data; no battle snapshot reuse')
+    parser.add_argument('--timeout-seconds', type=int, default=60, help='Worker wall-time limit per requested round')
     args = parser.parse_args()
     if args.max_updates < 1 or args.checkpoint_frames < 1:
         parser.error('Positive update/checkpoint budgets required')
@@ -384,6 +428,8 @@ if __name__ == '__main__':
         parser.error('Seed must fit native Int32')
     if not 1 <= args.repeat <= 100:
         parser.error('Repeat must be between 1 and 100')
+    if not 1 <= args.timeout_seconds <= 3600:
+        parser.error('Timeout must be between 1 and 3600 seconds')
     if args.worker:
         runtime, output = None, args.output
         for index in range(args.repeat):
@@ -401,7 +447,7 @@ if __name__ == '__main__':
         command = [sys.executable, str(Path(__file__).resolve()), *sys.argv[1:], '--worker']
         with (args.output / 'stdout.jsonl').open('xb') as stdout, (args.output / 'stderr.log').open('xb') as stderr:
             try:
-                process = subprocess.run(command, stdout=stdout, stderr=stderr, timeout=60 * args.repeat)
+                process = subprocess.run(command, stdout=stdout, stderr=stderr, timeout=args.timeout_seconds * args.repeat)
                 result = dict(exit_hex=hex(process.returncode & 0xffffffff), timeout=False)
             except subprocess.TimeoutExpired:
                 result = dict(exit_hex=None, timeout=True)

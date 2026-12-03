@@ -282,7 +282,6 @@ class Runtime:
             self.field_set_object(repository,self.field(klass,b'cache'),cache)
             # Enumerate the captured index without consulting its hash buckets;
             # rebuild every query index with the original repository Cache method.
-            index=self.restore(fixture['index'])
             def items(obj):
                 iterator=self.call(self.object_class(obj),'GetEnumerator',obj)
                 typ=self.object_class(iterator)
@@ -297,7 +296,15 @@ class Runtime:
                             break
                 while C.c_bool.from_address(self.unbox(self.call(typ,'MoveNext',instance))).value:
                     yield self.call(typ,current,instance)
-            entries=[entry for group in items(index) for entry in items(group)]
+            if 'indexedRows' in fixture:
+                indexed=self.restore(fixture['indexedRows'])
+                element=self.element_class(self.object_class(indexed))
+                width=self.element_size(self.object_class(indexed))
+                entries=[self.keep(self.api('value_box',P,P,P)(element,indexed+32+i*width))
+                         for i in range(self.api('array_length',C.c_size_t,P)(indexed))]
+            else:
+                index=self.restore(fixture['index'])
+                entries=[entry for group in items(index) for entry in items(group)]
             if not entries: raise RuntimeError('Empty native Excel cache index')
             tuple_type=self.object_class(entries[0])
             array=self.keep(self.api('array_new',P,P,C.c_size_t)(tuple_type,len(entries)))
