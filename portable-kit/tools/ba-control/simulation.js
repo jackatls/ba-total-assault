@@ -245,6 +245,7 @@ rpc.exports.simulation = (action, options={}) => main(() => {
   if(action==='drop')return dropSimulation(options.id);
   const s=simulations.get(options.id); if(!s)throw Error('SIMULATION_NOT_FOUND');
   if(action==='state')return simulationState(s);
+  if(action==='exportInitial')return exportInitialSetting(s.template);
   if(action==='buffs')return simulationBuffs(s,options.entityId);
   if(action==='effects')return observeEffects(s.battle,options.entityId,options.options??{});
   if(action==='objects'){

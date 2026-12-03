@@ -50,6 +50,18 @@ async function main() {
   if (command === 'daemon') return serve();
   if (command === 'start') return start();
   if (command === 'help') return {ok: true, experimental: true, commands: ['start', 'stop', 'release', 'state', 'ui', 'battle', 'cast <file.json>', 'run <plan.json> [trace.jsonl]', 'sim create [options.json]', 'sim state|drop <id>', 'sim run|continue <id> <plan.json>', 'sim advance|fork <id> <frame> [patches.json]', 'sim input|inspect <id> <options.json>', 'sim snapshot <id> <file.json> [--effects]', 'sim diff <left.json> <right.json>', 'sim diagnose <id> <characterId>', 'sim buffs|objects|effects <id> [entityId] [options.json]', 'call <method> <JSON array>', 'request <file.json|->'], note: 'UI input is exclusive until release or stop; battlefield coverage remains incomplete.'};
+  if(command==='data') {
+    const action=process.argv[3];
+    if(action==='inventory')return request('runtimedata',['inventory']);
+    if(!['export-row','export-field','export-value','export-asset'].includes(action))throw Error('UNKNOWN_DATA_COMMAND');
+    const options=JSON.parse(fs.readFileSync(process.argv[4],'utf8').replace(/^\uFEFF/,''));
+    const result=await request('runtimedata',[{'export-row':'exportRow','export-field':'exportField','export-value':'exportValue','export-asset':'exportAsset'}[action],options]);
+    if(!result.ok)return result;
+    const output=path.resolve(process.argv[5]);
+    const content=action==='export-asset'?Buffer.from(result.result.hex,'hex'):JSON.stringify(result.result);
+    fs.writeFileSync(output,content,{flag:'wx'});
+    return {ok:true,result:{path:output,nodes:result.result.nodes?.length,bytes:fs.statSync(output).size,standaloneVerified:false}};
+  }
   if(command==='sim') {
     const action=process.argv[3],id=process.argv[4],arg=process.argv[5];
     const read=p=>JSON.parse(fs.readFileSync(p,'utf8').replace(/^\uFEFF/,''));
@@ -62,7 +74,11 @@ async function main() {
     else if(['run','continue'].includes(action))result=await sim.run(io,id,read(arg),{resume:action==='continue'});
     else if(action==='fork')result=await sim.fork(io,id,Number(arg),process.argv[6]?read(process.argv[6]):[]);
     else if(['input','inspect'].includes(action))result=await io(action,{...read(arg),id});
-    else if(action==='snapshot') {
+    else if(action==='export-initial') {
+      const setting=await io('exportInitial',{id});
+      fs.writeFileSync(arg,JSON.stringify(setting,null,2),{flag:'wx'});
+      result={path:path.resolve(arg),nodes:setting.nodes.length,coverage:setting.coverage,restoreVerified:false};
+    }else if(action==='snapshot') {
       const snapshot=await io('state',{id});
       snapshot.buffs=await io('buffs',{id});
       snapshot.objects=await io('objects',{id});

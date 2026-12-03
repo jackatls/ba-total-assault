@@ -1,0 +1,77 @@
+'use strict';
+// Trace only our isolated native host; never attaches to the game process.
+const fs = require('node:fs');
+const path = require('node:path');
+const {spawn} = require('node:child_process');
+const readline = require('node:readline');
+const frida = require(process.env.BA_FRIDA_MODULE || 'frida');
+
+async function main() {
+  const [python, runtime, fixture, output, dataDirectory] = process.argv.slice(2);
+  if (!output) throw Error('Usage: trace-dependencies.cjs python runtime fixture output.jsonl');
+  const log = fs.createWriteStream(output, {flags:'wx'});
+  const write = row => log.write(JSON.stringify(row)+'\n');
+  const child = spawn(python, [path.join(__dirname,'probe-dependencies.py'), runtime, fixture, '--trace', ...(dataDirectory?['--data-dir',dataDirectory]:[])],
+    {windowsHide:true, stdio:['pipe','pipe','pipe']});
+  const timeout = setTimeout(()=>child.kill(), 30000);
+  let session, script;
+  const exit = new Promise(resolve=>child.on('exit',(code,signal)=>resolve({code,signal})));
+  child.stderr.on('data',data=>write({stderr:data.toString()}));
+  try {
+    for await (const line of readline.createInterface({input:child.stdout})) {
+      const row=JSON.parse(line);write(row);
+      if(row.check !== 'trace_ready') continue;
+      session=await (await frida.getLocalDevice()).attach(row.pid);
+      script=await session.createScript(`
+        const mod=Process.getModuleByName('GameAssembly.dll');
+        const returnType=new NativeFunction(mod.getExportByName('il2cpp_method_get_return_type'),'pointer',['pointer']);
+        const typeName=new NativeFunction(mod.getExportByName('il2cpp_type_get_name'),'pointer',['pointer']);
+        const free=new NativeFunction(mod.getExportByName('il2cpp_free'),'void',['pointer']);
+        Interceptor.attach(mod.base.add(0x3a105a0),{onEnter(args){
+          const p=typeName(returnType(args[0]));this.service=p.readUtf8String();free(p);
+        },onLeave(result){send({event:'data_get',service:this.service,present:!result.isNull()});}});
+        const methods=${JSON.stringify([
+          ['Battle.ctor',0x13f1f70],['Coroutine.Initialize',0x15ecbb0],
+          ['PseudoRandom.ctor',0x11d4d20],['GroundData.Get',0x1b1e2e0],
+          ['Battle.InitGrounds',0x13fc5c0],['GroundStage.Start',0x152cb10]
+        ])};
+        for(const [name,rva] of methods) Interceptor.attach(mod.base.add(rva),{
+          onEnter(){send({event:'enter',name});},onLeave(){send({event:'leave',name});}
+        });
+        Interceptor.attach(mod.base.add(0x24299c0),{onEnter(args){
+          const string=p=>p.isNull()?null:p.add(20).readUtf16String(p.add(16).readS32());
+          send({event:'table_load',path:string(args[0]),extension:string(args[1]),flag:args[2].toInt32()});
+        }});
+        Interceptor.attach(mod.base.add(0x9e09030),{onEnter(args){
+          const p=args[0];if(!p.isNull())send({event:'file_exists',path:p.add(20).readUtf16String(p.add(16).readS32())});
+        }});
+        Interceptor.attach(mod.base.add(0x130b3e0),{onEnter(args){
+          const p=args[1];send({event:'obstacle_init',name:p.isNull()?null:p.add(20).readUtf16String(p.add(16).readS32())});
+        }});
+        Interceptor.attach(mod.base.add(0x461ff0),{onEnter(){
+          send({event:'null_reference',backtrace:Thread.backtrace(this.context,Backtracer.ACCURATE)
+            .map(p=>({rva:p.sub(mod.base).toString(),module:Process.findModuleByAddress(p)?.name}))});
+        }});
+        Interceptor.attach(mod.base.add(0x462000),{onEnter(){
+          send({event:'array_bounds',backtrace:Thread.backtrace(this.context,Backtracer.ACCURATE)
+            .filter(p=>Process.findModuleByAddress(p)?.name==='GameAssembly.dll').map(p=>p.sub(mod.base).toString())});
+        }});
+        Interceptor.attach(mod.base.add(0x9dddbc0),{onEnter(){
+          send({event:'key_not_found',backtrace:Thread.backtrace(this.context,Backtracer.ACCURATE)
+            .filter(p=>Process.findModuleByAddress(p)?.name==='GameAssembly.dll').map(p=>p.sub(mod.base).toString())});
+        }});
+      `);
+      script.message.connect(message=>write({trace:message}));
+      await script.load();
+      child.stdin.write('continue\n');
+    }
+    write({exit:await exit});
+  } finally {
+    clearTimeout(timeout);
+    if(session) await session.detach().catch(()=>{});
+    child.kill();
+    await new Promise(resolve=>log.end(resolve));
+  }
+  console.log(JSON.stringify({log:path.resolve(output),battleExecuted:false,equivalenceVerified:false}));
+}
+main().catch(error=>{console.error(error);process.exitCode=1;});
