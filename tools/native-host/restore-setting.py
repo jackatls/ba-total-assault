@@ -77,6 +77,28 @@ class Runtime:
         del self.handles[mark:]
         return count
 
+    def module_paths(self):
+        """Query this worker's loaded modules, not another client's process."""
+        kernel = C.WinDLL('kernel32', use_last_error=True)
+        module = kernel.GetModuleHandleW
+        module.argtypes, module.restype = [C.c_wchar_p], P
+        filename = kernel.GetModuleFileNameW
+        filename.argtypes, filename.restype = [P, C.c_wchar_p, C.c_uint32], C.c_uint32
+        result = {}
+        for name in (None, 'GameAssembly.dll', 'baselib.dll', 'UnityPlayer.dll', 'BlueArchive.exe'):
+            handle = module(name)
+            value = None
+            if handle:
+                buffer = C.create_unicode_buffer(32768)
+                length = filename(handle, buffer, len(buffer))
+                if not length or length >= len(buffer):
+                    raise RuntimeError('Native module path query failed')
+                value = buffer.value
+            result[name or 'host'] = value
+        if result['UnityPlayer.dll'] or result['BlueArchive.exe']:
+            raise RuntimeError('Standalone worker unexpectedly loaded the game application')
+        return result
+
     def string(self, value):
         return self.keep(self.api('string_new', P, C.c_char_p)(value.encode('utf-8')))
 

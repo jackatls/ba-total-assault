@@ -17,6 +17,22 @@
 
 数据仓库仅调用构造器是不够的：未加载的原生仓库可能返回空值，导致机制被静默跳过。后台启动必须调用原生文件仓库的 `Load` 并检查 `LoadComplete`，后续还要核对所有缺失查找与原客户端是否一致。缺失依赖不能补成零值或空实现。
 
+## 本地可搬移场景包
+
+`pack.py create` 把已经提取的场景数据、初始配置、输入轴、宿主源码、原生 DLL/metadata 和捕获的场景资源汇总到新目录。它不会从游戏安装目录猜测依赖，不会把尚未验证的任意 Boss 声称为可用。包内保留文件大小/SHA256、编译器与批量循环源码/DLL 哈希；`verify` 和 `run` 拒绝缺失、修改、额外文件与路径逃逸。输出目录自带 `.gitignore`，含游戏二进制和资产的包只留本地，不推送到源码仓库。
+
+```powershell
+python tools/native-host/pack.py create --runtime .local/native-host-runtime --data-dir .local/native-data-compact-02 --fixture .local/native-queue-reference-01/fixture.json --plan .local/native-queue-reference-01/plan.json --output .local/my-native-pack
+python .local/my-native-pack/pack.py verify
+python .local/my-native-pack/pack.py run --output .local/my-native-pack-run
+```
+
+运行入口只需 Windows x64 和 Python；当前实测 Python 3.13.17。宿主使用包内文件，不需要 Node、Frida、控制桥或私服 RPC。启动时清除继承的 BA 路径、Python 搜索路径和代理环境变量，实验输出必须在包外。`--repeat`、`--seed`、`--checkpoint-frames` 和各观察选项传给原生宿主；种子/阵容/场景变化仍需对应验证。`create` 留在源码工作区使用，包内入口用于 `verify`/`run`。
+
+本机 `.local/native-portable-01/` 共 136 个清单文件、316,454,321 字节，排除了运行时目录里的 PDB/导入库等构建产物。从 `C:\Windows\Temp` 调用包内入口，2756 个状态与原客户端基线一致，覆盖角色/牌组/输入/RNG/时钟/延迟效果载荷。Windows 模块查询实际读到包内 GameAssembly/baselib 路径，BlueArchive.exe 和 UnityPlayer.dll 均未加载；报告不再把这些模块状态写成常量。修改一个宿主源文件时校验拒绝运行，恢复原字节后重新通过。公开证据见 `evidence/20261204-portable-pack.json`。
+
+这是当前已验证 Binah 场景的便携依赖集合，**尚未证明全局最小依赖**。完整原始 GameAssembly 与 metadata 仍占大部分体积；客户端进程在测试期间仍保留用于捕获其他参考场景，本次没有关闭它来声称进程终止实验。
+
 ## 首场独立后台对照记录
 
 本机证据位于 `.local/native-standalone-13/`：`stdout.jsonl`、`stderr.log`、`process.json`、`checkpoints.jsonl`、`report.json`、`comparison.json`。参照 `.local/native-baseline-20261203-01/run-a.jsonl`，12 个检查点全部通过上述四组字段对照。当前耗时为数据加载/恢复 7513.20 ms、战斗初始化 175.36 ms、含 Python 调用的推进 869.48 ms、推进加检查点观测 1332.06 ms。该局模拟时间 100.7 秒，**不是四分钟完整局，也不是已优化的纯原生批处理基准**。

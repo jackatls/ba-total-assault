@@ -450,8 +450,12 @@ def worker(args, runtime=None):
             log.write(json.dumps(state) + '\n')
             log.flush()
             host.emit(check='native_checkpoint', frame=state['battle']['CurrentFrame'], updates=updates)
+    modules = runtime.module_paths()
+    if Path(modules['GameAssembly.dll']).resolve() != (args.game / 'GameAssembly.dll').resolve():
+        raise RuntimeError('Native assembly loaded outside requested runtime')
     report = dict(engine='original GameAssembly in standalone Python process', loop=args.engine,
-                  original_exe_launched=False, unity_player_loaded=False,
+                  original_exe_loaded=bool(modules['BlueArchive.exe']), unity_player_loaded=bool(modules['UnityPlayer.dll']),
+                  loaded_modules=modules,
                   battle_executed=updates > 0, completed=state['logicState']['value'] == 3,
                   equivalence_verified=False, updates=updates, final=state,
                   inputs=inputs, casts=casts, planned_steps=len(steps), submitted_steps=len(inputs), accepted_steps=step_index,
