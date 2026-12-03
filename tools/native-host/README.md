@@ -65,6 +65,42 @@ python tools/native-host/audit-assets.py --trace .local/shiro-assets-trace.jsonl
 
 实测缺少位移曲线的旧目录虽然能结束战斗，审计仍拒绝其 `Shiro_Original.bytes` 空返回；补齐后五项实际加载的资源均通过原始字节哈希核对。包含新观察器的独立白黑场景包为 144 文件、324,727,951 字节。从 `C:\Windows\Temp` 启动，三次 EX 完成，13 个检查点的上述九组字段与留出种子参考一致；宿主实际加载包内 GameAssembly/baselib，未加载游戏 EXE 或 UnityPlayer。游戏进程在此期间仍保留供后续参考捕获，未声称关闭客户端实验。本轮新增的是等价覆盖和资源审计，没有新增加速成绩。
 
+### 隔离进程并行验证与吞吐实验
+
+`parallel-benchmark.py` 显式接收进程数，调度多个独立 Python/IL2CPP 宿主。每个任务重新加载所选运行时、数据和初始配置，任务内的 `--repeat` 只复用已经加载的数据，每局仍创建新的原生 Battle；不共享跨进程托管对象，也不恢复任意帧快照。只有完成本次实测后，才能讨论该配置的并行能力，不能据 CPU 核数推算成绩。
+
+每种进程数执行完全相同的任务和种子集合。总耗时包含启动、清单哈希、数据装载、初始化、逐帧计算及日志写入；对照检查在计时窗口外进行。每局必须成功结束、满足原始技能消费记录，并在全部约定检查点与客户端原生参考精确相同。错误、缺失检查点、种子不符、模块路径错误或诊断探针运行均不能计为通过。报告保留进程 PID、跨进程单调时钟区间、实际重叠数量、每局 CPU 时间和 Windows 内存读数，用于区分独立进程吞吐与单局延迟。
+
+```powershell
+# 先验证两个进程同时执行时的完整所选字段；观测耗时不当作纯计算成绩。
+python tools/native-host/parallel-benchmark.py --cases tools/native-host/examples/shirokuro-parallel-cases.json --workers 2 --repeat 1 --checkpoint-frames 1 --full-observations --timeout-seconds 420 --output .local/parallel-full-check
+# 每组 2 个种子 × 4 个任务副本 × 12 局 = 96 局，每 300 帧及结算核对基本状态。
+python tools/native-host/parallel-benchmark.py --cases tools/native-host/examples/shirokuro-parallel-cases.json --workers 1 2 4 8 --copies 4 --repeat 12 --checkpoint-frames 300 --output .local/parallel-forward
+python tools/native-host/parallel-benchmark.py --cases tools/native-host/examples/shirokuro-parallel-cases.json --workers 8 4 2 1 --copies 4 --repeat 12 --checkpoint-frames 300 --output .local/parallel-reverse
+```
+
+案例文件的路径相对于工作目录；示例引用本机已验证的白黑参考文件，并不随源码发布这些资产。`--full-observations` 使用每个案例明确列出的观察项和比较字段；吞吐实验比较 `battle logicState entities summary cards skillUses`。程序不会把检查点一致声明为全部隐藏状态一致，也不会把多进程吞吐增益称为单局加速。
+
+2026-12-04 实测为本机报告的 8 核 / 16 逻辑处理器、64 GiB 内存。先验证两个进程同时执行的 7537 个完整所选状态，再按正序和逆序分别测试吞吐。以下每个数字都来自实际执行；吞吐用两次总局数除以两次总耗时计算，没有按核数外推。
+
+| 并发进程 | 每次局数 | 两次总耗时（秒） | 合并吞吐（局/秒） | 单局热耗时中位数（毫秒） |
+| --- | ---: | --- | ---: | ---: |
+| 1 | 96 | 95.98 / 96.39 | 1.00 | 608.01 |
+| 2 | 96 | 48.73 / 49.39 | 1.96 | 616.52 |
+| 4 | 96 | 24.37 / 25.47 | 3.85 | 604.39 |
+| 8 | 96 | 13.02 / 12.23 | 7.60 | 587.18 |
+
+为了确实产生 16 个独立工作进程，另设同预算 192 局的对照（`--copies 8 --workers 8 16`，反向为 `--workers 16 8`）：
+
+| 并发进程 | 每次局数 | 两次总耗时（秒） | 合并吞吐（局/秒） | 单局热耗时中位数（毫秒） |
+| --- | ---: | --- | ---: | ---: |
+| 8 | 192 | 24.35 / 24.23 | 7.90 | 584.46 |
+| 16 | 192 | 14.90 / 14.71 | 12.97 | 631.80 |
+
+在同为 192 局的比较中，16 进程吞吐为 8 进程的 1.64 倍，单局热延迟略增；它不是单局 12.97 倍加速。1536 局吞吐实验的 21,504 个检查点全部通过，进程区间记录确实观察到 1/2/4/8/16 局重叠。每个工作进程的峰值工作集不超过约 443 MiB，不将各进程共享映射简单相加当作实际总内存。完整局部清单、配置、代码哈希和验证摘要见 `evidence/20261204-parallel-native.json`。
+
+这些结果覆盖两个固定种子的白黑三次 EX 场景、每个进程 12 局，并包含反复启动的代价。重复执行会保留更多原生对象和内存；目前依靠批次结束时退出进程回收资源，**未证明无限期常驻运行的内存稳定性**。下一步需验证更长的数据复用批次及对象生命周期，在不改变原生结果的前提下降低初始化占比。此处还没有新的搜索高分、完整四分钟局或真实 UI 复现成绩。
+
 ## 本地可搬移场景包
 
 `pack.py create` 把已经提取的场景数据、初始配置、输入轴、宿主源码、原生 DLL/metadata 和捕获的场景资源汇总到新目录。它不会从游戏安装目录猜测依赖，不会把尚未验证的任意 Boss 声称为可用。包内保留文件大小/SHA256、编译器与批量循环源码/DLL 哈希；`verify` 和 `run` 拒绝缺失、修改、额外文件与路径逃逸。输出目录自带 `.gitignore`，含游戏二进制和资产的包只留本地，不推送到源码仓库。

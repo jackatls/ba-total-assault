@@ -26,6 +26,20 @@ COST_FIELDS = ['Oc1f93d48b603aaa34d662940d00e47746bbdaa75a3a883f98363f1065704ef4
                'O564e3e72161a96b7bbc42e1d3f8d920ec89f8651b990a195c955ab9ea625ee62']
 
 
+def process_memory():
+    class Counters(C.Structure):
+        _fields_ = [('cb', C.c_uint32), ('page_faults', C.c_uint32)] + [(name, C.c_size_t) for name in
+            ('peak_working_set', 'working_set', 'peak_paged_pool', 'paged_pool', 'peak_nonpaged_pool',
+             'nonpaged_pool', 'pagefile', 'peak_pagefile', 'private_bytes')]
+    counters = Counters()
+    counters.cb = C.sizeof(counters)
+    query = C.WinDLL('kernel32', use_last_error=True).K32GetProcessMemoryInfo
+    query.argtypes, query.restype = [P, C.POINTER(Counters), C.c_uint32], C.c_int
+    if not query(P(-1), C.byref(counters), counters.cb):
+        raise C.WinError(C.get_last_error())
+    return {name: getattr(counters, name) for name in ('working_set', 'peak_working_set', 'private_bytes')}
+
+
 class BatchContext(C.Structure):
     _fields_ = [(name, P) for name in ('invoke', 'unbox', 'battle', 'update', 'pop_snapshot', 'state', 'update_direct', 'pop_direct', 'state_direct')]
 
@@ -369,6 +383,7 @@ class Observation:
 
 def worker(args, runtime=None):
     C.windll.kernel32.SetErrorMode(0x0001 | 0x0002 | 0x8000)
+    execution_started_ns, cpu_started = time.perf_counter_ns(), time.process_time()
     started = time.perf_counter()
     reuse_data = runtime is not None
     runtime = runtime or host.Runtime(args.game.resolve(), cache_api=args.api_cache)
@@ -504,6 +519,8 @@ def worker(args, runtime=None):
     if Path(modules['GameAssembly.dll']).resolve() != (args.game / 'GameAssembly.dll').resolve():
         raise RuntimeError('Native assembly loaded outside requested runtime')
     report = dict(engine='original GameAssembly in standalone Python process', loop=args.engine,
+                  worker_pid=os.getpid(), execution_interval_ns=[execution_started_ns, time.perf_counter_ns()],
+                  worker_cpu_seconds=time.process_time()-cpu_started, process_memory_bytes=process_memory(),
                   original_exe_loaded=bool(modules['BlueArchive.exe']), unity_player_loaded=bool(modules['UnityPlayer.dll']),
                   loaded_modules=modules,
                   battle_executed=updates > 0, completed=state['logicState']['value'] == 3,

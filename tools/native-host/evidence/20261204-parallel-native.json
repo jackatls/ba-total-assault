@@ -1,0 +1,169 @@
+{
+  "format": "ba-native-parallel-evidence-v1",
+  "date": "2026-12-04",
+  "base_commit": "c3af957a90c565fe916cf072c9958c70d509c420",
+  "machine": {
+    "cpu": "AMD EPYC 7542",
+    "reported_cores": 8,
+    "logical_processors": 16,
+    "memory_gib": 64
+  },
+  "scenario": {
+    "boss": "ShiroKuro Hardcore",
+    "stage_id": "24",
+    "seeds": [
+      876,
+      314159
+    ],
+    "accepted_ex_frames": [
+      348,
+      702,
+      1102
+    ],
+    "end_frames": [
+      3947,
+      3588
+    ]
+  },
+  "full_observation_parallel_validation": {
+    "workers": 2,
+    "completed_battles": 2,
+    "elapsed_seconds": 149.9173006,
+    "battles_per_second": 0.013340688446200585,
+    "peak_overlapping_native_battles": 2,
+    "distinct_native_pids": 2,
+    "median_warm_round_ms": null,
+    "maximum_worker_peak_working_set_bytes": 324964352,
+    "same_observed_state": true,
+    "checkpoint_count": 7537
+  },
+  "throughput_comparisons": {
+    "physical_cores": [
+      {
+        "workers": 1,
+        "battles_per_sample": 96,
+        "elapsed_seconds": [
+          95.9824199,
+          96.3854546
+        ],
+        "combined_battles_per_second": 0.9980876510646273,
+        "median_warm_round_ms": 608.0113999996684,
+        "checkpoints": 2688,
+        "peak_overlapping_native_battles": [
+          1,
+          1
+        ],
+        "maximum_worker_peak_working_set_bytes": 462594048,
+        "throughput_ratio_to_smallest_worker_count": 1.0
+      },
+      {
+        "workers": 2,
+        "battles_per_sample": 96,
+        "elapsed_seconds": [
+          48.7319336,
+          49.3928475
+        ],
+        "combined_battles_per_second": 1.9566922631331096,
+        "median_warm_round_ms": 616.5222500003438,
+        "checkpoints": 2688,
+        "peak_overlapping_native_battles": [
+          2,
+          2
+        ],
+        "maximum_worker_peak_working_set_bytes": 464056320,
+        "throughput_ratio_to_smallest_worker_count": 1.9604413109870364
+      },
+      {
+        "workers": 4,
+        "battles_per_sample": 96,
+        "elapsed_seconds": [
+          24.3701834,
+          25.4734326
+        ],
+        "combined_battles_per_second": 3.852047973405461,
+        "median_warm_round_ms": 604.3870499979676,
+        "checkpoints": 2688,
+        "peak_overlapping_native_battles": [
+          4,
+          4
+        ],
+        "maximum_worker_peak_working_set_bytes": 461189120,
+        "throughput_ratio_to_smallest_worker_count": 3.8594285474793804
+      },
+      {
+        "workers": 8,
+        "battles_per_sample": 96,
+        "elapsed_seconds": [
+          13.0223362,
+          12.2299139
+        ],
+        "combined_battles_per_second": 7.603282845674019,
+        "median_warm_round_ms": 587.1808000010788,
+        "checkpoints": 2688,
+        "peak_overlapping_native_battles": [
+          8,
+          8
+        ],
+        "maximum_worker_peak_working_set_bytes": 458878976,
+        "throughput_ratio_to_smallest_worker_count": 7.617850834607409
+      }
+    ],
+    "logical_processors": [
+      {
+        "workers": 8,
+        "battles_per_sample": 192,
+        "elapsed_seconds": [
+          24.3504782,
+          24.2275602
+        ],
+        "combined_battles_per_second": 7.904806629655924,
+        "median_warm_round_ms": 584.4622000022355,
+        "checkpoints": 5376,
+        "peak_overlapping_native_battles": [
+          8,
+          8
+        ],
+        "maximum_worker_peak_working_set_bytes": 463863808,
+        "throughput_ratio_to_smallest_worker_count": 1.0
+      },
+      {
+        "workers": 16,
+        "battles_per_sample": 192,
+        "elapsed_seconds": [
+          14.9035042,
+          14.7085044
+        ],
+        "combined_battles_per_second": 12.967712024776326,
+        "median_warm_round_ms": 631.7963000001328,
+        "checkpoints": 5376,
+        "peak_overlapping_native_battles": [
+          16,
+          16
+        ],
+        "maximum_worker_peak_working_set_bytes": 462139392,
+        "throughput_ratio_to_smallest_worker_count": 1.6404844080722032
+      }
+    ]
+  },
+  "total_throughput_battles": 1536,
+  "timing_scope": "Includes process startup, hashing, data loading, initialization, native execution and logging; validation outside timing window",
+  "rounds_per_process": 12,
+  "correctness_scope": "Full selected observations for two simultaneous fresh native battles; six base fields at every 300 frames and completion for throughput jobs",
+  "memory_limit": "Repeated rounds retain native objects; only bounded process batches tested, no unbounded worker lifetime claim",
+  "complete_world_equivalence_verified": false,
+  "ui_equivalence_verified": false,
+  "arbitrary_frame_snapshot_restore_used": false,
+  "multi_process_throughput_is_single_battle_acceleration": false,
+  "source_sha256": {
+    "tools/native-host/run-battle.py": "161c0cd4d0c238a1f11276af04f44c7c2ddb4e30f4aea519bb619b23445edcea",
+    "tools/native-host/parallel-benchmark.py": "61d9c07adb1a6c6ac3b8ae1f10c1cd14048b440a29aec61887cbcf7651fd79d6",
+    "tools/native-host/examples/shirokuro-parallel-cases.json": "e0c9c3cbd718e56900854657b1eae56e4d021b34d3b7b5d85d17d8e6c7a33cba"
+  },
+  "local_artifact_manifests_sha256": {
+    ".local/native-parallel-full-check-01/artifact-manifest.json": "7efd7ef4389fa8d46f57139c584f32dc0c05297df97bf898fe007c260def15dd",
+    ".local/native-parallel-sweep-forward-01/artifact-manifest.json": "08161cffcb917e97c78dbee627d61797a14925b6301df7db93dc38266f3c34a8",
+    ".local/native-parallel-sweep-reverse-01/artifact-manifest.json": "0f833aac825c46a740fdb36c8710171fccd03cc77cba817ee65486d488500e56",
+    ".local/native-parallel-ht-forward-01/artifact-manifest.json": "87eabfd4cd31e053323ed8bb836073d04440755535917a4e5aad9007c79db0c4",
+    ".local/native-parallel-ht-reverse-01/artifact-manifest.json": "0a4194e664fd08a0c116ddd7e59323c5e1313d9cff2f6bfe141b6f95f803e30a"
+  }
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "name": "shiro-ex-876",
+    "seed": 876,
+    "runtime": ".local/native-shiro-runtime-02",
+    "data": ".local/native-shiro-data-01",
+    "fixture": ".local/native-shiro-world-reference-01/fixture.json",
+    "plan": ".local/native-shiro-world-reference-01/plan.json",
+    "reference": ".local/native-shiro-world-reference-01/frames.jsonl",
+    "observations": [
+      "internals",
+      "world"
+    ],
+    "fields": [
+      "battle",
+      "logicState",
+      "entities",
+      "summary",
+      "cards",
+      "skillUses",
+      "internals",
+      "world"
+    ]
+  },
+  {
+    "name": "shiro-ex-314159",
+    "seed": 314159,
+    "runtime": ".local/native-shiro-runtime-02",
+    "data": ".local/native-shiro-data-01",
+    "fixture": ".local/native-shiro-all-reference-seed314159/fixture.json",
+    "plan": ".local/native-shiro-all-reference-seed314159/plan.json",
+    "reference": ".local/native-shiro-all-reference-seed314159/frames.jsonl",
+    "observations": [
+      "internals",
+      "world",
+      "queues",
+      "buffs",
+      "support"
+    ],
+    "fields": [
+      "battle",
+      "logicState",
+      "entities",
+      "summary",
+      "cards",
+      "skillUses",
+      "internals",
+      "world",
+      "buffs"
+    ]
+  }
+]
