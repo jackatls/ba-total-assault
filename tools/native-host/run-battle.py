@@ -472,6 +472,8 @@ def worker(args, runtime=None):
     host.emit(check='native_prepare', passed=True)
     obs.call(battle, 'Begin')
     host.emit(check='native_begin', passed=True)
+    from native_controls import NativeControls
+    controls = NativeControls(obs, battle, plan, args.output / 'controls.jsonl')
     if args.profile_wait:
         host.emit(check='profile_ready', pid=os.getpid(), thread_id=C.windll.kernel32.GetCurrentThreadId())
         if sys.stdin.readline().strip() != 'continue':
@@ -493,6 +495,9 @@ def worker(args, runtime=None):
                 if obs.scalar(obs.call(battle, STATE))['value'] == 3:
                     break
                 advance_count = remaining if batch else 1
+                frame = obs.scalar(obs.call(battle, 'get_CurrentFrame'))
+                # A checkpoint describes the state after Update. External UI
+                # calls at that frame happen afterwards, before the next one.
                 if step_index < len(steps):
                     step = steps[step_index]
                     frame = obs.scalar(obs.call(battle, 'get_CurrentFrame'))
@@ -517,6 +522,7 @@ def worker(args, runtime=None):
                     if step_index < len(steps) and not pending and frame >= step['atFrame']:
                         if 'nativeInput' in step and frame != step['atFrame']:
                             raise RuntimeError('Native replay input frame missed; refusing to move recorded input')
+                        controls.apply(frame, step.get('sequence'))
                         before = len(obs.skill_uses(wrapper))
                         submitted = obs.submit_when_ready(battle, step)
                         if 'nativeInput' in step and not submitted:
@@ -530,6 +536,9 @@ def worker(args, runtime=None):
                         advance_count = 1
                     elif step_index < len(steps):
                         advance_count = min(advance_count, max(1, steps[step_index]['atFrame'] - frame))
+                controls.apply(frame)
+                if controls.next_frame is not None:
+                    advance_count = min(advance_count, max(1, controls.next_frame - frame))
                 if batch:
                     advanced = batch.advance(advance_count)
                     updates += advanced.advanced
@@ -550,6 +559,7 @@ def worker(args, runtime=None):
             log.write(json.dumps(state) + '\n')
             log.flush()
             host.emit(check='native_checkpoint', frame=state['battle']['CurrentFrame'], updates=updates)
+    controls.finish()
     modules = runtime.module_paths()
     ground_visual_report = {'enabled': False}
     if getattr(obs, 'ground_visual', None):
@@ -570,6 +580,7 @@ def worker(args, runtime=None):
                   battle_executed=updates > 0, completed=state['logicState']['value'] == 3,
                   equivalence_verified=False, updates=updates, final=state,
                   inputs=inputs, casts=casts, planned_steps=len(steps), submitted_steps=len(inputs), accepted_steps=step_index,
+                  native_controls=controls.applied,
                   reused_data=reuse_data,
                   profile_tsc_buckets=batch.profile if batch else None,
                   timing_is_diagnostic=args.engine == 'native-profile' or args.profile_wait or args.trace,

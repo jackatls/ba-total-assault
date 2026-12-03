@@ -80,6 +80,30 @@ node portable-kit/tools/ba-control/control.cjs start
 
 这只是所测无 EX 战斗的 JSON 数值状态对照，比较器不区分正负零，尚未证明所有浮点位模式、完整内部世界、真实 UI 出牌、其他 Boss 或渲染配置等价。适配仍是实验开关；旧隔离基准的速度不能直接当作新增 UI 等价路径的速度。本轮没有新增性能或搜索成绩。公开记录见 `evidence/20261204-ground-visual-directions.json`。
 
+### 真实 UI 三 EX 与选牌子弹时间重演
+
+后续整场 UI 录制已包含通过游戏自带起手牌界面选择的 Pina、Tomoe、16008，以及三次正常鼠标出牌。第一轮原始输入重演在第 2699 帧同样获胜，但有 **27 帧**的 `cards.manager.IsBulletTime` 不同；其余六组比较字段一致。该失败保留，没有删除字段后宣布通过。
+
+录制器现在同时只读挂接原生卡牌管理器的 `SetBulletTime` / `set_IsBulletTime`，记录帧号、原始布尔入参、调用前后状态，以及与 ReceiveInput 共用的序号。实际 UI 使用前者；这两个方法在本版本的原生实现均直接写入同一个管理器字段。`native_controls.py` 在同一逻辑帧、同一输入前后顺序调用原始方法并核对前置状态和回读。调用不在录制帧、顺序重复/冲突、状态不符或结束时尚有调用未执行均失败。帧内调用不能移到帧间，多阶段输入和同一帧多次输入尚未支持。
+
+```powershell
+# 完整真实 UI 录制结束后，导出本地重演配置。
+python tools/native-host/prepare-live-replay.py .local/real-live-reference .local/real-live-replay
+python tools/native-host/run-battle.py --game .local/native-host-runtime --data-dir .local/native-data-compact-02 --fixture .local/real-live-replay/fixture.json --plan .local/real-live-replay/plan.json --output .local/real-live-host --checkpoint-frames 1 --engine native-direct --ground-visual-directions
+```
+
+转换器保留调用前原始八项输入、初始配置及卡牌唯一 ID 计数器；缺少事件序号的旧输入录制被拒绝，不能由事后旗标猜出遗漏调用。默认接受期限是输入后 10 帧；超期失败，不顺延输入。`controls` 在计划中显式携带 atFrame、sequence、method、value、before、after。不重演 Unity timeScale 或真实鼠标等待时间；这里验证的是所录制逻辑帧边界和逻辑状态，不是渲染帧率或物理耗时等价。
+
+种子 **609** 的真实 UI 战斗在 2596 帧结束，三次 EX 接受帧为 **523、922、1693**。六次子弹时间调用全部发生在 Battle.Update 之外，其中关闭子弹时间与 ReceiveInput 同帧、在输入之后。后台 native-batch 一轮、native-direct 连续两轮，均逐帧匹配 **2597 个状态**，共 **7791** 个状态；包含初始牌/补牌、费用、技能接受、角色状态、方向和结局。后两轮使用最终代码并释放本轮观测/战斗根对象。首次原型与最终版本各自源码哈希保留。该次比较为 battle、logicState、entities、summary、cards、skillUses 六组，尚未覆盖完整 RNG、Buff/延迟队列和所有世界对象；JSON 数值比较仍不区分正负零。
+
+代码固定后，又正常开始一场新种子 **668** 的真实 UI 战斗，接受帧为 **519、924、1691**，第 2680 帧结束。相同后台代码的 **2681 个逐帧状态**全部匹配同样六组字段；该种子没有用于修改适配代码。本次两种子的四轮完整对照合计 **10472 个状态**。诊断控制器首次启动早于控制桥就绪、尚未进行点击即退出，保留该启动失败及重试记录；不是一次失败战斗被丢弃。
+
+v4 场景包增加 `native_controls.py`，v1/v2/v3 仍能校验并使用各自原宿主；旧包不能承载新的控制调用计划。v4 从 Windows 临时目录启动，native-direct 与 Python 驱动各连续运行 **20 局**，共 **400 个检查点**匹配种子 609 的真实 UI 参考，均未加载 BlueArchive.exe 或 UnityPlayer.dll。客户端与私服当时仍运行，未宣称停服/无客户端进程测试。
+
+同一 86.53 秒逻辑战斗、每 300 帧观测一次、每种驱动 20 局，排除第一局共享数据尚未加载的情况后，19 局的工作进程单局总耗时中位数：**native-direct 611.18 ms，Python 驱动 907.05 ms**；前者约 **141.58 倍实时**，相对本次 Python 驱动约 1.48 倍。首局工作进程耗时分别为 3775.13/4084.74 ms。时间包含每局恢复开局、初始化、战斗和检查点，不包含启动新进程、包校验和父进程清单生成；客户端空闲运行，两组顺序执行，未进行 CPU 隔离或随机交错，不能据此宣称机器极限。**没有实测完整四分钟战斗，也没有新增搜索分数。** 全量逐帧诊断更慢，未把它混入轻量检查点性能数字。
+
+原生错误前置条件负例在写入前失败；5 项控制顺序/拒绝契约测试和 6 项原始输入契约测试通过。代码、种子、完整时间轴和失败记录保留在本地，公开证据索引见 `evidence/20261204-real-ui-ex-replay.json`。真实 UI 的更多种子、内部状态、分辨率/帧率与 Boss 机制覆盖仍需继续验证。
+
 ### 原始技能输入重演
 
 独立宿主与客户端内隔离模拟器新增 `nativeInput`，与便捷的 `target` 互斥。八项字段必须全部提供，不推断目标、补方向或采用构造器默认值。三个向量要求有限且能精确表示的 float32；负零用 JSON 字符串 `"-0"` 保留符号。SelectTargets 保留 null、空数组、顺序和重复项；非空目标必须以 EntityId、Name、GroupTag 三项同时匹配当前实体。目前目标解析覆盖活动角色和双方支援，其他实体类型未支持。

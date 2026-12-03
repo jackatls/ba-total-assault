@@ -1,0 +1,785 @@
+{
+  "format": "ba-real-ui-ex-replay-evidence-v1",
+  "date": "2026-12-04",
+  "baseCommit": "7eba63598c2a4688e1781ce897cf9a4b2bb8c41f",
+  "sourceFiles": [
+    {
+      "path": "tools/native-host/live-reference.js",
+      "bytes": 9211,
+      "sha256": "311c063c25c5618c6815eed7fe2b2631f7bcb0676973d0d0f7e1a45688a7b15e"
+    },
+    {
+      "path": "tools/native-host/native_controls.py",
+      "bytes": 4248,
+      "sha256": "13537871a9cddceb0d071597ee2d4be28f06e1bb777d303f6e1bd3643c2a8daa"
+    },
+    {
+      "path": "tools/native-host/run-battle.py",
+      "bytes": 42264,
+      "sha256": "c062d4e2206eff244beee604386e550efea40a2196654e1a4cb598859821903c"
+    },
+    {
+      "path": "tools/native-host/prepare-live-replay.py",
+      "bytes": 3883,
+      "sha256": "0177a4c405596e882108eb77b1b6df609de1e601c06a792ee6d794391b033afd"
+    },
+    {
+      "path": "tools/native-host/pack.py",
+      "bytes": 11683,
+      "sha256": "1f5eb4f2c8f20eebd7df53b2f4ba865f3b363acb09fbd73339b66864322bf734"
+    },
+    {
+      "path": "tools/native-host/test_native_controls.py",
+      "bytes": 3236,
+      "sha256": "6e9c8d3505546d930e3e20eb82d500aea7842211b853da1a2eef00976f49e24f"
+    }
+  ],
+  "realUiReference": [
+    {
+      "path": ".local/native-real-ui-ex-reference-02",
+      "seed": 609,
+      "complete": {
+        "lastFrame": 2596,
+        "sceneConfirmed": true,
+        "inputs": 3,
+        "summary": {
+          "EndType": {
+            "value": 4,
+            "label": "Clear"
+          },
+          "EndFrame": 2596,
+          "Winner": {
+            "value": 1,
+            "label": "Group01"
+          }
+        }
+      },
+      "controls": [
+        {
+          "sequence": 0,
+          "method": "SetBulletTime",
+          "value": true,
+          "logicFrame": 512,
+          "unityFrame": 247210,
+          "insideBattleUpdate": false,
+          "before": false,
+          "after": true
+        },
+        {
+          "sequence": 2,
+          "method": "SetBulletTime",
+          "value": false,
+          "logicFrame": 521,
+          "unityFrame": 247277,
+          "insideBattleUpdate": false,
+          "before": true,
+          "after": false
+        },
+        {
+          "sequence": 3,
+          "method": "SetBulletTime",
+          "value": true,
+          "logicFrame": 911,
+          "unityFrame": 247463,
+          "insideBattleUpdate": false,
+          "before": false,
+          "after": true
+        },
+        {
+          "sequence": 5,
+          "method": "SetBulletTime",
+          "value": false,
+          "logicFrame": 920,
+          "unityFrame": 247529,
+          "insideBattleUpdate": false,
+          "before": true,
+          "after": false
+        },
+        {
+          "sequence": 6,
+          "method": "SetBulletTime",
+          "value": true,
+          "logicFrame": 1682,
+          "unityFrame": 247941,
+          "insideBattleUpdate": false,
+          "before": false,
+          "after": true
+        },
+        {
+          "sequence": 8,
+          "method": "SetBulletTime",
+          "value": false,
+          "logicFrame": 1691,
+          "unityFrame": 248003,
+          "insideBattleUpdate": false,
+          "before": true,
+          "after": false
+        }
+      ],
+      "inputs": [
+        {
+          "sequence": 1,
+          "frame": 521,
+          "unityFrame": 247277,
+          "characterId": "16004",
+          "insideBattleUpdate": false
+        },
+        {
+          "sequence": 4,
+          "frame": 920,
+          "unityFrame": 247529,
+          "characterId": "16007",
+          "insideBattleUpdate": false
+        },
+        {
+          "sequence": 7,
+          "frame": 1691,
+          "unityFrame": 248003,
+          "characterId": "16008",
+          "insideBattleUpdate": false
+        }
+      ]
+    },
+    {
+      "path": ".local/native-real-ui-ex-reference-03",
+      "seed": 668,
+      "complete": {
+        "lastFrame": 2680,
+        "sceneConfirmed": true,
+        "inputs": 3,
+        "summary": {
+          "EndType": {
+            "value": 4,
+            "label": "Clear"
+          },
+          "EndFrame": 2680,
+          "Winner": {
+            "value": 1,
+            "label": "Group01"
+          }
+        }
+      },
+      "controls": [
+        {
+          "sequence": 0,
+          "method": "SetBulletTime",
+          "value": true,
+          "logicFrame": 508,
+          "unityFrame": 270305,
+          "insideBattleUpdate": false,
+          "before": false,
+          "after": true
+        },
+        {
+          "sequence": 2,
+          "method": "SetBulletTime",
+          "value": false,
+          "logicFrame": 517,
+          "unityFrame": 270371,
+          "insideBattleUpdate": false,
+          "before": true,
+          "after": false
+        },
+        {
+          "sequence": 3,
+          "method": "SetBulletTime",
+          "value": true,
+          "logicFrame": 912,
+          "unityFrame": 270540,
+          "insideBattleUpdate": false,
+          "before": false,
+          "after": true
+        },
+        {
+          "sequence": 5,
+          "method": "SetBulletTime",
+          "value": false,
+          "logicFrame": 922,
+          "unityFrame": 270606,
+          "insideBattleUpdate": false,
+          "before": true,
+          "after": false
+        },
+        {
+          "sequence": 6,
+          "method": "SetBulletTime",
+          "value": true,
+          "logicFrame": 1679,
+          "unityFrame": 271005,
+          "insideBattleUpdate": false,
+          "before": false,
+          "after": true
+        },
+        {
+          "sequence": 8,
+          "method": "SetBulletTime",
+          "value": false,
+          "logicFrame": 1689,
+          "unityFrame": 271075,
+          "insideBattleUpdate": false,
+          "before": true,
+          "after": false
+        }
+      ],
+      "inputs": [
+        {
+          "sequence": 1,
+          "frame": 517,
+          "unityFrame": 270371,
+          "characterId": "16004",
+          "insideBattleUpdate": false
+        },
+        {
+          "sequence": 4,
+          "frame": 922,
+          "unityFrame": 270606,
+          "characterId": "16007",
+          "insideBattleUpdate": false
+        },
+        {
+          "sequence": 7,
+          "frame": 1689,
+          "unityFrame": 271075,
+          "characterId": "16008",
+          "insideBattleUpdate": false
+        }
+      ]
+    }
+  ],
+  "fullComparisons": [
+    {
+      "path": ".local/native-real-ui-ex-host-02",
+      "seed": 609,
+      "comparison": {
+        "same_observed_state": true,
+        "reference_checkpoints": 2597,
+        "candidate_checkpoints": 2597,
+        "compared_fields": [
+          "battle",
+          "logicState",
+          "entities",
+          "summary",
+          "cards",
+          "skillUses"
+        ],
+        "first_difference": null,
+        "complete_world_equivalence_verified": false,
+        "ui_equivalence_verified": false
+      },
+      "acceptedFrames": [
+        523,
+        922,
+        1693
+      ],
+      "controls": 6,
+      "finalSchedulingCode": false
+    },
+    {
+      "path": ".local/native-real-ui-ex-host-03/run-001",
+      "seed": 609,
+      "comparison": {
+        "same_observed_state": true,
+        "reference_checkpoints": 2597,
+        "candidate_checkpoints": 2597,
+        "compared_fields": [
+          "battle",
+          "logicState",
+          "entities",
+          "summary",
+          "cards",
+          "skillUses"
+        ],
+        "first_difference": null,
+        "complete_world_equivalence_verified": false,
+        "ui_equivalence_verified": false
+      },
+      "acceptedFrames": [
+        523,
+        922,
+        1693
+      ],
+      "controls": 6,
+      "finalSchedulingCode": true
+    },
+    {
+      "path": ".local/native-real-ui-ex-host-03/run-002",
+      "seed": 609,
+      "comparison": {
+        "same_observed_state": true,
+        "reference_checkpoints": 2597,
+        "candidate_checkpoints": 2597,
+        "compared_fields": [
+          "battle",
+          "logicState",
+          "entities",
+          "summary",
+          "cards",
+          "skillUses"
+        ],
+        "first_difference": null,
+        "complete_world_equivalence_verified": false,
+        "ui_equivalence_verified": false
+      },
+      "acceptedFrames": [
+        523,
+        922,
+        1693
+      ],
+      "controls": 6,
+      "finalSchedulingCode": true
+    },
+    {
+      "path": ".local/native-real-ui-ex-host-668",
+      "seed": 668,
+      "comparison": {
+        "same_observed_state": true,
+        "reference_checkpoints": 2681,
+        "candidate_checkpoints": 2681,
+        "compared_fields": [
+          "battle",
+          "logicState",
+          "entities",
+          "summary",
+          "cards",
+          "skillUses"
+        ],
+        "first_difference": null,
+        "complete_world_equivalence_verified": false,
+        "ui_equivalence_verified": false
+      },
+      "acceptedFrames": [
+        519,
+        924,
+        1691
+      ],
+      "controls": 6,
+      "finalSchedulingCode": true
+    }
+  ],
+  "fullComparedStates": 10472,
+  "newValidationSeed": 668,
+  "validationSeedUsedToModifyCode": false,
+  "sixObservedGroupsMatch": true,
+  "completeWorldEquivalenceVerified": false,
+  "renderFrameRateOrResolutionEquivalenceVerified": false,
+  "signedZeroBitEqualityVerified": false,
+  "performance": {
+    "results": {
+      "native_direct": {
+        "rounds": 20,
+        "compared_checkpoints": 200,
+        "cold_total_ms": 3775.1302,
+        "warm_median_total_ms": 611.1837,
+        "warm_min_ms": 571.6558,
+        "warm_max_ms": 668.8597,
+        "logic_seconds": 86.53333333333333,
+        "warm_median_real_time_multiple": 141.5831824921596
+      },
+      "python": {
+        "rounds": 20,
+        "compared_checkpoints": 200,
+        "cold_total_ms": 4084.7393,
+        "warm_median_total_ms": 907.0544,
+        "warm_min_ms": 881.4969,
+        "warm_max_ms": 995.0466,
+        "logic_seconds": 86.53333333333333,
+        "warm_median_real_time_multiple": 95.40037877919266
+      }
+    },
+    "compared_fields": [
+      "battle",
+      "logicState",
+      "entities",
+      "summary",
+      "cards",
+      "skillUses"
+    ],
+    "timing_scope": "Worker restore/init/native battle/checkpoints with shared loaded data after first round; excludes process startup and pack verification. Client remains running idle; sequential experiment, not CPU-isolated or randomized.",
+    "full_four_minute_battle_measured": false,
+    "full_equivalence_verified": false
+  },
+  "package": {
+    "format": "ba-native-scenario-pack-v4",
+    "files": 139,
+    "bytes": 316519757,
+    "manifest": {
+      "path": ".local/native-real-ui-ex-pack-v4-01/pack.json",
+      "bytes": 24924,
+      "sha256": "cf21b57054b5b82bc0442fde55a6f995431e127a63a5daa181baefe735020c40"
+    },
+    "realClientAndServerStillRunning": true,
+    "noGameExeOrUnityPlayerLoadedInHost": true,
+    "legacyFormatsVerified": [
+      "v1",
+      "v2",
+      "v3"
+    ]
+  },
+  "negativeCases": {
+    "missingControls": {
+      "counts": {
+        "cards.manager.IsBulletTime": 27
+      },
+      "examples": {
+        "cards.manager.IsBulletTime": {
+          "frame": 511,
+          "real": true,
+          "host": false
+        }
+      }
+    },
+    "wrongNativePrecondition": "Worker failed before applying mismatched control",
+    "oldUnsequencedInput": "Conversion rejected before output creation",
+    "driverStartupRace": "Session file absent before any UI action; preserved and retried after bridge became ready"
+  },
+  "tests": {
+    "controlContracts": 5,
+    "rawInputContracts": 6,
+    "nativeRunsAreEquivalenceEvidence": true
+  },
+  "limitations": [
+    "Only the six explicit state groups compared against real UI; complete internals/queues/buffs/world coverage pending",
+    "Calls inside Battle.Update, multi-stage input, and multiple inputs in one frame are rejected",
+    "Ground visual adapter still has documented stage and async actor limitations",
+    "Unity timeScale and UI waits are recorded but not simulated; playback reproduces native calls at recorded logic-frame boundaries",
+    "No full four-minute performance measurement, search score, PPO/Transformer conclusion, or arbitrary snapshot claim"
+  ],
+  "localArtifactIndex": {
+    "path": ".local/live-ui-ex-artifact-index.json",
+    "bytes": 74520,
+    "sha256": "304c138b2a743def39ffb95397a5978506028ae0a4bbe2239580fbb3182599f1"
+  },
+  "localArtifactCount": 395,
+  "selectedArtifacts": [
+    {
+      "path": ".local/native-real-ui-ex-host-01/comparison.json",
+      "bytes": 462,
+      "sha256": "94a55d593f7a0f67601fafe50495fb61ffb6eaf8cb37dae378e396f8c4d8a5e3"
+    },
+    {
+      "path": ".local/native-real-ui-ex-host-01/difference-summary.json",
+      "bytes": 192,
+      "sha256": "1b7942e772fe7f70b80a126021911ad11ef766138e6ec47dac9cdbdc445e15ea"
+    },
+    {
+      "path": ".local/native-real-ui-ex-host-01/report.json",
+      "bytes": 18897,
+      "sha256": "694a5cd7856aad3b269e9358f954ca111cbf90dd843fe69546b4424dabd6f042"
+    },
+    {
+      "path": ".local/native-real-ui-ex-host-02/comparison.json",
+      "bytes": 346,
+      "sha256": "4a8b9d22139101e2a567b974b11f124320590de7a9fd4cb2a2da092feb2ae96a"
+    },
+    {
+      "path": ".local/native-real-ui-ex-host-02/report.json",
+      "bytes": 20257,
+      "sha256": "a56151f8829a3c2f5e30fa8d0c335087f4ae642c8a0db37bbe76f70da001e6ca"
+    },
+    {
+      "path": ".local/native-real-ui-ex-host-03/run-001/comparison.json",
+      "bytes": 346,
+      "sha256": "4a8b9d22139101e2a567b974b11f124320590de7a9fd4cb2a2da092feb2ae96a"
+    },
+    {
+      "path": ".local/native-real-ui-ex-host-03/run-001/report.json",
+      "bytes": 20262,
+      "sha256": "bf2bcd248f9f4094415ea17873c358907cc2504a2d01bcbb1a19703ed0b8fb53"
+    },
+    {
+      "path": ".local/native-real-ui-ex-host-03/run-002/comparison.json",
+      "bytes": 346,
+      "sha256": "4a8b9d22139101e2a567b974b11f124320590de7a9fd4cb2a2da092feb2ae96a"
+    },
+    {
+      "path": ".local/native-real-ui-ex-host-03/run-002/report.json",
+      "bytes": 20264,
+      "sha256": "5ae412937875c284f34a72e3f0a03318237e9fdc9008ba56ee981732956c2350"
+    },
+    {
+      "path": ".local/native-real-ui-ex-host-668/comparison.json",
+      "bytes": 346,
+      "sha256": "30fe446e2c76be27819fad02947060b9cff51312fc65c25bdf69c854b8ab3112"
+    },
+    {
+      "path": ".local/native-real-ui-ex-host-668/report.json",
+      "bytes": 20268,
+      "sha256": "4ec723c36f20105d2836734be7cbc6ef052112fa11f9f66733705d40663f8bdb"
+    },
+    {
+      "path": ".local/native-real-ui-ex-pack-direct-01/comparison-and-timings.json",
+      "bytes": 7875,
+      "sha256": "7b8edce582750ce2b15ed3ed036fa5c4ba5de47d26b957d8ab9b4eecdaa38144"
+    },
+    {
+      "path": ".local/native-real-ui-ex-pack-direct-01/run-001/report.json",
+      "bytes": 20295,
+      "sha256": "569a557313fd4beeaa8086946828f78af4eae2673821042637b1d1b042cc7409"
+    },
+    {
+      "path": ".local/native-real-ui-ex-pack-direct-01/run-002/report.json",
+      "bytes": 20296,
+      "sha256": "c51be6a63431b3aefedfcc4f677ff2922458c4a2f6df9414bae947498d020f66"
+    },
+    {
+      "path": ".local/native-real-ui-ex-pack-direct-01/run-003/report.json",
+      "bytes": 20295,
+      "sha256": "7954cd2a39c8d89c21e9cd475f76e7f4d692a35c0e7552c7f86fd7799188f7ee"
+    },
+    {
+      "path": ".local/native-real-ui-ex-pack-direct-01/run-004/report.json",
+      "bytes": 20294,
+      "sha256": "649580cdd5a1899c785a0e57d6bcb9826cce31ee18693d2968e3c0f57f063124"
+    },
+    {
+      "path": ".local/native-real-ui-ex-pack-direct-01/run-005/report.json",
+      "bytes": 20297,
+      "sha256": "d47cd5e92a481c52664d2eb043a1bb39be607600fbfd6f8f8939901d2854b109"
+    },
+    {
+      "path": ".local/native-real-ui-ex-pack-direct-01/run-006/report.json",
+      "bytes": 20294,
+      "sha256": "ee2807f4d71ae3039c9afd27240118333b6e18a70b661b28b5bef053597e6a40"
+    },
+    {
+      "path": ".local/native-real-ui-ex-pack-direct-01/run-007/report.json",
+      "bytes": 20294,
+      "sha256": "3d6cc0734bb5a4e201aedd2bec54bdce264354cd639972db62715d172e2451e6"
+    },
+    {
+      "path": ".local/native-real-ui-ex-pack-direct-01/run-008/report.json",
+      "bytes": 20295,
+      "sha256": "3a2d1c964b2f820b1300b42a7f72c3f4d3646b54250620195bc9f4c2fdc2a06d"
+    },
+    {
+      "path": ".local/native-real-ui-ex-pack-direct-01/run-009/report.json",
+      "bytes": 20296,
+      "sha256": "21a0c20ec3e2dde85b315b1100fc85c7289af8168b4464f16d59d9696402f78c"
+    },
+    {
+      "path": ".local/native-real-ui-ex-pack-direct-01/run-010/report.json",
+      "bytes": 20293,
+      "sha256": "37953aade5f8cb0b0c6dfc56b15ba928f6459494934fa302e83085518faf719f"
+    },
+    {
+      "path": ".local/native-real-ui-ex-pack-direct-01/run-011/report.json",
+      "bytes": 20296,
+      "sha256": "0e4798c9f8287a6da03e6be579246f74e726077432d492b16421aa4a4d4fc9b7"
+    },
+    {
+      "path": ".local/native-real-ui-ex-pack-direct-01/run-012/report.json",
+      "bytes": 20295,
+      "sha256": "828d2d8d19ef614d18b11bf9aa0e10b8ed6d65bc36e54232ebf8fefd272467e4"
+    },
+    {
+      "path": ".local/native-real-ui-ex-pack-direct-01/run-013/report.json",
+      "bytes": 20293,
+      "sha256": "aeee374dfd13390bdb47588d7eb90277b41e72fd19f080da0484efd3ab07840c"
+    },
+    {
+      "path": ".local/native-real-ui-ex-pack-direct-01/run-014/report.json",
+      "bytes": 20294,
+      "sha256": "d05e6441a187f76061d26f879a050b1988f0998ea92de28a920b3bd93a54e0f7"
+    },
+    {
+      "path": ".local/native-real-ui-ex-pack-direct-01/run-015/report.json",
+      "bytes": 20292,
+      "sha256": "5b5f34754c0e0bee80e2845e210f8161b307b19e0562d0cf62216de530a8b127"
+    },
+    {
+      "path": ".local/native-real-ui-ex-pack-direct-01/run-016/report.json",
+      "bytes": 20296,
+      "sha256": "9b8812f9e2187505bd462d654e05f737561602b8e20fc8732cdcdcc6ef7948bf"
+    },
+    {
+      "path": ".local/native-real-ui-ex-pack-direct-01/run-017/report.json",
+      "bytes": 20295,
+      "sha256": "7aa8d5ba6e524099c896fb9a2bd4083914de9958f23428b6acb4381d04999a19"
+    },
+    {
+      "path": ".local/native-real-ui-ex-pack-direct-01/run-018/report.json",
+      "bytes": 20293,
+      "sha256": "e8eb1d1079956e7964467e1425539ad3f1079ad6b22fd7fb57f4afb279faf859"
+    },
+    {
+      "path": ".local/native-real-ui-ex-pack-direct-01/run-019/report.json",
+      "bytes": 20294,
+      "sha256": "f73ae8bb282f90184a47858b4fa331ae550b2b4529ffe0375954f2644ec31a74"
+    },
+    {
+      "path": ".local/native-real-ui-ex-pack-direct-01/run-020/report.json",
+      "bytes": 20296,
+      "sha256": "e10e843b56de30f8844b0f849fc1efb2ccc510891b18e4b8fe925424378de333"
+    },
+    {
+      "path": ".local/native-real-ui-ex-pack-python-01/comparison-and-timings.json",
+      "bytes": 7855,
+      "sha256": "0a3c132a06697189a4cf3d6b79687beed78047e8efbd0b26347b71e5c095d900"
+    },
+    {
+      "path": ".local/native-real-ui-ex-pack-python-01/run-001/report.json",
+      "bytes": 20285,
+      "sha256": "f46761fc25672c598ab5865f7c755783e23d647b07c7de79881b41f59f751343"
+    },
+    {
+      "path": ".local/native-real-ui-ex-pack-python-01/run-002/report.json",
+      "bytes": 20283,
+      "sha256": "153902d8e39928ffcb0a802269774af32258f81e46f9d107643f1fdfdd43f000"
+    },
+    {
+      "path": ".local/native-real-ui-ex-pack-python-01/run-003/report.json",
+      "bytes": 20283,
+      "sha256": "b42425a47be2ca2787590edde85f7204b86e312ee21377e5810b5f0778a127e2"
+    },
+    {
+      "path": ".local/native-real-ui-ex-pack-python-01/run-004/report.json",
+      "bytes": 20287,
+      "sha256": "84d8edc3142b308830dccf308b4f604998fdf1c450804051021ad3109a4e88c3"
+    },
+    {
+      "path": ".local/native-real-ui-ex-pack-python-01/run-005/report.json",
+      "bytes": 20288,
+      "sha256": "d7bac59471d5844e925b64a2a7437c2037efda747166872ea0623e96776cd925"
+    },
+    {
+      "path": ".local/native-real-ui-ex-pack-python-01/run-006/report.json",
+      "bytes": 20285,
+      "sha256": "1f8c2d38b0835018134ee8bef3b48e1f4d123cb60aaed2c848a0ce9e3067741d"
+    },
+    {
+      "path": ".local/native-real-ui-ex-pack-python-01/run-007/report.json",
+      "bytes": 20286,
+      "sha256": "2732c9c6239f8bc1a534f54962b7ec1ab9cd85a00913030a65334ea16ac36086"
+    },
+    {
+      "path": ".local/native-real-ui-ex-pack-python-01/run-008/report.json",
+      "bytes": 20288,
+      "sha256": "51c859b1873fb1b62c290c065dcd7ff39ec5fdd6a3c79cdea1a392634da2ec0d"
+    },
+    {
+      "path": ".local/native-real-ui-ex-pack-python-01/run-009/report.json",
+      "bytes": 20288,
+      "sha256": "4f1d5f06a2b690e879ea586ed60d49cca7ffd45af3003176b49dacc289d790b0"
+    },
+    {
+      "path": ".local/native-real-ui-ex-pack-python-01/run-010/report.json",
+      "bytes": 20288,
+      "sha256": "1222cf3fbd4eb9290c7f00b5952b300645911e3f059725367afc1d231c7665fa"
+    },
+    {
+      "path": ".local/native-real-ui-ex-pack-python-01/run-011/report.json",
+      "bytes": 20287,
+      "sha256": "4dd06b1db9ee5fe8e04da75d90db3c2d910048763b34705b1a05a4a9ac28aec1"
+    },
+    {
+      "path": ".local/native-real-ui-ex-pack-python-01/run-012/report.json",
+      "bytes": 20286,
+      "sha256": "206f304a94fb69d986e537137c65632288a6fadbfe3ab41796b0ba8f58cc6959"
+    },
+    {
+      "path": ".local/native-real-ui-ex-pack-python-01/run-013/report.json",
+      "bytes": 20286,
+      "sha256": "dd56ff8f7abf0237650b6285f38123f99450add6b9f94b4cd3243a1677d97650"
+    },
+    {
+      "path": ".local/native-real-ui-ex-pack-python-01/run-014/report.json",
+      "bytes": 20288,
+      "sha256": "b0a34e351f65446aa59235f2a7bc271ad62f5cc66af26bebc33d7ef40f836a3b"
+    },
+    {
+      "path": ".local/native-real-ui-ex-pack-python-01/run-015/report.json",
+      "bytes": 20285,
+      "sha256": "86537537f7489a017dc74e7d3034744181d28a3b38fd45d6cfddc0c496fcb2b9"
+    },
+    {
+      "path": ".local/native-real-ui-ex-pack-python-01/run-016/report.json",
+      "bytes": 20288,
+      "sha256": "8d6af69a5489949b3305c75d02f70e30d7df0964b6cf595ced651877e0c0fe81"
+    },
+    {
+      "path": ".local/native-real-ui-ex-pack-python-01/run-017/report.json",
+      "bytes": 20289,
+      "sha256": "7af039803d7397378bdcb815164f3b0b5673c4ee71d5e0e9674b63694788154d"
+    },
+    {
+      "path": ".local/native-real-ui-ex-pack-python-01/run-018/report.json",
+      "bytes": 20287,
+      "sha256": "09d78e3863f2dd2e893065a73e4637aaf3ae505dc7ca4d8c65120ad0ea9759de"
+    },
+    {
+      "path": ".local/native-real-ui-ex-pack-python-01/run-019/report.json",
+      "bytes": 20287,
+      "sha256": "1c82a00cc066f54854369d1dc5f0f1c27bc83bf6ea7eb753ff4d612668e88ed7"
+    },
+    {
+      "path": ".local/native-real-ui-ex-pack-python-01/run-020/report.json",
+      "bytes": 20284,
+      "sha256": "a4872bc62104a743c1b6f1cfa1e5b50ed1e577986b1549bae6d302ae2ecf8351"
+    },
+    {
+      "path": ".local/native-real-ui-ex-pack-v4-01/pack.json",
+      "bytes": 24924,
+      "sha256": "cf21b57054b5b82bc0442fde55a6f995431e127a63a5daa181baefe735020c40"
+    },
+    {
+      "path": ".local/native-real-ui-ex-reference-01/complete.json",
+      "bytes": 236,
+      "sha256": "b858eaed79c8b1e6bd488f07fcfdd146afcd43879e5265ad9b607ebadd26f81d"
+    },
+    {
+      "path": ".local/native-real-ui-ex-reference-01/driver-result.json",
+      "bytes": 256,
+      "sha256": "73097f47a43b294d82444df0092c5ca1ad12ce3fb63fa57ff7a4b89111ecff16"
+    },
+    {
+      "path": ".local/native-real-ui-ex-reference-01/sources.json",
+      "bytes": 1816,
+      "sha256": "5ddcc9711e7c05e057af6954b3d83a47456adc5abaa3c0d76dd142e4f000ce77"
+    },
+    {
+      "path": ".local/native-real-ui-ex-reference-02/complete.json",
+      "bytes": 236,
+      "sha256": "06baa8940174c0188e2ea9432184d8f78733bce5703c8c96a5d361204bd790e2"
+    },
+    {
+      "path": ".local/native-real-ui-ex-reference-02/driver-result.json",
+      "bytes": 256,
+      "sha256": "3455a8beff6b12271fb86ff42798f65830ab436a5c17807b5cb4e18a7814d6e2"
+    },
+    {
+      "path": ".local/native-real-ui-ex-reference-02/sources.json",
+      "bytes": 1816,
+      "sha256": "9ddcf4a125b8e4fbca6c0d5f946f8e0397790a58049f030e6c681ed49f758778"
+    },
+    {
+      "path": ".local/native-real-ui-ex-reference-03/complete.json",
+      "bytes": 236,
+      "sha256": "d8f9cc7de64b47f7b6c74825c2e457ff0cddedb78354fea26830bee449ef86c6"
+    },
+    {
+      "path": ".local/native-real-ui-ex-reference-03/driver-attempt-01-failure.json",
+      "bytes": 257,
+      "sha256": "6aa9dd5d0544ab0e89947278ba8add499093ec8b2f6108a23a07b7b18c708eab"
+    },
+    {
+      "path": ".local/native-real-ui-ex-reference-03/driver-result.json",
+      "bytes": 256,
+      "sha256": "0a64ef9246364acd2905744f9917a1b246509d2d0fdc1c7d7b5d2f780166811e"
+    },
+    {
+      "path": ".local/native-real-ui-ex-reference-03/sources.json",
+      "bytes": 1816,
+      "sha256": "9ddcf4a125b8e4fbca6c0d5f946f8e0397790a58049f030e6c681ed49f758778"
+    },
+    {
+      "path": ".local/native-real-ui-ex-replay-02/provenance.json",
+      "bytes": 1134,
+      "sha256": "456bc80857cd0c11a94774e0835ad5b1ae003167bf49e5d1011db92492cabadf"
+    },
+    {
+      "path": ".local/native-real-ui-ex-replay-03/provenance.json",
+      "bytes": 1134,
+      "sha256": "2a4575d4afe1763777ef5f1d4684d24623ede7ed651691e5739d98167f41bae9"
+    }
+  ]
+}

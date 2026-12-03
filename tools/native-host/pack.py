@@ -14,12 +14,14 @@ import sys
 
 ASSEMBLY_SHA256 = 'acbf539cc78af4652dbc08af0ec7db081c4aa50635fb0c3ab9f6cc3016b4ded9'
 METADATA_SHA256 = 'dabc629e989728a8083ec9eac551e07aa41406d55facd535c071a4dd860ce3b0'
-FORMAT = 'ba-native-scenario-pack-v3'
+FORMAT = 'ba-native-scenario-pack-v4'
+GROUND_VISUAL_FORMAT = 'ba-native-scenario-pack-v3'
 RAW_INPUT_FORMAT = 'ba-native-scenario-pack-v2'
 LEGACY_FORMAT = 'ba-native-scenario-pack-v1'
 LEGACY_HOST_FILES = ('run-battle.py', 'restore-setting.py', 'managed_effects.py', 'native-loop.c')
 RAW_INPUT_HOST_FILES = (*LEGACY_HOST_FILES, 'native_input.py')
-HOST_FILES = (*RAW_INPUT_HOST_FILES, 'ground_visual.py')
+GROUND_VISUAL_HOST_FILES = (*RAW_INPUT_HOST_FILES, 'ground_visual.py')
+HOST_FILES = (*GROUND_VISUAL_HOST_FILES, 'native_controls.py')
 DATA_FORMATS = {'ba-managed-data-row-v1', 'ba-managed-data-field-v1', 'ba-native-excel-cache-v1'}
 
 
@@ -45,7 +47,7 @@ def confined(root, name):
 def verify(directory):
     directory = directory.resolve()
     manifest = read(directory / 'pack.json')
-    if manifest.get('format') not in (FORMAT, RAW_INPUT_FORMAT, LEGACY_FORMAT):
+    if manifest.get('format') not in (FORMAT, GROUND_VISUAL_FORMAT, RAW_INPUT_FORMAT, LEGACY_FORMAT):
         raise ValueError('Unsupported scenario pack format')
     names = set()
     for entry in manifest['files']:
@@ -56,7 +58,7 @@ def verify(directory):
         path = confined(directory, name)
         if not path.is_file() or path.stat().st_size != entry['bytes'] or digest(path) != entry['sha256']:
             raise ValueError('Pack file integrity mismatch: ' + name)
-    host_files = {FORMAT: HOST_FILES, RAW_INPUT_FORMAT: RAW_INPUT_HOST_FILES,
+    host_files = {FORMAT: HOST_FILES, GROUND_VISUAL_FORMAT: GROUND_VISUAL_HOST_FILES, RAW_INPUT_FORMAT: RAW_INPUT_HOST_FILES,
                   LEGACY_FORMAT: LEGACY_HOST_FILES}[manifest['format']]
     required = {'runtime/GameAssembly.dll', 'runtime/baselib.dll', 'runtime/ba-loop.dll',
                 'runtime/BlueArchive_Data/il2cpp_data/Metadata/global-metadata.dat',
@@ -137,8 +139,10 @@ def create(args):
 def run(args):
     directory = args.pack.resolve()
     manifest = verify(directory)
-    if args.ground_visual_directions and manifest['format'] != FORMAT:
-        raise ValueError('Ground visual direction adapter requires a v3 scenario pack')
+    if args.ground_visual_directions and manifest['format'] not in (FORMAT, GROUND_VISUAL_FORMAT):
+        raise ValueError('Ground visual direction adapter requires a v3 or newer scenario pack')
+    if read(directory / 'scenario/plan.json').get('controls') and manifest['format'] != FORMAT:
+        raise ValueError('Native UI control replay requires a v4 scenario pack')
     output = args.output.resolve()
     if output.exists() or output.is_relative_to(directory):
         raise ValueError('Run output must be new and outside the immutable scenario pack')

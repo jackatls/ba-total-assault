@@ -18,7 +18,7 @@ rpc.exports.armLiveReference=(options={})=>main(()=>{
  const s={active:true,started:Date.now(),hooks:[],handles:prior?[a.gcHandle(prior.battle,0)]:[],
   prior:prior?.battle,id:'real-ui-reference',sourceBattleId:null,computeMs:0,cloneObjects:0,patches:[],updateCalls:0,
   inputs:[],events:[],eventCount:0,updateDepth:0,lastFrame:-1,inputCount:0,confirmed:false,
-  bosses:new Map(),bodies:new Map(),directionWrites:0};
+  bosses:new Map(),bodies:new Map(),directionWrites:0,externalSequence:0,controlCount:0};
  liveReference=s;
  const fail=e=>{if(!s.active)return;s.active=false;liveReferenceEmit('failure',{message:String(e),lastFrame:s.lastFrame});};
  const guard=()=>{if(s.active&&Date.now()-s.started>300000)fail('LIVE_REFERENCE_WALL_LIMIT');return s.active;};
@@ -92,6 +92,23 @@ rpc.exports.armLiveReference=(options={})=>main(()=>{
    liveReferenceEmit('direction-write',{method:type+'.'+name,entityId:this.row.id,before:this.before,input:this.input,after,...this.clock,stack:this.stack});
   }catch(e){fail(e);}}
  }));
+ // Preserve native selection side effects separately from skill payloads. Do
+ // not infer these calls from sampled flags or move calls out of Update.
+ const cardManager=cls('MX.Logic.Battles','O1e14c1609b6c7e47d36d01a3714796609068ffe2708d278b7ab1bc7372003e26');
+ for(const name of ['SetBulletTime','set_IsBulletTime'])s.hooks.push(Interceptor.attach(method(cardManager,name,1).readPointer(),{
+  onEnter(args){this.matches=false;if(!guard()||!s.battle)return;try{
+   const manager=invoke(invoke(s.battle,'get_PlayerGroup'),'get_PlayerSkillCardManager');
+   if(manager.isNull()||!manager.equals(args[0]))return;
+   if(++s.controlCount>2000)throw Error('LIVE_REFERENCE_CONTROL_LIMIT');
+   this.matches=true;this.manager=manager;
+   this.record={sequence:s.externalSequence++,method:name,value:!!(args[1].toInt32()&255),
+    logicFrame:num(invoke(s.battle,'get_CurrentFrame')),unityFrame:nowFrame(),
+    insideBattleUpdate:s.updateDepth>0,before:bool(invoke(manager,'get_IsBulletTime'))};
+  }catch(e){fail(e);}},
+  onLeave(){if(!this.matches||!guard())return;try{
+   liveReferenceEmit('control',{...this.record,after:bool(invoke(this.manager,'get_IsBulletTime'))});
+  }catch(e){fail(e);}}
+ }));
  const receivers=new Map();
  for(const name of ['O77533641b82ba6e89f996bbc3b5e92529689bb22f4cb6de3fd954b660194fff1','CharacterSkillCard','SupportSkillCard']){
   const p=method(cls('MX.Logic.Battles',name),'ReceiveInput',1).readPointer();receivers.set(p.toString(),p);
@@ -104,7 +121,7 @@ rpc.exports.armLiveReference=(options={})=>main(()=>{
    if(!cards.some(c=>c.equals(args[0])))return;
    if(!s.scene)throw Error('LIVE_REFERENCE_INPUT_BEFORE_SCENE_BINDING');
    if(++s.inputCount>64)throw Error('LIVE_REFERENCE_INPUT_LIMIT');
-   liveReferenceEmit('input',{receiveRva:address.sub(mod.base).toString(),clock:inputAuditClock(s),
+   liveReferenceEmit('input',{sequence:s.externalSequence++,receiveRva:address.sub(mod.base).toString(),clock:inputAuditClock(s),
     insideBattleUpdate:s.updateDepth>0,card:cardSnapshot(args[0]),inputInfos:readNativeSkillInputs(args[1])});
   }catch(e){fail(e);}
  }}));
