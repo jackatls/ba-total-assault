@@ -34,7 +34,9 @@ async function connectNative(directory, gameDirectory) {
     const actualPath = game.parameters?.path;
     if (!actualPath || path.resolve(actualPath).toLowerCase() !== path.resolve(gameDirectory, 'BlueArchive.exe').toLowerCase()) throw Error('GAME_PROCESS_PATH_MISMATCH');
     session = await device.attach(game.pid);
-    script = await session.createScript(['agent.js','collections.js','effects.js','initial-setting.js','runtime-data.js','simulation.js'].map(name=>fs.readFileSync(path.join(__dirname,name),'utf8')).join('\n'));
+    const source = ['agent.js','collections.js','effects.js','initial-setting.js','runtime-data.js','simulation.js','input-audit.js'].map(name=>fs.readFileSync(path.join(__dirname,name),'utf8')).join('\n');
+    const sourceSha256 = crypto.createHash('sha256').update(source).digest('hex');
+    script = await session.createScript('globalThis.baAgentSourceSha256='+JSON.stringify(sourceSha256)+';\n'+source);
     script.message.connect(m => {
       const name=m.type==='send'&&m.payload?.type==='battle-event'?'battle-events.jsonl':'agent-errors.jsonl';
       fs.appendFileSync(path.join(directory, name), JSON.stringify(m) + '\n');

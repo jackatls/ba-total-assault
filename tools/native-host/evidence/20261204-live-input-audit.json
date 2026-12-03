@@ -1,0 +1,449 @@
+{
+  "format": "ba-live-input-diagnostic-evidence-v1",
+  "date": "2026-12-04",
+  "baseCommit": "f9c73d062366daf272e823ec4239a12ff2b17698",
+  "uiEquivalenceVerified": false,
+  "completeInputCaptureVerified": false,
+  "completeWorldEquivalenceVerified": false,
+  "timingIsDiagnostic": true,
+  "newSpeedOrSearchResult": false,
+  "earlyProbeExactSourceManifestAvailable": false,
+  "pausedProbe": {
+    "logicUpdates": 0,
+    "unitySamples": 63,
+    "inputCalls": 0,
+    "errors": []
+  },
+  "castProbe": {
+    "screen": {
+      "width": 960,
+      "height": 540,
+      "fullScreen": false
+    },
+    "renderTargetFrameRate": 32,
+    "logicFrameRate": 30,
+    "logicUpdates": 1200,
+    "unitySamples": 1980,
+    "allRecordedUpdateFrameDeltasOne": true,
+    "acceptedEvents": [
+      {
+        "sequence": 2,
+        "battleId": "16724:1796327579753:1",
+        "kind": "skill_used",
+        "unityFrame": 1017665,
+        "logicFrame": 733,
+        "data": {
+          "CharacterId": "16004",
+          "Cost": 4,
+          "GroupId": "PinaEx01",
+          "Level": 5,
+          "GroupTag": {
+            "value": 1,
+            "label": "Group01"
+          }
+        }
+      }
+    ],
+    "nativeInputCalls": 0,
+    "coverageFailure": "Old probe hooked only base ReceiveInput and missed CharacterSkillCard override; subsequent probe adds concrete hand/deck classes.",
+    "observationFailure": "NO_UI_CAMERA after accepted skill; fixed observation preserves pointError and controller refuses unavailable UI points.",
+    "bulletSamples": 68,
+    "firstBulletSample": {
+      "wallMs": 1796327636159,
+      "unityFrame": 1017597,
+      "logicFrame": 724,
+      "scene": {
+        "LogicFrame": 724,
+        "FramePerSecond": 30,
+        "PauseUpdate": false,
+        "IsBulletTime": true,
+        "SelectedSkillIndex": 0
+      },
+      "manager": {
+        "IsBulletTime": true,
+        "IsAutoUse": false
+      },
+      "time": {
+        "timeScale": 0.19999998807907104,
+        "deltaTime": 0.004346780013293028,
+        "unscaledDeltaTime": 0.021733900532126427,
+        "fixedDeltaTime": 0.016699999570846558
+      }
+    },
+    "lastBulletSample": {
+      "wallMs": 1796327637348,
+      "unityFrame": 1017664,
+      "logicFrame": 731,
+      "scene": {
+        "LogicFrame": 731,
+        "FramePerSecond": 30,
+        "PauseUpdate": false,
+        "IsBulletTime": true,
+        "SelectedSkillIndex": 0
+      },
+      "manager": {
+        "IsBulletTime": true,
+        "IsAutoUse": false
+      },
+      "time": {
+        "timeScale": 0.19999998807907104,
+        "deltaTime": 0.0033364000264555216,
+        "unscaledDeltaTime": 0.01668200083076954,
+        "fixedDeltaTime": 0.016699999570846558
+      }
+    },
+    "normalTimeScales": [
+      0,
+      1.2999999523162842
+    ]
+  },
+  "concreteReceiverRetest": {
+    "logicUpdates": 4,
+    "unitySamples": 247,
+    "inputs": 0,
+    "status": "Inconclusive: battle ended after four updates before a new skill was accepted."
+  },
+  "retainedNativeInput": {
+    "characterId": "16004",
+    "inputInfos": [
+      {
+        "InputPosition": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "GuidePosition": {
+          "x": -13.817191123962402,
+          "y": 0,
+          "z": -3.7618062496185303
+        },
+        "GuideDirection": {
+          "x": 0.0960540771484375,
+          "y": 0,
+          "z": 0.02781391143798828
+        },
+        "AutoTargeting": false,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    ],
+    "readAtLogicFrame": 2824,
+    "isPreReceivePayload": false,
+    "limitation": "Post-cast retained input may have been mutated by native logic."
+  },
+  "latestCaptureNegativeCheck": {
+    "attachedSourceVerified": true,
+    "sourceSha256": "d542bc87ccf1eb938e4c2c27210ef4e29d4849ba4e37939e3e6949f53815f057",
+    "expectedFailure": {
+      "message": "{\"code\":\"NO_ACTIVE_BATTLE\",\"message\":\"NO_ACTIVE_BATTLE\"}"
+    }
+  },
+  "tests": {
+    "passed": 49,
+    "failed": 0,
+    "log": ".local/native-ui-input-tests-01.log"
+  },
+  "clientRecovery": {
+    "windowed": true,
+    "width": 960,
+    "height": 540,
+    "mediaFoundationInstalled": true,
+    "vp9StoreInstall": "Rejected as incompatible with current OS/platform.",
+    "startupVideos": [
+      {
+        "name": "logo.mp4",
+        "originalSha256": "743e58f5c9b14b8c63e25c57fa03bca6b9f0369fc073928740d2fa85e01f37e9",
+        "convertedSha256": "5c4482a0ed329c0c1f41a713606a3e04e57346a8d81f92b1424ad27d9727147a",
+        "command": [
+          "ffmpeg.exe",
+          "-nostdin",
+          "-n",
+          "-hide_banner",
+          "-loglevel",
+          "warning",
+          "-copyts",
+          "-i",
+          "<local-video-path>",
+          "-map",
+          "0:v:0",
+          "-c:v",
+          "libx264",
+          "-preset",
+          "fast",
+          "-crf",
+          "14",
+          "-pix_fmt",
+          "yuv420p",
+          "-profile:v",
+          "high",
+          "-level:v",
+          "4.1",
+          "-bf",
+          "0",
+          "-fps_mode",
+          "passthrough",
+          "-video_track_timescale",
+          "90000",
+          "-movflags",
+          "+faststart",
+          "<local-video-path>"
+        ],
+        "identicalProperties": {
+          "width": 1920,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30/1",
+          "avg_frame_rate": "30/1",
+          "time_base": "1/90000",
+          "start_pts": 0,
+          "duration_ts": 180000,
+          "nb_frames": "60",
+          "nb_read_frames": "60"
+        },
+        "allFramePtsAndDurationsEqual": true
+      },
+      {
+        "name": "title.mp4",
+        "originalSha256": "5c19a93997c9d83de2cc1b4d6ec96fa628cf032eebb02f201a5bcf616ab136fb",
+        "convertedSha256": "23bebdbf9c57b96ceda6409905041bfa7f81e3e1f137443a603eeddb8effed94",
+        "command": [
+          "ffmpeg.exe",
+          "-nostdin",
+          "-n",
+          "-hide_banner",
+          "-loglevel",
+          "warning",
+          "-copyts",
+          "-i",
+          "<local-video-path>",
+          "-map",
+          "0:v:0",
+          "-c:v",
+          "libx264",
+          "-preset",
+          "fast",
+          "-crf",
+          "14",
+          "-pix_fmt",
+          "yuv420p",
+          "-profile:v",
+          "high",
+          "-level:v",
+          "4.1",
+          "-bf",
+          "0",
+          "-fps_mode",
+          "passthrough",
+          "-video_track_timescale",
+          "90000",
+          "-movflags",
+          "+faststart",
+          "<local-video-path>"
+        ],
+        "identicalProperties": {
+          "width": 2340,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30/1",
+          "avg_frame_rate": "30/1",
+          "time_base": "1/90000",
+          "start_pts": 0,
+          "duration_ts": 1815000,
+          "nb_frames": "605",
+          "nb_read_frames": "605"
+        },
+        "allFramePtsAndDurationsEqual": true,
+        "installedCandidate": "title-level5.mp4",
+        "levelCorrection": "h264_metadata=level=5 stream copy; dimensions exceed level 4.1, level 5 required"
+      }
+    ],
+    "backupDirectory": ".local/private/original-startup-videos",
+    "pixelEquivalent": false,
+    "battleResourcesChanged": false,
+    "nativeVideoPlayerPreparedAndPlaying": true,
+    "lobbyReached": true,
+    "platformServiceInputLayerBlocked": true,
+    "inputLockForced": false,
+    "desktopCaptureLimitation": "PrintWindow black; CopyFromScreen invalid handle. UI state confirms lobby, not a visual screenshot confirmation."
+  },
+  "artifacts": [
+    {
+      "path": ".local/native-ui-input-cast-01/accepted-events-recovered.json",
+      "bytes": 354,
+      "sha256": "632e6b14d3ea6ead21f0298054547d537ed042922124a6a68cf3f3f0347b5fcb"
+    },
+    {
+      "path": ".local/native-ui-input-cast-01/audit.json",
+      "bytes": 1852981,
+      "sha256": "3259cc12b6cf34f6c27af53613f3266e403137f101c4e9185ccb266d491089b1"
+    },
+    {
+      "path": ".local/native-ui-input-cast-01/before.json",
+      "bytes": 50029,
+      "sha256": "a2906af18fcd149203a7bb4fef8236258ce82d02d4382d3b766d7261faa49e5d"
+    },
+    {
+      "path": ".local/native-ui-input-cast-01/cast-request.json",
+      "bytes": 111,
+      "sha256": "b67b5a053d5dae1c3ae021d6d9b16741048dd65c82bff671f572a55ef67450c5"
+    },
+    {
+      "path": ".local/native-ui-input-cast-01/control.jsonl",
+      "bytes": 1684,
+      "sha256": "4ea554e9ea23b0a638633498c86fa2dc6b29b5e3440af9af4499b6641aa5e546"
+    },
+    {
+      "path": ".local/native-ui-input-cast-01/failure.json",
+      "bytes": 1656,
+      "sha256": "074df55880756ea50c5049801306fb4542eadc6e9d778a2b3e2a4f02a8924181"
+    },
+    {
+      "path": ".local/native-ui-input-cast-01/recovery-ui.json",
+      "bytes": 6423,
+      "sha256": "14ea7ba95eb897ef5de71f5513c1949972f20f6d111c57c6334c9acddf147e5d"
+    },
+    {
+      "path": ".local/native-ui-input-cast-01/start.json",
+      "bytes": 635,
+      "sha256": "edaae44960953d88ac0591a73f84eba991f423343490f5552f2861d933f34200"
+    },
+    {
+      "path": ".local/native-ui-input-cast-01/stop.json",
+      "bytes": 155,
+      "sha256": "ff489da0ce4b1cf4ed953e3acbf9844e19256c89e6e8acbf0a2f38fd4890282e"
+    },
+    {
+      "path": ".local/native-ui-input-cast-02/after.json",
+      "bytes": 50967,
+      "sha256": "83726690a7c4835af108a9bd5ddf50911f460d006a3657d8633f56111b2c316a"
+    },
+    {
+      "path": ".local/native-ui-input-cast-02/audit.json",
+      "bytes": 197970,
+      "sha256": "89e1a19e30faa4f42979b7cadba02d68b2712c8d574b4fa7f78b38ecbfa808ef"
+    },
+    {
+      "path": ".local/native-ui-input-cast-02/before.json",
+      "bytes": 50972,
+      "sha256": "3eee813ebf90374d690ae211df37a38ee82346c00d1f80498732606453990be5"
+    },
+    {
+      "path": ".local/native-ui-input-cast-02/cast-request.json",
+      "bytes": 111,
+      "sha256": "f00923511e579555f05e76d16655997eb986e775c3a06015a66e006f58c886cf"
+    },
+    {
+      "path": ".local/native-ui-input-cast-02/client-after.json",
+      "bytes": 457,
+      "sha256": "fce419570aa2ee3f1e408e9bc333e18209947fff7eda43ea3fb232b43e0476ee"
+    },
+    {
+      "path": ".local/native-ui-input-cast-02/control.jsonl",
+      "bytes": 3837,
+      "sha256": "0b83398f154da690ac303f83271b29488e6710373e39e548c5937c5bc6dafc5e"
+    },
+    {
+      "path": ".local/native-ui-input-cast-02/failure.json",
+      "bytes": 707,
+      "sha256": "ad71bfea8fc09097b40617baf066462a9464f1ff30251b75a437ed0bef08a0f1"
+    },
+    {
+      "path": ".local/native-ui-input-cast-02/start.json",
+      "bytes": 946,
+      "sha256": "9d461c62d4af789ec7952766c736db65a3b9d1ab488bd99217fd444fe9934169"
+    },
+    {
+      "path": ".local/native-ui-input-cast-02/stop.json",
+      "bytes": 140,
+      "sha256": "bbe320728150486f8f38f6feac5b46f3c269961266b319a181c935df4f2718e9"
+    },
+    {
+      "path": ".local/native-ui-input-no-battle-01/.gitignore",
+      "bytes": 2,
+      "sha256": "cdbcae15105d6b781e620813c79c7e868740d4e9cc53ce6f5fcbbc12387adf4b"
+    },
+    {
+      "path": ".local/native-ui-input-no-battle-01/attached-source.json",
+      "bytes": 200,
+      "sha256": "21ba6e25451ad21e612439099fa99837b4a93002c80d681ebb4417d3e1de77cb"
+    },
+    {
+      "path": ".local/native-ui-input-no-battle-01/failure.json",
+      "bytes": 83,
+      "sha256": "b3416b02889747b76c26256e8d68a2681c5d1707041bef476411eea2fcce721e"
+    },
+    {
+      "path": ".local/native-ui-input-no-battle-01/source-manifest.json",
+      "bytes": 1629,
+      "sha256": "15a9134df62eb9643f71afef0d9a1c9fccbb417c3312de0d1f136bc7eaaaabd3"
+    },
+    {
+      "path": ".local/native-ui-input-paused-01/after.json",
+      "bytes": 50029,
+      "sha256": "a2906af18fcd149203a7bb4fef8236258ce82d02d4382d3b766d7261faa49e5d"
+    },
+    {
+      "path": ".local/native-ui-input-paused-01/audit.json",
+      "bytes": 87834,
+      "sha256": "6fe1a585645d9fae9ba131831ebbbcff706dcab55df85bb23b88cabff2cd803a"
+    },
+    {
+      "path": ".local/native-ui-input-paused-01/before.json",
+      "bytes": 50029,
+      "sha256": "a2906af18fcd149203a7bb4fef8236258ce82d02d4382d3b766d7261faa49e5d"
+    },
+    {
+      "path": ".local/native-ui-input-paused-01/client-after.json",
+      "bytes": 425,
+      "sha256": "e707e465553dc4fe7ed549c47ff8b46c112d38f97cd1b26ee0ed8c555c39ec8c"
+    },
+    {
+      "path": ".local/native-ui-input-paused-01/start.json",
+      "bytes": 632,
+      "sha256": "7f8fb71afa7e1d0d703cd658a4eff75ed31b55036125e4eb6d304bc3f4c916a6"
+    },
+    {
+      "path": ".local/native-ui-input-paused-01/stop.json",
+      "bytes": 139,
+      "sha256": "2d01e4ad2936ded53cc5c308d391c07c58b2a6bd6b8730dee3c67fa4d9fea09e"
+    },
+    {
+      "path": ".local/native-ui-input-tests-01.log",
+      "bytes": 8058,
+      "sha256": "da6558e5a82dad4c17ad6238575569317b66086a42810800620d5ce8ac0a2c3c"
+    },
+    {
+      "path": ".local/native-ui-retained-inputs-02.json",
+      "bytes": 4528,
+      "sha256": "e233f336b2d01f0b3a0375f3f9afc817a0dfb6c3e60ca5583f5e4520dc8c69a7"
+    },
+    {
+      "path": ".local/vp9-tools/h264-startup-videos/manifest.json",
+      "bytes": 4882,
+      "sha256": "84b2578094a8bf9318feb751f2d5297fb40f660b701c38d5258c4473af276dbf"
+    },
+    {
+      "path": ".local/vp9-tools/input-layer-after-promotion.json",
+      "bytes": 3589,
+      "sha256": "e2a66d92971c48e27f27a1e8836bc2b3fccc5989eb069a2d628e9007f5483365"
+    },
+    {
+      "path": ".local/vp9-tools/prepare-startup-videos.py",
+      "bytes": 2584,
+      "sha256": "9d4369feb39e84e8c7f5c1eb0b1e6cce465294312904837dacd8cadc0960601d"
+    },
+    {
+      "path": ".local/vp9-tools/video-state.json",
+      "bytes": 807,
+      "sha256": "55703af47484e2980a81ce26db79f10fd157a454912c110c236e209f8e9351ec"
+    }
+  ],
+  "nextValidation": [
+    "Capture actual pre-ReceiveInput payload in a fresh paused live battle.",
+    "Replay all eight fields without conflating null and empty target arrays.",
+    "Compare actual UI battle from its initial setting, seed and exact input landing frames.",
+    "Test additional window resolutions/render rates; do not infer actual FPS from targetFrameRate."
+  ]
+}

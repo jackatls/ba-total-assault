@@ -60,6 +60,10 @@ node control.cjs stop
 
 ## 当前验证边界
 
+新增只读 `inputaudit` 接口（`start/stop/status/result/current`），用于核对真实 UI 的逻辑帧、Unity 帧、子弹时间及原生技能输入字段。完整记录工具为 `tools/native-host/capture-input-audit.cjs`，用法和未完成项见[真实 UI 输入诊断](../../../tools/native-host/README.md#真实-ui-输入诊断尚未完成等价验证)。`current` 读取卡牌保存的输入，不代表调用前入参。录制器会检查实际加载的 agent 源码哈希，改过源码后必须重启控制桥。
+
+UI 相机暂时不存在时，卡牌观察返回 `pointError`，保留逻辑状态与已接受事件；控制器仍拒绝点击该卡。观察成功与输入可用是分别检查的条件。
+
 已实测后台界面点击、拖动、搜索编队、起手选择、技能选择与目标点击、暂停和返回大厅。未覆盖所有键盘、文本输入与自定义 UI 控件。`settext` 使用游戏 UIInput 的值设置入口，供搜索框使用；尚未验证所有输入框类型。
 
 战斗快照能读取角色、Boss、炉子、手牌状态及补牌队列；对象集合和 Buff 完整性仍在补齐。`coverage.complete` 保持 false。视频轴识别结果需人工核对；使用不同装备、羁绊或随机种子时，不保证复现相同伤害和分数。

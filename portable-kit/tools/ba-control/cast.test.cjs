@@ -7,6 +7,7 @@ for(const [name,change,code] of [
  ['grey card',b=>b.cards.ui[0].dimmed=true,'CARD_UNAVAILABLE'],
  ['animation',b=>b.cards.ui[0]['<isTweenPlaying>k__BackingField']=true,'CARD_ANIMATING'],
  ['queued draw',b=>b.cards.ui[0].pendingSnapshots=1,'CARD_ANIMATING'],
+ ['missing UI camera',b=>b.cards.ui[0].pointError='Error: NO_UI_CAMERA','CARD_UI_NOT_READY'],
  ['missing card',b=>b.cards.hand[0].card=null,'CARD_NOT_IN_HAND']]){
  test('does not force '+name,()=>{const b=fixture();change(b);assert.throws(()=>chooseCard(b,{characterId:1}),new RegExp(code));});
 }
@@ -33,5 +34,18 @@ test('cleanup errors do not hide the original failed cast',async()=>{
 test('a new battle epoch cannot supply acceptance for the old one',async()=>{
  const f=fakeIO();let reads=0;
  await assert.rejects(cast(spec,async(m,a)=>{const r=await f.io(m,a);if(m==='battle'&&++reads>1)r.battleId='two';return r;}),/BATTLE_CHANGED/);
+ assert.equal(f.releases,1);
+});
+test('a transient missing camera after native acceptance does not erase the accepted event',async()=>{
+ const f=fakeIO();let released=false;
+ const result=await cast(spec,async(method,args)=>{
+  const value=await f.io(method,args);
+  if(method==='pointer'&&args[0]==='up')released=true;
+  if(method==='battle'&&released)value.cards.ui[0].pointError='Error: NO_UI_CAMERA';
+  return value;
+ });
+ assert.equal(result.accepted,true);
+ assert.equal(result.acceptedLogicFrame,103);
+ assert.equal(result.after.cards.ui[0].pointError,'Error: NO_UI_CAMERA');
  assert.equal(f.releases,1);
 });

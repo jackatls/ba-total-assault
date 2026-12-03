@@ -16,6 +16,7 @@ function chooseCard(snapshot, selector) {
   const uis=snapshot.cards.ui.filter(u=>u.cardId===card.SkillCardUniqueId);
   if (uis.length!==1) throw failure('CARD_UI_NOT_READY');
   const ui=uis[0];
+  if (ui.pointError) throw failure('CARD_UI_NOT_READY', {card,ui});
   if (ui.pendingSnapshots || ui.isWaiting || ui['<isTweenPlaying>k__BackingField']) throw failure('CARD_ANIMATING');
   if (ui.dimmed || !ui.Enable || ui.Disable) throw failure('CARD_UNAVAILABLE', {card,ui});
   return {hand,card,ui};
