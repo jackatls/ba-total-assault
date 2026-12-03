@@ -47,6 +47,25 @@ node --test tools/native-host/input-audit-report.test.cjs
 
 此外，正常退出游戏后，从 `C:/Windows/Temp` 启动 v2 场景包，独立进程完成两轮白黑三 EX。运行前后检查均没有 BlueArchive 客户端进程，宿主未加载 BlueArchive.exe 或 UnityPlayer.dll；每轮 13 个检查点通过既有九组字段参考，共 26 点。该次私服仍运行，不能把它描述为停服测试；前后进程检查也不是持续进程监控。完整时间轴、源码/包哈希、失败及成功日志留在本地，公开索引见 `evidence/20261204-ui-input-capture.json`。52 项相关 Node 测试通过。本节没有新增搜索或速度成绩。
 
+### 真实整场录制原型与发现的方向差异
+
+`capture-live-reference.cjs` / `live-reference.js` 是独立的实验录制器，需要窗口模式下已有暂停战斗，并接替普通控制桥。它从下一次原始 wrapper.Initialize 的调用前导出配置，在 Begin 后记录卡牌全局计数器及第 0 帧，随后只读记录原生 Update 后的六组状态、逻辑/Unity 时钟与原始技能输入。它不调用 Battle.Update，不修改开局或技能。操作仍通过正常 UI 进行；不要同时运行隔离模拟。输出配置含本地 Raid 信息，整个输出目录禁止提交。
+
+```powershell
+# 在已有暂停战斗中执行；在另一个进程使用正常 UI 重试/开战。
+node portable-kit/tools/ba-control/control.cjs stop
+node tools/native-host/capture-live-reference.cjs .local/real-live-reference
+# 录制结束后仍保留控制桥；不再需要时停止并恢复普通桥。
+node portable-kit/tools/ba-control/control.cjs stop
+node portable-kit/tools/ba-control/control.cjs start
+```
+
+若无人值守启动录制器，使用 `Start-Process -WindowStyle Hidden`，避免弹出终端干扰聊天。录制器只绑定下一场新 Battle，必须确认它属于真实场景；中途再次初始化、帧缺口、超出上限或读取错误均记录失败。当前只挂已知基类、CharacterSkillCard、SupportSkillCard，尚未完成全部类型与生命周期覆盖。调用前原始输入记录还标记是否处于 Battle.Update 内；不能把帧内输入擅自移到两帧之间重演。逐帧记录会增加诊断开销，不能用该运行计性能。
+
+本地原型已实际录完 Binah Hardcore、种子 **842** 的真实 UI 战斗。开局三张牌为 16019、26011、26016，诊断控制器等待的 Pina 不在手牌，因此没有强行出牌，最终成为无 EX 基线。双方均在第 **3002** 帧 Clear。使用调用前配置与同一卡牌计数器独立重演，完整记录 **3003** 个状态；六组字段比较在第 **2666** 帧首次失败：Boss 的 Direction 不同，差异持续到 2807 帧，共 **142** 帧。其他所比较字段，包括初始牌、费用、位置、血量、行为和结局一致；没有因此忽略方向字段或宣布等价通过。
+
+方向写入是否来自客户端画面层、以及是否影响其他种子的结果，尚待跟踪。该录制尚未证明真实 UI 出牌重演、多分辨率/帧率等价或完整内部状态一致。原生负例与录制器源码哈希见 `evidence/20261204-real-ui-direction-gap.json`。本次实际运行使用同探针源码的本地启动器；公开启动器另加版本/进程路径检查，已做语法检查，完整启动流程仍需进一步实测。
+
 ### 原始技能输入重演
 
 独立宿主与客户端内隔离模拟器新增 `nativeInput`，与便捷的 `target` 互斥。八项字段必须全部提供，不推断目标、补方向或采用构造器默认值。三个向量要求有限且能精确表示的 float32；负零用 JSON 字符串 `"-0"` 保留符号。SelectTargets 保留 null、空数组、顺序和重复项；非空目标必须以 EntityId、Name、GroupTag 三项同时匹配当前实体。目前目标解析覆盖活动角色和双方支援，其他实体类型未支持。

@@ -1,0 +1,328 @@
+{
+  "format": "ba-real-ui-direction-gap-evidence-v1",
+  "date": "2026-12-04",
+  "baseCommit": "350594509f8b6f4413c0b3cf25af9e5b03fe3258",
+  "uiEquivalenceVerified": false,
+  "completeWorldEquivalenceVerified": false,
+  "newSpeedOrSearchResult": false,
+  "scenario": {
+    "stageId": "4",
+    "boss": "Binah Hardcore",
+    "seed": 842,
+    "initialHand": [
+      "16019",
+      "26011",
+      "26016"
+    ],
+    "inputCount": 0,
+    "finalFrame": 3002,
+    "result": "Clear",
+    "window": {
+      "width": 960,
+      "height": 540,
+      "fullScreen": false
+    }
+  },
+  "capture": {
+    "reference": ".local/native-real-live-reference-01",
+    "initializeSettingCapturedBeforeOriginalCall": true,
+    "cardCounterCapturedAfterBegin": true,
+    "initialRuntimeContext": {
+      "skillUniqueIndex": 15
+    },
+    "sceneConfirmed": true,
+    "frames": 3003,
+    "knownReceiverClasses": [
+      "SkillCard base",
+      "CharacterSkillCard",
+      "SupportSkillCard"
+    ],
+    "notAllCardTypesVerified": true,
+    "probeDiagnosticOverheadExcludedFromPerformance": true,
+    "publicProbeHashMatchesExecutedPrototype": true,
+    "publicLauncherFullRuntimeVerified": false,
+    "publicLauncherSyntaxCheckPassed": true,
+    "publicProbeSyntaxCheckPassed": true
+  },
+  "castAttempt": {
+    "message": "Pina not ready within diagnostic window"
+  },
+  "comparison": {
+    "same_observed_state": false,
+    "reference_checkpoints": 3003,
+    "candidate_checkpoints": 3003,
+    "compared_fields": [
+      "battle",
+      "logicState",
+      "entities",
+      "summary",
+      "cards",
+      "skillUses"
+    ],
+    "first_difference": {
+      "path": "$[2666].entities[4].Direction.x",
+      "reason": "value",
+      "left": 0,
+      "right": 0.30649489164352417
+    },
+    "complete_world_equivalence_verified": false,
+    "ui_equivalence_verified": false
+  },
+  "differences": {
+    "differentFrames": 142,
+    "first": 2666,
+    "last": 2807,
+    "counts": {
+      "entities[4].Direction.y": 142,
+      "entities[4].Direction.x": 142
+    },
+    "examples": [
+      {
+        "frame": 2666,
+        "path": "entities[4].Direction.y",
+        "reference": -1,
+        "candidate": -0.9518722891807556
+      },
+      {
+        "frame": 2666,
+        "path": "entities[4].Direction.x",
+        "reference": 0,
+        "candidate": 0.30649489164352417
+      },
+      {
+        "frame": 2667,
+        "path": "entities[4].Direction.y",
+        "reference": -1,
+        "candidate": -0.9518722891807556
+      },
+      {
+        "frame": 2667,
+        "path": "entities[4].Direction.x",
+        "reference": 0,
+        "candidate": 0.30649489164352417
+      },
+      {
+        "frame": 2668,
+        "path": "entities[4].Direction.y",
+        "reference": -1,
+        "candidate": -0.9518722891807556
+      },
+      {
+        "frame": 2668,
+        "path": "entities[4].Direction.x",
+        "reference": 0,
+        "candidate": 0.30649489164352417
+      },
+      {
+        "frame": 2669,
+        "path": "entities[4].Direction.y",
+        "reference": -1,
+        "candidate": -0.9518722891807556
+      },
+      {
+        "frame": 2669,
+        "path": "entities[4].Direction.x",
+        "reference": 0,
+        "candidate": 0.30649489164352417
+      },
+      {
+        "frame": 2670,
+        "path": "entities[4].Direction.y",
+        "reference": -1,
+        "candidate": -0.9518722891807556
+      },
+      {
+        "frame": 2670,
+        "path": "entities[4].Direction.x",
+        "reference": 0,
+        "candidate": 0.30649489164352417
+      },
+      {
+        "frame": 2671,
+        "path": "entities[4].Direction.y",
+        "reference": -1,
+        "candidate": -0.9518722891807556
+      },
+      {
+        "frame": 2671,
+        "path": "entities[4].Direction.x",
+        "reference": 0,
+        "candidate": 0.30649489164352417
+      }
+    ],
+    "numericComparison": "JSON numeric value, as existing checkpoint comparator; not signed-zero bit equality"
+  },
+  "interpretation": "All other selected JSON numeric state fields match. Direction remains part of the required comparison; no fields were removed to claim equivalence. The source of the direction write and its consequences in other seeds are not yet established.",
+  "remaining": [
+    "Trace the Boss direction write around the divergent interval.",
+    "Record and replay actual UI casts from a fresh initial setting.",
+    "Expand internal/world observations, other seeds, frame rates and resolutions."
+  ],
+  "publishedSources": [
+    {
+      "path": "tools/native-host/live-reference.js",
+      "sha256": "696e78261cc714e8bc43189e0fa74ce27aab27ea716212ce9b0b00e7a82c09b3"
+    },
+    {
+      "path": "tools/native-host/capture-live-reference.cjs",
+      "sha256": "d13616d2993cf764d77ee7b966e9a7db211f30dc5dec445381b6d439f72afae5"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": ".local/build-real-ui-gap-evidence.py",
+      "bytes": 3888,
+      "sha256": "eb80af6a38ddf73589256036db58cbd22c9488dc13d5f38f90827938494858c5"
+    },
+    {
+      "path": ".local/cast-in-live-reference.cjs",
+      "bytes": 2181,
+      "sha256": "eacf0ffef29dba805d9cdd3425fd8ea571b94a35e6a18f8e0d1c1ef95a5c177a"
+    },
+    {
+      "path": ".local/live-reference-01.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".local/live-reference-01.stdout.log",
+      "bytes": 97,
+      "sha256": "3fcfd65ed31e234a058c1fcf28fef492928c43ba1999122796976755857bcea7"
+    },
+    {
+      "path": ".local/live-reference.cjs",
+      "bytes": 2766,
+      "sha256": "0a740b0262ab0b9e65c73ef2ac310d134cc27e04ee1f77c049a20c2e08e70477"
+    },
+    {
+      "path": ".local/live-reference.js",
+      "bytes": 5267,
+      "sha256": "696e78261cc714e8bc43189e0fa74ce27aab27ea716212ce9b0b00e7a82c09b3"
+    },
+    {
+      "path": ".local/native-real-live-host-01/checkpoints.jsonl",
+      "bytes": 20448379,
+      "sha256": "87692aa442700bb22aa09aedf71912f4705384ef2eb1734176406fc26f59218c"
+    },
+    {
+      "path": ".local/native-real-live-host-01/comparison.json",
+      "bytes": 471,
+      "sha256": "c38e0601b46d7644b842a9bb8309556f4cf9dfa548de8019c54f2f989cd6351f"
+    },
+    {
+      "path": ".local/native-real-live-host-01/configuration.json",
+      "bytes": 569,
+      "sha256": "a313d101bbdfcaafcbcab39bf0e9f380af4585d2a90c6192ee1ca5e085b88edc"
+    },
+    {
+      "path": ".local/native-real-live-host-01/difference-summary-02.json",
+      "bytes": 2002,
+      "sha256": "78663f999f6a9152e7443f9558ca08e153dadb46777eac463141ce284fc12856"
+    },
+    {
+      "path": ".local/native-real-live-host-01/difference-summary.json",
+      "bytes": 3696,
+      "sha256": "bb9f531d514975e1a4fb4a4114d05cc4bfdc7f994a8114fec2f8e6fd26801e24"
+    },
+    {
+      "path": ".local/native-real-live-host-01/manifest.json",
+      "bytes": 32895,
+      "sha256": "f9bdec4b13b0171c81cd345f13fd78098f8e2c2f3375152add12fa9cc49aceb1"
+    },
+    {
+      "path": ".local/native-real-live-host-01/process.json",
+      "bytes": 46,
+      "sha256": "9b9621e938314c1751f8a39a43389303314ffd4705a3ae2b2bac07f801f1a57c"
+    },
+    {
+      "path": ".local/native-real-live-host-01/report.json",
+      "bytes": 13480,
+      "sha256": "3b6389a953080573aa99e2728db5bdfb5ab1fa38a7590a16e2d568e9d45db20d"
+    },
+    {
+      "path": ".local/native-real-live-host-01/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".local/native-real-live-host-01/stdout.jsonl",
+      "bytes": 672265,
+      "sha256": "26a3f1fdc423622efe83b4d3c387f05acecc11ad67e6847e552162059116437a"
+    },
+    {
+      "path": ".local/native-real-live-host-01.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".local/native-real-live-host-01.stdout.log",
+      "bytes": 80,
+      "sha256": "bb8154bb81b7455d90946e79377c269b5fb063a4e0b1d4c8e6fcff09fd20a24f"
+    },
+    {
+      "path": ".local/native-real-live-reference-01/.gitignore",
+      "bytes": 2,
+      "sha256": "cdbcae15105d6b781e620813c79c7e868740d4e9cc53ce6f5fcbbc12387adf4b"
+    },
+    {
+      "path": ".local/native-real-live-reference-01/armed.json",
+      "bytes": 704,
+      "sha256": "f2d9c84e2b02b68d6280258b8b5a1a45f8bc82168ee7d44b3c5ab8e31fbd06eb"
+    },
+    {
+      "path": ".local/native-real-live-reference-01/bridge-events.jsonl",
+      "bytes": 475,
+      "sha256": "c4aefffbf0507335c1d2f61f6be1cab2d83784ae39c4f220c97d797033f00d9c"
+    },
+    {
+      "path": ".local/native-real-live-reference-01/cast-failure.json",
+      "bytes": 58,
+      "sha256": "b9f79c5281c80b2d4d99eddf7f4ad58c37bdd39e9ee3d87bf4003fae169281fc"
+    },
+    {
+      "path": ".local/native-real-live-reference-01/clocks.jsonl",
+      "bytes": 1474663,
+      "sha256": "869f10b16f8eafe4d48b81f6be4caf11aa893f255b6541718bf907a8886a5546"
+    },
+    {
+      "path": ".local/native-real-live-reference-01/complete.json",
+      "bytes": 236,
+      "sha256": "07e321f02cc8b36589202f68bcf26580a64df378f0b415892efa004d4bd4843e"
+    },
+    {
+      "path": ".local/native-real-live-reference-01/events.jsonl",
+      "bytes": 460522,
+      "sha256": "34dcbae11ab540da6518f93cb644f8dde6eba8a5d7f81d6fa045b3600b2288a2"
+    },
+    {
+      "path": ".local/native-real-live-reference-01/fixture-before-initialize.json",
+      "bytes": 583604,
+      "sha256": "baabe6c152fc8f257890a79591c36738b5b945fcfb31baf13c7593c8c5f2791f"
+    },
+    {
+      "path": ".local/native-real-live-reference-01/fixture.json",
+      "bytes": 595113,
+      "sha256": "14af508c5fc41587c1c0e3f962c6ceca2fee79201f6d4be113762a9ee0fbe98d"
+    },
+    {
+      "path": ".local/native-real-live-reference-01/frames.jsonl",
+      "bytes": 20110345,
+      "sha256": "0eb7b47254a59446a9ada427dbc4b630eb0bbf4b3340c1d7742a2814a129d9ca"
+    },
+    {
+      "path": ".local/native-real-live-reference-01/initial-runtime-context.json",
+      "bytes": 28,
+      "sha256": "bf6f3a90d33435c9758e5c6f8415ed17f230544b75a3192c433a0ee699abebd6"
+    },
+    {
+      "path": ".local/native-real-live-reference-01/plan.json",
+      "bytes": 85,
+      "sha256": "77bc763cd4331876c39eef5e22ff7c60b1de0ceb85369ad2a515f43076ad28a7"
+    },
+    {
+      "path": ".local/native-real-live-reference-01/sources.json",
+      "bytes": 1784,
+      "sha256": "7df48fe0c4742b8ba2c44b310378ad92cb4be6999f27d1daeb99b17eb9f4c2e5"
+    }
+  ]
+}
