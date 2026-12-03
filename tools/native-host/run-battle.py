@@ -77,13 +77,15 @@ class NativeBatch:
 
 
 class Observation:
-    def __init__(self, runtime, include_stats=False, include_buffs=False, include_internals=False, include_support=False, include_queues=False):
+    def __init__(self, runtime, include_stats=False, include_buffs=False, include_internals=False, include_support=False, include_queues=False, include_world=False):
         self.r = runtime
         self.include_stats = include_stats
         self.include_buffs = include_buffs
         self.include_internals = include_internals
         self.include_support = include_support
         self.effect_reader = EffectReader(self) if include_queues else None
+        self.world_reader = EffectReader(self) if include_world else None
+        self.world_fields = {}
 
     def call(self, obj, name, args=()):
         klass = self.r.object_class(obj)
@@ -124,6 +126,46 @@ class Observation:
 
     def props(self, obj, names):
         return {name: self.scalar(self.call(obj, 'get_' + name)) for name in names}
+
+    def world(self, battle):
+        def properties(obj, names):
+            return {name: self.scalar(self.call(obj, 'get_' + name))
+                    if self.r.method(self.r.object_class(obj), ('get_' + name).encode(), 0) else {'applicable': False}
+                    for name in names}
+        groups, entities, seen = {}, [], set()
+        for group in ('AllActiveCharacters', 'PlayerSupporters', 'EnemySupporters', 'BattleItems', 'GroundEffectAreas',
+                      'GroundProjectiles', 'Beams', 'Auras', 'NormalAttacks', 'Spawners', 'GroundObstacles', 'RuntimeObstacles', 'BarrierObstacles'):
+            values = self.items(self.call(battle, 'get_' + group))
+            groups[group] = len(values)
+            for entity in values:
+                if not entity or entity in seen:
+                    continue
+                seen.add(entity)
+                klass = self.r.object_class(entity)
+                if klass not in self.world_fields:
+                    typed = []
+                    for field, name in self.world_reader.fields(klass):
+                        t = self.r.api('field_get_type', P, P)(field)
+                        text = self.r.api('type_get_name', P, P)(t)
+                        try:
+                            typed.append((field, C.string_at(text).decode()))
+                        finally:
+                            self.r.api('free', None, P)(text)
+                    self.world_fields[klass] = typed
+                row = dict(group=group, type=self.typename(entity), **properties(entity, ['EntityId', 'Name', 'Active', 'Alive',
+                    'GroupTag', 'HitPoint', 'MaxHitPoint', 'Position2D', 'PositionVisual', 'Direction', 'CurrentBehavior', 'CurrentActionState']))
+                for name, suffix in (('shield', 'ShieldInfo'), ('temporaryHP', 'TemporaryHpInfo'), ('actionLock', 'ActionLock'), ('knockback', 'KnockbackInfo')):
+                    field = next((f for f, t in self.world_fields[klass] if t == suffix or t.endswith('.' + suffix)), None)
+                    if field is None:
+                        row[name] = {'applicable': False}
+                    else:
+                        value = self.r.keep(self.r.api('field_get_value_object', P, P, P)(field, entity))
+                        row[name] = self.world_reader.graph(value, max_nodes=350, max_items=200, max_depth=14) if value else None
+                entities.append(row)
+        return dict(frame=self.scalar(self.call(battle, 'get_CurrentFrame')), groups=groups, entities=entities,
+                    boss=properties(battle, ['CurrentBattlePlayerDamage', 'RaidBossHPRate', 'RaidBossAIPhase', 'TotalGroggyPoint', 'GroggyProgressValue', 'MaxGroggyPoint', 'GroggyCount']),
+                    completeWorldEquivalenceVerified=False,
+                    scope='registered entities, transforms, boss phase/groggy, shield/temporaryHP/actionLock/knockback managed state')
 
     def typename(self, obj):
         klass = self.r.object_class(obj)
@@ -316,6 +358,7 @@ class Observation:
             'cards': self.cards(battle), 'skillUses': self.skill_uses(wrapper),
             'buffs': self.buffs(battle) if self.include_buffs else None,
             'internals': self.internals(battle) if self.include_internals else None,
+            'world': self.world(battle) if self.world_reader else None,
             'stats': [{'EntityId': self.scalar(self.call(entity, 'get_EntityId')),
                        'Name': self.scalar(self.call(entity, 'get_Name')),
                        'stats': {self.scalar(self.call(pair, 'get_Key'))['label']: self.scalar(self.call(pair, 'get_Value'))
@@ -340,7 +383,7 @@ def worker(args, runtime=None):
             runtime.register_data_row(json.loads(path.read_text(encoding='utf-8')))
     runtime.bootstrap_repository()
     loaded = time.perf_counter()
-    obs = Observation(runtime, args.stats, args.buffs, args.internals, args.support, args.queues)
+    obs = Observation(runtime, args.stats, args.buffs, args.internals, args.support, args.queues, args.world)
     context = fixture.get('initialRuntimeContext')
     if context:
         card_base = runtime.resolve('MX.Logic.Battles.O77533641b82ba6e89f996bbc3b5e92529689bb22f4cb6de3fd954b660194fff1, BlueArchive')
@@ -361,10 +404,16 @@ def worker(args, runtime=None):
         raise ValueError('Invalid plan frame window')
     if plan.get('stageId') not in (None, obs.scalar(obs.call(setting, 'get_StageId'))):
         raise ValueError('Plan stage mismatch')
-    configuration = dict(initial=obs.props(setting, ['RandomSeed', 'StageId', 'BattleDurationInFrame']),
-                         plan=plan, checkpoint_frames=args.checkpoint_frames, max_updates=args.max_updates,
+    initial = obs.props(setting, ['RandomSeed', 'StageId', 'BattleDurationInFrame'])
+    duration = initial['BattleDurationInFrame']
+    if type(duration) is not int or duration <= 0:
+        raise ValueError('Positive native battle duration required')
+    max_updates = args.max_updates if args.max_updates is not None else duration + 600
+    configuration = dict(initial=initial,
+                         plan=plan, checkpoint_frames=args.checkpoint_frames, max_updates=max_updates,
                          release_observation_roots=args.release_observation_roots,
                          api_cache=args.api_cache,
+                         observations={name: getattr(args, name) for name in ('stats', 'buffs', 'internals', 'support', 'queues', 'world')},
                          inputs=[], equivalence_verified=False)
     (args.output / 'configuration.json').write_text(json.dumps(configuration, indent=2), encoding='utf-8')
     klass = runtime.resolve(WRAPPER)
@@ -391,9 +440,9 @@ def worker(args, runtime=None):
             released_roots += runtime.release_since(observation_mark)
         log.write(json.dumps(state) + '\n')
         log.flush()
-        while state['logicState']['value'] != 3 and updates < args.max_updates:
+        while state['logicState']['value'] != 3 and updates < max_updates:
             batch_start = time.perf_counter()
-            remaining = min(args.checkpoint_frames, args.max_updates - updates)
+            remaining = min(args.checkpoint_frames, max_updates - updates)
             while remaining:
                 if obs.scalar(obs.call(battle, STATE))['value'] == 3:
                     break
@@ -462,7 +511,7 @@ def worker(args, runtime=None):
                   inputs=inputs, casts=casts, planned_steps=len(steps), submitted_steps=len(inputs), accepted_steps=step_index,
                   reused_data=reuse_data,
                   profile_tsc_buckets=batch.profile if batch else None,
-                  timing_is_diagnostic=args.engine == 'native-profile' or args.profile_wait,
+                  timing_is_diagnostic=args.engine == 'native-profile' or args.profile_wait or args.trace,
                   native_roots=dict(retained=len(runtime.handles), released_observations=released_roots,
                                     release_observation_roots=args.release_observation_roots),
                   api_cache=dict(enabled=runtime.cache_api, signatures=len(runtime.api_cache)),
@@ -488,7 +537,7 @@ if __name__ == '__main__':
     parser.add_argument('--fixture', type=Path, required=True)
     parser.add_argument('--data-dir', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--max-updates', type=int, default=6000)
+    parser.add_argument('--max-updates', type=int, help='Host safety budget; default is original duration plus 600 updates')
     parser.add_argument('--checkpoint-frames', type=int, default=300)
     parser.add_argument('--worker', action='store_true')
     parser.add_argument('--trace', action='store_true')
@@ -499,6 +548,7 @@ if __name__ == '__main__':
     parser.add_argument('--internals', action='store_true', help='Observe complete RNG state, logic clock, and queue counts')
     parser.add_argument('--support', action='store_true', help='Include player/enemy supporters in buff observations')
     parser.add_argument('--queues', action='store_true', help='Read queued effect graphs; requires --internals')
+    parser.add_argument('--world', action='store_true', help='Observe registered entities, transforms, boss phase/groggy and special state')
     parser.add_argument('--release-observation-roots', action='store_true', help='Release temporary managed roots after each complete observation')
     parser.add_argument('--api-cache', action=argparse.BooleanOptionalAction, default=True, help='Cache typed native API bindings; --no-api-cache retains baseline behavior')
     parser.add_argument('--engine', choices=['python', 'native-batch', 'native-direct', 'native-profile'], default='python')
@@ -508,7 +558,7 @@ if __name__ == '__main__':
     args = parser.parse_args()
     if args.queues and not args.internals:
         parser.error('--queues requires --internals')
-    if args.max_updates < 1 or args.checkpoint_frames < 1:
+    if (args.max_updates is not None and args.max_updates < 1) or args.checkpoint_frames < 1:
         parser.error('Positive update/checkpoint budgets required')
     if args.seed is not None and not -(2**31) <= args.seed < 2**31:
         parser.error('Seed must fit native Int32')

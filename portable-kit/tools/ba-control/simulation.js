@@ -239,6 +239,23 @@ function simulationInternals(s,includeQueues=false){
   return {random:{sequence:scalar(fieldObject(random,'<Sequence>k__BackingField')),seed:scalar(fieldObject(mt,'<Seed>k__BackingField')),index:scalar(fieldObject(mt,'mti')),arrays},clock:time,
     commandQueueCount:collection(queue).length,delayedEffectCounts:delayed,queuePayloadsObserved:includeQueues,...(includeQueues?{queuePayloads}:{})};
 }
+function simulationWorld(s){
+  const inventory=battleEntities(s.battle);
+  if(inventory.gaps.length)throw Error('WORLD_COLLECTION_INCOMPLETE '+JSON.stringify(inventory.gaps));
+  // An absent getter is an explicit type boundary. A throwing getter is a failure.
+  function properties(object,names){return Object.fromEntries(names.map(name=>{
+    const m=a.method(a.objectClass(object),Memory.allocUtf8String('get_'+name),0);
+    return [name,m.isNull()?{applicable:false}:simple(invokeMethod(m,object,[]))];
+  }));}
+  const entities=inventory.entities.map(({object:e,group})=>{
+    const special=entitySpecialState(e);
+    for(const [name,state] of Object.entries(special))if(state?.coverage&&!state.coverage.complete)throw Error('WORLD_STATE_INCOMPLETE '+name);
+    return {group,type:typeName(a.objectClass(e)),...properties(e,['EntityId','Name','Active','Alive','GroupTag','HitPoint','MaxHitPoint','Position2D','PositionVisual','Direction','CurrentBehavior','CurrentActionState']),...special};
+  });
+  return {frame:num(invoke(s.battle,'get_CurrentFrame')),groups:inventory.groups,entities,
+    boss:properties(s.battle,['CurrentBattlePlayerDamage','RaidBossHPRate','RaidBossAIPhase','TotalGroggyPoint','GroggyProgressValue','MaxGroggyPoint','GroggyCount']),
+    completeWorldEquivalenceVerified:false,scope:'registered entities, transforms, boss phase/groggy, shield/temporaryHP/actionLock/knockback managed state'};
+}
 function buildRaidSettingFromStage(options){
   if(typeof options.stageId!=='string'||!/^\d+$/.test(options.stageId)||BigInt(options.stageId)<1n||BigInt(options.stageId)>9223372036854775807n||!Number.isSafeInteger(options.echelonNumber)||options.echelonNumber<0||options.echelonNumber>20)throw Error('INVALID_RAID_STAGE_OPTIONS');
   const bossIndex=options.bossIndex??0,seed=options.seed??876;
@@ -325,6 +342,7 @@ rpc.exports.simulation = (action, options={}) => main(() => {
   if(action==='drop')return dropSimulation(options.id);
   const s=simulations.get(options.id); if(!s)throw Error('SIMULATION_NOT_FOUND');
   if(action==='state')return simulationState(s);
+  if(action==='world')return simulationWorld(s);
     if(action==='internals')return simulationInternals(s,options.includeQueues===true);
     if(action==='stats')return {frame:num(invoke(s.battle,'get_CurrentFrame')),
       entities:collection(invoke(s.battle,'get_AllActiveCharacters')).map(e=>({
@@ -369,6 +387,7 @@ rpc.exports.simulation = (action, options={}) => main(() => {
           const state=simulationState(s);
           if(options.observeBuffs===true){const buffs=simulationBuffs(s,undefined,options.includeSupport===true);if(buffs.coverage.gaps.length)throw Error('BUFF_OBSERVATION_INCOMPLETE '+JSON.stringify({frame:buffs.frame,gaps:buffs.coverage.gaps}));state.buffs={frame:buffs.frame,entities:buffs.entities};}
           if(options.observeInternals===true)state.internals=simulationInternals(s,options.includeQueues===true);
+          if(options.observeWorld===true)state.world=simulationWorld(s);
           frameTrace.push(state);
         }
     }

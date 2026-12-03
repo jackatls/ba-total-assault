@@ -40,6 +40,31 @@ python tools/native-host/compare-checkpoints.py .local/shiro-reference/frames.js
 
 提取配置仍保留部分共用表和先前加载的技能缓存，并未证明全局最小；变化的养成、阵容或输入可能需要新依赖。空轴仅允许隔离模拟器用于无 EX 基线，真实 UI 轴仍拒绝空计划。`runtimedata rows` 可只读查询原始表 getter 与数组，用于选择关卡和依赖；不是另一份战斗规则实现。
 
+### 白黑 EX、场上对象与资源加载审计
+
+新增三次 EX 诊断轴 `examples/shirokuro-hardcore-axis.json`，两种子的实际接受帧均为 348、702、1102。种子 876 在 3947 帧 Clear：3948 个状态分别通过 Buff/支援角色/延迟载荷对照和场上对象对照。留出种子 314159 在 3588 帧 Clear：3589 个状态在同一次运行中通过角色/牌组/输入记录、RNG/时钟、Buff/支援、延迟载荷和场上对象全部已选字段对照。它是原生控制验证轴，不是自主搜索成绩或实战 UI 复现证明。
+
+`capture-frame-reference.cjs` 的 `world` 模式与宿主 `--world` 读取相同的 13 类实体集合，保留集合顺序和实体共享身份；比较存在的坐标、朝向、状态、Boss 阶段/击倒条以及护盾、临时 HP、动作锁和击退的托管字段图。类型不存在某个 getter 时显式记为 `applicable:false`；存在却调用失败、集合读取失败或图遍历不完整均报错。原生实体/战斗/队伍引用和版本化定义仍是明确边界，**不是完整世界快照，也不支持任意帧恢复**。
+
+这两局实际覆盖了圆形范围效果、普通与反弹投射物、普攻投递器、技能生成器和非空击退协程。种子 876 的非空击退记录有 58 个实体帧。非空护盾/临时 HP、光束、光环、障碍物及命令队列尚未由这些场景覆盖，不因接口可读取就声称已验证。完整局部日志及字段范围见 `evidence/20261204-shirokuro-world.json`。
+
+```powershell
+node tools/native-host/capture-frame-reference.cjs .local/shiro-ex-reference tools/native-host/examples/shirokuro-hardcore-axis.json 314159 internals,queues,buffs,support,world tools/native-host/examples/shirokuro-hardcore-create.json
+python tools/native-host/run-battle.py --game .local/shiro-runtime --fixture .local/shiro-ex-reference/fixture.json --data-dir .local/shiro-data --plan .local/shiro-ex-reference/plan.json --engine native-direct --internals --queues --buffs --support --world --checkpoint-frames 1 --release-observation-roots --timeout-seconds 420 --output .local/shiro-ex-run
+python tools/native-host/compare-checkpoints.py .local/shiro-ex-reference/frames.jsonl .local/shiro-ex-run/checkpoints.jsonl --output .local/shiro-ex-run/comparison.json --fields battle logicState entities summary cards skillUses internals buffs world
+```
+
+宿主默认更新预算改为原生 `BattleDurationInFrame + 600`，白黑 7200 帧时限对应 7800 次更新的保护预算，避免原先固定 6000 的宿主上限提前终止四分钟场景；这不改变原生时限、逻辑帧率或出牌时机。`--max-updates` 可显式覆盖，场景包入口也转发此参数。本轮仍未测量完整四分钟 TimeOut 局。
+
+`trace-dependencies.cjs` 现在记录原生 `TableService.LoadBytes` 的实际返回内容哈希；二进制只通过本地探针传给 Node 计算哈希，不写入追踪日志。`audit-assets.py` 要求追踪战斗成功结束，并核对原生返回值与捕获资源的长度和 SHA256；原生返回 null、缺少捕获文件、未配对请求或追踪错误都使审计失败。对确实可选的 null 资源必须另找原生参考依据，不能默认忽略。只审计本次经过的加载路径，尚不证明所有分支或所有数据表的依赖闭包。追踪运行标为诊断耗时，不进入速度成绩。
+
+```powershell
+node tools/native-host/trace-dependencies.cjs python .local/shiro-runtime .local/shiro-reference/fixture.json .local/shiro-assets-trace.jsonl .local/shiro-data .local/shiro-assets-traced-run
+python tools/native-host/audit-assets.py --trace .local/shiro-assets-trace.jsonl --assets .local/shiro-assets --output .local/shiro-assets-audit.json
+```
+
+实测缺少位移曲线的旧目录虽然能结束战斗，审计仍拒绝其 `Shiro_Original.bytes` 空返回；补齐后五项实际加载的资源均通过原始字节哈希核对。包含新观察器的独立白黑场景包为 144 文件、324,727,951 字节。从 `C:\Windows\Temp` 启动，三次 EX 完成，13 个检查点的上述九组字段与留出种子参考一致；宿主实际加载包内 GameAssembly/baselib，未加载游戏 EXE 或 UnityPlayer。游戏进程在此期间仍保留供后续参考捕获，未声称关闭客户端实验。本轮新增的是等价覆盖和资源审计，没有新增加速成绩。
+
 ## 本地可搬移场景包
 
 `pack.py create` 把已经提取的场景数据、初始配置、输入轴、宿主源码、原生 DLL/metadata 和捕获的场景资源汇总到新目录。它不会从游戏安装目录猜测依赖，不会把尚未验证的任意 Boss 声称为可用。包内保留文件大小/SHA256、编译器与批量循环源码/DLL 哈希；`verify` 和 `run` 拒绝缺失、修改、额外文件与路径逃逸。输出目录自带 `.gitignore`，含游戏二进制和资产的包只留本地，不推送到源码仓库。

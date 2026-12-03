@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const {spawn} = require('node:child_process');
 const readline = require('node:readline');
+const crypto = require('node:crypto');
 const frida = require(process.env.BA_FRIDA_MODULE || 'frida');
 
 async function main() {
@@ -34,6 +35,7 @@ async function main() {
         const returnType=new NativeFunction(mod.getExportByName('il2cpp_method_get_return_type'),'pointer',['pointer']);
         const typeName=new NativeFunction(mod.getExportByName('il2cpp_type_get_name'),'pointer',['pointer']);
         const free=new NativeFunction(mod.getExportByName('il2cpp_free'),'void',['pointer']);
+        const arrayLength=new NativeFunction(mod.getExportByName('il2cpp_array_length'),'uint64',['pointer']);
         Interceptor.attach(mod.base.add(0x3a105a0),{onEnter(args){
           const p=typeName(returnType(args[0]));this.service=p.readUtf8String();free(p);
         },onLeave(result){send({event:'data_get',service:this.service,present:!result.isNull()});}});
@@ -47,7 +49,12 @@ async function main() {
         });
         Interceptor.attach(mod.base.add(0x24299c0),{onEnter(args){
           const string=p=>p.isNull()?null:p.add(20).readUtf16String(p.add(16).readS32());
-          send({event:'table_load',path:string(args[0]),extension:string(args[1]),flag:args[2].toInt32()});
+          this.asset={path:string(args[0]),extension:string(args[1]),flag:args[2].toInt32()};
+          send({event:'table_load',...this.asset});
+        },onLeave(result){
+          const length=result.isNull()?null:arrayLength(result).toNumber();
+          const bounded=length!==null&&length<=64*1024*1024;
+          send({event:'table_load_result',...this.asset,present:!result.isNull(),bytes:length===null?null:String(length),hashCaptured:bounded},bounded?result.add(32).readByteArray(length):null);
         }});
         Interceptor.attach(mod.base.add(0x9e09030),{onEnter(args){
           const p=args[0];if(!p.isNull())send({event:'file_exists',path:p.add(20).readUtf16String(p.add(16).readS32())});
@@ -68,7 +75,13 @@ async function main() {
             .filter(p=>Process.findModuleByAddress(p)?.name==='GameAssembly.dll').map(p=>p.sub(mod.base).toString())});
         }});
       `);
-      script.message.connect(message=>write({trace:message}));
+      script.message.connect((message,data)=>{
+        if(message.payload?.event==='table_load_result'&&message.payload.hashCaptured){
+          if(data&&data.byteLength===Number(message.payload.bytes))message.payload.sha256=crypto.createHash('sha256').update(Buffer.from(data)).digest('hex');
+          else if(message.payload.bytes==='0')message.payload.sha256=crypto.createHash('sha256').update(Buffer.alloc(0)).digest('hex');
+        }
+        write({trace:message});
+      });
       await script.load();
       child.stdin.write('continue\n');
     }

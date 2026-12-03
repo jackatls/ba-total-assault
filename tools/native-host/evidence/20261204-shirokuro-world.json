@@ -1,0 +1,399 @@
+{
+  "format": "ba-native-world-evidence-v1",
+  "date": "2026-12-04",
+  "base_commit": "4583551a27a92fc9b3a15b160809e9e18d0fe73a",
+  "scenario": {
+    "boss": "ShiroKuro",
+    "stage_id": "24",
+    "difficulty": "Hardcore",
+    "seeds": [
+      876,
+      314159
+    ],
+    "end_frames": [
+      3947,
+      3588
+    ],
+    "accepted_ex_frames": [
+      348,
+      702,
+      1102
+    ],
+    "same_three_ex_plan_for_both_seeds": true,
+    "runtime_data_and_assets_unchanged_from_noex_verification": true
+  },
+  "comparisons": [
+    {
+      "same_observed_state": true,
+      "reference_checkpoints": 3948,
+      "candidate_checkpoints": 3948,
+      "compared_fields": [
+        "battle",
+        "logicState",
+        "entities",
+        "summary",
+        "cards",
+        "skillUses",
+        "internals",
+        "buffs"
+      ],
+      "first_difference": null,
+      "complete_world_equivalence_verified": false,
+      "ui_equivalence_verified": false
+    },
+    {
+      "same_observed_state": true,
+      "reference_checkpoints": 3948,
+      "candidate_checkpoints": 3948,
+      "compared_fields": [
+        "battle",
+        "logicState",
+        "entities",
+        "summary",
+        "cards",
+        "skillUses",
+        "internals",
+        "world"
+      ],
+      "first_difference": null,
+      "complete_world_equivalence_verified": false,
+      "ui_equivalence_verified": false
+    },
+    {
+      "same_observed_state": true,
+      "reference_checkpoints": 3589,
+      "candidate_checkpoints": 3589,
+      "compared_fields": [
+        "battle",
+        "logicState",
+        "entities",
+        "summary",
+        "cards",
+        "skillUses",
+        "internals",
+        "buffs",
+        "world"
+      ],
+      "first_difference": null,
+      "complete_world_equivalence_verified": false,
+      "ui_equivalence_verified": false
+    }
+  ],
+  "world_coverage": {
+    "876": {
+      "states": 3948,
+      "maximum_entities_by_group": {
+        "AllActiveCharacters": 6,
+        "PlayerSupporters": 2,
+        "EnemySupporters": 0,
+        "BattleItems": 0,
+        "GroundEffectAreas": 3,
+        "GroundProjectiles": 5,
+        "Beams": 0,
+        "Auras": 0,
+        "NormalAttacks": 68,
+        "Spawners": 10,
+        "GroundObstacles": 0,
+        "RuntimeObstacles": 0,
+        "BarrierObstacles": 0
+      },
+      "nonempty_frames_by_group": {
+        "AllActiveCharacters": 3948,
+        "PlayerSupporters": 3948,
+        "EnemySupporters": 0,
+        "BattleItems": 0,
+        "GroundEffectAreas": 567,
+        "GroundProjectiles": 1897,
+        "Beams": 0,
+        "Auras": 0,
+        "NormalAttacks": 3759,
+        "Spawners": 1692,
+        "GroundObstacles": 0,
+        "RuntimeObstacles": 0,
+        "BarrierObstacles": 0
+      },
+      "special_state_entity_frames": {
+        "actionLock": 29671,
+        "knockback": 58
+      },
+      "entity_types": [
+        "MX.Logic.BattleEntities.CircleEffectArea",
+        "MX.Logic.BattleEntities.NonTargetBounceProjectile",
+        "MX.Logic.BattleEntities.NonTargetProjectile",
+        "MX.Logic.BattleEntities.NormalAttackDeliverer",
+        "MX.Logic.BattleEntities.O20b69bb8149c33d6d0fa2d2c7d2e4ad5197f045d96d43fb5ce7bb92210053987",
+        "MX.Logic.BattleEntities.PassiveSkillSpawner",
+        "MX.Logic.BattleEntities.RaidBossCharacter",
+        "MX.Logic.BattleEntities.SkillEntityTimelineSpawner",
+        "MX.Logic.BattleEntities.SupportActor",
+        "MX.Logic.BattleEntities.TargetCharacterProjectile"
+      ],
+      "delayed_effect_nonempty_frames": 213,
+      "maximum_command_queue_size": 0
+    },
+    "314159": {
+      "states": 3589,
+      "maximum_entities_by_group": {
+        "AllActiveCharacters": 6,
+        "PlayerSupporters": 2,
+        "EnemySupporters": 0,
+        "BattleItems": 0,
+        "GroundEffectAreas": 3,
+        "GroundProjectiles": 5,
+        "Beams": 0,
+        "Auras": 0,
+        "NormalAttacks": 68,
+        "Spawners": 10,
+        "GroundObstacles": 0,
+        "RuntimeObstacles": 0,
+        "BarrierObstacles": 0
+      },
+      "nonempty_frames_by_group": {
+        "AllActiveCharacters": 3589,
+        "PlayerSupporters": 3589,
+        "EnemySupporters": 0,
+        "BattleItems": 0,
+        "GroundEffectAreas": 566,
+        "GroundProjectiles": 1587,
+        "Beams": 0,
+        "Auras": 0,
+        "NormalAttacks": 3400,
+        "Spawners": 1642,
+        "GroundObstacles": 0,
+        "RuntimeObstacles": 0,
+        "BarrierObstacles": 0
+      },
+      "special_state_entity_frames": {
+        "actionLock": 27075,
+        "knockback": 32
+      },
+      "entity_types": [
+        "MX.Logic.BattleEntities.CircleEffectArea",
+        "MX.Logic.BattleEntities.NonTargetProjectile",
+        "MX.Logic.BattleEntities.NormalAttackDeliverer",
+        "MX.Logic.BattleEntities.O20b69bb8149c33d6d0fa2d2c7d2e4ad5197f045d96d43fb5ce7bb92210053987",
+        "MX.Logic.BattleEntities.PassiveSkillSpawner",
+        "MX.Logic.BattleEntities.RaidBossCharacter",
+        "MX.Logic.BattleEntities.SkillEntityTimelineSpawner",
+        "MX.Logic.BattleEntities.SupportActor",
+        "MX.Logic.BattleEntities.TargetCharacterProjectile"
+      ],
+      "delayed_effect_nonempty_frames": 212,
+      "maximum_command_queue_size": 0
+    }
+  },
+  "asset_audit": {
+    "missing_curve": {
+      "format": "ba-native-asset-audit-v1",
+      "passed": false,
+      "loads": [
+        {
+          "path": "RawData/Table/Battle/ObstacleData.bin",
+          "present": true,
+          "bytes": "90059",
+          "flag": 0,
+          "sha256": "c108c8a43db8c9942953cf77c21a419812d9aa5146a8b213d214508d3ed774a6"
+        },
+        {
+          "path": "RawData/Ground/Grid/rb_01_shirokuro_p01_d.bytes",
+          "present": true,
+          "bytes": "2212160",
+          "flag": 0,
+          "sha256": "657c72dcdaa15e0dd9cf2afb82e7d65a278b2971c55ff2883f3880e450e99127"
+        },
+        {
+          "path": "RawData/Ground/NodeLayer/rb_01_shirokuro_p01_d_nodelayer.bytes",
+          "present": true,
+          "bytes": "50352",
+          "flag": 0,
+          "sha256": "d0e7779aae7bd635cde1c2c386da1ac9737d93cf93082a6e8b7158e22beee60d"
+        },
+        {
+          "path": "RawData/Ground/Stage/Bytes/203104_raid_shirokuro_street_hardcore.bytes",
+          "present": true,
+          "bytes": "2114",
+          "flag": 0,
+          "sha256": "85ebdc12eee028ea257cf2a31d59d93fed370ad853661d0eb3cd90256e53938c"
+        },
+        {
+          "path": "RawData/RootMotion/Shiro_Original.bytes",
+          "present": false,
+          "bytes": null,
+          "flag": 0,
+          "sha256": null
+        }
+      ],
+      "errors": [
+        {
+          "reason": "native_loader_returned_null",
+          "path": "RawData/RootMotion/Shiro_Original.bytes"
+        }
+      ],
+      "trace_sha256": "e75ad960a43f823367fa6bc790757387bd1fdc2ac37b25c34865f66e3c513ca1",
+      "asset_manifest_sha256": "d01e275092131e29f65afda91c17fc002a3a0e34d0c9f8ecd57d65893c8b98da",
+      "scope": "TableService.LoadBytes calls in this executed native battle; original returned bytes versus captured file hashes",
+      "native_returned_content_hash_verified": false,
+      "complete_dependency_closure_verified": false,
+      "optional_null_assets_require_reference_resolution": true
+    },
+    "complete_captured_assets": {
+      "format": "ba-native-asset-audit-v1",
+      "passed": true,
+      "loads": [
+        {
+          "path": "RawData/Table/Battle/ObstacleData.bin",
+          "present": true,
+          "bytes": "90059",
+          "flag": 0,
+          "sha256": "c108c8a43db8c9942953cf77c21a419812d9aa5146a8b213d214508d3ed774a6"
+        },
+        {
+          "path": "RawData/Ground/Grid/rb_01_shirokuro_p01_d.bytes",
+          "present": true,
+          "bytes": "2212160",
+          "flag": 0,
+          "sha256": "657c72dcdaa15e0dd9cf2afb82e7d65a278b2971c55ff2883f3880e450e99127"
+        },
+        {
+          "path": "RawData/Ground/NodeLayer/rb_01_shirokuro_p01_d_nodelayer.bytes",
+          "present": true,
+          "bytes": "50352",
+          "flag": 0,
+          "sha256": "d0e7779aae7bd635cde1c2c386da1ac9737d93cf93082a6e8b7158e22beee60d"
+        },
+        {
+          "path": "RawData/Ground/Stage/Bytes/203104_raid_shirokuro_street_hardcore.bytes",
+          "present": true,
+          "bytes": "2114",
+          "flag": 0,
+          "sha256": "85ebdc12eee028ea257cf2a31d59d93fed370ad853661d0eb3cd90256e53938c"
+        },
+        {
+          "path": "RawData/RootMotion/Shiro_Original.bytes",
+          "present": true,
+          "bytes": "1792",
+          "flag": 0,
+          "sha256": "7afbee8d3a2623462408c3af31f5568c46c7cfe862b1074eadb18247b0b2f3df"
+        }
+      ],
+      "errors": [],
+      "trace_sha256": "565d5ad83221139cdc8c864736755b429ca04a7be953379fb3a8033b960a8fd4",
+      "asset_manifest_sha256": "d01e275092131e29f65afda91c17fc002a3a0e34d0c9f8ecd57d65893c8b98da",
+      "scope": "TableService.LoadBytes calls in this executed native battle; original returned bytes versus captured file hashes",
+      "native_returned_content_hash_verified": true,
+      "complete_dependency_closure_verified": false,
+      "optional_null_assets_require_reference_resolution": true
+    }
+  },
+  "portable": {
+    "files": 144,
+    "bytes": 324727951,
+    "invoked_from": "C:/Windows/Temp",
+    "comparison": {
+      "same_observed_state": true,
+      "compared_fields": [
+        "battle",
+        "logicState",
+        "entities",
+        "summary",
+        "cards",
+        "skillUses",
+        "internals",
+        "buffs",
+        "world"
+      ],
+      "frames": [
+        0,
+        300,
+        600,
+        900,
+        1200,
+        1500,
+        1800,
+        2100,
+        2400,
+        2700,
+        3000,
+        3300,
+        3588
+      ],
+      "complete_world_equivalence_verified": false,
+      "ui_equivalence_verified": false,
+      "process_succeeded": true,
+      "loaded_assembly_from_pack": true,
+      "host_update_budget": 7800,
+      "native_duration_frames": 7200
+    }
+  },
+  "unit_tests": {
+    "passed": 50,
+    "failed": 0
+  },
+  "safety_budget_change": "Native duration plus 600 updates by default; no change to native battle timeout or logic FPS",
+  "diagnostic_timings_excluded": true,
+  "new_performance_claim": false,
+  "complete_world_equivalence_verified": false,
+  "ui_equivalence_verified": false,
+  "global_minimality_verified": false,
+  "client_process_stopped_for_test": false,
+  "pending": [
+    "Full hidden entity/effect state and other bosses",
+    "Nonempty shield/temporary-HP, beams, auras, obstacles and command queue scenarios",
+    "Actual UI input/transition timing at different resolution and render FPS",
+    "Further equivalent acceleration and reproducible search comparison"
+  ],
+  "source_sha256": {
+    "portable-kit/tools/ba-control/simulation.js": "9c90ad7374315c63bddca504d0f497bd4a47449759d4f0e4d897077031513aa3",
+    "portable-kit/tools/ba-control/effects.js": "d5a931ba7465d10f7ef773ac8d10f09f515534f23fe09601a374c0e9d3af4bd7",
+    "tools/native-host/run-battle.py": "b896cdb8669d126919aae724909ac657cab71e9ae8c887201a901e77819c9d61",
+    "tools/native-host/restore-setting.py": "d88fe8cd6476db9fa050aa809149769f10c6b5ad82d60ba03e877cdbc3aa7998",
+    "tools/native-host/managed_effects.py": "c79c564bf8ea8e8b6107a32cc38f8a4dcbb0b926579ea3968905a3d1b16c1182",
+    "tools/native-host/pack.py": "0a28b5457862a9593eb84197c2da04d3b8fa8e631bca784d22bd992a4035c156",
+    "tools/native-host/trace-dependencies.cjs": "4e7b1d14b060c1c6d66d64077c60b4516e8c481bf38d71b195558b602663f245",
+    "tools/native-host/audit-assets.py": "2c0aea1c9e4e0bf188b4a7b30e4498071e52a0a4f10e1852b7e3cb48d4b9aa26",
+    "tools/native-host/capture-frame-reference.cjs": "94a8e51fc720491d3eb2367db7de827eee31f1b4012d43a15bd6a34d6896aa99"
+  },
+  "local_artifacts_sha256": {
+    ".local/native-shiro-ex-reference-01/frames.jsonl": "5ce2ae6cae8b051daa829f6786adfff7dca40d5b1072546c372633a445215dbc",
+    ".local/native-shiro-ex-reference-01/fixture.json": "f1558c7e36f3243abfec14ff01387d8d6879bad61b5689680be21f466daf029c",
+    ".local/native-shiro-ex-reference-01/plan.json": "94ced59b55c9e6465e8f888eb4ca33d5a30aff5dfcffd2ffb6799e16e572868d",
+    ".local/native-shiro-ex-reference-01/result.json": "70df510b4b3363866de647b141514f743d05a886e3b278e176b64e6c72a1a491",
+    ".local/native-shiro-world-reference-01/frames.jsonl": "132c6c52664c45a09e4c1db6e4ac026a45bd902a6f5f1e8a6a029b63fef2911d",
+    ".local/native-shiro-world-reference-01/fixture.json": "040e3f2fe24de8dd39273fcb37a935e7a71d16ad8f878317e125064c2e8561e6",
+    ".local/native-shiro-world-reference-01/plan.json": "94ced59b55c9e6465e8f888eb4ca33d5a30aff5dfcffd2ffb6799e16e572868d",
+    ".local/native-shiro-world-reference-01/result.json": "d1713e4d04e0aff61780dfd130591dfccd181ecf171ec33393e01dcdc89f605f",
+    ".local/native-shiro-all-reference-seed314159/frames.jsonl": "b6b4b2dd1402979f3f6d5acadc47a277c51ca9fbe78847a4e75e6eb742988a72",
+    ".local/native-shiro-all-reference-seed314159/fixture.json": "6fa684094589174b48c5bf7611ae4cf5e134da7bb110e374ef9b4c96997fdb05",
+    ".local/native-shiro-all-reference-seed314159/plan.json": "94ced59b55c9e6465e8f888eb4ca33d5a30aff5dfcffd2ffb6799e16e572868d",
+    ".local/native-shiro-all-reference-seed314159/result.json": "e506feee9984cc76bd897b4f1b02de69fa4f52e835f324fcc4a72c8e441920ce",
+    ".local/native-shiro-ex-standalone-01/checkpoints.jsonl": "e4cb35e893f053b4d67e5c0bf07dd9857de52e14a3107bc201953f0699fd3510",
+    ".local/native-shiro-ex-standalone-01/report.json": "dd9247e65758f07ec7e2303380054a894dd71161c1209812009e945d7a269306",
+    ".local/native-shiro-ex-standalone-01/configuration.json": "bbae375e9cf97c1332126033353fef17f1ff8e0daf8a08cbcf08af767ac737c6",
+    ".local/native-shiro-ex-standalone-01/manifest.json": "46433f9e976480bc1c5d9c213bda08f71eb1c0450ef7641d900ef376432aebfa",
+    ".local/native-shiro-ex-standalone-01/process.json": "9b9621e938314c1751f8a39a43389303314ffd4705a3ae2b2bac07f801f1a57c",
+    ".local/native-shiro-ex-standalone-01/comparison.json": "6f96d19ce6d2e1f546f57bc2d4559599603a051d9705892b165dc362d048a08f",
+    ".local/native-shiro-world-standalone-01/checkpoints.jsonl": "37609338506e2ed591c19d704d51bba0d745038d44d5b59dff0612b03d11a2f8",
+    ".local/native-shiro-world-standalone-01/report.json": "575b0983bfe04211c34cd3feb29af1612060d4f056a4332467ca410f1ecae35d",
+    ".local/native-shiro-world-standalone-01/configuration.json": "a95c5b4f2bbe96c344d23a3aa3723bb70ad610bc49b3083f39970d4bfb9877e8",
+    ".local/native-shiro-world-standalone-01/manifest.json": "e61014236be53c634062ba8ef01ae5f2910313ceba997248dcb428c231464125",
+    ".local/native-shiro-world-standalone-01/process.json": "9b9621e938314c1751f8a39a43389303314ffd4705a3ae2b2bac07f801f1a57c",
+    ".local/native-shiro-world-standalone-01/comparison.json": "afe187a6fc063ea1deb3048ec47f4b9a58e30f9a8f2004b26b4840f63dff5ef2",
+    ".local/native-shiro-all-standalone-seed314159/checkpoints.jsonl": "ad9b3d91ee27ed0bab488e76c7274f5a75c43cf0aef15141047bc065a95376ea",
+    ".local/native-shiro-all-standalone-seed314159/report.json": "64b964f4320f8e49cb4d882e092ce155d1fe3fb12f8e790b899d7bf74d755d73",
+    ".local/native-shiro-all-standalone-seed314159/configuration.json": "7eea6cf281fb1a3a6e75ad81128df085c1af75133f548cdec050786750c70f38",
+    ".local/native-shiro-all-standalone-seed314159/manifest.json": "4d6b330f31ac79b23320c227589339abf8e95071e3634d672a545672e4c709af",
+    ".local/native-shiro-all-standalone-seed314159/process.json": "9b9621e938314c1751f8a39a43389303314ffd4705a3ae2b2bac07f801f1a57c",
+    ".local/native-shiro-all-standalone-seed314159/comparison.json": "87a42504eb2df9584e9d7c8a24e30f9e4be0418d08262eeeed3caf616343eb81",
+    ".local/native-shiro-portable-run-03/checkpoints.jsonl": "546a76aa89d2a2386fb53344924eb37b32a096de7b0d122bd81ca677a1b1e87f",
+    ".local/native-shiro-portable-run-03/report.json": "3618c86d929b8e82cfa9a6efeb1553f1fc47d894fd5f3e4f0c6463c699e1de30",
+    ".local/native-shiro-portable-run-03/configuration.json": "2f82df87afed53ace43cea5e6df61caca1884ea9b12022b650b6b8eddff43694",
+    ".local/native-shiro-portable-run-03/manifest.json": "c66434116a0e9807b8399b3ad5375a204ae07d1984899d0bbc94395cc65a0029",
+    ".local/native-shiro-portable-run-03/process.json": "9b9621e938314c1751f8a39a43389303314ffd4705a3ae2b2bac07f801f1a57c",
+    ".local/native-shiro-portable-run-03/comparison.json": "92078c0987a1aacd701150ed512204d65ded9c725c8b540184f707f12a53843c",
+    ".local/shiro-asset-audit-missing.json": "d4b8521b1c5193b05ab67e50b81c6a0937bd9fdc9de20a064792acb1e7ca1d0c",
+    ".local/shiro-asset-audit-present-02.json": "d4d587c531f2928a320523f69cee746f65e64a614d57c3b3e170a052366bf956",
+    ".local/shiro-asset-trace-missing.jsonl": "e75ad960a43f823367fa6bc790757387bd1fdc2ac37b25c34865f66e3c513ca1",
+    ".local/shiro-asset-trace-present-02.jsonl": "565d5ad83221139cdc8c864736755b429ca04a7be953379fb3a8033b960a8fd4",
+    ".local/native-shiro-portable-run-03/pack-provenance.json": "159a50768e45fb0c35244f1896429322fbf6ac53226933bbbd9949b7f36e6205"
+  }
+}

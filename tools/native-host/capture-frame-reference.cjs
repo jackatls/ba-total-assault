@@ -10,12 +10,12 @@ async function main(){
   fs.mkdirSync(output,{recursive:false});
   const plan=planFile?JSON.parse(fs.readFileSync(planFile,'utf8').replace(/^\uFEFF/,'')):{schemaVersion:1,stageId:'4',requireWin:false,timeoutMs:120000,steps:[]};
   const createOptions=createOptionsFile?JSON.parse(fs.readFileSync(createOptionsFile,'utf8').replace(/^\uFEFF/,'')):{};
-  plan.timeoutMs=modes.has('buffs')||modes.has('queues')?600000:120000;
+  plan.timeoutMs=modes.has('buffs')||modes.has('queues')||modes.has('world')?600000:120000;
   const session=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../../portable-kit/.local/ba-control/session.json'),'utf8'));
   const trace=fs.openSync(path.join(output,'frames.jsonl'),'wx');
   const write=(name,data)=>fs.writeFileSync(path.join(output,name),JSON.stringify(data,null,2),{flag:'wx'});
   async function io(action,options={}){
-    if(action==='step')options={...options,observeEveryFrame:true,observeBuffs:modes.has('buffs'),observeInternals:modes.has('internals'),includeSupport:modes.has('support'),includeQueues:modes.has('queues')};
+    if(action==='step')options={...options,observeEveryFrame:true,observeBuffs:modes.has('buffs'),observeInternals:modes.has('internals'),includeSupport:modes.has('support'),includeQueues:modes.has('queues'),observeWorld:modes.has('world')};
     const response=await fetch(session.url+'/rpc',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.token},body:JSON.stringify({method:'simulation',args:[action,options]}),signal:AbortSignal.timeout(20000)});
     const reply=await response.json();if(!reply.ok)throw Error(JSON.stringify(reply.error));
     const result=reply.result;
@@ -30,6 +30,7 @@ async function main(){
     initial=await io('create',{...createOptions,resetRaidDamage:true,patches:[...(createOptions.patches??[]),...(seed!==sourceSeed?[{path:['RandomSeed'],expected:sourceSeed,value:seed}]:[])]});
     if(modes.has('buffs')){const buffs=await io('buffs',{id:initial.id,includeSupport:modes.has('support')});if(buffs.coverage.gaps.length)throw Error('BUFF_OBSERVATION_INCOMPLETE '+JSON.stringify(buffs.coverage.gaps));initial.buffs={frame:buffs.frame,entities:buffs.entities};}
     if(modes.has('internals'))initial.internals=await io('internals',{id:initial.id,includeQueues:modes.has('queues')});
+    if(modes.has('world'))initial.world=await io('world',{id:initial.id});
     write('initial.json',initial);fs.writeSync(trace,JSON.stringify(initial)+'\n');
     write('fixture.json',await io('exportInitial',{id:initial.id}));write('plan.json',plan);
     const result=await run(io,initial.id,plan,{onRecord:row=>fs.appendFileSync(path.join(output,'control.jsonl'),JSON.stringify(row)+'\n')});

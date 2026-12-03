@@ -109,7 +109,7 @@ class EffectReader:
             return ('sortedDictionary' if has('_set') else 'sortedSet'), result
         return None
 
-    def graph(self, root):
+    def graph(self, root, max_nodes=4000, max_items=2000, max_depth=32):
         nodes, seen, definitions = [], {}, []
         o = self.o
         def primitive(obj, extended=False):
@@ -148,7 +148,7 @@ class EffectReader:
                 return {'$definition': reference}
             if obj in seen:
                 return {'$ref': seen[obj]}
-            if len(nodes) >= 4000 or depth > 32:
+            if len(nodes) >= max_nodes or depth > max_depth:
                 raise RuntimeError('Effect graph observation limit: ' + str(path))
             node = dict(id='n' + str(len(nodes)), type=name, fields={})
             seen[obj] = node['id']
@@ -158,7 +158,7 @@ class EffectReader:
                 node['target'] = visit(o.call(obj, 'get_Target'), path + ['$target'], depth + 1)
             elif mapped := self.collection(obj):
                 kind, entries = mapped
-                if len(entries) > 2000:
+                if len(entries) > max_items:
                     raise RuntimeError('Effect collection item limit')
                 node.update(collection=kind, count=len(entries), entries=[])
                 for i, entry in enumerate(entries):

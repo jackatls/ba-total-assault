@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "stageId": "24",
+  "requireWin": false,
+  "timeoutMs": 600000,
+  "steps": [
+    {
+      "atFrame": 300,
+      "latestFrame": 360,
+      "card": {
+        "characterId": "16004"
+      },
+      "target": {
+        "self": true
+      }
+    },
+    {
+      "atFrame": 700,
+      "latestFrame": 760,
+      "card": {
+        "characterId": "16007"
+      },
+      "target": {
+        "self": true
+      }
+    },
+    {
+      "atFrame": 1100,
+      "latestFrame": 1160,
+      "card": {
+        "characterId": "16008"
+      },
+      "target": {
+        "boss": true
+      }
+    }
+  ]
+}
