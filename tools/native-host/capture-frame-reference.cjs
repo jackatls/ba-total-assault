@@ -1,0 +1,35 @@
+'use strict';
+// Full observed frame trace from the original isolated in-client engine.
+const fs=require('node:fs'),path=require('node:path');
+const {run}=require('../../portable-kit/tools/ba-control/simulation.cjs');
+async function main(){
+  const [output,planFile,seedText]=process.argv.slice(2);
+  if(!output)throw Error('Usage: capture-frame-reference.cjs output [plan.json] [seed]');
+  fs.mkdirSync(output,{recursive:false});
+  const plan=planFile?JSON.parse(fs.readFileSync(planFile,'utf8').replace(/^\uFEFF/,'')):{schemaVersion:1,stageId:'4',requireWin:false,timeoutMs:120000,steps:[]};
+  plan.timeoutMs=120000;
+  const session=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../../portable-kit/.local/ba-control/session.json'),'utf8'));
+  const trace=fs.openSync(path.join(output,'frames.jsonl'),'wx');
+  const write=(name,data)=>fs.writeFileSync(path.join(output,name),JSON.stringify(data,null,2),{flag:'wx'});
+  async function io(action,options={}){
+    if(action==='step')options={...options,observeEveryFrame:true};
+    const response=await fetch(session.url+'/rpc',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.token},body:JSON.stringify({method:'simulation',args:[action,options]}),signal:AbortSignal.timeout(20000)});
+    const reply=await response.json();if(!reply.ok)throw Error(JSON.stringify(reply.error));
+    const result=reply.result;
+    if(result.frameTrace){for(const state of result.frameTrace)fs.writeSync(trace,JSON.stringify(state)+'\n');delete result.frameTrace;}
+    return result;
+  }
+  let initial;
+  try{
+    const seed=seedText===undefined?876:Number(seedText);
+    if(!Number.isSafeInteger(seed)||seed<-2147483648||seed>2147483647)throw Error('Int32 seed required');
+    initial=await io('create',{resetRaidDamage:true,...(seed!==876?{patches:[{path:['RandomSeed'],expected:876,value:seed}]}:{})});
+    write('initial.json',initial);fs.writeSync(trace,JSON.stringify(initial)+'\n');
+    write('fixture.json',await io('exportInitial',{id:initial.id}));write('plan.json',plan);
+    const result=await run(io,initial.id,plan,{onRecord:row=>fs.appendFileSync(path.join(output,'control.jsonl'),JSON.stringify(row)+'\n')});
+    write('result.json',result);
+    console.log(JSON.stringify({output,summary:result.final.summary,skillUses:result.final.skillUses}));
+  }catch(error){write('failure.json',{message:error.message,detail:error.detail,completed:false});throw error;}
+  finally{if(initial)await io('drop',{id:initial.id});fs.closeSync(trace);}
+}
+main().catch(error=>{console.error(error);process.exitCode=1;});

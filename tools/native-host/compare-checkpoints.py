@@ -31,6 +31,9 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--fields', nargs='+', default=['battle', 'logicState', 'entities', 'summary'])
     args = parser.parse_args()
+    process_directory = args.candidate.parent.parent if args.candidate.parent.name.startswith('run-') else args.candidate.parent
+    if args.candidate.name == 'checkpoints.jsonl' and not (process_directory / 'process.json').exists():
+        parser.error('Candidate process has not finished; refuse to compare a running trace')
     def read(path):
         return [json.loads(line) for line in path.read_text(encoding='utf-8-sig').splitlines() if line.strip()]
     left, right = read(args.reference), read(args.candidate)

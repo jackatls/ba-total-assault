@@ -239,6 +239,8 @@ rpc.exports.simulation = (action, options={}) => main(() => {
       if(s.battle.isNull()||s.battle.equals(live.battle))throw Error('ISOLATED_BATTLE_REQUIRED');
       simulations.set(id,s);
       invoke(s.battle,'Prepare'); invoke(s.battle,'Begin');
+        const cardBase=cls('MX.Logic.Battles','O77533641b82ba6e89f996bbc3b5e92529689bb22f4cb6de3fd954b660194fff1');
+        s.initialRuntimeContext={skillUniqueIndex:scalar(a.fieldObject(field(cardBase,'SkillUniqueIndex'),ptr(0)))};
       return simulationState(s);
     } catch(e) { simulations.delete(id);s.handles.forEach(h=>a.gcFree(h));throw e; }
   }
@@ -250,7 +252,7 @@ rpc.exports.simulation = (action, options={}) => main(() => {
         ...readProps(e,['EntityId','Name']),
         stats:Object.fromEntries(collectionEntries(ref(invoke(e,'get_CurrentStat'),'valueTable')).entries.map(entry=>[simple(entry.key).label,scalar(entry.value)]))
       }))};
-  if(action==='exportInitial')return exportInitialSetting(s.template);
+    if(action==='exportInitial')return {...exportInitialSetting(s.template),initialRuntimeContext:s.initialRuntimeContext};
   if(action==='buffs')return simulationBuffs(s,options.entityId);
   if(action==='effects')return observeEffects(s.battle,options.entityId,options.options??{});
   if(action==='objects'){
@@ -277,16 +279,18 @@ rpc.exports.simulation = (action, options={}) => main(() => {
   if(action==='step') {
     const frames=options.frames??30,budget=options.budgetMs??10;
     if(!Number.isSafeInteger(frames)||frames<1||frames>20000||!Number.isFinite(budget)||budget<1||budget>50)throw Error('INVALID_SIMULATION_BUDGET');
-    const began=Date.now();let calls=0;
+      const began=Date.now(),frameTrace=[];let calls=0;
     while(calls<frames&&Date.now()-began<budget) {
       if(num(invoke(s.battle,'O69b423202e5b75dc8e95077a8e45765e09c75c39f2435f30397099fc39164604'))===3)break;
       if(options.stopWhenCardReady!==undefined&&simulationCardReady(s,options.stopWhenCardReady))break;
       invokeMethod(method(a.objectClass(s.battle),'Update',0),s.battle,[],true);calls++;
       // Presentation consumes these normally. They are output events, not save states.
       invoke(s.battle,'PopSnapshot');
+        if(options.observeEveryFrame===true)frameTrace.push(simulationState(s));
     }
     s.computeMs+=Date.now()-began;s.updateCalls+=calls;
     return {...simulationState(s), advancedUpdates:calls,
+        ...(options.observeEveryFrame===true?{frameTrace}:{}),
       cardReady:options.stopWhenCardReady!==undefined?simulationCardReady(s,options.stopWhenCardReady):undefined};
   }
   throw Error('UNKNOWN_SIMULATION_ACTION');

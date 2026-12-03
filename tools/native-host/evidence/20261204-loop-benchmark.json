@@ -1,0 +1,161 @@
+{
+  "reference": ".local\\native-frame-reference-01\\frames.jsonl",
+  "compared_fields": [
+    "battle",
+    "logicState",
+    "entities",
+    "summary",
+    "cards",
+    "skillUses"
+  ],
+  "engines": [
+    {
+      "directory": ".local\\native-benchmark-python-01",
+      "engine": "python",
+      "rounds": [
+        {
+          "run": "run-001",
+          "reused_data": false,
+          "timings_ms": {
+            "load": 6821.002800003043,
+            "initialize": 140.91999999800464,
+            "compute_with_host_calls": 909.8668999977235,
+            "battle_with_observation": 972.8471000016725
+          },
+          "warm_total_ms": 7934.7699000027205,
+          "same_observed_state": true,
+          "checkpoints": 11
+        },
+        {
+          "run": "run-002",
+          "reused_data": true,
+          "timings_ms": {
+            "load": 29.884200001106365,
+            "initialize": 30.801799999608193,
+            "compute_with_host_calls": 788.9992999989772,
+            "battle_with_observation": 859.1113000002224
+          },
+          "warm_total_ms": 919.797300000937,
+          "same_observed_state": true,
+          "checkpoints": 11
+        },
+        {
+          "run": "run-003",
+          "reused_data": true,
+          "timings_ms": {
+            "load": 29.064499998639803,
+            "initialize": 42.545699998299824,
+            "compute_with_host_calls": 768.9027000014903,
+            "battle_with_observation": 833.3372000015515
+          },
+          "warm_total_ms": 904.9473999984912,
+          "same_observed_state": true,
+          "checkpoints": 11
+        }
+      ],
+      "median_warm_compute_ms": 778.9510000002338,
+      "median_warm_battle_ms": 846.224250000887,
+      "median_warm_total_ms": 912.3723499997141
+    },
+    {
+      "directory": ".local\\native-benchmark-batch-01",
+      "engine": "native-batch",
+      "rounds": [
+        {
+          "run": "run-001",
+          "reused_data": false,
+          "timings_ms": {
+            "load": 7321.561999997357,
+            "initialize": 126.20930000048247,
+            "compute_with_host_calls": 482.52409999258816,
+            "battle_with_observation": 546.3772000002791
+          },
+          "warm_total_ms": 7994.1484999981185,
+          "same_observed_state": true,
+          "checkpoints": 11
+        },
+        {
+          "run": "run-002",
+          "reused_data": true,
+          "timings_ms": {
+            "load": 26.221199997962685,
+            "initialize": 34.718099999736296,
+            "compute_with_host_calls": 463.22699999655015,
+            "battle_with_observation": 529.6151000002283
+          },
+          "warm_total_ms": 590.5543999979272,
+          "same_observed_state": true,
+          "checkpoints": 11
+        },
+        {
+          "run": "run-003",
+          "reused_data": true,
+          "timings_ms": {
+            "load": 25.793899996642722,
+            "initialize": 34.715800000412855,
+            "compute_with_host_calls": 472.103000003699,
+            "battle_with_observation": 539.6957000011753
+          },
+          "warm_total_ms": 600.2053999982309,
+          "same_observed_state": true,
+          "checkpoints": 11
+        }
+      ],
+      "median_warm_compute_ms": 467.66500000012456,
+      "median_warm_battle_ms": 534.6554000007018,
+      "median_warm_total_ms": 595.379899998079
+    },
+    {
+      "directory": ".local\\native-direct-cast-01",
+      "engine": "native-direct",
+      "rounds": [
+        {
+          "run": "run-001",
+          "reused_data": false,
+          "timings_ms": {
+            "load": 6870.357399999193,
+            "initialize": 138.53609999932814,
+            "compute_with_host_calls": 479.27949999575503,
+            "battle_with_observation": 543.5882000019774
+          },
+          "warm_total_ms": 7552.481700000499,
+          "same_observed_state": true,
+          "checkpoints": 11
+        },
+        {
+          "run": "run-002",
+          "reused_data": true,
+          "timings_ms": {
+            "load": 29.51019999818527,
+            "initialize": 29.599400000734022,
+            "compute_with_host_calls": 447.5525000016205,
+            "battle_with_observation": 509.3348000009428
+          },
+          "warm_total_ms": 568.4443999998621,
+          "same_observed_state": true,
+          "checkpoints": 11
+        },
+        {
+          "run": "run-003",
+          "reused_data": true,
+          "timings_ms": {
+            "load": 32.708099999581464,
+            "initialize": 31.692299999122042,
+            "compute_with_host_calls": 438.80110000100103,
+            "battle_with_observation": 500.5750000018452
+          },
+          "warm_total_ms": 564.9754000005487,
+          "same_observed_state": true,
+          "checkpoints": 11
+        }
+      ],
+      "median_warm_compute_ms": 443.17680000131077,
+      "median_warm_battle_ms": 504.954900001394,
+      "median_warm_total_ms": 566.7099000002054
+    }
+  ],
+  "complete_world_equivalence_verified": false,
+  "ui_equivalence_verified": false,
+  "parallel_instances_tested": false,
+  "snapshot_restore_used": false
+}

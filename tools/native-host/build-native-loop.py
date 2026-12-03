@@ -1,0 +1,22 @@
+"""Build the tiny native batching library with a locally installed Zig C compiler."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--zig', type=Path, required=True)
+parser.add_argument('--output', type=Path, required=True)
+args = parser.parse_args()
+source = Path(__file__).with_name('native-loop.c').resolve()
+args.output.parent.mkdir(parents=True, exist_ok=True)
+version = subprocess.check_output([str(args.zig.resolve()), 'version'], text=True).strip()
+command = [str(args.zig.resolve()), 'cc', '-O3', '-shared', '-target', 'x86_64-windows-gnu',
+           '-Wall', '-Wextra', '-Werror', str(source), '-o', str(args.output.resolve())]
+subprocess.run(command, check=True)
+manifest = dict(compiler='zig cc', version=version, command=command,
+                source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
+                library_sha256=hashlib.sha256(args.output.read_bytes()).hexdigest())
+args.output.with_suffix('.build.json').write_text(json.dumps(manifest, indent=2), encoding='utf-8')
+print(json.dumps(manifest))

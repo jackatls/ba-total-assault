@@ -5,6 +5,7 @@ No gameplay methods, random numbers, time steps, or missing data are replaced.
 """
 import argparse
 import ctypes as C
+import hashlib
 import importlib.util
 import json
 import os
@@ -19,11 +20,54 @@ spec.loader.exec_module(host)
 P = C.c_void_p
 STATE = 'O69b423202e5b75dc8e95077a8e45765e09c75c39f2435f30397099fc39164604'
 WRAPPER = 'MX.Visual.Battles.O8f21dd90e67fff9582ce4c4bcb9a1629bd328d2a99a6a6c561d20a404b87ff56, BlueArchive'
+COST_FIELDS = ['Oc1f93d48b603aaa34d662940d00e47746bbdaa75a3a883f98363f1065704ef4e',
+               'Ob068340ef3867c90529eabeaa25fdf63cc8855f735950ca0a282d23bbfe5231c',
+               'O564e3e72161a96b7bbc42e1d3f8d920ec89f8651b990a195c955ab9ea625ee62']
+
+
+class BatchContext(C.Structure):
+    _fields_ = [(name, P) for name in ('invoke', 'unbox', 'battle', 'update', 'pop_snapshot', 'state', 'update_direct', 'pop_direct', 'state_direct')]
+
+
+class BatchResult(C.Structure):
+    _fields_ = [('advanced', C.c_int32), ('finished', C.c_int32), ('exception', P), ('failed_operation', C.c_int32)]
+
+
+class NativeBatch:
+    def __init__(self, runtime, battle, library, direct=False):
+        self.runtime = runtime
+        self.library = C.CDLL(str(library.resolve()))
+        self.library.ba_loop_abi.restype = C.c_int32
+        if self.library.ba_loop_abi() != 2:
+            raise RuntimeError('Unsupported batching library ABI')
+        klass = runtime.object_class(battle)
+        methods = [runtime.method(klass, name.encode(), 0) for name in ('Update', 'PopSnapshot', STATE)]
+        if not all(methods):
+            raise RuntimeError('Native loop methods missing')
+        self.context = BatchContext(C.cast(runtime.invoke, P), C.cast(runtime.unbox, P), battle, *methods,
+                                    *[P.from_address(method).value for method in methods])
+        self.function = self.library.ba_advance_direct if direct else self.library.ba_advance
+        self.function.argtypes = [C.POINTER(BatchContext), C.c_int32, C.POINTER(BatchResult)]
+        self.function.restype = None
+
+    def advance(self, count):
+        result = BatchResult()
+        self.function(C.byref(self.context), count, C.byref(result))
+        if result.failed_operation or result.exception:
+            typename = None
+            if result.exception:
+                self.runtime.keep(result.exception)
+                typename = self.runtime.api('class_get_name', C.c_char_p, P)(self.runtime.object_class(result.exception)).decode()
+            raise RuntimeError('Native batch operation ' + str(result.failed_operation) + ': ' + str(typename))
+        if not 0 <= result.advanced <= count:
+            raise RuntimeError('Invalid native loop update count')
+        return result
 
 
 class Observation:
-    def __init__(self, runtime):
+    def __init__(self, runtime, include_stats=False):
         self.r = runtime
+        self.include_stats = include_stats
 
     def call(self, obj, name, args=()):
         klass = self.r.object_class(obj)
@@ -63,6 +107,98 @@ class Observation:
     def props(self, obj, names):
         return {name: self.scalar(self.call(obj, 'get_' + name)) for name in names}
 
+    def typename(self, obj):
+        klass = self.r.object_class(obj)
+        return self.r.api('class_get_namespace', C.c_char_p, P)(klass).decode() + '.' + self.r.api('class_get_name', C.c_char_p, P)(klass).decode()
+
+    def card(self, card):
+        if not card:
+            return None
+        row = {'type': self.typename(card), **self.props(card, ['CharacterId', 'OwnerEntityId', 'CastCharacterId',
+               'SkillGroupId', 'SkillLevel', 'State', 'HandIndex', 'CoolTime', 'RemainCoolTime', 'CostUsed',
+               'SkillRemainCount', 'IsCopyCard', 'BaseCostLength', 'MinBaseCost'])}
+        row.update({name: self.scalar(self.field(card, name)) for name in
+                    ['SkillCardUniqueId', 'SelectedSkillIndex', 'CopyUseCount', 'CopyUseMaxCount']})
+        row['costOptions'] = []
+        for index in range(row['BaseCostLength']):
+            arg = C.c_int32(index)
+            row['costOptions'].append({'index': index,
+                'base': self.scalar(self.call(card, 'GetBaseCost', [C.addressof(arg)])),
+                'extra': self.scalar(self.call(card, 'GetExtraCost', [C.addressof(arg)]))})
+        owner = self.call(card, 'get_OwnerEntity')
+        if owner:
+            row['owner'] = self.props(owner, ['EntityId', 'Alive', 'CurrentActionState', 'CurrentBehavior'])
+        return row
+
+    def manager(self, battle):
+        return self.call(self.call(battle, 'get_PlayerGroup'), 'get_PlayerSkillCardManager')
+
+    def cards(self, battle):
+        manager = self.manager(battle)
+        return {'manager': self.props(manager, ['CostPerFrame', 'IsRegenBan', 'IsAutoUse', 'LastSkillUseIndex', 'IsBulletTime']),
+                'costFields': {name: self.scalar(self.field(manager, name)) for name in COST_FIELDS},
+                'hand': [{'index': i, 'slotCoolFrame': self.scalar(self.field(slot, 'SlotCoolFrame')),
+                          'card': self.card(self.field(slot, 'SkillCard'))}
+                         for i, slot in enumerate(self.items(self.call(manager, 'get_Hand')))],
+                'deck': [self.card(card) for card in self.items(self.call(manager, 'get_Deck'))], 'ui': []}
+
+    def skill_uses(self, wrapper):
+        summary = self.call(wrapper, 'get_Summary')
+        costs = self.call(self.call(summary, 'get_Group01Summary'), 'get_SkillCostSummary')
+        return [{label: self.scalar(self.field(item, '<' + name + '>k__BackingField'))
+                 for label, name in [('frame', 'Frame'), ('characterId', 'CharId'), ('cost', 'Used'), ('level', 'Level')]}
+                for item in self.items(self.call(costs, 'get_CostUseSnapshots'))]
+
+    def submit_when_ready(self, battle, step):
+        manager = self.manager(battle)
+        cards = [self.field(slot, 'SkillCard') for slot in self.items(self.call(manager, 'get_Hand'))]
+        matches = [card for card in cards if card and self.scalar(self.call(card, 'get_CharacterId')) == str(step['card']['characterId'])]
+        if len(matches) != 1:
+            return None
+        card = matches[0]
+        owner = self.call(card, 'get_OwnerEntity')
+        if self.scalar(self.call(card, 'get_State'))['value'] not in (1, 7) or not self.scalar(self.call(owner, 'get_Alive')):
+            return None
+        if self.scalar(self.call(card, 'get_BaseCostLength')) != 1:
+            raise RuntimeError('Multi-input skill not supported')
+        zero = C.c_int32(0)
+        cost = self.scalar(self.call(card, 'GetBaseCost', [C.addressof(zero)]))
+        if self.scalar(self.field(manager, COST_FIELDS[2])) < cost:
+            return None
+        target = step['target']
+        entity = None
+        if target.get('self') is True:
+            entity = owner
+        elif target.get('boss') is True:
+            bosses = [e for e in self.items(self.call(battle, 'get_AllActiveCharacters'))
+                      if self.typename(e).endswith('.RaidBossCharacter') and self.scalar(self.call(e, 'get_Alive'))]
+            if len(bosses) != 1:
+                raise RuntimeError('Native target not unique')
+            entity = bosses[0]
+        world = target.get('world') or (self.scalar(self.call(entity, 'get_PositionVisual')) if entity else None)
+        if not world:
+            raise RuntimeError('World target required')
+        vector = (C.c_float * 3)(world['x'], world['y'], world['z'])
+        r = self.r
+        klass = r.resolve('MX.Logic.Battles.SkillCardInputInfo, BlueArchive')
+        info = r.keep(r.object_new(klass))
+        r.call(klass, '.ctor', info)
+        self.call(info, 'set_InputPosition', [C.addressof(vector)])
+        self.call(info, 'set_GuidePosition', [C.addressof(vector)])
+        targets = r.keep(r.api('array_new', P, P, C.c_size_t)(r.resolve('MX.Logic.BattleEntities.BattleEntity, BlueArchive'), 1 if entity else 0))
+        if entity:
+            r.barrier(targets, targets + 32, entity)
+        self.call(info, 'set_SelectTargets', [targets])
+        definition = r.field(r.object_class(card), b'<InputInfos>k__BackingField')
+        list_class = r.api('class_from_type', P, P)(r.api('field_get_type', P, P)(definition))
+        inputs = r.keep(r.object_new(list_class))
+        r.call(list_class, '.ctor', inputs)
+        self.call(inputs, 'Add', [info])
+        self.call(card, 'ReceiveInput', [inputs])
+        return {'atFrame': self.scalar(self.call(battle, 'get_CurrentFrame')), 'characterId': str(step['card']['characterId']),
+                'target': target, 'resolvedWorld': world,
+                'resolvedEntityId': self.scalar(self.call(entity, 'get_EntityId')) if entity else None}
+
     def items(self, obj):
         if not obj:
             return []
@@ -83,28 +219,56 @@ class Observation:
                                            'Position2D', 'Direction', 'CurrentBehavior', 'CurrentActionState'])
                          for entity in self.items(self.call(battle, 'get_AllActiveCharacters'))],
             'summary': self.props(summary, ['EndType', 'EndFrame', 'Winner']),
+            'cards': self.cards(battle), 'skillUses': self.skill_uses(wrapper),
             'stats': [{'EntityId': self.scalar(self.call(entity, 'get_EntityId')),
                        'Name': self.scalar(self.call(entity, 'get_Name')),
                        'stats': {self.scalar(self.call(pair, 'get_Key'))['label']: self.scalar(self.call(pair, 'get_Value'))
                                  for pair in self.items(self.field(self.call(entity, 'get_CurrentStat'), 'valueTable'))}}
-                      for entity in self.items(self.call(battle, 'get_AllActiveCharacters'))],
+                      for entity in self.items(self.call(battle, 'get_AllActiveCharacters'))] if self.include_stats else None,
         }
 
 
-def worker(args):
+def worker(args, runtime=None):
     C.windll.kernel32.SetErrorMode(0x0001 | 0x0002 | 0x8000)
     started = time.perf_counter()
-    runtime = host.Runtime(args.game.resolve())
+    reuse_data = runtime is not None
+    runtime = runtime or host.Runtime(args.game.resolve())
     if args.trace:
         host.emit(check='trace_ready', pid=os.getpid())
         if sys.stdin.readline().strip() != 'continue':
             raise RuntimeError('Trace handshake missing')
-    setting = runtime.restore(json.loads(args.fixture.read_text(encoding='utf-8')))
-    for path in sorted(args.data_dir.glob('*.json')):
-        runtime.register_data_row(json.loads(path.read_text(encoding='utf-8')))
+    fixture = json.loads(args.fixture.read_text(encoding='utf-8'))
+    setting = runtime.restore(fixture)
+    if not reuse_data:
+        for path in sorted(args.data_dir.glob('*.json')):
+            runtime.register_data_row(json.loads(path.read_text(encoding='utf-8')))
     runtime.bootstrap_repository()
     loaded = time.perf_counter()
-    obs = Observation(runtime)
+    obs = Observation(runtime, args.stats)
+    context = fixture.get('initialRuntimeContext')
+    if context:
+        card_base = runtime.resolve('MX.Logic.Battles.O77533641b82ba6e89f996bbc3b5e92529689bb22f4cb6de3fd954b660194fff1, BlueArchive')
+        runtime.api('runtime_class_init', None, P)(card_base)
+        definition = runtime.field(card_base, b'SkillUniqueIndex')
+        counter = C.c_int32(context['skillUniqueIndex'])
+        runtime.api('field_static_set_value', None, P, P)(definition, C.addressof(counter))
+        actual = runtime.api('field_get_value_object', P, P, P)(definition, None)
+        if obs.scalar(actual) != context['skillUniqueIndex']:
+            raise RuntimeError('Card identity context readback failed')
+        host.emit(check='initial_card_identity_context', passed=True)
+    if args.seed is not None:
+        seed = C.c_int32(args.seed)
+        obs.call(setting, 'set_RandomSeed', [C.addressof(seed)])
+    plan = json.loads(args.plan.read_text(encoding='utf-8-sig')) if args.plan else {'steps': []}
+    steps = plan['steps']
+    if any(s['atFrame'] < 0 or s.get('latestFrame', s['atFrame']) < s['atFrame'] for s in steps):
+        raise ValueError('Invalid plan frame window')
+    if plan.get('stageId') not in (None, obs.scalar(obs.call(setting, 'get_StageId'))):
+        raise ValueError('Plan stage mismatch')
+    configuration = dict(initial=obs.props(setting, ['RandomSeed', 'StageId', 'BattleDurationInFrame']),
+                         plan=plan, checkpoint_frames=args.checkpoint_frames, max_updates=args.max_updates,
+                         inputs=[], equivalence_verified=False)
+    (args.output / 'configuration.json').write_text(json.dumps(configuration, indent=2), encoding='utf-8')
     klass = runtime.resolve(WRAPPER)
     wrapper = runtime.keep(runtime.object_new(klass))
     runtime.call(klass, '.ctor', wrapper)
@@ -116,28 +280,76 @@ def worker(args):
     obs.call(battle, 'Begin')
     host.emit(check='native_begin', passed=True)
     ready = time.perf_counter()
-    updates, compute_seconds = 0, 0.0
+    batch = NativeBatch(runtime, battle, args.game / 'ba-loop.dll', args.engine == 'native-direct') if args.engine != 'python' else None
+    updates, compute_seconds, step_index, inputs, casts, pending = 0, 0.0, 0, [], [], None
     with (args.output / 'checkpoints.jsonl').open('x', encoding='utf-8') as log:
         state = obs.state(wrapper, battle)
         log.write(json.dumps(state) + '\n')
         log.flush()
         while state['logicState']['value'] != 3 and updates < args.max_updates:
             batch_start = time.perf_counter()
-            for _ in range(min(args.checkpoint_frames, args.max_updates - updates)):
+            remaining = min(args.checkpoint_frames, args.max_updates - updates)
+            while remaining:
                 if obs.scalar(obs.call(battle, STATE))['value'] == 3:
                     break
-                obs.call(battle, 'Update')
-                obs.call(battle, 'PopSnapshot')
-                updates += 1
+                advance_count = remaining if batch else 1
+                if step_index < len(steps):
+                    step = steps[step_index]
+                    frame = obs.scalar(obs.call(battle, 'get_CurrentFrame'))
+                    if pending:
+                        uses = obs.skill_uses(wrapper)
+                        if len(uses) > pending['before']:
+                            if len(uses) != pending['before'] + 1 or uses[-1]['characterId'] != str(step['card']['characterId']):
+                                raise RuntimeError('Unexpected native skill acceptance')
+                            if int(uses[-1]['frame']) > step['latestFrame']:
+                                raise RuntimeError('Native skill accepted after deadline')
+                            casts.append(dict(step=step_index, plannedFrame=step['atFrame'], inputFrame=pending['inputFrame'], actual=uses[-1]))
+                            step_index += 1
+                            pending = None
+                            # Next step may target this same frame, as in the
+                            # reference runner; do not force a gameplay delay.
+                            if step_index < len(steps):
+                                step = steps[step_index]
+                        elif frame >= step['latestFrame']:
+                            raise RuntimeError('Native skill acceptance timed out')
+                    if step_index < len(steps) and not pending and frame >= step['latestFrame']:
+                        raise RuntimeError('Native card missed legal input window')
+                    if step_index < len(steps) and not pending and frame >= step['atFrame']:
+                        before = len(obs.skill_uses(wrapper))
+                        submitted = obs.submit_when_ready(battle, step)
+                        if submitted:
+                            inputs.append(submitted)
+                            with (args.output / 'inputs.jsonl').open('a', encoding='utf-8') as input_log:
+                                input_log.write(json.dumps(submitted) + '\n')
+                            pending = dict(before=before, inputFrame=frame)
+                    if pending:
+                        advance_count = 1
+                    elif step_index < len(steps):
+                        advance_count = min(advance_count, max(1, steps[step_index]['atFrame'] - frame))
+                if batch:
+                    advanced = batch.advance(advance_count)
+                    updates += advanced.advanced
+                    remaining -= advanced.advanced
+                    if advanced.finished:
+                        break
+                    if not advanced.advanced:
+                        raise RuntimeError('Native batch made no progress')
+                else:
+                    obs.call(battle, 'Update')
+                    obs.call(battle, 'PopSnapshot')
+                    updates += 1
+                    remaining -= 1
             compute_seconds += time.perf_counter() - batch_start
             state = obs.state(wrapper, battle)
             log.write(json.dumps(state) + '\n')
             log.flush()
             host.emit(check='native_checkpoint', frame=state['battle']['CurrentFrame'], updates=updates)
-    report = dict(engine='original GameAssembly in standalone Python process',
+    report = dict(engine='original GameAssembly in standalone Python process', loop=args.engine,
                   original_exe_launched=False, unity_player_loaded=False,
                   battle_executed=updates > 0, completed=state['logicState']['value'] == 3,
                   equivalence_verified=False, updates=updates, final=state,
+                  inputs=inputs, casts=casts, planned_steps=len(steps), submitted_steps=len(inputs), accepted_steps=step_index,
+                  reused_data=reuse_data,
                   timings_ms=dict(load=(loaded-started)*1000, initialize=(ready-loaded)*1000,
                                   compute_with_host_calls=compute_seconds*1000,
                                   battle_with_observation=(time.perf_counter()-ready)*1000))
@@ -145,6 +357,9 @@ def worker(args):
     host.emit(check='native_battle_result', **{k:v for k,v in report.items() if k != 'final'})
     if not report['completed']:
         raise RuntimeError('Battle did not finish within update budget')
+    if step_index != len(steps) or [use['characterId'] for use in state['skillUses']] != [str(s['card']['characterId']) for s in steps]:
+        raise RuntimeError('Submitted inputs do not match original accepted cost-use records')
+    return runtime
 
 
 if __name__ == '__main__':
@@ -157,17 +372,36 @@ if __name__ == '__main__':
     parser.add_argument('--checkpoint-frames', type=int, default=300)
     parser.add_argument('--worker', action='store_true')
     parser.add_argument('--trace', action='store_true')
+    parser.add_argument('--plan', type=Path)
+    parser.add_argument('--seed', type=int)
+    parser.add_argument('--stats', action='store_true', help='Include expensive full current-stat observations')
+    parser.add_argument('--engine', choices=['python', 'native-batch', 'native-direct'], default='python')
+    parser.add_argument('--repeat', type=int, default=1, help='Sequential new battles with shared loaded data; no battle snapshot reuse')
     args = parser.parse_args()
     if args.max_updates < 1 or args.checkpoint_frames < 1:
         parser.error('Positive update/checkpoint budgets required')
+    if args.seed is not None and not -(2**31) <= args.seed < 2**31:
+        parser.error('Seed must fit native Int32')
+    if not 1 <= args.repeat <= 100:
+        parser.error('Repeat must be between 1 and 100')
     if args.worker:
-        worker(args)
+        runtime, output = None, args.output
+        for index in range(args.repeat):
+            if args.repeat > 1:
+                args.output = output / ('run-' + str(index + 1).zfill(3))
+                args.output.mkdir(exist_ok=False)
+            runtime = worker(args, runtime)
     else:
         args.output.mkdir(parents=True, exist_ok=False)
+        files = [args.fixture, *sorted(args.data_dir.glob('*.json')),
+                 *sorted(args.game.rglob('*')), *sorted(Path(__file__).parent.glob('*.py'))]
+        manifest = [{'path': str(path.resolve()), 'bytes': path.stat().st_size,
+                     'sha256': hashlib.sha256(path.read_bytes()).hexdigest()} for path in files if path.is_file()]
+        (args.output / 'manifest.json').write_text(json.dumps(manifest, indent=2), encoding='utf-8')
         command = [sys.executable, str(Path(__file__).resolve()), *sys.argv[1:], '--worker']
         with (args.output / 'stdout.jsonl').open('xb') as stdout, (args.output / 'stderr.log').open('xb') as stderr:
             try:
-                process = subprocess.run(command, stdout=stdout, stderr=stderr, timeout=60)
+                process = subprocess.run(command, stdout=stdout, stderr=stderr, timeout=60 * args.repeat)
                 result = dict(exit_hex=hex(process.returncode & 0xffffffff), timeout=False)
             except subprocess.TimeoutExpired:
                 result = dict(exit_hex=None, timeout=True)

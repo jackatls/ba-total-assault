@@ -1,0 +1,225 @@
+{
+  "cases": [
+    {
+      "case": "seed876-three-ex",
+      "completed": true,
+      "comparison": {
+        "same_observed_state": true,
+        "reference_checkpoints": 2756,
+        "candidate_checkpoints": 2756,
+        "compared_fields": [
+          "battle",
+          "logicState",
+          "entities",
+          "summary",
+          "cards",
+          "skillUses"
+        ],
+        "first_difference": null,
+        "complete_world_equivalence_verified": false,
+        "ui_equivalence_verified": false
+      },
+      "reference_trace_sha256": "4f612f22b66d57ae21512eb3086797e77272b3be09e20873b0a1e5922e505e15",
+      "candidate_trace_sha256": "cb4590e2a912a5f8021f889d94fe513eb31a9be2da6c075e7fad517538f0b2b2",
+      "reference_directory": ".local/native-frame-reference-01",
+      "candidate_directory": ".local/native-standalone-frame-01",
+      "configuration": {
+        "initial": {
+          "RandomSeed": 876,
+          "StageId": "4",
+          "BattleDurationInFrame": 5400
+        },
+        "plan": {
+          "schemaVersion": 1,
+          "stageId": "4",
+          "requireWin": false,
+          "timeoutMs": 120000,
+          "steps": [
+            {
+              "atFrame": 300,
+              "latestFrame": 360,
+              "card": {
+                "characterId": "16004"
+              },
+              "target": {
+                "self": true
+              }
+            },
+            {
+              "atFrame": 700,
+              "latestFrame": 760,
+              "card": {
+                "characterId": "16007"
+              },
+              "target": {
+                "self": true
+              }
+            },
+            {
+              "atFrame": 1100,
+              "latestFrame": 1160,
+              "card": {
+                "characterId": "16008"
+              },
+              "target": {
+                "boss": true
+              }
+            }
+          ]
+        },
+        "checkpoint_frames": 1,
+        "max_updates": 6000,
+        "inputs": [],
+        "equivalence_verified": false
+      }
+    },
+    {
+      "case": "seed314159-three-ex",
+      "completed": true,
+      "comparison": {
+        "same_observed_state": true,
+        "reference_checkpoints": 2904,
+        "candidate_checkpoints": 2904,
+        "compared_fields": [
+          "battle",
+          "logicState",
+          "entities",
+          "summary",
+          "cards",
+          "skillUses"
+        ],
+        "first_difference": null,
+        "complete_world_equivalence_verified": false,
+        "ui_equivalence_verified": false
+      },
+      "reference_trace_sha256": "1eb87b5e8b73fb4e9cfb73662b7cc39438bd68adcae3a2f109d1dc345238e9d3",
+      "candidate_trace_sha256": "b857a1ae5d2cade814a7956fa7c329d4bc962f665667ea402220d8efcd30123a",
+      "reference_directory": ".local/native-frame-reference-seed314159",
+      "candidate_directory": ".local/native-standalone-seed314159",
+      "configuration": {
+        "initial": {
+          "RandomSeed": 314159,
+          "StageId": "4",
+          "BattleDurationInFrame": 5400
+        },
+        "plan": {
+          "schemaVersion": 1,
+          "stageId": "4",
+          "requireWin": false,
+          "timeoutMs": 120000,
+          "steps": [
+            {
+              "atFrame": 300,
+              "latestFrame": 360,
+              "card": {
+                "characterId": "16004"
+              },
+              "target": {
+                "self": true
+              }
+            },
+            {
+              "atFrame": 700,
+              "latestFrame": 760,
+              "card": {
+                "characterId": "16007"
+              },
+              "target": {
+                "self": true
+              }
+            },
+            {
+              "atFrame": 1100,
+              "latestFrame": 1160,
+              "card": {
+                "characterId": "16008"
+              },
+              "target": {
+                "boss": true
+              }
+            }
+          ]
+        },
+        "checkpoint_frames": 1,
+        "max_updates": 6000,
+        "inputs": [],
+        "equivalence_verified": false
+      }
+    },
+    {
+      "case": "seed17-window-failure",
+      "completed": false,
+      "comparison": {
+        "same_observed_state": true,
+        "reference_checkpoints": 1161,
+        "candidate_checkpoints": 1161,
+        "compared_fields": [
+          "battle",
+          "logicState",
+          "entities",
+          "summary",
+          "cards",
+          "skillUses"
+        ],
+        "first_difference": null,
+        "complete_world_equivalence_verified": false,
+        "ui_equivalence_verified": false
+      },
+      "reference_trace_sha256": "555caa34635c100f10ddae0d67448201474a14be9209abef90395b699f2a68b9",
+      "candidate_trace_sha256": "23dd72a6f44f4dcc4685065f04186f5ee19866d8488552fa8789c66a8fae2ef5",
+      "reference_directory": ".local/native-frame-reference-seed17",
+      "candidate_directory": ".local/native-standalone-seed17-windowfix",
+      "configuration": {
+        "initial": {
+          "RandomSeed": 17,
+          "StageId": "4",
+          "BattleDurationInFrame": 5400
+        },
+        "plan": {
+          "schemaVersion": 1,
+          "stageId": "4",
+          "requireWin": false,
+          "timeoutMs": 120000,
+          "steps": [
+            {
+              "atFrame": 300,
+              "latestFrame": 360,
+              "card": {
+                "characterId": "16004"
+              },
+              "target": {
+                "self": true
+              }
+            },
+            {
+              "atFrame": 700,
+              "latestFrame": 760,
+              "card": {
+                "characterId": "16007"
+              },
+              "target": {
+                "self": true
+              }
+            },
+            {
+              "atFrame": 1100,
+              "latestFrame": 1160,
+              "card": {
+                "characterId": "16008"
+              },
+              "target": {
+                "boss": true
+              }
+            }
+          ]
+        },
+        "checkpoint_frames": 1,
+        "max_updates": 6000,
+        "inputs": [],
+        "equivalence_verified": false
+      }
+    }
+  ],
+  "full_world_equivalence_verified": false,
+  "ui_equivalence_verified": false
+}

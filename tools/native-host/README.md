@@ -30,7 +30,46 @@ python tools/native-host/run-battle.py --game .local/native-host-runtime --fixtu
 python tools/native-host/compare-checkpoints.py .local/native-baseline-20261203-01/run-a.jsonl .local/new-standalone-run/checkpoints.jsonl --output .local/new-standalone-run/comparison.json
 ```
 
-输出目录必须为新目录，防止覆盖历史记录。`run-battle.py` 当前只跑无手动 EX 轴；`capture-stat-checkpoints.cjs` 对照客户端内 0/300/600 帧的原生当前属性，不等于完整状态验证。
+输出目录必须为新目录，防止覆盖历史记录。`run-battle.py --plan plan.json` 支持与现有客户端测试相同的单次输入 EX 轴，通过原生 `ReceiveInput` 提交并核对原生费用使用记录；不把提交成功等同于接受成功。`capture-stat-checkpoints.cjs` 对照客户端内 0/300/600 帧的原生当前属性，不等于完整状态验证。
+
+## 逐帧、出牌和留出种子验证（2026-12-04）
+
+三次 EX 的计划分别为 300–360 帧 Pina 自身、700–760 帧 Tomoe 自身、1100–1160 帧角色 16008 选中 Boss。种子 876 的实际输入帧为 346/700/1100，原生接受帧 348/702/1102，费用 4/3/4；2755 帧通关。
+
+- `.local/native-frame-reference-01/` 对 `.local/native-standalone-frame-01/`：2756 个逐帧状态全部一致，覆盖 `battle`、`logicState`、`entities`、`summary`、`cards`、`skillUses`。有效比较记录为 `comparison-final.json`；较早 `comparison.json` 是进程尚未结束时误比较部分日志的失败记录，现已加入运行完成检查。
+- 留出种子 314159：2903 帧通关，共 2904 个状态全部一致。Python 宿主和直接原生循环均通过；直接原生循环连续两局均通过完整逐帧比较（`.local/native-direct-frame314159/run-001/` 和 `run-002/`）。
+- 留出种子 17：第三张指定卡未在窗口内抽到，原客户端与宿主都在 1160 帧停止执行该轴。修正控制器窗口边界后，失败前 1161 个状态全部一致（`.local/native-standalone-seed17-windowfix/comparison-prefix.json`）。这是轴的复现失败，不能列为通关结果。
+
+手牌内部编号使用原生卡牌基类的静态 `SkillUniqueIndex`。初始配置导出现在记录该计数器，宿主在开局前恢复并回读；不通过忽略编号字段掩盖差异。此上下文仍不是任意帧快照。
+
+上述比较未穷尽内部 Buff/条件效果/随机数状态，也尚未覆盖跨分辨率、真实鼠标输入、UI 子弹时间及其他 Boss。当前只证明这些明确观察字段与测试场景的一致性。
+
+```powershell
+node tools/native-host/capture-frame-reference.cjs .local/new-reference .local/native-cast-20261203-01/plan.json 876
+python tools/native-host/run-battle.py --game .local/native-host-runtime --fixture .local/new-reference/fixture.json --data-dir .local/native-data-rows --plan .local/new-reference/plan.json --checkpoint-frames 1 --output .local/new-frame-run
+python tools/native-host/compare-checkpoints.py .local/new-reference/frames.jsonl .local/new-frame-run/checkpoints.jsonl --output .local/new-frame-run/comparison.json --fields battle logicState entities summary cards skillUses
+```
+
+## 第一轮加速实测
+
+同种子 876、同三次 EX 轴，每种循环 3 局，同一进程内连续新建原生战斗，数据加载一次；每 300 帧及结算读取状态。三种实现的全部检查点与客户端逐帧参照一致。下表取后两局中位数；只有两次热运行样本，不代表性能极限。
+
+| 循环 | 推进（含控制） | 推进和检查点观测 | 加配置恢复与战斗初始化 |
+| --- | ---: | ---: | ---: |
+| Python 逐帧调用 | 778.95 ms | 846.22 ms | 912.37 ms |
+| C 批量调用原生 runtime invoke | 467.67 ms | 534.66 ms | 595.38 ms |
+| C 直接调用原生入口 | 443.18 ms | 504.95 ms | 566.71 ms |
+
+该局逻辑时间 91.83 秒，直接原生循环推进约 207 倍实时，总热耗时约 162 倍实时；相对当前 Python 完整热运行约快 1.61 倍。**尚未达到 500–1500 倍预估，不把估计列为成绩。** 第一次加载/恢复数据仍约 7 秒，逐帧导出全部状态另有显著观测开销，不能混作纯计算速度。完整比较/聚合记录为 `.local/native-loop-benchmark-01.json`。
+
+`native-loop.c` 仅组织原始 state/Update/PopSnapshot 调用，仍执行每个原生逻辑帧，不替换伤害、Buff、随机数、动作或 Boss 算法。直接入口模式以指定 GameAssembly 哈希和本地库 ABI 为门槛，异常让隔离子进程失败，不跳过错误继续报分。`--repeat` 仅复用已加载数据并重建开局，不表示支持多实例并行或任意帧恢复。
+
+构建工具实测 Zig 0.15.2，安装在本机忽略目录 `.local/native-build-tools/`；编译器不是宿主运行时依赖。构建脚本记录编译器版本、命令及源码/DLL 哈希。运行父进程为每次实验保存配置、原始输入、观测轨迹、结果、依赖及宿主代码哈希。
+
+```powershell
+python tools/native-host/build-native-loop.py --zig .local/native-build-tools/ziglang/zig.exe --output .local/native-host-runtime/ba-loop.dll
+python tools/native-host/run-battle.py --game .local/native-host-runtime --fixture .local/new-reference/fixture.json --data-dir .local/native-data-rows --plan .local/new-reference/plan.json --engine native-direct --repeat 3 --output .local/new-benchmark
+```
 
 ## 已实际运行的客户端内基线
 
