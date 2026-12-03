@@ -1,0 +1,142 @@
+"""Persistent independent original-native evaluators. Local extracted assets required."""
+import argparse
+import contextlib
+import hashlib
+import importlib.util
+import json
+import multiprocessing
+import os
+from pathlib import Path
+import random
+import shutil
+import sys
+import time
+import traceback
+from concurrent.futures import ProcessPoolExecutor
+from types import SimpleNamespace
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from search_controller import SearchController
+from search_algorithm import optimize, random_program
+
+RUNTIME = None
+RUNNER = None
+RUNTIME_KEY = None
+
+
+def save(path, value):
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding='utf-8')
+
+
+def evaluate(job):
+    global RUNTIME, RUNNER, RUNTIME_KEY
+    key = tuple(str(Path(job[name]).resolve()) for name in ('game', 'data'))
+    if RUNTIME_KEY is not None and key != RUNTIME_KEY:
+        raise RuntimeError('A persistent worker cannot change native runtime/data repositories')
+    RUNTIME_KEY = key
+    if RUNNER is None:
+        spec = importlib.util.spec_from_file_location('native_battle_runner', Path(__file__).with_name('run-battle.py'))
+        RUNNER = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(RUNNER)
+    output = Path(job['output'])
+    output.mkdir(parents=True, exist_ok=False)
+    save(output / 'request.json', job)
+    full = job.get('full', False)
+    args = SimpleNamespace(game=Path(job['game']), data_dir=Path(job['data']), fixture=Path(job['fixture']),
+        output=output, max_updates=None, checkpoint_frames=job.get('checkpoint', 300),
+        trace=False, profile_wait=False, plan=None, seed=job['seed'],
+        stats=full, buffs=full, internals=full, support=full, queues=full, world=full,
+        ground_visual_directions=True, release_observation_roots=True, release_battle_roots=True,
+        api_cache=True, engine=job.get('engine', 'native-direct'))
+    start = time.perf_counter()
+    with (output / 'worker.log').open('w', encoding='utf-8') as log, contextlib.redirect_stdout(log), contextlib.redirect_stderr(log):
+        try:
+            RUNTIME = RUNNER.worker(args, RUNTIME, SearchController(job['genome'], output))
+        except Exception:
+            traceback.print_exc()
+            save(output / 'failed.json', dict(error=traceback.format_exc(), worker_pid=os.getpid()))
+            raise
+    report = json.loads((output / 'report.json').read_text(encoding='utf-8'))
+    final = report['final']
+    valid = report['completed'] and report['search_program']['valid']
+    win = final['battle']['IsPlayerWin']
+    # A deliberately narrow objective: native victory and remaining game frames.
+    # This is NOT an official raid score; losing candidates get no damage bonus.
+    fitness = final['battle']['RemainGameTimeFrame'] if valid and win else (-1 if valid else -2)
+    result = dict(id=job['id'], seed=job['seed'], fitness=fitness, valid=valid, win=win,
+        frame=final['battle']['CurrentFrame'], casts=len(report['casts']),
+        wall_seconds=time.perf_counter()-start, pid=os.getpid(), reused=report['reused_data'],
+        interval_ns=report['execution_interval_ns'], output=str(output),
+        genome=job['genome'], expandedAxis=report['search_program']['expandedAxis'])
+    save(output / 'result.json', result)
+    return result
+
+
+def program(rng, length=None):
+    return random_program(rng, length)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for key in ('game', 'data', 'fixture', 'output'):
+        parser.add_argument('--' + key, type=Path, required=True)
+    parser.add_argument('--workers', type=int, default=1)
+    parser.add_argument('--count', type=int, default=16)
+    parser.add_argument('--seed', type=int, default=371)
+    parser.add_argument('--search-seed', type=int, default=20261204)
+    parser.add_argument('--genomes', type=Path)
+    parser.add_argument('--full', action='store_true')
+    parser.add_argument('--checkpoint', type=int, default=300)
+    parser.add_argument('--engine', choices=('python', 'native-direct'), default='native-direct')
+    parser.add_argument('--method', choices=('batch', 'random', 'alns_uniform'), default='batch')
+    parser.add_argument('--refine-budget', type=int, default=128)
+    args = parser.parse_args()
+    if not 1 <= args.workers <= 16 or args.count < 1 or args.checkpoint < 1:
+        parser.error('workers 1..16, positive count/checkpoint required')
+    if args.method != 'batch' and (args.genomes or args.count < 256 or not 0 <= args.refine_budget <= args.count-256):
+        parser.error('Search needs count >=256, valid refinement budget, no supplied genomes')
+    args.output.mkdir(parents=True, exist_ok=False)
+    rng = random.Random(args.search_seed)
+    genomes = json.loads(args.genomes.read_text(encoding='utf-8-sig')) if args.genomes else [program(rng) for _ in range(args.count)] if args.method == 'batch' else [None]
+    if not genomes:
+        parser.error('Empty genomes')
+    source_files = sorted([*Path(__file__).parent.glob('*.py'), *Path(__file__).parent.glob('*.c')])
+    source = {str(p.name): hashlib.sha256(p.read_bytes()).hexdigest() for p in source_files}
+    (args.output / 'source').mkdir()
+    for path in source_files:
+        shutil.copyfile(path, args.output / 'source' / path.name)
+    inputs = {str(p.resolve()): hashlib.sha256(p.read_bytes()).hexdigest()
+              for p in [args.fixture, *sorted(args.data.glob('*.json')),
+                        *sorted(p for p in args.game.rglob('*') if p.is_file())]}
+    save(args.output / 'manifest.json', dict(arguments={k:str(v) if isinstance(v, Path) else v for k,v in vars(args).items()},
+         source_sha256=source, input_sha256=inputs, objective='native win: remaining game frames; loss -1; invalid -2; NOT official raid score'))
+    def job(i, genome):
+        return dict(id=i, game=str(args.game.resolve()), data=str(args.data.resolve()), fixture=str(args.fixture.resolve()),
+            output=str((args.output / f'candidate-{i:06d}').resolve()), seed=args.seed, genome=genome,
+            full=args.full, checkpoint=args.checkpoint, engine=args.engine)
+    started = time.perf_counter()
+    results = []
+    with ProcessPoolExecutor(args.workers, mp_context=multiprocessing.get_context('spawn')) as pool:
+        def batch(proposals):
+            rows = list(pool.map(evaluate, [job(len(results)+i,g) for i,g in enumerate(proposals)]))
+            results.extend(rows)
+            with (args.output / 'evaluations.jsonl').open('a', encoding='utf-8') as stream:
+                for row in rows:
+                    stream.write(json.dumps(row)+'\n')
+            print(json.dumps(dict(evaluated=len(results), best=max(r['fitness'] for r in results), elapsed=time.perf_counter()-started)), flush=True)
+            return rows
+        if args.method == 'batch':
+            batch(genomes)
+        else:
+            search = optimize(batch, rng, args.count, args.method, args.refine_budget)
+            save(args.output / 'search.json', search)
+    elapsed = time.perf_counter()-started
+    save(args.output / 'results.json', dict(wall_seconds=elapsed, candidates=len(results),
+         candidates_per_second=len(results)/elapsed, results=results))
+    save(args.output / 'best.json', max(results, key=lambda x:x['fitness']))
+    print(json.dumps(dict(wall_seconds=elapsed, candidates=len(results), candidates_per_second=len(results)/elapsed,
+                         valid=sum(r['valid'] for r in results), best=max(r['fitness'] for r in results))))
+
+
+if __name__ == '__main__':
+    main()

@@ -396,7 +396,7 @@ class Observation:
         }
 
 
-def worker(args, runtime=None):
+def worker(args, runtime=None, controller=None):
     C.windll.kernel32.SetErrorMode(0x0001 | 0x0002 | 0x8000)
     execution_started_ns, cpu_started = time.perf_counter_ns(), time.process_time()
     started = time.perf_counter()
@@ -436,6 +436,8 @@ def worker(args, runtime=None):
         obs.call(setting, 'set_RandomSeed', [C.addressof(seed)])
     plan = json.loads(args.plan.read_text(encoding='utf-8-sig')) if args.plan else {'steps': []}
     steps = plan['steps']
+    if controller is not None and (steps or plan.get('controls')):
+        raise ValueError('Search controller cannot be combined with a replay plan')
     if any(s['atFrame'] < 0 or s.get('latestFrame', s['atFrame']) < s['atFrame'] for s in steps):
         raise ValueError('Invalid plan frame window')
     for step in steps:
@@ -457,6 +459,7 @@ def worker(args, runtime=None):
                          release_battle_roots=args.release_battle_roots,
                          api_cache=args.api_cache,
                          observations={name: getattr(args, name) for name in ('stats', 'buffs', 'internals', 'support', 'queues', 'world')},
+                         search_genome=controller.genome if controller is not None else None,
                          inputs=[], equivalence_verified=False)
     (args.output / 'configuration.json').write_text(json.dumps(configuration, indent=2), encoding='utf-8')
     klass = runtime.resolve(WRAPPER)
@@ -474,6 +477,8 @@ def worker(args, runtime=None):
     host.emit(check='native_begin', passed=True)
     from native_controls import NativeControls
     controls = NativeControls(obs, battle, plan, args.output / 'controls.jsonl')
+    if controller is not None:
+        controller.bind(obs, battle, wrapper)
     if args.profile_wait:
         host.emit(check='profile_ready', pid=os.getpid(), thread_id=C.windll.kernel32.GetCurrentThreadId())
         if sys.stdin.readline().strip() != 'continue':
@@ -496,6 +501,10 @@ def worker(args, runtime=None):
                     break
                 advance_count = remaining if batch else 1
                 frame = obs.scalar(obs.call(battle, 'get_CurrentFrame'))
+                if controller is not None:
+                    controller.tick(frame)
+                    if controller.next_frame is not None:
+                        advance_count = min(advance_count, max(1, controller.next_frame - frame))
                 # A checkpoint describes the state after Update. External UI
                 # calls at that frame happen afterwards, before the next one.
                 if step_index < len(steps):
@@ -560,6 +569,9 @@ def worker(args, runtime=None):
             log.flush()
             host.emit(check='native_checkpoint', frame=state['battle']['CurrentFrame'], updates=updates)
     controls.finish()
+    program_result = controller.finish(state) if controller is not None else None
+    if controller is not None:
+        inputs, casts, step_index = controller.inputs, controller.casts, len(controller.casts)
     modules = runtime.module_paths()
     ground_visual_report = {'enabled': False}
     if getattr(obs, 'ground_visual', None):
@@ -579,8 +591,10 @@ def worker(args, runtime=None):
                   ground_visual=ground_visual_report,
                   battle_executed=updates > 0, completed=state['logicState']['value'] == 3,
                   equivalence_verified=False, updates=updates, final=state,
-                  inputs=inputs, casts=casts, planned_steps=len(steps), submitted_steps=len(inputs), accepted_steps=step_index,
+                  inputs=inputs, casts=casts, planned_steps=len(steps) if controller is None else None,
+                  submitted_steps=len(inputs), accepted_steps=step_index,
                   native_controls=controls.applied,
+                  search_program=program_result,
                   reused_data=reuse_data,
                   profile_tsc_buckets=batch.profile if batch else None,
                   timing_is_diagnostic=args.engine == 'native-profile' or args.profile_wait or args.trace,
@@ -596,7 +610,7 @@ def worker(args, runtime=None):
     host.emit(check='native_battle_result', **{k:v for k,v in report.items() if k != 'final'})
     if not report['completed']:
         raise RuntimeError('Battle did not finish within update budget')
-    if step_index != len(steps) or [use['characterId'] for use in state['skillUses']] != [str(s['card']['characterId']) for s in steps]:
+    if controller is None and (step_index != len(steps) or [use['characterId'] for use in state['skillUses']] != [str(s['card']['characterId']) for s in steps]):
         raise RuntimeError('Submitted inputs do not match original accepted cost-use records')
     if args.profile_wait:
         host.emit(check='profile_finished')

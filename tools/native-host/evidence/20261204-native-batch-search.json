@@ -1,0 +1,547 @@
+{
+  "date": "2026-12-04",
+  "parent_commit": "88dbba986df39ad85482a00ee6983099f4398c0a",
+  "scope": "CPU native persistent process pool and experimental automatic-targeting search; not GPU or manual UI equivalence",
+  "fixture_sha256": "d472fc1e949f5a3b77a8c0b4dcdf3b3367c654203c2aa93d00417337425e2a9d",
+  "stage_id": 4,
+  "duration_frames": 5400,
+  "logic_fps": 30,
+  "objective": "Native win: remaining game frames, valid loss -1, invalid input -2. NOT official raid score.",
+  "benchmark": [
+    {
+      "workers": 1,
+      "wall_seconds": 43.62437240000145,
+      "candidates": 64,
+      "candidates_per_second": 1.4670698162295597,
+      "valid": 51,
+      "actual_peak_overlap": 1,
+      "compared_checkpoint_pairs": 516,
+      "warm_candidate_median_seconds": 0.6250239000000875,
+      "directory": "native-search-batch-1w-final"
+    },
+    {
+      "workers": 4,
+      "wall_seconds": 13.647048599996197,
+      "candidates": 64,
+      "candidates_per_second": 4.689658685616305,
+      "valid": 51,
+      "actual_peak_overlap": 4,
+      "compared_checkpoint_pairs": 516,
+      "warm_candidate_median_seconds": 0.6203867499971238,
+      "directory": "native-search-batch-4w-final"
+    },
+    {
+      "workers": 8,
+      "wall_seconds": 8.746912999995402,
+      "candidates": 64,
+      "candidates_per_second": 7.316867105004205,
+      "valid": 51,
+      "actual_peak_overlap": 8,
+      "compared_checkpoint_pairs": 516,
+      "warm_candidate_median_seconds": 0.6236950000020443,
+      "directory": "native-search-batch-8w-final"
+    },
+    {
+      "workers": 16,
+      "wall_seconds": 7.711970299998939,
+      "candidates": 64,
+      "candidates_per_second": 8.29878714652322,
+      "valid": 51,
+      "actual_peak_overlap": 16,
+      "compared_checkpoint_pairs": 516,
+      "warm_candidate_median_seconds": 0.7039416500010702,
+      "directory": "native-search-batch-16w-final"
+    }
+  ],
+  "benchmark_notes": "Final-source sequential single rounds; includes process startup, native loading, simulation and per-candidate logs; excludes preflight hashes/source archiving and final result writes. Background client/server still running; no system isolation or long-duration stress claim.",
+  "search": [
+    {
+      "method": "alns_uniform",
+      "seed": 371,
+      "search_seed": 20261204,
+      "workers": 8,
+      "evaluations": 512,
+      "initialize": 256,
+      "coarse": 128,
+      "refine": 128,
+      "wall_seconds": 45.38744659999793,
+      "candidates_per_second": 11.280652214527164,
+      "valid": 407,
+      "best_candidate": 155,
+      "best_end_frame": 1514,
+      "best_remaining_frame": 3886,
+      "best_genome": {
+        "kind": "program",
+        "slots": [
+          {
+            "hand": 1,
+            "wait": 217
+          },
+          {
+            "hand": 0,
+            "wait": 96
+          },
+          {
+            "hand": 1,
+            "wait": 167
+          },
+          {
+            "hand": 0,
+            "wait": 147
+          },
+          {
+            "hand": 1,
+            "wait": 287
+          },
+          {
+            "hand": 0,
+            "wait": 174
+          },
+          {
+            "hand": 1,
+            "wait": 122
+          },
+          {
+            "hand": 0,
+            "wait": 113
+          }
+        ]
+      },
+      "best_axis": {
+        "kind": "axis",
+        "slots": [
+          {
+            "characterId": "16007",
+            "atFrame": 275
+          },
+          {
+            "characterId": "16004",
+            "atFrame": 561
+          },
+          {
+            "characterId": "26011",
+            "atFrame": 775
+          },
+          {
+            "characterId": "16019",
+            "atFrame": 989
+          },
+          {
+            "characterId": "26016",
+            "atFrame": 1278
+          },
+          {
+            "characterId": "16007",
+            "atFrame": 1489
+          }
+        ]
+      },
+      "accepted_axis": [
+        {
+          "step": 0,
+          "inputFrame": 275,
+          "actual": {
+            "frame": "277",
+            "characterId": "16007",
+            "cost": 3.0,
+            "level": 5
+          }
+        },
+        {
+          "step": 1,
+          "inputFrame": 561,
+          "actual": {
+            "frame": "563",
+            "characterId": "16004",
+            "cost": 4.0,
+            "level": 5
+          }
+        },
+        {
+          "step": 2,
+          "inputFrame": 775,
+          "actual": {
+            "frame": "776",
+            "characterId": "26011",
+            "cost": 3.0,
+            "level": 5
+          }
+        },
+        {
+          "step": 3,
+          "inputFrame": 989,
+          "actual": {
+            "frame": "991",
+            "characterId": "16019",
+            "cost": 3.0,
+            "level": 5
+          }
+        },
+        {
+          "step": 4,
+          "inputFrame": 1278,
+          "actual": {
+            "frame": "1279",
+            "characterId": "26016",
+            "cost": 4.0,
+            "level": 5
+          }
+        },
+        {
+          "step": 5,
+          "inputFrame": 1489,
+          "actual": {
+            "frame": "1491",
+            "characterId": "16007",
+            "cost": 3.0,
+            "level": 5
+          }
+        }
+      ],
+      "accepted_skill_count": 2971,
+      "consumed_cost_values": [
+        3.0,
+        4.0
+      ],
+      "all_consumed_costs_equal_requested_native_base": true,
+      "directory": "native-alns-512-01",
+      "best_history_improvements": [
+        {
+          "evaluations": 1,
+          "phase": "initialize",
+          "fitness": 3817,
+          "best": 3817,
+          "id": 0
+        },
+        {
+          "evaluations": 99,
+          "phase": "initialize",
+          "fitness": 3818,
+          "best": 3818,
+          "id": 98
+        },
+        {
+          "evaluations": 156,
+          "phase": "initialize",
+          "fitness": 3886,
+          "best": 3886,
+          "id": 155
+        }
+      ]
+    },
+    {
+      "method": "random_plus_refine",
+      "seed": 371,
+      "search_seed": 20261204,
+      "workers": 8,
+      "evaluations": 512,
+      "initialize": 256,
+      "coarse": 128,
+      "refine": 128,
+      "wall_seconds": 46.11264669999946,
+      "candidates_per_second": 11.103244698379154,
+      "valid": 391,
+      "best_candidate": 492,
+      "best_end_frame": 1511,
+      "best_remaining_frame": 3889,
+      "best_genome": {
+        "kind": "axis",
+        "slots": [
+          {
+            "characterId": "16007",
+            "atFrame": 286
+          },
+          {
+            "characterId": "16004",
+            "atFrame": 561
+          },
+          {
+            "characterId": "26011",
+            "atFrame": 775
+          },
+          {
+            "characterId": "16019",
+            "atFrame": 992
+          },
+          {
+            "characterId": "26016",
+            "atFrame": 1275
+          }
+        ]
+      },
+      "best_axis": {
+        "kind": "axis",
+        "slots": [
+          {
+            "characterId": "16007",
+            "atFrame": 286
+          },
+          {
+            "characterId": "16004",
+            "atFrame": 561
+          },
+          {
+            "characterId": "26011",
+            "atFrame": 775
+          },
+          {
+            "characterId": "16019",
+            "atFrame": 992
+          },
+          {
+            "characterId": "26016",
+            "atFrame": 1275
+          }
+        ]
+      },
+      "accepted_axis": [
+        {
+          "step": 0,
+          "inputFrame": 286,
+          "actual": {
+            "frame": "288",
+            "characterId": "16007",
+            "cost": 3.0,
+            "level": 5
+          }
+        },
+        {
+          "step": 1,
+          "inputFrame": 561,
+          "actual": {
+            "frame": "563",
+            "characterId": "16004",
+            "cost": 4.0,
+            "level": 5
+          }
+        },
+        {
+          "step": 2,
+          "inputFrame": 775,
+          "actual": {
+            "frame": "776",
+            "characterId": "26011",
+            "cost": 3.0,
+            "level": 5
+          }
+        },
+        {
+          "step": 3,
+          "inputFrame": 992,
+          "actual": {
+            "frame": "994",
+            "characterId": "16019",
+            "cost": 3.0,
+            "level": 5
+          }
+        },
+        {
+          "step": 4,
+          "inputFrame": 1275,
+          "actual": {
+            "frame": "1276",
+            "characterId": "26016",
+            "cost": 4.0,
+            "level": 5
+          }
+        }
+      ],
+      "accepted_skill_count": 2938,
+      "consumed_cost_values": [
+        3.0,
+        4.0
+      ],
+      "all_consumed_costs_equal_requested_native_base": true,
+      "directory": "native-random-512-01",
+      "best_history_improvements": [
+        {
+          "evaluations": 1,
+          "phase": "initialize",
+          "fitness": 3817,
+          "best": 3817,
+          "id": 0
+        },
+        {
+          "evaluations": 99,
+          "phase": "initialize",
+          "fitness": 3818,
+          "best": 3818,
+          "id": 98
+        },
+        {
+          "evaluations": 156,
+          "phase": "initialize",
+          "fitness": 3886,
+          "best": 3886,
+          "id": 155
+        },
+        {
+          "evaluations": 492,
+          "phase": "full_axis_refine",
+          "fitness": 3888,
+          "best": 3888,
+          "id": 491
+        },
+        {
+          "evaluations": 493,
+          "phase": "full_axis_refine",
+          "fitness": 3889,
+          "best": 3889,
+          "id": 492
+        }
+      ]
+    }
+  ],
+  "holdout": [
+    {
+      "seed": 932,
+      "not_used_by_optimizer": true,
+      "comparison_checkpoint_pairs": 255,
+      "observed_groups": [
+        "battle",
+        "logicState",
+        "entities",
+        "summary",
+        "cards",
+        "skillUses",
+        "buffs",
+        "internals",
+        "world",
+        "stats"
+      ],
+      "results": [
+        {
+          "label": "ALNS cyclic program",
+          "valid": true,
+          "win": true,
+          "frame": 1923,
+          "casts": 7,
+          "fitness": 3477
+        },
+        {
+          "label": "ALNS frozen exact axis",
+          "valid": true,
+          "win": true,
+          "frame": 1918,
+          "casts": 6,
+          "fitness": 3482
+        },
+        {
+          "label": "random+refine frozen exact axis",
+          "valid": true,
+          "win": true,
+          "frame": 1688,
+          "casts": 5,
+          "fitness": 3712
+        },
+        {
+          "label": "random best coarse program",
+          "valid": true,
+          "win": true,
+          "frame": 1923,
+          "casts": 7,
+          "fitness": 3477
+        }
+      ]
+    },
+    {
+      "seed": 609,
+      "not_used_by_optimizer": true,
+      "comparison_checkpoint_pairs": 226,
+      "observed_groups": [
+        "battle",
+        "logicState",
+        "entities",
+        "summary",
+        "cards",
+        "skillUses",
+        "buffs",
+        "internals",
+        "world",
+        "stats"
+      ],
+      "results": [
+        {
+          "label": "ALNS cyclic program",
+          "valid": true,
+          "win": true,
+          "frame": 1634,
+          "casts": 6,
+          "fitness": 3766
+        },
+        {
+          "label": "ALNS frozen exact axis",
+          "valid": true,
+          "win": true,
+          "frame": 1781,
+          "casts": 6,
+          "fitness": 3619
+        },
+        {
+          "label": "random+refine frozen exact axis",
+          "valid": true,
+          "win": true,
+          "frame": 1555,
+          "casts": 5,
+          "fitness": 3845
+        },
+        {
+          "label": "random best coarse program",
+          "valid": true,
+          "win": true,
+          "frame": 1634,
+          "casts": 6,
+          "fitness": 3766
+        }
+      ]
+    }
+  ],
+  "full_frame_comparison": {
+    "exact": true,
+    "battles": 4,
+    "checkpoint_pairs": 6129
+  },
+  "legacy_ui_regression": {
+    "exact": true,
+    "checkpoint_pairs": 11,
+    "groups": [
+      "battle",
+      "logicState",
+      "entities",
+      "summary",
+      "cards",
+      "skillUses",
+      "buffs",
+      "internals",
+      "world"
+    ],
+    "reference": "native-real-ui-extended-reference-02",
+    "candidate": "native-search-legacy-regression-01"
+  },
+  "excluded": [
+    "native-search-smoke-01: zero-cost AutoUseCard misuse, never a valid result",
+    "native-search-equivalence-01: same misuse, cancelled"
+  ],
+  "source_sha256": {
+    "run-battle.py": "0063fdddb9e24ea88f83a59486d677ae904272d57dc8d6a583595f546f49b332",
+    "search-native.py": "913c24bfde5b07f35b8a1ccebbb204f125e35b53d28a1ba05cf425439f8007c6",
+    "search_controller.py": "68b93c0636d0c052b5217f5ddb5b235fbae8df60ee4bba4f544947aa3c1c8be7",
+    "search_algorithm.py": "dabbd69c1cdc892c676c49a24b632f0903bcdfb8ff780e3839c16f917dbdd554",
+    "verify-search.py": "f21781a89d4d1e7a7c281775a62372e8aead9d79a2539652840c140b7806676c",
+    "test_search_algorithm.py": "b1430c9a3cad3facf6dc89a97f3655822f40126b65926bbce7687ac8949b28a7"
+  },
+  "artifact_index": {
+    "path": ".local/native-search-artifact-index.json",
+    "sha256": "1bb7718ac509e9cfb81805558769f26aa7605ee26383fd15a91acad4d7fd6a76",
+    "files": 12994,
+    "bytes": 581320475
+  },
+  "limitations": [
+    "New axes have no real UI replay validation",
+    "One optimization RNG seed and two heldout battle seeds; not algorithm ranking evidence",
+    "Only tested native single-stage automatic-targeting input space; 30-frame acceptance window and sequential pending input constraint",
+    "CPU only; no GPU kernel or GPU performance result",
+    "Not arbitrary snapshots, not every Boss, not 4-minute full-length speed, not official score",
+    "Search source copies represent each run; later changes add failure logs, runtime-directory guard and verification tool without changing battle/search logic"
+  ]
+}
