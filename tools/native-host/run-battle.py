@@ -33,8 +33,12 @@ class BatchResult(C.Structure):
     _fields_ = [('advanced', C.c_int32), ('finished', C.c_int32), ('exception', P), ('failed_operation', C.c_int32)]
 
 
+class BatchProfile(C.Structure):
+    _fields_ = [(name, C.c_uint64) for name in ('state_ticks', 'update_ticks', 'pop_ticks')]
+
+
 class NativeBatch:
-    def __init__(self, runtime, battle, library, direct=False):
+    def __init__(self, runtime, battle, library, direct=False, profile=False):
         self.runtime = runtime
         self.library = C.CDLL(str(library.resolve()))
         self.library.ba_loop_abi.restype = C.c_int32
@@ -46,13 +50,20 @@ class NativeBatch:
             raise RuntimeError('Native loop methods missing')
         self.context = BatchContext(C.cast(runtime.invoke, P), C.cast(runtime.unbox, P), battle, *methods,
                                     *[P.from_address(method).value for method in methods])
-        self.function = self.library.ba_advance_direct if direct else self.library.ba_advance
-        self.function.argtypes = [C.POINTER(BatchContext), C.c_int32, C.POINTER(BatchResult)]
+        self.profile = {name: 0 for name, _ in BatchProfile._fields_} if profile else None
+        self.function = self.library.ba_profile_direct if profile else self.library.ba_advance_direct if direct else self.library.ba_advance
+        self.function.argtypes = [C.POINTER(BatchContext), C.c_int32, C.POINTER(BatchResult)] + ([C.POINTER(BatchProfile)] if profile else [])
         self.function.restype = None
 
     def advance(self, count):
         result = BatchResult()
-        self.function(C.byref(self.context), count, C.byref(result))
+        if self.profile is not None:
+            sample = BatchProfile()
+            self.function(C.byref(self.context), count, C.byref(result), C.byref(sample))
+            for name in self.profile:
+                self.profile[name] += getattr(sample, name)
+        else:
+            self.function(C.byref(self.context), count, C.byref(result))
         if result.failed_operation or result.exception:
             typename = None
             if result.exception:
@@ -65,10 +76,12 @@ class NativeBatch:
 
 
 class Observation:
-    def __init__(self, runtime, include_stats=False, include_buffs=False):
+    def __init__(self, runtime, include_stats=False, include_buffs=False, include_internals=False, include_support=False):
         self.r = runtime
         self.include_stats = include_stats
         self.include_buffs = include_buffs
+        self.include_internals = include_internals
+        self.include_support = include_support
 
     def call(self, obj, name, args=()):
         klass = self.r.object_class(obj)
@@ -177,11 +190,21 @@ class Observation:
             row['effect'] = effect
             return row
         entities = []
-        for entity in self.items(self.call(battle, 'get_AllActiveCharacters')):
+        source = self.items(self.call(battle, 'get_AllActiveCharacters'))
+        if self.include_support:
+            for group in ('PlayerSupporters', 'EnemySupporters'):
+                source.extend(self.items(self.call(battle, 'get_' + group)))
+        for entity in dict.fromkeys(source):
             readers = {'stats': self.call(self.field(entity, '<statProcessor>k__BackingField'), 'get_RuntimeEffects'),
-                       'statuses': self.field(self.field(entity, 'Of90ffd1c3f051642392b2315820c9330e7c46ed129ca5ff4257d110d9a1bc1df'), '<runningStatusList>k__BackingField'),
                        'dots': self.call(entity, 'get_RuntimeDotAbilities')}
             groups = {}
+            status_field = 'Of90ffd1c3f051642392b2315820c9330e7c46ed129ca5ff4257d110d9a1bc1df'
+            if self.r.field(self.r.object_class(entity), status_field.encode()):
+                readers['statuses'] = self.field(self.field(entity, status_field), '<runningStatusList>k__BackingField')
+            elif self.typename(entity) == 'MX.Logic.BattleEntities.SupportActor':
+                groups['statuses'] = {'applicable': False}
+            else:
+                raise RuntimeError('Unexpected missing status processor')
             for name, collection in readers.items():
                 if collection and 'Dictionary' in self.typename(collection):
                     collection = self.call(collection, 'get_Values')
@@ -189,6 +212,32 @@ class Observation:
                 groups[name] = {'count': len(values), 'items': [holder(value) for value in values]}
             entities.append({**self.props(entity, ['EntityId', 'Name']), 'groups': groups})
         return {'frame': self.scalar(self.call(battle, 'get_CurrentFrame')), 'entities': entities}
+
+    def internals(self, battle):
+        random = self.field(battle, '<PseudoRandom>k__BackingField')
+        if self.typename(random) != 'MX.Core.Math.PseudoRandom':
+            raise RuntimeError('Unsupported RNG observation type')
+        mt = self.field(random, 'random')
+        arrays = {}
+        for name in ('mag01', 'mt'):
+            array = self.field(mt, name)
+            length = self.r.api('array_length', C.c_size_t, P)(array)
+            if self.typename(array) != 'System.UInt32[]' or length > 10000:
+                raise RuntimeError('Unsupported RNG array type')
+            arrays[name] = dict(length=length, hex=C.string_at(array + 32, length * 4).hex())
+        clock = self.field(battle, 'O9e51a96a0436a7f468ec1a161bed0b12e52f33299f48e481d03a3f80230879d6')
+        timing = {name: self.scalar(self.field(clock, '<' + name + '>k__BackingField'))
+                  for name in ('FramePerSecond', 'CurrentFrame', 'Paused', 'TimeoutFrame', 'Timeout')}
+        for name in ('SecondPerFrame', 'TotalGameTime'):
+            timing[name] = dict(ticks=str(C.c_int64.from_address(self.r.unbox(self.field(clock, '<' + name + '>k__BackingField'))).value))
+        queue = self.field(self.field(battle, '<CommandQueue>k__BackingField'), '<Queue>k__BackingField')
+        delayed = self.field(battle, 'delayedLogicEffects')
+        counts = [dict(frame=self.scalar(self.call(pair, 'get_Key')), count=len(self.items(self.call(pair, 'get_Value'))))
+                  for pair in self.items(delayed)]
+        return dict(random=dict(sequence=self.scalar(self.field(random, '<Sequence>k__BackingField')),
+                                seed=self.scalar(self.field(mt, '<Seed>k__BackingField')),
+                                index=self.scalar(self.field(mt, 'mti')), arrays=arrays), clock=timing,
+                    commandQueueCount=len(self.items(queue)), delayedEffectCounts=counts, queuePayloadsObserved=False)
 
     def submit_when_ready(self, battle, step):
         manager = self.manager(battle)
@@ -262,6 +311,7 @@ class Observation:
             'summary': self.props(summary, ['EndType', 'EndFrame', 'Winner']),
             'cards': self.cards(battle), 'skillUses': self.skill_uses(wrapper),
             'buffs': self.buffs(battle) if self.include_buffs else None,
+            'internals': self.internals(battle) if self.include_internals else None,
             'stats': [{'EntityId': self.scalar(self.call(entity, 'get_EntityId')),
                        'Name': self.scalar(self.call(entity, 'get_Name')),
                        'stats': {self.scalar(self.call(pair, 'get_Key'))['label']: self.scalar(self.call(pair, 'get_Value'))
@@ -286,7 +336,7 @@ def worker(args, runtime=None):
             runtime.register_data_row(json.loads(path.read_text(encoding='utf-8')))
     runtime.bootstrap_repository()
     loaded = time.perf_counter()
-    obs = Observation(runtime, args.stats, args.buffs)
+    obs = Observation(runtime, args.stats, args.buffs, args.internals, args.support)
     context = fixture.get('initialRuntimeContext')
     if context:
         card_base = runtime.resolve('MX.Logic.Battles.O77533641b82ba6e89f996bbc3b5e92529689bb22f4cb6de3fd954b660194fff1, BlueArchive')
@@ -321,8 +371,12 @@ def worker(args, runtime=None):
     host.emit(check='native_prepare', passed=True)
     obs.call(battle, 'Begin')
     host.emit(check='native_begin', passed=True)
+    if args.profile_wait:
+        host.emit(check='profile_ready', pid=os.getpid(), thread_id=C.windll.kernel32.GetCurrentThreadId())
+        if sys.stdin.readline().strip() != 'continue':
+            raise RuntimeError('Profile handshake missing')
     ready = time.perf_counter()
-    batch = NativeBatch(runtime, battle, args.game / 'ba-loop.dll', args.engine == 'native-direct') if args.engine != 'python' else None
+    batch = NativeBatch(runtime, battle, args.game / 'ba-loop.dll', args.engine == 'native-direct', args.engine == 'native-profile') if args.engine != 'python' else None
     updates, compute_seconds, step_index, inputs, casts, pending = 0, 0.0, 0, [], [], None
     with (args.output / 'checkpoints.jsonl').open('x', encoding='utf-8') as log:
         state = obs.state(wrapper, battle)
@@ -392,6 +446,8 @@ def worker(args, runtime=None):
                   equivalence_verified=False, updates=updates, final=state,
                   inputs=inputs, casts=casts, planned_steps=len(steps), submitted_steps=len(inputs), accepted_steps=step_index,
                   reused_data=reuse_data,
+                  profile_tsc_buckets=batch.profile if batch else None,
+                  timing_is_diagnostic=args.engine == 'native-profile' or args.profile_wait,
                   timings_ms=dict(load=(loaded-started)*1000, initialize=(ready-loaded)*1000,
                                   compute_with_host_calls=compute_seconds*1000,
                                   battle_with_observation=(time.perf_counter()-ready)*1000))
@@ -401,6 +457,10 @@ def worker(args, runtime=None):
         raise RuntimeError('Battle did not finish within update budget')
     if step_index != len(steps) or [use['characterId'] for use in state['skillUses']] != [str(s['card']['characterId']) for s in steps]:
         raise RuntimeError('Submitted inputs do not match original accepted cost-use records')
+    if args.profile_wait:
+        host.emit(check='profile_finished')
+        if sys.stdin.readline().strip() != 'finish':
+            raise RuntimeError('Profile completion handshake missing')
     return runtime
 
 
@@ -418,9 +478,12 @@ if __name__ == '__main__':
     parser.add_argument('--seed', type=int)
     parser.add_argument('--stats', action='store_true', help='Include expensive full current-stat observations')
     parser.add_argument('--buffs', action='store_true', help='Observe runtime stat/status/DoT holders, matching bridge scope')
-    parser.add_argument('--engine', choices=['python', 'native-batch', 'native-direct'], default='python')
+    parser.add_argument('--internals', action='store_true', help='Observe complete RNG state, logic clock, and queue counts')
+    parser.add_argument('--support', action='store_true', help='Include player/enemy supporters in buff observations')
+    parser.add_argument('--engine', choices=['python', 'native-batch', 'native-direct', 'native-profile'], default='python')
     parser.add_argument('--repeat', type=int, default=1, help='Sequential new battles with shared loaded data; no battle snapshot reuse')
     parser.add_argument('--timeout-seconds', type=int, default=60, help='Worker wall-time limit per requested round')
+    parser.add_argument('--profile-wait', action='store_true', help=argparse.SUPPRESS)
     args = parser.parse_args()
     if args.max_updates < 1 or args.checkpoint_frames < 1:
         parser.error('Positive update/checkpoint budgets required')

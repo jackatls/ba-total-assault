@@ -170,9 +170,11 @@ function simulationInput(s, options) {
     return {submitted:true,accepted:false,needsLogicUpdate:true,input:entry,card:cardSnapshot(card)};
   }finally{handles.forEach(h=>a.gcFree(h));}
 }
-function simulationBuffs(s, entityId) {
+function simulationBuffs(s, entityId, includeSupport=false) {
   const until=Date.now()+80,entities=[],gaps=[];
-  const all=collection(invoke(s.battle,'get_AllActiveCharacters')).filter(e=>entityId===undefined||simple(invoke(e,'get_EntityId'))===entityId);
+  const source=collection(invoke(s.battle,'get_AllActiveCharacters'));
+  if(includeSupport)for(const group of ['PlayerSupporters','EnemySupporters'])source.push(...collection(invoke(s.battle,'get_'+group)));
+  const all=[...new Map(source.map(e=>[e.toString(),e])).values()].filter(e=>entityId===undefined||simple(invoke(e,'get_EntityId'))===entityId);
   if(entityId!==undefined&&all.length!==1)throw Error('ENTITY_NOT_UNIQUE');
   function members(o,names) {
     const out={};for(const name of names){const f=field(a.objectClass(o),'<'+name+'>k__BackingField');if(!f.isNull())out[name]=simple(a.fieldObject(f,o));}return out;
@@ -199,6 +201,7 @@ function simulationBuffs(s, entityId) {
       dots:()=>invoke(e,'get_RuntimeDotAbilities')
     };
     for(const [name,get] of Object.entries(readers)) {
+      if(name==='statuses'&&field(a.objectClass(e),'Of90ffd1c3f051642392b2315820c9330e7c46ed129ca5ff4257d110d9a1bc1df').isNull()&&derives(a.objectClass(e),'MX.Logic.BattleEntities','SupportActor')){groups[name]={applicable:false};continue;}
       try {
         const items=collection(get());groups[name]={count:items.length,items:[]};
         for(const h of items){if(Date.now()>until||groups[name].items.length>=500){groups[name].truncated=true;gaps.push({entityId:row.EntityId,group:name,reason:'budget'});break;}groups[name].items.push(holder(h));}
@@ -208,7 +211,24 @@ function simulationBuffs(s, entityId) {
   }
   return {frame:num(invoke(s.battle,'get_CurrentFrame')),entities,coverage:{complete:false,gaps,
     knownGroups:['runtime stat changes','runtime statuses','runtime DoT abilities'],
-    pending:['other effect processors including shields, immunities and auras','queued/conditional effects','support entities outside active character collection']}};
+    pending:['other effect processors including shields, immunities and auras','queued/conditional effects',...(includeSupport?[]:['support entities outside active character collection'])]}};
+}
+function simulationInternals(s){
+  const random=ref(s.battle,'<PseudoRandom>k__BackingField');
+  if(typeName(a.objectClass(random))!=='MX.Core.Math.PseudoRandom')throw Error('RNG_OBSERVATION_TYPE');
+  const mt=ref(random,'random'),arrays={};
+  for(const name of ['mag01','mt']){
+    const array=ref(mt,name),length=a.arrayLength(array).toNumber();
+    if(typeName(a.objectClass(array))!=='System.UInt32[]'||length>10000)throw Error('RNG_ARRAY_TYPE');
+    arrays[name]={length,hex:Array.from(new Uint8Array(array.add(32).readByteArray(length*4)),x=>x.toString(16).padStart(2,'0')).join('')};
+  }
+  const clock=ref(s.battle,'O9e51a96a0436a7f468ec1a161bed0b12e52f33299f48e481d03a3f80230879d6'),time={};
+  for(const name of ['FramePerSecond','CurrentFrame','Paused','TimeoutFrame','Timeout'])time[name]=simple(fieldObject(clock,'<'+name+'>k__BackingField'));
+  for(const name of ['SecondPerFrame','TotalGameTime'])time[name]={ticks:a.unbox(fieldObject(clock,'<'+name+'>k__BackingField')).readS64().toString()};
+  const queue=ref(ref(s.battle,'<CommandQueue>k__BackingField'),'<Queue>k__BackingField');
+  const delayed=collectionEntries(ref(s.battle,'delayedLogicEffects')).entries.map(entry=>({frame:simple(entry.key),count:collection(entry.value).length}));
+  return {random:{sequence:scalar(fieldObject(random,'<Sequence>k__BackingField')),seed:scalar(fieldObject(mt,'<Seed>k__BackingField')),index:scalar(fieldObject(mt,'mti')),arrays},clock:time,
+    commandQueueCount:collection(queue).length,delayedEffectCounts:delayed,queuePayloadsObserved:false};
 }
 rpc.exports.simulation = (action, options={}) => main(() => {
   if(action==='create') {
@@ -247,13 +267,14 @@ rpc.exports.simulation = (action, options={}) => main(() => {
   if(action==='drop')return dropSimulation(options.id);
   const s=simulations.get(options.id); if(!s)throw Error('SIMULATION_NOT_FOUND');
   if(action==='state')return simulationState(s);
+    if(action==='internals')return simulationInternals(s);
     if(action==='stats')return {frame:num(invoke(s.battle,'get_CurrentFrame')),
       entities:collection(invoke(s.battle,'get_AllActiveCharacters')).map(e=>({
         ...readProps(e,['EntityId','Name']),
         stats:Object.fromEntries(collectionEntries(ref(invoke(e,'get_CurrentStat'),'valueTable')).entries.map(entry=>[simple(entry.key).label,scalar(entry.value)]))
       }))};
     if(action==='exportInitial')return {...exportInitialSetting(s.template),initialRuntimeContext:s.initialRuntimeContext};
-  if(action==='buffs')return simulationBuffs(s,options.entityId);
+  if(action==='buffs')return simulationBuffs(s,options.entityId,options.includeSupport===true);
   if(action==='effects')return observeEffects(s.battle,options.entityId,options.options??{});
   if(action==='objects'){
     const inventory=battleEntities(s.battle);
@@ -288,7 +309,8 @@ rpc.exports.simulation = (action, options={}) => main(() => {
       invoke(s.battle,'PopSnapshot');
         if(options.observeEveryFrame===true){
           const state=simulationState(s);
-          if(options.observeBuffs===true){const buffs=simulationBuffs(s);if(buffs.coverage.gaps.length)throw Error('BUFF_OBSERVATION_INCOMPLETE '+JSON.stringify({frame:buffs.frame,gaps:buffs.coverage.gaps}));state.buffs={frame:buffs.frame,entities:buffs.entities};}
+          if(options.observeBuffs===true){const buffs=simulationBuffs(s,undefined,options.includeSupport===true);if(buffs.coverage.gaps.length)throw Error('BUFF_OBSERVATION_INCOMPLETE '+JSON.stringify({frame:buffs.frame,gaps:buffs.coverage.gaps}));state.buffs={frame:buffs.frame,entities:buffs.entities};}
+          if(options.observeInternals===true)state.internals=simulationInternals(s);
           frameTrace.push(state);
         }
     }

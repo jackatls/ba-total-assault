@@ -1,0 +1,426 @@
+{
+  "scenario": "Binah Hardcore; seed 876; three EX inputs accepted at frames 348, 702, 1102; Clear 2755",
+  "comparison": {
+    "same_observed_state": true,
+    "reference_checkpoints": 2756,
+    "candidate_checkpoints": 2756,
+    "compared_fields": [
+      "battle",
+      "logicState",
+      "entities",
+      "summary",
+      "cards",
+      "skillUses",
+      "buffs",
+      "internals"
+    ],
+    "first_difference": null,
+    "complete_world_equivalence_verified": false,
+    "ui_equivalence_verified": false
+  },
+  "reference_trace_sha256": "6083dde11476e1091f5dc6d0cef59146e1e11b6d0f5afecb1d5e8294efd7852c",
+  "candidate_trace_sha256": "85d344746e38f844344bb9ddf3d7d1f91bbcbf40162034e50325badb71fb6d1f",
+  "candidate_manifest_sha256": "b3e76c3e61e5f31b098359583d49fe1744aca6c265a81cb72d5a12377813de49",
+  "source_hashes": {
+    "portable-kit\\tools\\ba-control\\simulation.js": "50c50d7e5cb07eb93486d0fbb4d5da760e67fd4e7112be2c3ff163b2d003364f",
+    "tools\\native-host\\run-battle.py": "5ede9fc550d9549b08a74515b72d65af4f05efdd6de0ec51eecda28d1d1eb433",
+    "tools\\native-host\\capture-frame-reference.cjs": "52a58da311c3a72c3a1d087e08ced2e48baae165b61cc5c25aeef710a22adc2e",
+    "tools\\native-host\\native-loop.c": "b2607fe9cfa8503cb4bbf96143727ed81f96920569e1f28800e0036b059e5702",
+    "tools\\native-host\\profile-native.cjs": "c912ef9a2a33e64a7dde330f0b8d4b6ac6d085f4950a35648af41011818b337e"
+  },
+  "queue_payloads_observed": false,
+  "other_bosses_verified": false,
+  "profile_runs": [
+    {
+      "directory": ".local\\native-call-profile-03",
+      "comparison": {
+        "same_observed_state": true,
+        "checkpoints": 11,
+        "compared_fields": [
+          "battle",
+          "logicState",
+          "entities",
+          "summary",
+          "cards",
+          "skillUses"
+        ],
+        "complete_world_equivalence_verified": false,
+        "ui_equivalence_verified": false
+      },
+      "profile": {
+        "diagnostic": true,
+        "scope": "inclusive instrumented native call durations; nested costs overlap; not benchmark timings",
+        "frequency": 10000000,
+        "methods": [
+          {
+            "rva": "0x1400270",
+            "name": "MX.Logic.Battles.Battle::Update/0",
+            "calls": 2755,
+            "inclusiveMs": 578.8445,
+            "maximumMs": 55.7882
+          },
+          {
+            "rva": "0x1444ee0",
+            "name": "MX.Logic.Battles.LogicGameTime::Tick/0",
+            "calls": 2755,
+            "inclusiveMs": 0.6845,
+            "maximumMs": 0.009099999999999999
+          },
+          {
+            "rva": "0x1400440",
+            "name": "MX.Logic.Battles.Battle::UpdateInProgress/0",
+            "calls": 2755,
+            "inclusiveMs": 575.4336,
+            "maximumMs": 55.7861
+          },
+          {
+            "rva": "0x1594a60",
+            "name": "MX.Logic.Battles.EventSnapshot.BattleEventBroker::BeginWrite/1",
+            "calls": 2755,
+            "inclusiveMs": 1.1117,
+            "maximumMs": 0.009300000000000001
+          },
+          {
+            "rva": "0x15eb930",
+            "name": "MX.Logic.Coroutine.BattleCoroutineManager::Update/0",
+            "calls": 2755,
+            "inclusiveMs": 31.509500000000003,
+            "maximumMs": 3.8866
+          },
+          {
+            "rva": "0x141a0e0",
+            "name": "MX.Logic.Battles.BattleCommandExecuter::Process/1",
+            "calls": 2755,
+            "inclusiveMs": 1.0723,
+            "maximumMs": 0.0208
+          },
+          {
+            "rva": "0x144bc50",
+            "name": "MX.Logic.Battles.SpawnProcessor::Update/1",
+            "calls": 2755,
+            "inclusiveMs": 0.8183,
+            "maximumMs": 0.030199999999999998
+          },
+          {
+            "rva": "0x14012c0",
+            "name": "MX.Logic.Battles.Battle::ProcessCharacter/0",
+            "calls": 2755,
+            "inclusiveMs": 95.04809999999999,
+            "maximumMs": 3.1928
+          },
+          {
+            "rva": "0x13feec0",
+            "name": "MX.Logic.Battles.Battle::Oe4d3afaefdf6c3d7da6f75789315a06aaf053398a40ee64b85022a5478c34922/0",
+            "calls": 2755,
+            "inclusiveMs": 77.9791,
+            "maximumMs": 38.2157
+          },
+          {
+            "rva": "0x1431530",
+            "name": "MX.Logic.Battles.Oad30e89d33afdb38b03edaa4f25da78bf7606567b0aea160304d9ecdf601cacb::Ofd418d05b5afbf19abc52500944b75111dddd5f53e7419b80329a27dc6e883ad/1",
+            "calls": 5510,
+            "inclusiveMs": 76.49340000000001,
+            "maximumMs": 38.2121
+          },
+          {
+            "rva": "0x1428600",
+            "name": "MX.Logic.Battles.LimitBreakProcessor::Update/0",
+            "calls": 2755,
+            "inclusiveMs": 0.6204000000000001,
+            "maximumMs": 0.0449
+          },
+          {
+            "rva": "0x15ec420",
+            "name": "MX.Logic.Coroutine.BattleCoroutineManager::LateUpdate/0",
+            "calls": 2755,
+            "inclusiveMs": 14.5042,
+            "maximumMs": 0.1035
+          },
+          {
+            "rva": "0x14016e0",
+            "name": "MX.Logic.Battles.Battle::WriteSummaryPerFrame/0",
+            "calls": 2755,
+            "inclusiveMs": 3.3813,
+            "maximumMs": 0.0813
+          },
+          {
+            "rva": "0x1595800",
+            "name": "MX.Logic.Battles.EventSnapshot.BattleEventBroker::EndWrite/0",
+            "calls": 2755,
+            "inclusiveMs": 1.6142999999999998,
+            "maximumMs": 0.0074
+          },
+          {
+            "rva": "0x14018c0",
+            "name": "MX.Logic.Battles.Battle::ProcessRemove/0",
+            "calls": 2755,
+            "inclusiveMs": 4.8627,
+            "maximumMs": 0.1028
+          },
+          {
+            "rva": "0x12ad950",
+            "name": "MX.Logic.BattleEntities.O20b69bb8149c33d6d0fa2d2c7d2e4ad5197f045d96d43fb5ce7bb92210053987::Od851aaa968198ba84aec89549578b351d031c04f603a27f789222a94ee2048e9/1",
+            "calls": 13774,
+            "inclusiveMs": 13.157300000000001,
+            "maximumMs": 1.1106
+          },
+          {
+            "rva": "0x12ad2e0",
+            "name": "MX.Logic.BattleEntities.O20b69bb8149c33d6d0fa2d2c7d2e4ad5197f045d96d43fb5ce7bb92210053987::O19298458a19dcbb7faa6f7f17f04e40a08da3868d607c29cface94c589e02c38/0",
+            "calls": 13774,
+            "inclusiveMs": 6.7812,
+            "maximumMs": 0.2299
+          },
+          {
+            "rva": "0x12ae4c0",
+            "name": "MX.Logic.BattleEntities.O20b69bb8149c33d6d0fa2d2c7d2e4ad5197f045d96d43fb5ce7bb92210053987::O828e9a8007d7438bc4b8307cc7ea3851780808174d3364e66e8c3634763f98b5/1",
+            "calls": 13774,
+            "inclusiveMs": 62.5932,
+            "maximumMs": 2.722
+          },
+          {
+            "rva": "0x14452a0",
+            "name": "MX.Logic.Battles.SingleRaidBattle::ProcessEntityUpdate/0",
+            "calls": 2755,
+            "inclusiveMs": 273.8747,
+            "maximumMs": 55.5869
+          },
+          {
+            "rva": "0x1403010",
+            "name": "MX.Logic.Battles.Battle::ProcessEntityUpdate/0",
+            "calls": 2755,
+            "inclusiveMs": 270.61229999999995,
+            "maximumMs": 55.5814
+          },
+          {
+            "rva": "0x1427600",
+            "name": "MX.Logic.Battles.GroggyController::Update/1",
+            "calls": 2755,
+            "inclusiveMs": 0.5683,
+            "maximumMs": 0.008199999999999999
+          },
+          {
+            "rva": "0x1579980",
+            "name": "MX.Logic.Battles.PlayerGroup::UpdatePassive/1",
+            "calls": 2755,
+            "inclusiveMs": 12.889,
+            "maximumMs": 0.4178
+          },
+          {
+            "rva": "0x156f7e0",
+            "name": "MX.Logic.Battles.CharacterGroup::UpdatePassive/1",
+            "calls": 5510,
+            "inclusiveMs": 13.0311,
+            "maximumMs": 0.41609999999999997
+          },
+          {
+            "rva": "0x12f4430",
+            "name": "MX.Logic.BattleEntities.SupportActor::UpdatePassive/1",
+            "calls": 5510,
+            "inclusiveMs": 3.2112,
+            "maximumMs": 0.2812
+          }
+        ]
+      },
+      "trace_sha256": "be9fe12b148a9770545cd5e579862c617f10eef250db90697889449f00c74cea"
+    },
+    {
+      "directory": ".local\\native-call-profile-04",
+      "comparison": {
+        "same_observed_state": true,
+        "checkpoints": 11,
+        "compared_fields": [
+          "battle",
+          "logicState",
+          "entities",
+          "summary",
+          "cards",
+          "skillUses"
+        ],
+        "complete_world_equivalence_verified": false,
+        "ui_equivalence_verified": false
+      },
+      "profile": {
+        "diagnostic": true,
+        "scope": "inclusive instrumented native call durations; nested costs overlap; not benchmark timings",
+        "frequency": 10000000,
+        "methods": [
+          {
+            "rva": "0x1400270",
+            "name": "MX.Logic.Battles.Battle::Update/0",
+            "calls": 2755,
+            "inclusiveMs": 540.8364,
+            "maximumMs": 38.0109
+          },
+          {
+            "rva": "0x1444ee0",
+            "name": "MX.Logic.Battles.LogicGameTime::Tick/0",
+            "calls": 2755,
+            "inclusiveMs": 0.7071,
+            "maximumMs": 0.0115
+          },
+          {
+            "rva": "0x1400440",
+            "name": "MX.Logic.Battles.Battle::UpdateInProgress/0",
+            "calls": 2755,
+            "inclusiveMs": 537.402,
+            "maximumMs": 38.0066
+          },
+          {
+            "rva": "0x1594a60",
+            "name": "MX.Logic.Battles.EventSnapshot.BattleEventBroker::BeginWrite/1",
+            "calls": 2755,
+            "inclusiveMs": 1.1742000000000001,
+            "maximumMs": 0.027200000000000002
+          },
+          {
+            "rva": "0x15eb930",
+            "name": "MX.Logic.Coroutine.BattleCoroutineManager::Update/0",
+            "calls": 2755,
+            "inclusiveMs": 36.1622,
+            "maximumMs": 4.0638000000000005
+          },
+          {
+            "rva": "0x141a0e0",
+            "name": "MX.Logic.Battles.BattleCommandExecuter::Process/1",
+            "calls": 2755,
+            "inclusiveMs": 1.1074,
+            "maximumMs": 0.0229
+          },
+          {
+            "rva": "0x144bc50",
+            "name": "MX.Logic.Battles.SpawnProcessor::Update/1",
+            "calls": 2755,
+            "inclusiveMs": 0.8122999999999999,
+            "maximumMs": 0.0099
+          },
+          {
+            "rva": "0x14012c0",
+            "name": "MX.Logic.Battles.Battle::ProcessCharacter/0",
+            "calls": 2755,
+            "inclusiveMs": 103.50919999999999,
+            "maximumMs": 3.449
+          },
+          {
+            "rva": "0x13feec0",
+            "name": "MX.Logic.Battles.Battle::Oe4d3afaefdf6c3d7da6f75789315a06aaf053398a40ee64b85022a5478c34922/0",
+            "calls": 2755,
+            "inclusiveMs": 78.9475,
+            "maximumMs": 36.9428
+          },
+          {
+            "rva": "0x1431530",
+            "name": "MX.Logic.Battles.Oad30e89d33afdb38b03edaa4f25da78bf7606567b0aea160304d9ecdf601cacb::Ofd418d05b5afbf19abc52500944b75111dddd5f53e7419b80329a27dc6e883ad/1",
+            "calls": 5510,
+            "inclusiveMs": 77.3648,
+            "maximumMs": 36.9386
+          },
+          {
+            "rva": "0x1428600",
+            "name": "MX.Logic.Battles.LimitBreakProcessor::Update/0",
+            "calls": 2755,
+            "inclusiveMs": 0.7477999999999999,
+            "maximumMs": 0.1159
+          },
+          {
+            "rva": "0x15ec420",
+            "name": "MX.Logic.Coroutine.BattleCoroutineManager::LateUpdate/0",
+            "calls": 2755,
+            "inclusiveMs": 15.024799999999999,
+            "maximumMs": 0.1739
+          },
+          {
+            "rva": "0x14016e0",
+            "name": "MX.Logic.Battles.Battle::WriteSummaryPerFrame/0",
+            "calls": 2755,
+            "inclusiveMs": 3.7764,
+            "maximumMs": 0.13449999999999998
+          },
+          {
+            "rva": "0x1595800",
+            "name": "MX.Logic.Battles.EventSnapshot.BattleEventBroker::EndWrite/0",
+            "calls": 2755,
+            "inclusiveMs": 1.7633,
+            "maximumMs": 0.0317
+          },
+          {
+            "rva": "0x14018c0",
+            "name": "MX.Logic.Battles.Battle::ProcessRemove/0",
+            "calls": 2755,
+            "inclusiveMs": 4.8751999999999995,
+            "maximumMs": 0.0522
+          },
+          {
+            "rva": "0x12ad950",
+            "name": "MX.Logic.BattleEntities.O20b69bb8149c33d6d0fa2d2c7d2e4ad5197f045d96d43fb5ce7bb92210053987::Od851aaa968198ba84aec89549578b351d031c04f603a27f789222a94ee2048e9/1",
+            "calls": 13774,
+            "inclusiveMs": 18.9033,
+            "maximumMs": 3.0351000000000004
+          },
+          {
+            "rva": "0x12ad2e0",
+            "name": "MX.Logic.BattleEntities.O20b69bb8149c33d6d0fa2d2c7d2e4ad5197f045d96d43fb5ce7bb92210053987::O19298458a19dcbb7faa6f7f17f04e40a08da3868d607c29cface94c589e02c38/0",
+            "calls": 13774,
+            "inclusiveMs": 6.392799999999999,
+            "maximumMs": 0.1196
+          },
+          {
+            "rva": "0x12ae4c0",
+            "name": "MX.Logic.BattleEntities.O20b69bb8149c33d6d0fa2d2c7d2e4ad5197f045d96d43fb5ce7bb92210053987::O828e9a8007d7438bc4b8307cc7ea3851780808174d3364e66e8c3634763f98b5/1",
+            "calls": 13774,
+            "inclusiveMs": 65.7646,
+            "maximumMs": 3.4183999999999997
+          },
+          {
+            "rva": "0x14452a0",
+            "name": "MX.Logic.Battles.SingleRaidBattle::ProcessEntityUpdate/0",
+            "calls": 2755,
+            "inclusiveMs": 216.9409,
+            "maximumMs": 5.2439
+          },
+          {
+            "rva": "0x1403010",
+            "name": "MX.Logic.Battles.Battle::ProcessEntityUpdate/0",
+            "calls": 2755,
+            "inclusiveMs": 213.6766,
+            "maximumMs": 5.2417
+          },
+          {
+            "rva": "0x1427600",
+            "name": "MX.Logic.Battles.GroggyController::Update/1",
+            "calls": 2755,
+            "inclusiveMs": 0.5630999999999999,
+            "maximumMs": 0.007700000000000001
+          },
+          {
+            "rva": "0x1579980",
+            "name": "MX.Logic.Battles.PlayerGroup::UpdatePassive/1",
+            "calls": 2755,
+            "inclusiveMs": 13.6454,
+            "maximumMs": 0.9179999999999999
+          },
+          {
+            "rva": "0x156f7e0",
+            "name": "MX.Logic.Battles.CharacterGroup::UpdatePassive/1",
+            "calls": 5510,
+            "inclusiveMs": 13.634699999999999,
+            "maximumMs": 0.9173
+          },
+          {
+            "rva": "0x12f4430",
+            "name": "MX.Logic.BattleEntities.SupportActor::UpdatePassive/1",
+            "calls": 5510,
+            "inclusiveMs": 3.836,
+            "maximumMs": 0.9137000000000001
+          }
+        ]
+      },
+      "trace_sha256": "be9fe12b148a9770545cd5e579862c617f10eef250db90697889449f00c74cea"
+    }
+  ],
+  "validation": {
+    "node_regressions_passed": 48,
+    "python_compile": true,
+    "profile_node_syntax": true
+  }
+}

@@ -26,6 +26,8 @@ for directory in args.runs:
     results = []
     for run in sorted(directory.glob('run-*')):
         report = json.loads((run / 'report.json').read_text())
+        if report.get('timing_is_diagnostic'):
+            raise ValueError('Instrumented profiling run cannot enter performance benchmark')
         config = json.loads((run / 'configuration.json').read_text())
         rows = [json.loads(line) for line in (run / 'checkpoints.jsonl').read_text().splitlines()]
         end = reference[-1]['battle']['CurrentFrame']
