@@ -11,7 +11,7 @@
 
 已在 Windows Server 2022、Python 3.13.17 上单独加载原始 `GameAssembly.dll`、`baselib.dll` 和 metadata，初始化 IL2CPP。这个 Python 进程不加载 `BlueArchive.exe` 或 `UnityPlayer.dll`。唯一已补充的 Unity 环境接口是 `Application.dataPath`，返回本地数据目录；没有替换战斗、随机数、时钟、伤害或技能算法。
 
-**独立后台已经跑通原生战斗，完整等价与极致加速目标尚未完成。** Binah Hardcore、种子 876、三次 EX 的 2756 个逐帧状态已与客户端原生基线精确对照，包含初始牌/补牌/费用、输入接受记录、角色状态、属性 Buff/状态/DoT（含支援角色）、完整战斗 RNG 状态、逻辑时钟及命令/延迟效果队列数量。留出种子 314159 的 2904 帧通过角色/牌组/输入记录对照；种子 17 的原轴抽牌失败也一致复现。未完成全部隐藏效果载荷、其他 Boss、真实 UI 操作与跨分辨率验证。已经恢复真实开局配置并逐字段回读：245 个节点、1,023 个字段、821 个标量、49 个数组通过。恢复配置不等于恢复任意帧快照。
+**独立后台已经跑通原生战斗，完整等价与极致加速目标尚未完成。** Binah Hardcore、种子 876、三次 EX 的 2756 个逐帧状态已与客户端原生基线精确对照，包含初始牌/补牌/费用、输入接受记录、角色状态、属性 Buff/状态/DoT（含支援角色）、完整战斗 RNG 状态、逻辑时钟及延迟效果托管载荷。留出种子 314159 的 2904 帧通过角色/牌组/输入记录、RNG/时钟与延迟效果载荷对照；种子 17 的原轴抽牌失败也一致复现。未完成全部隐藏效果载荷、其他 Boss、真实 UI 操作与跨分辨率验证。已经恢复真实开局配置并逐字段回读：245 个节点、1,023 个字段、821 个标量、49 个数组通过。恢复配置不等于恢复任意帧快照。
 
 目前已调用原生代码加载本场关卡网格、节点层、阶段和障碍物资源，并从运行中的客户端导出角色、武器、阵型、战斗常量等所需数据。部分小表暂时完整保留，**尚未证明依赖集合最小**。新 Boss 使用同一原生引擎和相应数据闭包，但仍需单独验证机制覆盖，不能根据 Binah 的结果推断全部 Boss 等价。
 
@@ -48,19 +48,27 @@ python tools/native-host/compare-checkpoints.py .local/native-baseline-20261203-
 
 捕获命令在种子后追加 `buffs`，宿主追加 `--buffs --checkpoint-frames 1 --timeout-seconds 180`，比较字段追加 `buffs`。观测缺项会使测试失败，不能默认为一致。
 
-## 数据依赖缩减记录
+## 内部状态与性能诊断
 
 ### 补充：随机数、时钟与支援角色对照
 
 `.local/native-internals-reference-02/` 对 `.local/native-internals-standalone-02/`：2756 个逐帧状态的 `battle logicState entities summary cards skillUses buffs internals` 全部一致。新增观察完整 `PseudoRandom`/`MersenneTwister` 状态（种子、序列号、mti、mt、mag01），原生逻辑时钟（FPS、帧、暂停、超时和 TimeSpan ticks），命令队列数量及按帧分组的延迟效果数量。支援角色纳入 Buff 观察；原生 SupportActor 没有状态处理器的字段明确记为不适用，不能把任意缺失字段当空集合。
 
-命令和延迟效果**内部载荷尚未完整观察**，`queuePayloadsObserved` 保持 false；护盾/光环/条件效果完整对象图、UI 输入等边界仍未完成。新增内部状态验证目前只覆盖种子 876。公开摘要与本地完整轨迹哈希见 `evidence/20261204-internals-profile.json`。
+这次验证只读队列数量，`queuePayloadsObserved` 保持 false；后续载荷对照见下节。护盾/光环/条件效果完整对象图、UI 输入等边界仍未完成。公开摘要与本地完整轨迹哈希见 `evidence/20261204-internals-profile.json`。
 
 ```powershell
 node tools/native-host/capture-frame-reference.cjs .local/new-internals-reference .local/native-cast-20261203-01/plan.json 876 buffs,internals,support
 python tools/native-host/run-battle.py --game .local/native-host-runtime --fixture .local/new-internals-reference/fixture.json --data-dir .local/native-data-compact-02 --plan .local/new-internals-reference/plan.json --engine native-direct --buffs --internals --support --checkpoint-frames 1 --timeout-seconds 300 --output .local/new-internals-run
 python tools/native-host/compare-checkpoints.py .local/new-internals-reference/frames.jsonl .local/new-internals-run/checkpoints.jsonl --output .local/new-internals-run/comparison.json --fields battle logicState entities summary cards skillUses buffs internals
 ```
+
+### 延迟效果载荷对照
+
+在 `internals` 模式上增加 `queues`，宿主使用 `--internals --queues`，可对照命令队列与按帧分组的延迟效果对象图。客户端复用 `effects.js` 的字段/集合读取器，宿主的 `managed_effects.py` 读取相同原生托管字段及集合有效元素；不依赖跨进程地址，不比较未使用的哈希桶，也不调用惰性集合枚举器。节点引用保留共享关系，实体/战斗/队伍引用与版本化游戏定义是明确的观察边界。未知 native 状态、超过节点/深度限制或读取缺失均拒绝通过。
+
+种子 876：`.local/native-queue-reference-01/` 对 `.local/native-queue-standalone-01/` 的 2756 个状态全部一致（`battle logicState entities summary cards skillUses internals`）。第 710 帧的 16 个待生效效果展开为 68 个对象节点和 16 个定义引用；第 1081 帧存在另一项延迟效果。这里的 `queuePayloadsObserved:true` 仅表示成功读取上述范围，不表示全部世界对象图等价。每帧观测点的命令队列均为空，**尚未覆盖非空命令队列载荷**。完整日志留在 `.local/`，公开验证摘要与哈希见 `evidence/20261204-queue-payloads.json`。
+
+留出种子 314159：`.local/native-queue-reference-seed314159/` 对 `.local/native-queue-standalone-seed314159/`，2904 个状态的同七组字段全部一致，2903 帧 Clear。这是实际运行结果；逐帧读取整个对象图的耗时不作为低观测开销搜索基准。
 
 ### 原生性能剖析
 
@@ -72,7 +80,7 @@ python tools/native-host/compare-checkpoints.py .local/new-internals-reference/f
 node tools/native-host/profile-native.cjs python .local/native-host-runtime .local/new-reference/fixture.json .local/native-data-compact-02 .local/new-reference/plan.json .local/profile-plan.json .local/new-profile
 ```
 
-### 缩减数据的实测结果
+## 数据依赖缩减记录
 
 原始调试目录 `.local/native-data-rows/` 共 121 个 JSON、72,417,203 字节；候选目录 `.local/native-data-compact-02/` 保留 121 个 JSON、30,097,647 字节。文件数量不变，缩减的是原生表中的无关行和索引，不是游戏规则。
 

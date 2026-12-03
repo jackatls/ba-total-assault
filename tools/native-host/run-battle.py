@@ -13,6 +13,7 @@ from pathlib import Path
 import subprocess
 import sys
 import time
+from managed_effects import EffectReader
 
 spec = importlib.util.spec_from_file_location('restore_setting', Path(__file__).with_name('restore-setting.py'))
 host = importlib.util.module_from_spec(spec)
@@ -76,12 +77,13 @@ class NativeBatch:
 
 
 class Observation:
-    def __init__(self, runtime, include_stats=False, include_buffs=False, include_internals=False, include_support=False):
+    def __init__(self, runtime, include_stats=False, include_buffs=False, include_internals=False, include_support=False, include_queues=False):
         self.r = runtime
         self.include_stats = include_stats
         self.include_buffs = include_buffs
         self.include_internals = include_internals
         self.include_support = include_support
+        self.effect_reader = EffectReader(self) if include_queues else None
 
     def call(self, obj, name, args=()):
         klass = self.r.object_class(obj)
@@ -234,10 +236,12 @@ class Observation:
         delayed = self.field(battle, 'delayedLogicEffects')
         counts = [dict(frame=self.scalar(self.call(pair, 'get_Key')), count=len(self.items(self.call(pair, 'get_Value'))))
                   for pair in self.items(delayed)]
+        payloads = dict(commands=self.effect_reader.graph(queue), delayedEffects=self.effect_reader.graph(delayed)) if self.effect_reader else None
         return dict(random=dict(sequence=self.scalar(self.field(random, '<Sequence>k__BackingField')),
                                 seed=self.scalar(self.field(mt, '<Seed>k__BackingField')),
                                 index=self.scalar(self.field(mt, 'mti')), arrays=arrays), clock=timing,
-                    commandQueueCount=len(self.items(queue)), delayedEffectCounts=counts, queuePayloadsObserved=False)
+                    commandQueueCount=len(self.items(queue)), delayedEffectCounts=counts, queuePayloadsObserved=payloads is not None,
+                    **({'queuePayloads': payloads} if payloads is not None else {}))
 
     def submit_when_ready(self, battle, step):
         manager = self.manager(battle)
@@ -336,7 +340,7 @@ def worker(args, runtime=None):
             runtime.register_data_row(json.loads(path.read_text(encoding='utf-8')))
     runtime.bootstrap_repository()
     loaded = time.perf_counter()
-    obs = Observation(runtime, args.stats, args.buffs, args.internals, args.support)
+    obs = Observation(runtime, args.stats, args.buffs, args.internals, args.support, args.queues)
     context = fixture.get('initialRuntimeContext')
     if context:
         card_base = runtime.resolve('MX.Logic.Battles.O77533641b82ba6e89f996bbc3b5e92529689bb22f4cb6de3fd954b660194fff1, BlueArchive')
@@ -480,11 +484,14 @@ if __name__ == '__main__':
     parser.add_argument('--buffs', action='store_true', help='Observe runtime stat/status/DoT holders, matching bridge scope')
     parser.add_argument('--internals', action='store_true', help='Observe complete RNG state, logic clock, and queue counts')
     parser.add_argument('--support', action='store_true', help='Include player/enemy supporters in buff observations')
+    parser.add_argument('--queues', action='store_true', help='Read queued effect graphs; requires --internals')
     parser.add_argument('--engine', choices=['python', 'native-batch', 'native-direct', 'native-profile'], default='python')
     parser.add_argument('--repeat', type=int, default=1, help='Sequential new battles with shared loaded data; no battle snapshot reuse')
     parser.add_argument('--timeout-seconds', type=int, default=60, help='Worker wall-time limit per requested round')
     parser.add_argument('--profile-wait', action='store_true', help=argparse.SUPPRESS)
     args = parser.parse_args()
+    if args.queues and not args.internals:
+        parser.error('--queues requires --internals')
     if args.max_updates < 1 or args.checkpoint_frames < 1:
         parser.error('Positive update/checkpoint budgets required')
     if args.seed is not None and not -(2**31) <= args.seed < 2**31:

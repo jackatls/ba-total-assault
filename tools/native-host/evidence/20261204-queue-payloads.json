@@ -1,0 +1,85 @@
+{
+  "scope": "Reachable managed queued effect graph; entities, battle, groups and versioned definitions remain explicit references",
+  "runs": [
+    {
+      "seed": 876,
+      "reference": ".local\\native-queue-reference-01",
+      "candidate": ".local\\native-queue-standalone-01",
+      "comparison": {
+        "same_observed_state": true,
+        "reference_checkpoints": 2756,
+        "candidate_checkpoints": 2756,
+        "compared_fields": [
+          "battle",
+          "logicState",
+          "entities",
+          "summary",
+          "cards",
+          "skillUses",
+          "internals"
+        ],
+        "first_difference": null,
+        "complete_world_equivalence_verified": false,
+        "ui_equivalence_verified": false
+      },
+      "reference_trace_sha256": "ae8be962e9c17c96fb27b605ebffb6cf07eaae6bd1a8374d2409359166bea94b",
+      "candidate_trace_sha256": "4e9ba601318c717656aa2875c35a179461d41a669906bc8b0bfb4f50d88d04c5",
+      "manifest_sha256": "d8948656d86af3d624f4784bdd527185976b9e7d8f11a3acfbaa2fe84cb71b47",
+      "fixture_sha256": "693416c1b3f4b290f4c82582b8be5d6cb57783755ea916fd607ef251aacc0a19",
+      "axis_sha256": "f2ab2ab8a42ffcc3264c1dfc7621aa36832369c3c576513a13ff7bde397b1b28",
+      "nonempty_delayed_frames": 182,
+      "first_frame_by_delayed_count": {
+        "16": 710,
+        "1": 1081
+      },
+      "max_command_queue_count": 0
+    },
+    {
+      "seed": 314159,
+      "reference": ".local\\native-queue-reference-seed314159",
+      "candidate": ".local\\native-queue-standalone-seed314159",
+      "comparison": {
+        "same_observed_state": true,
+        "reference_checkpoints": 2904,
+        "candidate_checkpoints": 2904,
+        "compared_fields": [
+          "battle",
+          "logicState",
+          "entities",
+          "summary",
+          "cards",
+          "skillUses",
+          "internals"
+        ],
+        "first_difference": null,
+        "complete_world_equivalence_verified": false,
+        "ui_equivalence_verified": false
+      },
+      "reference_trace_sha256": "70b9d1aa2583e9cc3d9d34173305eb86ca42faf7d08297ab451430ace61fd4bf",
+      "candidate_trace_sha256": "0f93ca45c879337ae8b87a7ad9bbe0caecca59bfbc03275e23db7859a9c8b831",
+      "manifest_sha256": "a1391cdc702e881ed15fcd13ed87f00821e8368b37133b63dcdfd2c669a39de8",
+      "fixture_sha256": "29e9bc1a0233e3565e4ddd128812283a9a6a6de29dbab3bbd5d9f4523cb07112",
+      "axis_sha256": "f2ab2ab8a42ffcc3264c1dfc7621aa36832369c3c576513a13ff7bde397b1b28",
+      "nonempty_delayed_frames": 182,
+      "first_frame_by_delayed_count": {
+        "16": 710,
+        "1": 1081
+      },
+      "max_command_queue_count": 0
+    }
+  ],
+  "source_sha256": {
+    "portable-kit/tools/ba-control/simulation.js": "2b2e91c8c31a1468be0ac043b5c2a818cd9120adb10b590726d5a35aa364fc79",
+    "portable-kit/tools/ba-control/effects.js": "d5a931ba7465d10f7ef773ac8d10f09f515534f23fe09601a374c0e9d3af4bd7",
+    "tools/native-host/run-battle.py": "8a2f086959e739fa293868418d2a75cd2e93d105238ceccb1c4bd1128ca9fce3",
+    "tools/native-host/managed_effects.py": "5d48e2d62be5ac52c5543f147c6a15dd817c16708ab46b942f23a9164cc421f0",
+    "tools/native-host/capture-frame-reference.cjs": "e42e556941067eb9c3de3ce233fddd38185e14ed00dd1d6d6ebf4f32f51d23f7"
+  },
+  "nonempty_command_payloads_verified": false,
+  "complete_world_equivalence_verified": false,
+  "ui_equivalence_verified": false,
+  "validation": {
+    "node_regressions_passed": 48,
+    "python_compile": true
+  }
+}
