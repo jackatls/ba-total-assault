@@ -31,6 +31,15 @@ test('fork replays only prefix inputs at their exact frames and original resolve
   assert.equal(f.child.inputs.length,1);assert.deepEqual(f.child.inputs[0].target,{entityId:7,world:{x:1,y:2,z:3}});
   assert.equal(f.parent.battle.CurrentFrame,600);assert.ok(!f.calls.some(c=>c.a==='drop'));
 });
+test('fork preserves raw input fields instead of recomputing a target',async()=>{
+  const f=replayFixture();
+  const nativeInput={InputPosition:{x:0,y:0,z:0},GuidePosition:{x:1.5,y:0,z:3},GuideDirection:{x:.125,y:0,z:0},
+    AutoTargeting:false,IsAutoUse:false,IsIgnoreCoolTime:false,IsEmpty:false,SelectTargets:null};
+  f.parent.inputs[0].nativeInput=nativeInput;
+  await fork(f.io,'a',400);
+  assert.deepEqual(f.child.inputs[0].nativeInput,nativeInput);
+  assert.equal(Object.hasOwn(f.child.inputs[0],'target'),false);
+});
 test('replay divergence destroys only the failed child, preserving parent',async()=>{
   const f=replayFixture(true);await assert.rejects(fork(f.io,'a',400),/REPLAY_SKILL_DIVERGENCE/);
   assert.deepEqual(f.calls.at(-1),{a:'drop',o:{id:'b'}});
@@ -76,6 +85,14 @@ test('simulation run requires game-recorded skill spending and clear summary',as
   const f=runFixture(),r=await run(f.io,'a',simPlan());
   assert.equal(r.won,true);assert.equal(r.acceptedSteps,1);assert.equal(r.casts[0].actual.frame,'11');
   assert.equal(r.uiEquivalentVerified,false);assert.equal(r.settlementVerified,false);
+});
+test('raw replay refuses to delay a recorded input until cost becomes available',async()=>{
+  const f=runFixture(),plan=simPlan();delete plan.steps[0].target;
+  plan.steps[0].nativeInput={InputPosition:{x:0,y:0,z:0},GuidePosition:{x:0,y:0,z:0},GuideDirection:{x:0,y:0,z:0},
+    AutoTargeting:false,IsAutoUse:false,IsIgnoreCoolTime:false,IsEmpty:false,SelectTargets:null};
+  f.s.cards.costFields.O564e3e72161a96b7bbc42e1d3f8d920ec89f8651b990a195c955ab9ea625ee62=0;
+  let inputs=0;await assert.rejects(run(async(a,o)=>{if(a==='input')inputs++;return f.io(a,o);},'a',plan),/NATIVE_INPUT_NOT_READY_AT_RECORDED_FRAME/);
+  assert.equal(inputs,0);assert.equal(f.s.battle.CurrentFrame,10);
 });
 test('isolated no-EX baseline runs to the original end without submitting input',async()=>{
   const f=runFixture(),r=await run(f.io,'a',{...simPlan(),steps:[]});

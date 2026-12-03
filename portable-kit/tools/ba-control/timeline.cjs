@@ -3,13 +3,18 @@ const {cast, chooseCard} = require('./cast.cjs');
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 const retryable = new Set(['CARD_NOT_IN_HAND', 'CARD_UI_NOT_READY', 'CARD_ANIMATING', 'CARD_UNAVAILABLE', 'TARGET_NOT_READY']);
 function fail(code, detail) { const e = Error(code); e.detail = detail; return e; }
-function validate(plan, {allowEmpty = false} = {}) {
+function validate(plan, {allowEmpty = false, allowNativeInput = false} = {}) {
   if (plan.schemaVersion !== 1 || !Array.isArray(plan.steps) || (!allowEmpty && !plan.steps.length)) throw fail('INVALID_PLAN');
   let previous = -1;
   for (const step of plan.steps) {
     if (!Number.isSafeInteger(step.atFrame) || step.atFrame < previous ||
         !Number.isSafeInteger(step.latestFrame) || step.latestFrame < step.atFrame ||
-        !step.card || !step.target) throw fail('INVALID_STEP', step);
+        !step.card || (!step.target&&!Object.hasOwn(step,'nativeInput'))) throw fail('INVALID_STEP', step);
+    if(Object.hasOwn(step,'nativeInput')){
+      if(!allowNativeInput)throw fail('RAW_NATIVE_INPUT_NOT_A_UI_PLAN');
+      if(Object.hasOwn(step,'target'))throw fail('NATIVE_INPUT_AND_TARGET_EXCLUSIVE');
+      require('./native-input.js').validateNativeInput(step.nativeInput);
+    }
     previous = step.atFrame;
   }
   if (plan.start && (typeof plan.start.uiSuffix !== 'string' || !plan.start.uiSuffix.startsWith('/'))) throw fail('INVALID_START_UI');

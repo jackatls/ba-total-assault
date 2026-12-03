@@ -74,6 +74,8 @@ node --test --test-isolation=none host.test.cjs cast.test.cjs timeline.test.cjs 
 
 ## 独立原引擎演算、回溯与分支（实验接口）
 
+隔离演算支持八字段 `nativeInput` 原始输入，并在 fork 时优先重放已记录的原始字段。它与便捷 `target` 互斥，要求精确提交帧，且不能用于真实 UI 轴。格式、实测范围和独立后台结果见[原始技能输入重演](../../../tools/native-host/README.md#原始技能输入重演)。当前客户端内验证包含原生字段回读；完整 UI 到后台的对照仍未完成。
+
 这条路径在正在运行的游戏进程内深拷贝 `BattleSetting`，创建独立的原游戏 `Battle`，连续执行原生 `Update`。角色被动、Buff、费用、伤害、卡牌等仍由游戏计算。它尚未替代正常 Unity 画面操作，也不是无需游戏进程的独立服务器。副本不绑定正在显示的战斗，不向服务端提交结算。创建副本时，真实战斗必须暂停或已在结果页。
 
 2026-11-29 本机验证（Steam 1.96.480345，Binah Hardcore）：

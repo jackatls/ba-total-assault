@@ -127,6 +127,8 @@ function simulationCardReady(s, characterId) {
   return cost>=num(invoke(card,'GetBaseCost',[val('i32',0)]));
 }
 function simulationInput(s, options) {
+  const raw=Object.hasOwn(options,'nativeInput');
+  if(raw){if(Object.hasOwn(options,'target'))throw Error('NATIVE_INPUT_AND_TARGET_EXCLUSIVE');validateNativeInput(options.nativeInput);}
   const frame=num(invoke(s.battle,'get_CurrentFrame'));
   if(options.atFrame!==frame)throw Error('SIMULATION_FRAME_MISMATCH');
   if(num(invoke(s.battle,'O69b423202e5b75dc8e95077a8e45765e09c75c39f2435f30397099fc39164604'))!==2)throw Error('SIMULATION_NOT_RUNNING');
@@ -141,6 +143,7 @@ function simulationInput(s, options) {
   if(cost<before.costOptions[0].base)throw Error('INSUFFICIENT_COST');
   const target=options.target??{};
   let entity=null,world=target.world;
+  if(!raw){
   if(target.self===true)entity=invoke(card,'get_OwnerEntity');
   else if(target.entityId!==undefined||target.boss===true||target.entityName!==undefined) {
     const matches=collection(invoke(s.battle,'get_AllActiveCharacters')).filter(e=>bool(invoke(e,'get_Alive'))&&
@@ -151,22 +154,28 @@ function simulationInput(s, options) {
   }
   if(entity){if(!bool(invoke(entity,'get_Alive')))throw Error('TARGET_NOT_ALIVE');if(!world)world=simple(invoke(entity,'get_PositionVisual'));}
   if(!world||![world.x,world.y,world.z].every(Number.isFinite))throw Error('WORLD_TARGET_REQUIRED');
+  }
   const handles=[];
   const keep=p=>{handles.push(a.gcHandle(p,0));return p;};
   try {
-    const input=keep(a.newObject(cls('MX.Logic.Battles','SkillCardInputInfo')));invoke(input,'.ctor');
+    let input;
+    if(raw)input=restoreNativeSkillInput(s.battle,options.nativeInput,keep);
+    else{
+    input=keep(a.newObject(cls('MX.Logic.Battles','SkillCardInputInfo')));invoke(input,'.ctor');
     invoke(input,'set_InputPosition',[val('v3',[world.x,world.y,world.z])]);
     invoke(input,'set_GuidePosition',[val('v3',[world.x,world.y,world.z])]);
     const newArray=api('array_new','pointer',['pointer','uint64']);
     const targets=keep(newArray(cls('MX.Logic.BattleEntities','BattleEntity'),entity?1:0));
     if(entity)a.writeBarrier(targets,targets.add(32),entity);
     invoke(input,'set_SelectTargets',[targets]);
+    }
     const fromType=api('class_from_type','pointer',['pointer']);
     const inputListClass=fromType(a.fieldType(field(a.objectClass(card),'<InputInfos>k__BackingField')));
     const inputs=keep(a.newObject(inputListClass));invoke(inputs,'.ctor');invoke(inputs,'Add',[input]);
+    const nativeInput=readNativeSkillInput(input);
     invoke(card,'ReceiveInput',[inputs]);
     const entry={atFrame:frame,characterId:String(options.characterId),target:options.target,resolvedWorld:world,
-      resolvedEntityId:entity?simple(invoke(entity,'get_EntityId')):null};s.inputs.push(entry);
+      resolvedEntityId:entity?simple(invoke(entity,'get_EntityId')):null,nativeInput,inputMode:raw?'raw-native':'legacy-target'};s.inputs.push(entry);
     return {submitted:true,accepted:false,needsLogicUpdate:true,input:entry,card:cardSnapshot(card)};
   }finally{handles.forEach(h=>a.gcFree(h));}
 }

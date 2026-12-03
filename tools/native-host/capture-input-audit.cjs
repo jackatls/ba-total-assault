@@ -10,7 +10,7 @@ async function main(){
  const write=(name,value)=>fs.writeFileSync(path.join(directory,name),JSON.stringify(value,null,2),{flag:'wx'});
  const control=path.resolve(__dirname,'../../portable-kit/tools/ba-control');
  const session=JSON.parse(fs.readFileSync(path.join(control,'../../.local/ba-control/session.json'),'utf8'));
- const agentFiles=['agent.js','collections.js','effects.js','initial-setting.js','runtime-data.js','simulation.js','input-audit.js'];
+ const agentFiles=['agent.js','collections.js','effects.js','initial-setting.js','runtime-data.js','native-input.js','simulation.js','input-audit.js'];
  const sources=[__filename,path.join(__dirname,'input-audit-report.cjs'),...agentFiles.concat(['native.cjs','host.cjs']).map(name=>path.join(control,name))];
  write('source-manifest.json',sources.map(file=>({path:path.relative(path.resolve(__dirname,'../..'),file).replaceAll('\\','/'),sha256:crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')})));
  async function io(method,args=[]){

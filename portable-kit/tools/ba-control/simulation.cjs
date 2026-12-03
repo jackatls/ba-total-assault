@@ -29,7 +29,8 @@ async function fork(io,id,target,patches=[],options={}) {
       await advance(io,child.id,input.atFrame,options);
       const resolved={world:input.resolvedWorld};
       if(input.resolvedEntityId!==null)resolved.entityId=input.resolvedEntityId;
-      await io('input',{id:child.id,atFrame:input.atFrame,characterId:input.characterId,target:resolved});
+      await io('input',{id:child.id,atFrame:input.atFrame,characterId:input.characterId,
+        ...(input.nativeInput?{nativeInput:input.nativeInput}:{target:resolved})});
     }
     const result=await advance(io,child.id,target,options);
     const expected=parent.skillUses.filter(x=>Number(x.frame)<=target);
@@ -78,7 +79,7 @@ function diagnose(s,characterId) {
     card,hand:s.cards.hand,deck:s.cards.deck};
 }
 async function run(io,id,plan,options={}) {
-  require('./timeline.cjs').validate(plan,{allowEmpty:true});
+  require('./timeline.cjs').validate(plan,{allowEmpty:true,allowNativeInput:true});
   const now=options.now??Date.now,began=now(),deadline=began+(plan.timeoutMs??30000),casts=[];
   let s=await io('state',{id});
   if(options.resume!==true&&s.battle.CurrentFrame!==0)throw fail('SIMULATION_START_AT_ZERO_REQUIRED');
@@ -91,7 +92,9 @@ async function run(io,id,plan,options={}) {
   for(const [index,step] of plan.steps.entries()) {
     if(step.card.characterId===undefined)throw fail('SIMULATION_CHARACTER_SELECTOR_REQUIRED');
     await go(Math.max(step.atFrame,s.battle.CurrentFrame));
+    if(step.nativeInput&&s.battle.CurrentFrame!==step.atFrame)throw fail('NATIVE_INPUT_FRAME_MISSED');
     while(diagnose(s,step.card.characterId).blockers.length) {
+      if(step.nativeInput)throw fail('NATIVE_INPUT_NOT_READY_AT_RECORDED_FRAME');
       check();
       if(s.battle.CurrentFrame>=step.latestFrame)throw fail('STEP_WINDOW_MISSED',{step:index,diagnostics:diagnose(s,step.card.characterId)});
       s=await io('step',{id,frames:step.latestFrame-s.battle.CurrentFrame,budgetMs:20,stopWhenCardReady:step.card.characterId});
@@ -99,7 +102,8 @@ async function run(io,id,plan,options={}) {
     }
     if(s.battle.CurrentFrame>=step.latestFrame)throw fail('NO_ACCEPTANCE_FRAME_LEFT',{step:index});
     const before=s.skillUses.length,inputFrame=s.battle.CurrentFrame;
-    await io('input',{id,atFrame:inputFrame,characterId:step.card.characterId,target:step.target});
+    await io('input',{id,atFrame:inputFrame,characterId:step.card.characterId,
+      ...(step.nativeInput?{nativeInput:step.nativeInput}:{target:step.target})});
     while(s.skillUses.length===before) {
       check();
       if(s.battle.CurrentFrame>=step.latestFrame)throw fail('SKILL_ACCEPTANCE_TIMEOUT',{step:index,diagnostics:diagnose(s,step.card.characterId)});

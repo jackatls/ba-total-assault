@@ -14,8 +14,10 @@ import sys
 
 ASSEMBLY_SHA256 = 'acbf539cc78af4652dbc08af0ec7db081c4aa50635fb0c3ab9f6cc3016b4ded9'
 METADATA_SHA256 = 'dabc629e989728a8083ec9eac551e07aa41406d55facd535c071a4dd860ce3b0'
-FORMAT = 'ba-native-scenario-pack-v1'
-HOST_FILES = ('run-battle.py', 'restore-setting.py', 'managed_effects.py', 'native-loop.c')
+FORMAT = 'ba-native-scenario-pack-v2'
+LEGACY_FORMAT = 'ba-native-scenario-pack-v1'
+LEGACY_HOST_FILES = ('run-battle.py', 'restore-setting.py', 'managed_effects.py', 'native-loop.c')
+HOST_FILES = (*LEGACY_HOST_FILES, 'native_input.py')
 DATA_FORMATS = {'ba-managed-data-row-v1', 'ba-managed-data-field-v1', 'ba-native-excel-cache-v1'}
 
 
@@ -41,7 +43,7 @@ def confined(root, name):
 def verify(directory):
     directory = directory.resolve()
     manifest = read(directory / 'pack.json')
-    if manifest.get('format') != FORMAT:
+    if manifest.get('format') not in (FORMAT, LEGACY_FORMAT):
         raise ValueError('Unsupported scenario pack format')
     names = set()
     for entry in manifest['files']:
@@ -52,9 +54,10 @@ def verify(directory):
         path = confined(directory, name)
         if not path.is_file() or path.stat().st_size != entry['bytes'] or digest(path) != entry['sha256']:
             raise ValueError('Pack file integrity mismatch: ' + name)
+    host_files = HOST_FILES if manifest['format'] == FORMAT else LEGACY_HOST_FILES
     required = {'runtime/GameAssembly.dll', 'runtime/baselib.dll', 'runtime/ba-loop.dll',
                 'runtime/BlueArchive_Data/il2cpp_data/Metadata/global-metadata.dat',
-                'scenario/fixture.json', 'scenario/plan.json', 'pack.py', *('host/' + name for name in HOST_FILES)}
+                'scenario/fixture.json', 'scenario/plan.json', 'pack.py', *('host/' + name for name in host_files)}
     if not required.issubset(names) or not any(name.startswith('data/') for name in names):
         raise ValueError('Required pack dependencies missing')
     allowed = names | {'pack.json', '.gitignore', 'LOCAL-ONLY.txt'}

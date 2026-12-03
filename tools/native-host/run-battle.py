@@ -14,6 +14,7 @@ import subprocess
 import sys
 import time
 from managed_effects import EffectReader
+from native_input import validate_native_input, read_native_input, restore_native_input
 
 spec = importlib.util.spec_from_file_location('restore_setting', Path(__file__).with_name('restore-setting.py'))
 host = importlib.util.module_from_spec(spec)
@@ -315,7 +316,27 @@ class Observation:
         cost = self.scalar(self.call(card, 'GetBaseCost', [C.addressof(zero)]))
         if self.scalar(self.field(manager, COST_FIELDS[2])) < cost:
             return None
-        target = step['target']
+        target = step.get('target', {})
+        entity = None
+        r = self.r
+        world = None
+        if 'nativeInput' in step:
+            info = restore_native_input(self, battle, step['nativeInput'])
+        else:
+            info, entity, world = self.legacy_input(battle, card, owner, target)
+        native_input = read_native_input(self, info)
+        definition = r.field(r.object_class(card), b'<InputInfos>k__BackingField')
+        list_class = r.api('class_from_type', P, P)(r.api('field_get_type', P, P)(definition))
+        inputs = r.keep(r.object_new(list_class))
+        r.call(list_class, '.ctor', inputs)
+        self.call(inputs, 'Add', [info])
+        self.call(card, 'ReceiveInput', [inputs])
+        return {'atFrame': self.scalar(self.call(battle, 'get_CurrentFrame')), 'characterId': str(step['card']['characterId']),
+                'target': target, 'resolvedWorld': world, 'nativeInput': native_input,
+                'inputMode': 'raw-native' if 'nativeInput' in step else 'legacy-target',
+                'resolvedEntityId': self.scalar(self.call(entity, 'get_EntityId')) if entity else None}
+
+    def legacy_input(self, battle, card, owner, target):
         entity = None
         if target.get('self') is True:
             entity = owner
@@ -339,15 +360,7 @@ class Observation:
         if entity:
             r.barrier(targets, targets + 32, entity)
         self.call(info, 'set_SelectTargets', [targets])
-        definition = r.field(r.object_class(card), b'<InputInfos>k__BackingField')
-        list_class = r.api('class_from_type', P, P)(r.api('field_get_type', P, P)(definition))
-        inputs = r.keep(r.object_new(list_class))
-        r.call(list_class, '.ctor', inputs)
-        self.call(inputs, 'Add', [info])
-        self.call(card, 'ReceiveInput', [inputs])
-        return {'atFrame': self.scalar(self.call(battle, 'get_CurrentFrame')), 'characterId': str(step['card']['characterId']),
-                'target': target, 'resolvedWorld': world,
-                'resolvedEntityId': self.scalar(self.call(entity, 'get_EntityId')) if entity else None}
+        return info, entity, world
 
     def items(self, obj):
         if not obj:
@@ -423,6 +436,11 @@ def worker(args, runtime=None):
     steps = plan['steps']
     if any(s['atFrame'] < 0 or s.get('latestFrame', s['atFrame']) < s['atFrame'] for s in steps):
         raise ValueError('Invalid plan frame window')
+    for step in steps:
+        if 'nativeInput' in step:
+            if 'target' in step:
+                raise ValueError('Raw native input and convenience target are mutually exclusive')
+            validate_native_input(step['nativeInput'])
     if plan.get('stageId') not in (None, obs.scalar(obs.call(setting, 'get_StageId'))):
         raise ValueError('Plan stage mismatch')
     initial = obs.props(setting, ['RandomSeed', 'StageId', 'BattleDurationInFrame'])
@@ -491,8 +509,12 @@ def worker(args, runtime=None):
                     if step_index < len(steps) and not pending and frame >= step['latestFrame']:
                         raise RuntimeError('Native card missed legal input window')
                     if step_index < len(steps) and not pending and frame >= step['atFrame']:
+                        if 'nativeInput' in step and frame != step['atFrame']:
+                            raise RuntimeError('Native replay input frame missed; refusing to move recorded input')
                         before = len(obs.skill_uses(wrapper))
                         submitted = obs.submit_when_ready(battle, step)
+                        if 'nativeInput' in step and not submitted:
+                            raise RuntimeError('Native replay card not ready at recorded input frame')
                         if submitted:
                             inputs.append(submitted)
                             with (args.output / 'inputs.jsonl').open('a', encoding='utf-8') as input_log:

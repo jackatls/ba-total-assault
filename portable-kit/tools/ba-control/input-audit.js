@@ -16,15 +16,7 @@ function readNativeSkillInputs(inputs){
   if(inputs.isNull())return null;
   const values=collection(inputs);
   if(values.length>16)throw Error('INPUT_AUDIT_INPUT_COUNT');
-  return values.map(input=>{
-    if(typeName(a.objectClass(input))!=='MX.Logic.Battles.SkillCardInputInfo')throw Error('INPUT_AUDIT_INPUT_TYPE');
-    const row={};
-    for(const name of ['InputPosition','GuidePosition','GuideDirection','AutoTargeting','IsAutoUse','IsIgnoreCoolTime','IsEmpty'])
-      row[name]=simple(fieldObject(input,'<'+name+'>k__BackingField'));
-    const targets=fieldObject(input,'<SelectTargets>k__BackingField');
-    row.SelectTargets=targets.isNull()?null:collection(targets).map(target=>readProps(target,['EntityId','Name','GroupTag']));
-    return row;
-  });
+  return values.map(readNativeSkillInput);
 }
 function inputAuditStop(){
   const s=liveInputAudit;if(!s)return {active:false};
