@@ -141,6 +141,8 @@ def run(args):
                '--timeout-seconds', str(args.timeout_seconds)]
     if args.seed is not None:
         command += ['--seed', str(args.seed)]
+    if not args.api_cache:
+        command.append('--no-api-cache')
     for name in ('buffs', 'internals', 'support', 'queues', 'release_observation_roots'):
         if getattr(args, name):
             command.append('--' + name.replace('_', '-'))
@@ -171,6 +173,7 @@ def main():
     execute.add_argument('--checkpoint-frames', type=int, default=300)
     execute.add_argument('--timeout-seconds', type=int, default=60)
     execute.add_argument('--seed', type=int)
+    execute.add_argument('--api-cache', action=argparse.BooleanOptionalAction, default=True)
     for name in ('buffs', 'internals', 'support', 'queues', 'release-observation-roots'):
         execute.add_argument('--' + name, action='store_true')
     args = parser.parse_args()

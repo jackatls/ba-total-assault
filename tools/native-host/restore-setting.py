@@ -22,7 +22,8 @@ def emit(**row):
 
 
 class Runtime:
-    def __init__(self, directory):
+    def __init__(self, directory, cache_api=True):
+        self.cache_api, self.api_cache = cache_api, {}
         self.search = os.add_dll_directory(str(directory))
         image = directory / 'GameAssembly.dll'
         if hashlib.sha256(image.read_bytes()).hexdigest() != 'acbf539cc78af4652dbc08af0ec7db081c4aa50635fb0c3ab9f6cc3016b4ded9':
@@ -57,8 +58,15 @@ class Runtime:
             b'UnityEngine.Application::get_dataPath()', C.cast(self.environment_callbacks[0], P))
 
     def api(self, name, result, *args):
-        function = getattr(self.dll, 'il2cpp_' + name)
+        key = (name, result, args)
+        if self.cache_api and key in self.api_cache:
+            return self.api_cache[key]
+        # Index lookup creates an independent ctypes function descriptor, so a
+        # differently typed call cannot mutate another cached signature.
+        function = self.dll['il2cpp_' + name] if self.cache_api else getattr(self.dll, 'il2cpp_' + name)
         function.restype, function.argtypes = result, list(args)
+        if self.cache_api:
+            self.api_cache[key] = function
         return function
 
     def keep(self, obj):

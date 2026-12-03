@@ -328,7 +328,7 @@ def worker(args, runtime=None):
     C.windll.kernel32.SetErrorMode(0x0001 | 0x0002 | 0x8000)
     started = time.perf_counter()
     reuse_data = runtime is not None
-    runtime = runtime or host.Runtime(args.game.resolve())
+    runtime = runtime or host.Runtime(args.game.resolve(), cache_api=args.api_cache)
     if args.trace:
         host.emit(check='trace_ready', pid=os.getpid())
         if sys.stdin.readline().strip() != 'continue':
@@ -364,6 +364,7 @@ def worker(args, runtime=None):
     configuration = dict(initial=obs.props(setting, ['RandomSeed', 'StageId', 'BattleDurationInFrame']),
                          plan=plan, checkpoint_frames=args.checkpoint_frames, max_updates=args.max_updates,
                          release_observation_roots=args.release_observation_roots,
+                         api_cache=args.api_cache,
                          inputs=[], equivalence_verified=False)
     (args.output / 'configuration.json').write_text(json.dumps(configuration, indent=2), encoding='utf-8')
     klass = runtime.resolve(WRAPPER)
@@ -464,6 +465,7 @@ def worker(args, runtime=None):
                   timing_is_diagnostic=args.engine == 'native-profile' or args.profile_wait,
                   native_roots=dict(retained=len(runtime.handles), released_observations=released_roots,
                                     release_observation_roots=args.release_observation_roots),
+                  api_cache=dict(enabled=runtime.cache_api, signatures=len(runtime.api_cache)),
                   timings_ms=dict(load=(loaded-started)*1000, initialize=(ready-loaded)*1000,
                                   compute_with_host_calls=compute_seconds*1000,
                                   battle_with_observation=(time.perf_counter()-ready)*1000))
@@ -498,6 +500,7 @@ if __name__ == '__main__':
     parser.add_argument('--support', action='store_true', help='Include player/enemy supporters in buff observations')
     parser.add_argument('--queues', action='store_true', help='Read queued effect graphs; requires --internals')
     parser.add_argument('--release-observation-roots', action='store_true', help='Release temporary managed roots after each complete observation')
+    parser.add_argument('--api-cache', action=argparse.BooleanOptionalAction, default=True, help='Cache typed native API bindings; --no-api-cache retains baseline behavior')
     parser.add_argument('--engine', choices=['python', 'native-batch', 'native-direct', 'native-profile'], default='python')
     parser.add_argument('--repeat', type=int, default=1, help='Sequential new battles with shared loaded data; no battle snapshot reuse')
     parser.add_argument('--timeout-seconds', type=int, default=60, help='Worker wall-time limit per requested round')

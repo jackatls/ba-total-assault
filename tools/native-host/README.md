@@ -33,6 +33,25 @@ python .local/my-native-pack/pack.py run --output .local/my-native-pack-run
 
 这是当前已验证 Binah 场景的便携依赖集合，**尚未证明全局最小依赖**。完整原始 GameAssembly 与 metadata 仍占大部分体积；客户端进程在测试期间仍保留用于捕获其他参考场景，本次没有关闭它来声称进程终止实验。
 
+### 从客户端重新提取本场数据与资源
+
+`examples/binah-hardcore-selections.json` 给出本场 121 项服务/表/缓存选择；`examples/binah-hardcore-assets.json` 给出四项原生资源；`examples/binah-hardcore-axis.json` 是本轮三次 EX 验证轴。它们包含选择条件和测试输入，不包含提取的游戏资产或账号会话。适用范围是前文指定的六名角色、养成配置和 Binah Hardcore；这是可复现的已知场景提取配置，**不是任意 Boss 的自动依赖发现器**。
+
+先在对应的暂停战斗中捕获原生参考局，确保本场原生 SQL DAO 缓存已经实际加载，再执行数据和资源提取。`prepare-runtime.py` 从本机原始 DLL、原始 metadata、校验过的资源及本地编译的循环库建立新运行时。原始 metadata 必须匹配版本哈希；不能拿修改后的客户端 metadata 冒充原始文件。
+
+```powershell
+node tools/native-host/capture-frame-reference.cjs .local/fresh-reference tools/native-host/examples/binah-hardcore-axis.json 876 internals,queues
+node tools/native-host/capture-dependencies.cjs tools/native-host/examples/binah-hardcore-selections.json .local/fresh-data
+node tools/native-host/capture-assets.cjs tools/native-host/examples/binah-hardcore-assets.json .local/fresh-assets
+python tools/native-host/build-native-loop.py --zig .local/native-build-tools/ziglang/zig.exe --output .local/fresh-loop/ba-loop.dll
+python tools/native-host/prepare-runtime.py --client "$env:BA_GAME_DIRECTORY" --metadata .local/private/original-global-metadata.dat --assets .local/fresh-assets --loop-library .local/fresh-loop/ba-loop.dll --output .local/fresh-runtime
+python tools/native-host/pack.py create --runtime .local/fresh-runtime --data-dir .local/fresh-data --fixture .local/fresh-reference/fixture.json --plan .local/fresh-reference/plan.json --output .local/fresh-pack
+python .local/fresh-pack/pack.py run --output .local/fresh-pack-run --internals --queues --checkpoint-frames 1 --timeout-seconds 180
+python tools/native-host/compare-checkpoints.py .local/fresh-reference/frames.jsonl .local/fresh-pack-run/checkpoints.jsonl --output .local/fresh-pack-run/comparison.json --fields battle logicState entities summary cards skillUses internals
+```
+
+重新提取实测：121 个数据文件重新生成，四项资源与既有运行时字节哈希一致。`.local/native-recaptured-frame314159/` 与重新组装的 `.local/native-portable-recaptured-run-02/` 均通过留出种子 314159 的 2904 帧完整七组字段对照，Clear 2903。第一次资源重建漏掉 `RawData` 相对路径前缀，原生加载器报 `MemoryPackSerializationException`；该失败记录保留在 `.local/native-api-benchmark-uncached/`，修正后使用 `native-prepared-runtime-02`，没有把加载失败算作成功。
+
 ## 首场独立后台对照记录
 
 本机证据位于 `.local/native-standalone-13/`：`stdout.jsonl`、`stderr.log`、`process.json`、`checkpoints.jsonl`、`report.json`、`comparison.json`。参照 `.local/native-baseline-20261203-01/run-a.jsonl`，12 个检查点全部通过上述四组字段对照。当前耗时为数据加载/恢复 7513.20 ms、战斗初始化 175.36 ms、含 Python 调用的推进 869.48 ms、推进加检查点观测 1332.06 ms。该局模拟时间 100.7 秒，**不是四分钟完整局，也不是已优化的纯原生批处理基准**。
@@ -141,7 +160,15 @@ python tools/native-host/run-battle.py --game .local/native-host-runtime --fixtu
 
 两个模式在相同配置和 300 帧观察间隔下各跑 7 局，首局冷启动、后 6 局热运行，所有检查点一致。完整热运行中位数从 600.19 ms 变为 607.77 ms，**这轮没有测出加速收益**；第七局结束时保留引用从 215,784 降至 175,278。此实验的价值是减少观察造成的持有，不作为更快的成绩。结果、配置和轨迹保存在 `.local/native-roots-benchmark-*`；公开摘要见 `evidence/20261204-scoped-roots.json`。
 
-## 客户端内初始基线记录
+## 原生 API 签名缓存的对照
+
+宿主现在按 API 名称、返回类型和参数类型缓存 ctypes 绑定，避免重复查询及改写函数描述符；不同签名使用独立描述符。它不替换原生函数或计算规则。默认开启，`run-battle.py --no-api-cache` 和场景包 `pack.py run --no-api-cache` 可恢复原先的绑定方式。
+
+正确性：`.local/native-api-cache-frame876/` 的 2756 帧通过角色/牌组/输入/RNG/时钟/延迟效果载荷对照，支援 Buff 单独逐帧通过；`.local/native-api-cache-frame314159/` 的 2904 帧通过前述七组字段对照。新提取数据与重新组装场景包另行通过留出种子验证。
+
+同一新运行时、数据、种子和三次 EX 轴，按「未缓存→缓存→缓存→未缓存」顺序，每组 7 局；每个模式共 14 局（2 次冷启动、12 次热运行），全部 308 个检查点与原生参考匹配。合并后的热运行中位数：未缓存总计 609.93 ms、缓存 556.14 ms，耗时下降约 8.8%；推进加控制从 474.46 ms 到 445.93 ms。样本仍有限，这表示本轮宿主运行收益，不是修改战斗算法后的理论极限。聚合记录为 `.local/native-api-benchmark-abba.json` 和 `native-api-benchmark-grouped.json`，公开证据见 `evidence/20261204-recapture-api-cache.json`。
+
+## 客户端内初始测试
 
 下表来自原客户端进程中的隔离原生 `Battle`，不是后台程序成绩。客户端 1.96.480345，Binah Hardcore，种子 876，关卡数据 201200004，逻辑 30 帧/秒；前排 16019/16008/16007/16004，支援 26016/26011。原生私服的本次 StageId 为 `4`。
 

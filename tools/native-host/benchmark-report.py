@@ -53,6 +53,7 @@ for directory in args.runs:
     warm = [row for row in results if row['reused_data']]
     engines.append(dict(directory=str(directory), engine=report['loop'], rounds=results,
                         release_observation_roots=config.get('release_observation_roots', False),
+                        api_cache=config.get('api_cache', False),
                         median_warm_compute_ms=statistics.median(row['timings_ms']['compute_with_host_calls'] for row in warm),
                         median_warm_battle_ms=statistics.median(row['timings_ms']['battle_with_observation'] for row in warm),
                         median_warm_total_ms=statistics.median(row['warm_total_ms'] for row in warm)))
