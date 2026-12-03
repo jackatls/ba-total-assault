@@ -374,6 +374,8 @@ class Observation:
         return values
 
     def state(self, wrapper, battle):
+        if getattr(self, 'ground_visual', None):
+            self.ground_visual.check()
         summary = self.call(wrapper, 'get_Summary')
         return {
             'battle': self.props(battle, ['CurrentFrame', 'CurrentGameTimeFrame', 'RemainGameTimeFrame', 'IsPlayerWin', 'StageId']),
@@ -449,6 +451,7 @@ def worker(args, runtime=None):
         raise ValueError('Positive native battle duration required')
     max_updates = args.max_updates if args.max_updates is not None else duration + 600
     configuration = dict(initial=initial,
+                         ground_visual_directions=args.ground_visual_directions,
                          plan=plan, checkpoint_frames=args.checkpoint_frames, max_updates=max_updates,
                          release_observation_roots=args.release_observation_roots,
                          release_battle_roots=args.release_battle_roots,
@@ -462,6 +465,9 @@ def worker(args, runtime=None):
     runtime.call(klass, 'Initialize', wrapper, [setting])
     host.emit(check='native_initialize', passed=True)
     battle = obs.call(wrapper, 'get_Battle')
+    if args.ground_visual_directions:
+        from ground_visual import GroundVisualDirections
+        obs.ground_visual = GroundVisualDirections(obs, battle, args.output / 'ground-visual.jsonl')
     obs.call(battle, 'Prepare')
     host.emit(check='native_prepare', passed=True)
     obs.call(battle, 'Begin')
@@ -545,6 +551,10 @@ def worker(args, runtime=None):
             log.flush()
             host.emit(check='native_checkpoint', frame=state['battle']['CurrentFrame'], updates=updates)
     modules = runtime.module_paths()
+    ground_visual_report = {'enabled': False}
+    if getattr(obs, 'ground_visual', None):
+        obs.ground_visual.close()
+        ground_visual_report = obs.ground_visual.report()
     if Path(modules['GameAssembly.dll']).resolve() != (args.game / 'GameAssembly.dll').resolve():
         raise RuntimeError('Native assembly loaded outside requested runtime')
     # Every observation/input/report value is now plain Python data. The old
@@ -556,6 +566,7 @@ def worker(args, runtime=None):
                   worker_cpu_seconds=time.process_time()-cpu_started, process_memory_bytes=process_memory(),
                   original_exe_loaded=bool(modules['BlueArchive.exe']), unity_player_loaded=bool(modules['UnityPlayer.dll']),
                   loaded_modules=modules,
+                  ground_visual=ground_visual_report,
                   battle_executed=updates > 0, completed=state['logicState']['value'] == 3,
                   equivalence_verified=False, updates=updates, final=state,
                   inputs=inputs, casts=casts, planned_steps=len(steps), submitted_steps=len(inputs), accepted_steps=step_index,
@@ -601,6 +612,7 @@ if __name__ == '__main__':
     parser.add_argument('--support', action='store_true', help='Include player/enemy supporters in buff observations')
     parser.add_argument('--queues', action='store_true', help='Read queued effect graphs; requires --internals')
     parser.add_argument('--world', action='store_true', help='Observe registered entities, transforms, boss phase/groggy and special state')
+    parser.add_argument('--ground-visual-directions', action='store_true', help='Experimental native-timed ground visual direction side-effect adapter')
     parser.add_argument('--release-observation-roots', action='store_true', help='Release temporary managed roots after each complete observation')
     parser.add_argument('--release-battle-roots', action='store_true', help='Release per-round host GC roots after capturing the final native state')
     parser.add_argument('--api-cache', action=argparse.BooleanOptionalAction, default=True, help='Cache typed native API bindings; --no-api-cache retains baseline behavior')

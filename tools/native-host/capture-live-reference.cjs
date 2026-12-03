@@ -4,7 +4,7 @@ const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypt
 const {createHost}=require('../../portable-kit/tools/ba-control/host.cjs');
 const {ASSEMBLY_SHA256}=require('../../portable-kit/tools/ba-control/native.cjs');
 (async()=>{
- if(process.argv.length!==3)throw Error('Usage: capture-live-reference.cjs new-output-directory');
+ if(process.argv.length<3||process.argv.length>4||(process.argv[3]&&process.argv[3]!=='--trace-directions'))throw Error('Usage: capture-live-reference.cjs new-output-directory [--trace-directions]');
  const game=process.env.BA_GAME_DIRECTORY;
  if(!game||!process.env.BA_FRIDA_MODULE)throw Error('BA_GAME_DIRECTORY and BA_FRIDA_MODULE required');
  const assemblyHash=crypto.createHash('sha256');
@@ -32,7 +32,7 @@ const {ASSEMBLY_SHA256}=require('../../portable-kit/tools/ba-control/native.cjs'
     if(kind==='fixture-before-initialize'||kind==='initial-runtime-context'||kind==='complete'||kind==='failure')fs.writeFileSync(path.join(root,kind+'.json'),JSON.stringify(data,null,2),{flag:'wx'});
    }else fs.appendFileSync(path.join(root,'bridge-events.jsonl'),JSON.stringify(m)+'\n');
   });
-  try{await script.load();fs.writeFileSync(path.join(root,'armed.json'),JSON.stringify(await script.exports.armLiveReference(),null,2));}
+  try{await script.load();fs.writeFileSync(path.join(root,'armed.json'),JSON.stringify(await script.exports.armLiveReference({traceDirections:process.argv[3]==='--trace-directions'}),null,2));}
   catch(e){await script.unload().catch(()=>{});await session.detach().catch(()=>{});throw e;}
   return {call:(method,args)=>script.exports[method](...args),close:async()=>{await script.exports.shutdown().catch(()=>{});await script.unload().catch(()=>{});await session.detach().catch(()=>{});},onDetached:cb=>session.detached.connect(cb)};
  }});

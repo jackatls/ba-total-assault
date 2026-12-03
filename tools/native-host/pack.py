@@ -14,10 +14,12 @@ import sys
 
 ASSEMBLY_SHA256 = 'acbf539cc78af4652dbc08af0ec7db081c4aa50635fb0c3ab9f6cc3016b4ded9'
 METADATA_SHA256 = 'dabc629e989728a8083ec9eac551e07aa41406d55facd535c071a4dd860ce3b0'
-FORMAT = 'ba-native-scenario-pack-v2'
+FORMAT = 'ba-native-scenario-pack-v3'
+RAW_INPUT_FORMAT = 'ba-native-scenario-pack-v2'
 LEGACY_FORMAT = 'ba-native-scenario-pack-v1'
 LEGACY_HOST_FILES = ('run-battle.py', 'restore-setting.py', 'managed_effects.py', 'native-loop.c')
-HOST_FILES = (*LEGACY_HOST_FILES, 'native_input.py')
+RAW_INPUT_HOST_FILES = (*LEGACY_HOST_FILES, 'native_input.py')
+HOST_FILES = (*RAW_INPUT_HOST_FILES, 'ground_visual.py')
 DATA_FORMATS = {'ba-managed-data-row-v1', 'ba-managed-data-field-v1', 'ba-native-excel-cache-v1'}
 
 
@@ -43,7 +45,7 @@ def confined(root, name):
 def verify(directory):
     directory = directory.resolve()
     manifest = read(directory / 'pack.json')
-    if manifest.get('format') not in (FORMAT, LEGACY_FORMAT):
+    if manifest.get('format') not in (FORMAT, RAW_INPUT_FORMAT, LEGACY_FORMAT):
         raise ValueError('Unsupported scenario pack format')
     names = set()
     for entry in manifest['files']:
@@ -54,7 +56,8 @@ def verify(directory):
         path = confined(directory, name)
         if not path.is_file() or path.stat().st_size != entry['bytes'] or digest(path) != entry['sha256']:
             raise ValueError('Pack file integrity mismatch: ' + name)
-    host_files = HOST_FILES if manifest['format'] == FORMAT else LEGACY_HOST_FILES
+    host_files = {FORMAT: HOST_FILES, RAW_INPUT_FORMAT: RAW_INPUT_HOST_FILES,
+                  LEGACY_FORMAT: LEGACY_HOST_FILES}[manifest['format']]
     required = {'runtime/GameAssembly.dll', 'runtime/baselib.dll', 'runtime/ba-loop.dll',
                 'runtime/BlueArchive_Data/il2cpp_data/Metadata/global-metadata.dat',
                 'scenario/fixture.json', 'scenario/plan.json', 'pack.py', *('host/' + name for name in host_files)}
@@ -133,7 +136,9 @@ def create(args):
 
 def run(args):
     directory = args.pack.resolve()
-    verify(directory)
+    manifest = verify(directory)
+    if args.ground_visual_directions and manifest['format'] != FORMAT:
+        raise ValueError('Ground visual direction adapter requires a v3 scenario pack')
     output = args.output.resolve()
     if output.exists() or output.is_relative_to(directory):
         raise ValueError('Run output must be new and outside the immutable scenario pack')
@@ -148,7 +153,7 @@ def run(args):
         command += ['--max-updates', str(args.max_updates)]
     if not args.api_cache:
         command.append('--no-api-cache')
-    for name in ('buffs', 'internals', 'support', 'queues', 'world', 'release_observation_roots', 'release_battle_roots'):
+    for name in ('buffs', 'internals', 'support', 'queues', 'world', 'release_observation_roots', 'release_battle_roots', 'ground_visual_directions'):
         if getattr(args, name):
             command.append('--' + name.replace('_', '-'))
     environment = os.environ.copy()
@@ -180,7 +185,7 @@ def main():
     execute.add_argument('--seed', type=int)
     execute.add_argument('--max-updates', type=int)
     execute.add_argument('--api-cache', action=argparse.BooleanOptionalAction, default=True)
-    for name in ('buffs', 'internals', 'support', 'queues', 'world', 'release-observation-roots', 'release-battle-roots'):
+    for name in ('buffs', 'internals', 'support', 'queues', 'world', 'release-observation-roots', 'release-battle-roots', 'ground-visual-directions'):
         execute.add_argument('--' + name, action='store_true')
     args = parser.parse_args()
     if args.action == 'create':

@@ -1,0 +1,937 @@
+{
+  "format": "ba-ground-visual-direction-evidence-v1",
+  "date": "2026-12-04",
+  "baseCommit": "2288c3f91261a5919223a2e09d757a821faad9df",
+  "uiEquivalenceVerified": false,
+  "completeWorldEquivalenceVerified": false,
+  "newHeldOutSeedValidation": false,
+  "newSpeedOrSearchResult": false,
+  "trace": {
+    "path": ".local/native-real-direction-trace-01",
+    "seed": 895,
+    "realUiStates": 2934,
+    "publicLauncherRuntimeVerified": true,
+    "directionWriteRecords": 334,
+    "writesOutsideBattleUpdate": 0,
+    "betweenUpdateChanges": 0,
+    "firstDivergentWrite": [
+      {
+        "method": "Body2D.set_Forward",
+        "entityId": 16777221,
+        "before": {
+          "x": 0.30649489164352417,
+          "y": -0.9518722891807556
+        },
+        "input": {
+          "x": -8.742277657347586e-08,
+          "y": -1
+        },
+        "after": {
+          "x": 0,
+          "y": -1
+        },
+        "logicFrame": 2666,
+        "unityFrame": 135495,
+        "insideBattleUpdate": true,
+        "stack": [
+          "0x120fbd8",
+          "0x202a4b1",
+          "0x16a5b65",
+          "0x1497203",
+          "0x152b7a4",
+          "0x15ebe05",
+          "0x1400c1f"
+        ]
+      },
+      {
+        "method": "BattleEntity.set_Direction",
+        "entityId": 16777221,
+        "before": {
+          "x": 0.30649489164352417,
+          "y": -0.9518722891807556
+        },
+        "input": {
+          "x": -8.742277657347586e-08,
+          "y": -1
+        },
+        "after": {
+          "x": 0,
+          "y": -1
+        },
+        "logicFrame": 2666,
+        "unityFrame": 135495,
+        "insideBattleUpdate": true,
+        "stack": [
+          "0x120fbd8",
+          "0x202a4b1",
+          "0x16a5b65",
+          "0x1497203",
+          "0x152b7a4",
+          "0x15ebe05",
+          "0x1400c1f"
+        ]
+      }
+    ],
+    "resolvedCallPath": [
+      "GroundCommandForceMoveToGroundPoint.Execute",
+      "VisualizeDelegate",
+      "GroundCommandForceMoveToGroundPointVisual.Visualize",
+      "BattleActorComponent.FindActorAsync",
+      "CharacterVisual.SetDirectionImmediately",
+      "BattleEntity.set_Direction",
+      "Body2D.set_Forward"
+    ]
+  },
+  "adapter": {
+    "defaultEnabled": false,
+    "originalCommandTimingPreserved": true,
+    "originalSelectedCharactersUsed": true,
+    "originalGroundPointDirectionUsed": true,
+    "nativeSetterUsed": true,
+    "originalVisualMethodReused": false,
+    "hardcodedBossFrameOrDirection": false,
+    "delegateValidatedBeforeBinding": true,
+    "bindingRemovedBeforeRootRelease": true,
+    "asyncActorAvailabilityModeled": false,
+    "otherVisualCallbacksAudited": false,
+    "groundStageReplacementSupported": false
+  },
+  "fullComparisons": [
+    {
+      "path": ".local/native-real-direction-adapter-02",
+      "seed": 895,
+      "engine": "native-direct",
+      "comparison": {
+        "same_observed_state": true,
+        "reference_checkpoints": 2934,
+        "candidate_checkpoints": 2934,
+        "compared_fields": [
+          "battle",
+          "logicState",
+          "entities",
+          "summary",
+          "cards",
+          "skillUses"
+        ],
+        "first_difference": null,
+        "complete_world_equivalence_verified": false,
+        "ui_equivalence_verified": false
+      },
+      "adapter": {
+        "enabled": true,
+        "mode": "ground-force-move-direction-adapter",
+        "nativeSetterUsed": true,
+        "originalVisualMethodReused": false,
+        "boundCommands": 2,
+        "commandTypes": {
+          "GroundCommandSpawnPlayer": 1,
+          "GroundCommandLocateCamera": 3,
+          "GroundCommandStartSection": 5,
+          "GroundCommandTemporaryCanUseSkillArea": 5,
+          "GroundCommandEndBattle": 1,
+          "GroundCommandSetStatusImmune": 5,
+          "GroundCommandSpawnEntity": 1,
+          "GroundCommandForceMoveToGroundPoint": 2,
+          "GroundCommandForceMoveToFormationBeacon": 2,
+          "GroundCommandFadeOutIn": 2,
+          "GroundCommandWaitSeconds": 1
+        },
+        "delegateInvocationChecks": 2,
+        "calls": 2,
+        "writes": 1,
+        "errors": [],
+        "allVisualSideEffectsVerified": false,
+        "asyncActorAvailabilityModeled": false
+      },
+      "finalMissingDependencyGuardsPresent": false
+    },
+    {
+      "path": ".local/native-real-direction-adapter-03",
+      "seed": 895,
+      "engine": "native-batch",
+      "comparison": {
+        "same_observed_state": true,
+        "reference_checkpoints": 2934,
+        "candidate_checkpoints": 2934,
+        "compared_fields": [
+          "battle",
+          "logicState",
+          "entities",
+          "summary",
+          "cards",
+          "skillUses"
+        ],
+        "first_difference": null,
+        "complete_world_equivalence_verified": false,
+        "ui_equivalence_verified": false
+      },
+      "adapter": {
+        "enabled": true,
+        "mode": "ground-force-move-direction-adapter",
+        "nativeSetterUsed": true,
+        "originalVisualMethodReused": false,
+        "boundCommands": 2,
+        "commandTypes": {
+          "GroundCommandSpawnPlayer": 1,
+          "GroundCommandLocateCamera": 3,
+          "GroundCommandStartSection": 5,
+          "GroundCommandTemporaryCanUseSkillArea": 5,
+          "GroundCommandEndBattle": 1,
+          "GroundCommandSetStatusImmune": 5,
+          "GroundCommandSpawnEntity": 1,
+          "GroundCommandForceMoveToGroundPoint": 2,
+          "GroundCommandForceMoveToFormationBeacon": 2,
+          "GroundCommandFadeOutIn": 2,
+          "GroundCommandWaitSeconds": 1
+        },
+        "delegateInvocationChecks": 2,
+        "calls": 2,
+        "writes": 1,
+        "errors": [],
+        "allVisualSideEffectsVerified": false,
+        "asyncActorAvailabilityModeled": false
+      },
+      "finalMissingDependencyGuardsPresent": true
+    },
+    {
+      "path": ".local/native-real-direction-adapter-842/run-001",
+      "seed": 842,
+      "engine": "native-direct",
+      "comparison": {
+        "same_observed_state": true,
+        "reference_checkpoints": 3003,
+        "candidate_checkpoints": 3003,
+        "compared_fields": [
+          "battle",
+          "logicState",
+          "entities",
+          "summary",
+          "cards",
+          "skillUses"
+        ],
+        "first_difference": null,
+        "complete_world_equivalence_verified": false,
+        "ui_equivalence_verified": false
+      },
+      "adapter": {
+        "enabled": true,
+        "mode": "ground-force-move-direction-adapter",
+        "nativeSetterUsed": true,
+        "originalVisualMethodReused": false,
+        "boundCommands": 2,
+        "commandTypes": {
+          "GroundCommandSpawnPlayer": 1,
+          "GroundCommandLocateCamera": 3,
+          "GroundCommandStartSection": 5,
+          "GroundCommandTemporaryCanUseSkillArea": 5,
+          "GroundCommandEndBattle": 1,
+          "GroundCommandSetStatusImmune": 5,
+          "GroundCommandSpawnEntity": 1,
+          "GroundCommandForceMoveToGroundPoint": 2,
+          "GroundCommandForceMoveToFormationBeacon": 2,
+          "GroundCommandFadeOutIn": 2,
+          "GroundCommandWaitSeconds": 1
+        },
+        "delegateInvocationChecks": 2,
+        "calls": 2,
+        "writes": 1,
+        "errors": [],
+        "allVisualSideEffectsVerified": false,
+        "asyncActorAvailabilityModeled": false
+      },
+      "finalMissingDependencyGuardsPresent": false
+    },
+    {
+      "path": ".local/native-real-direction-adapter-842/run-002",
+      "seed": 842,
+      "engine": "native-direct",
+      "comparison": {
+        "same_observed_state": true,
+        "reference_checkpoints": 3003,
+        "candidate_checkpoints": 3003,
+        "compared_fields": [
+          "battle",
+          "logicState",
+          "entities",
+          "summary",
+          "cards",
+          "skillUses"
+        ],
+        "first_difference": null,
+        "complete_world_equivalence_verified": false,
+        "ui_equivalence_verified": false
+      },
+      "adapter": {
+        "enabled": true,
+        "mode": "ground-force-move-direction-adapter",
+        "nativeSetterUsed": true,
+        "originalVisualMethodReused": false,
+        "boundCommands": 2,
+        "commandTypes": {
+          "GroundCommandSpawnPlayer": 1,
+          "GroundCommandLocateCamera": 3,
+          "GroundCommandStartSection": 5,
+          "GroundCommandTemporaryCanUseSkillArea": 5,
+          "GroundCommandEndBattle": 1,
+          "GroundCommandSetStatusImmune": 5,
+          "GroundCommandSpawnEntity": 1,
+          "GroundCommandForceMoveToGroundPoint": 2,
+          "GroundCommandForceMoveToFormationBeacon": 2,
+          "GroundCommandFadeOutIn": 2,
+          "GroundCommandWaitSeconds": 1
+        },
+        "delegateInvocationChecks": 2,
+        "calls": 2,
+        "writes": 1,
+        "errors": [],
+        "allVisualSideEffectsVerified": false,
+        "asyncActorAvailabilityModeled": false
+      },
+      "finalMissingDependencyGuardsPresent": false
+    }
+  ],
+  "totalObservedStates": 11874,
+  "comparisonPrecision": "JSON numeric equality; signed zero is not distinguished by this checkpoint comparator.",
+  "portablePack": {
+    "format": "ba-native-scenario-pack-v3",
+    "path": ".local/native-binah-ground-visual-pack-02",
+    "files": 138,
+    "bytes": 316509418,
+    "invocationCwd": "C:/Windows/Temp",
+    "clientProcessRemainedRunning": true,
+    "originalExeLoaded": false,
+    "unityPlayerLoaded": false,
+    "v1AndV2VerificationPassed": true,
+    "oldPackAdapterRequestRejected": true,
+    "checks": [
+      {
+        "path": ".local/native-binah-ground-visual-pack-run-01/run-001",
+        "checkpoints": 12,
+        "sameObservedState": true,
+        "fields": [
+          "battle",
+          "logicState",
+          "entities",
+          "summary",
+          "cards",
+          "skillUses"
+        ]
+      },
+      {
+        "path": ".local/native-binah-ground-visual-pack-run-01/run-002",
+        "checkpoints": 12,
+        "sameObservedState": true,
+        "fields": [
+          "battle",
+          "logicState",
+          "entities",
+          "summary",
+          "cards",
+          "skillUses"
+        ]
+      },
+      {
+        "path": ".local/native-binah-ground-visual-pack-run-02/run-001",
+        "checkpoints": 12,
+        "sameObservedState": true,
+        "fields": [
+          "battle",
+          "logicState",
+          "entities",
+          "summary",
+          "cards",
+          "skillUses"
+        ]
+      },
+      {
+        "path": ".local/native-binah-ground-visual-pack-run-02/run-002",
+        "checkpoints": 12,
+        "sameObservedState": true,
+        "fields": [
+          "battle",
+          "logicState",
+          "entities",
+          "summary",
+          "cards",
+          "skillUses"
+        ]
+      }
+    ]
+  },
+  "disabledControl": {
+    "path": ".local/native-ground-visual-disabled-01",
+    "matchesPriorNoAdapterNativeReference": true,
+    "retainsRealUiDirectionMismatch": true,
+    "checkedFrames": 12
+  },
+  "initialFailedPrototype": {
+    "path": ".local/native-real-direction-adapter-01",
+    "exitHex": "0xc0000005",
+    "detail": "Unregistered ctypes method pointer alone was not a valid IL2CPP delegate. Corrected version creates real method metadata and validates delegate invocation before binding."
+  },
+  "remaining": [
+    "Actual UI cast timeline replay from a fresh initial setting.",
+    "More visual side effects, actor lifecycle and other Boss mechanisms.",
+    "Full internal/world observations, signed-zero/bit precision, held-out seeds, resolutions and render frame rates.",
+    "Rebenchmark the corrected path and establish the requested search baseline."
+  ],
+  "publishedSources": [
+    {
+      "path": "tools/native-host/ground_visual.py",
+      "sha256": "9a480b3de5ff6b287e06261f0d0d86912f06d04a053a5ae58da1fe67a1b55915"
+    },
+    {
+      "path": "tools/native-host/run-battle.py",
+      "sha256": "3ecf59e9db716efc274c68cb0d0369f69bc1eab4cb26bbd135bafd493deecbe5"
+    },
+    {
+      "path": "tools/native-host/pack.py",
+      "sha256": "814a696b07861478fa4982ba72d7981ba4d4382e3a6a61be032c6ab87dc18b80"
+    },
+    {
+      "path": "tools/native-host/live-reference.js",
+      "sha256": "37c7a0e1c286621b165936d96ec0f7b3d7e7e6521fcf7a4aedb15d89bece7c06"
+    },
+    {
+      "path": "tools/native-host/capture-live-reference.cjs",
+      "sha256": "41c9a90eb0c0ea196aac88bfbbee87b39236a2e86fc4cbea4351aabad1c342b1"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": ".local/build-ground-visual-evidence.py",
+      "bytes": 8537,
+      "sha256": "a8d6174623f49440dee325eb722afdc50a4c241e4968d04cabef422a528eb6ea"
+    },
+    {
+      "path": ".local/direction-character-visual-schema.json",
+      "bytes": 12111,
+      "sha256": "72e6c0cf98c918223368d2455b27233f6694620abe77a5eb549eec9aa45c6b0b"
+    },
+    {
+      "path": ".local/direction-command-schema.json",
+      "bytes": 2015,
+      "sha256": "f8b575361d7351dde0beb7b16cc7a1d3db9da79876a6289db158f02546e47c45"
+    },
+    {
+      "path": ".local/direction-delegate-schema.json",
+      "bytes": 1281,
+      "sha256": "fa855f3f6f24e702180e17427099e21ce1442591ee39d0763f1861321b64664f"
+    },
+    {
+      "path": ".local/direction-native-analysis.json",
+      "bytes": 86010,
+      "sha256": "1b3ee4e065b4b7e742ccedfd9c0e133035105930b26ea3f7f16b35684a9f506e"
+    },
+    {
+      "path": ".local/direction-trace-01.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".local/direction-trace-01.stdout.log",
+      "bytes": 98,
+      "sha256": "15e0dc46706a2562b78bd7a7c2e26b9dd3032be97910220933ee1bbb63a6c6f5"
+    },
+    {
+      "path": ".local/direction-visual-lambda-analysis.json",
+      "bytes": 13774,
+      "sha256": "a12189e477b3d7ff1f162933704d48011f54bdae61d967200063b483759823c2"
+    },
+    {
+      "path": ".local/direction-visual-schema.json",
+      "bytes": 597,
+      "sha256": "4eef847e7750844466374dcb2ce389784823a514459ac7a0740966b3fd10397f"
+    },
+    {
+      "path": ".local/direction-write-stack-analysis.json",
+      "bytes": 1599434,
+      "sha256": "9b4dadd2a3190b36bb25c4462ba5dde05951eb40759f9b05551c10ec46d35450"
+    },
+    {
+      "path": ".local/native-binah-ground-visual-pack-02/pack.json",
+      "bytes": 24759,
+      "sha256": "214a55db2decc67241226a91825deb80ff444515a226d06d46f181403730e4d0"
+    },
+    {
+      "path": ".local/native-binah-ground-visual-pack-run-01/manifest.json",
+      "bytes": 32250,
+      "sha256": "1b852e0073fe366dc3147e27fb1db89e44b5d412d6fe760bd9497ddea8574069"
+    },
+    {
+      "path": ".local/native-binah-ground-visual-pack-run-01/pack-provenance.json",
+      "bytes": 1211,
+      "sha256": "7c771a05cc9b17dda7c2d4fba9d0b29168adb10bec81668cec7426808771d6bc"
+    },
+    {
+      "path": ".local/native-binah-ground-visual-pack-run-01/process.json",
+      "bytes": 46,
+      "sha256": "9b9621e938314c1751f8a39a43389303314ffd4705a3ae2b2bac07f801f1a57c"
+    },
+    {
+      "path": ".local/native-binah-ground-visual-pack-run-01/run-001/checkpoints.jsonl",
+      "bytes": 81058,
+      "sha256": "24d7960938071413f1974739efb55ec827717aa29557b992d774d8350129f2f1"
+    },
+    {
+      "path": ".local/native-binah-ground-visual-pack-run-01/run-001/configuration.json",
+      "bytes": 606,
+      "sha256": "565584a7829c5fe051b5a59252c2b2928cf2adbbef8bd07ff20659dc1a036fab"
+    },
+    {
+      "path": ".local/native-binah-ground-visual-pack-run-01/run-001/ground-visual.jsonl",
+      "bytes": 429,
+      "sha256": "f73d9b07b1ebadd73d525ee9d0b7b6342f72e713e2498e40a3943e8a4eb88150"
+    },
+    {
+      "path": ".local/native-binah-ground-visual-pack-run-01/run-001/report.json",
+      "bytes": 14392,
+      "sha256": "50669b6a090cab93e20f0fb835bcae32facd366bee6f5d5a763a036a864b9c41"
+    },
+    {
+      "path": ".local/native-binah-ground-visual-pack-run-01/run-002/checkpoints.jsonl",
+      "bytes": 81058,
+      "sha256": "24d7960938071413f1974739efb55ec827717aa29557b992d774d8350129f2f1"
+    },
+    {
+      "path": ".local/native-binah-ground-visual-pack-run-01/run-002/configuration.json",
+      "bytes": 606,
+      "sha256": "565584a7829c5fe051b5a59252c2b2928cf2adbbef8bd07ff20659dc1a036fab"
+    },
+    {
+      "path": ".local/native-binah-ground-visual-pack-run-01/run-002/ground-visual.jsonl",
+      "bytes": 429,
+      "sha256": "f73d9b07b1ebadd73d525ee9d0b7b6342f72e713e2498e40a3943e8a4eb88150"
+    },
+    {
+      "path": ".local/native-binah-ground-visual-pack-run-01/run-002/report.json",
+      "bytes": 14393,
+      "sha256": "9abbda69aac0ccde18110aa4b3962392782ea123fbc09e11e9f89f7df604f8ac"
+    },
+    {
+      "path": ".local/native-binah-ground-visual-pack-run-01/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".local/native-binah-ground-visual-pack-run-01/stdout.jsonl",
+      "bytes": 487140,
+      "sha256": "238edf5b52f093f7b6261fb7787313f4876f9fc07f398077d6a25862ec973b8f"
+    },
+    {
+      "path": ".local/native-binah-ground-visual-pack-run-02/manifest.json",
+      "bytes": 32250,
+      "sha256": "9da62fc4ee8caebd705c0f3562086c3e254847ec081c019b4a60605f33ba0783"
+    },
+    {
+      "path": ".local/native-binah-ground-visual-pack-run-02/pack-provenance.json",
+      "bytes": 1211,
+      "sha256": "c9919f5d03e86eb947a9cd8638a3de621211d93bac1a7c4192b9ca5ad728d5ce"
+    },
+    {
+      "path": ".local/native-binah-ground-visual-pack-run-02/process.json",
+      "bytes": 46,
+      "sha256": "9b9621e938314c1751f8a39a43389303314ffd4705a3ae2b2bac07f801f1a57c"
+    },
+    {
+      "path": ".local/native-binah-ground-visual-pack-run-02/run-001/checkpoints.jsonl",
+      "bytes": 81058,
+      "sha256": "24d7960938071413f1974739efb55ec827717aa29557b992d774d8350129f2f1"
+    },
+    {
+      "path": ".local/native-binah-ground-visual-pack-run-02/run-001/configuration.json",
+      "bytes": 606,
+      "sha256": "565584a7829c5fe051b5a59252c2b2928cf2adbbef8bd07ff20659dc1a036fab"
+    },
+    {
+      "path": ".local/native-binah-ground-visual-pack-run-02/run-001/ground-visual.jsonl",
+      "bytes": 429,
+      "sha256": "f73d9b07b1ebadd73d525ee9d0b7b6342f72e713e2498e40a3943e8a4eb88150"
+    },
+    {
+      "path": ".local/native-binah-ground-visual-pack-run-02/run-001/report.json",
+      "bytes": 14389,
+      "sha256": "ead796b235735a06542e37271c575d807bb292ed351e6e5eb3f763a128e7e5b6"
+    },
+    {
+      "path": ".local/native-binah-ground-visual-pack-run-02/run-002/checkpoints.jsonl",
+      "bytes": 81058,
+      "sha256": "24d7960938071413f1974739efb55ec827717aa29557b992d774d8350129f2f1"
+    },
+    {
+      "path": ".local/native-binah-ground-visual-pack-run-02/run-002/configuration.json",
+      "bytes": 606,
+      "sha256": "565584a7829c5fe051b5a59252c2b2928cf2adbbef8bd07ff20659dc1a036fab"
+    },
+    {
+      "path": ".local/native-binah-ground-visual-pack-run-02/run-002/ground-visual.jsonl",
+      "bytes": 429,
+      "sha256": "f73d9b07b1ebadd73d525ee9d0b7b6342f72e713e2498e40a3943e8a4eb88150"
+    },
+    {
+      "path": ".local/native-binah-ground-visual-pack-run-02/run-002/report.json",
+      "bytes": 14390,
+      "sha256": "6b24fb4fc4c42570169099d2b5dcc43eecf6953a12b73f24d610f96ddd629515"
+    },
+    {
+      "path": ".local/native-binah-ground-visual-pack-run-02/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".local/native-binah-ground-visual-pack-run-02/stdout.jsonl",
+      "bytes": 487134,
+      "sha256": "9ecf6d228a379bd629e307bbab538298a68b02a5c8afa344b572b6d06faab1cb"
+    },
+    {
+      "path": ".local/native-ground-visual-disabled-01/checkpoints.jsonl",
+      "bytes": 81088,
+      "sha256": "2850e52f56e22177b790c4af907ad871ac09bdfa738482eda7d9997b15449ba0"
+    },
+    {
+      "path": ".local/native-ground-visual-disabled-01/configuration.json",
+      "bytes": 609,
+      "sha256": "ea9487be759b662ee3a6a5f6d87d73feabb1342a5df491b88822c8df5b07c58a"
+    },
+    {
+      "path": ".local/native-ground-visual-disabled-01/manifest.json",
+      "bytes": 32250,
+      "sha256": "9da62fc4ee8caebd705c0f3562086c3e254847ec081c019b4a60605f33ba0783"
+    },
+    {
+      "path": ".local/native-ground-visual-disabled-01/pack-provenance.json",
+      "bytes": 1103,
+      "sha256": "0b76c68aaf91a93909d38547ad5ec8f15db877561e069062f2ff7fcf48e08bff"
+    },
+    {
+      "path": ".local/native-ground-visual-disabled-01/process.json",
+      "bytes": 46,
+      "sha256": "9b9621e938314c1751f8a39a43389303314ffd4705a3ae2b2bac07f801f1a57c"
+    },
+    {
+      "path": ".local/native-ground-visual-disabled-01/report.json",
+      "bytes": 13569,
+      "sha256": "80cba022980e4ebc7d98c0eda8d160b320e6b4520050177884d0edc3adc574e6"
+    },
+    {
+      "path": ".local/native-ground-visual-disabled-01/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".local/native-ground-visual-disabled-01/stdout.jsonl",
+      "bytes": 483125,
+      "sha256": "5e0bc833f7c16be0f627c96fc3c920737fc22bd6000df98711939be30597e89a"
+    },
+    {
+      "path": ".local/native-real-direction-adapter-01/checkpoints.jsonl",
+      "bytes": 9406256,
+      "sha256": "0b4918cb181622a27d2f49ca1545ba5969732fa8c08f01abe90ad4d80abdb837"
+    },
+    {
+      "path": ".local/native-real-direction-adapter-01/configuration.json",
+      "bytes": 606,
+      "sha256": "9996ce1a04ee6a9191f87c80602e3db6362e4839ed25866d3c8e83529fcdd995"
+    },
+    {
+      "path": ".local/native-real-direction-adapter-01/manifest.json",
+      "bytes": 33092,
+      "sha256": "6f7bd1911b4e47203f020c293d4f132358dd31829c7d84cf8f26efa897058856"
+    },
+    {
+      "path": ".local/native-real-direction-adapter-01/process.json",
+      "bytes": 53,
+      "sha256": "ec7523663f02587fddfa17c010088cace57afd2dc22edc607d75c976b839bbe3"
+    },
+    {
+      "path": ".local/native-real-direction-adapter-01/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".local/native-real-direction-adapter-01/stdout.jsonl",
+      "bytes": 567166,
+      "sha256": "f4a34247cb3a65ef1340d8fe8792da5a78455b2e8ad9871fe16dd24e75db8d2b"
+    },
+    {
+      "path": ".local/native-real-direction-adapter-02/checkpoints.jsonl",
+      "bytes": 19975104,
+      "sha256": "2212064b88ce5615d47b6403640362a27cacac108e16067fe3e0220e006e529c"
+    },
+    {
+      "path": ".local/native-real-direction-adapter-02/comparison.json",
+      "bytes": 346,
+      "sha256": "1cc4365c11001a32fd7fd0ceec2ffa8c7e68485b4cfcc2b98ccabe0f3b167ba5"
+    },
+    {
+      "path": ".local/native-real-direction-adapter-02/configuration.json",
+      "bytes": 606,
+      "sha256": "9996ce1a04ee6a9191f87c80602e3db6362e4839ed25866d3c8e83529fcdd995"
+    },
+    {
+      "path": ".local/native-real-direction-adapter-02/ground-visual.jsonl",
+      "bytes": 429,
+      "sha256": "f73d9b07b1ebadd73d525ee9d0b7b6342f72e713e2498e40a3943e8a4eb88150"
+    },
+    {
+      "path": ".local/native-real-direction-adapter-02/manifest.json",
+      "bytes": 33092,
+      "sha256": "767523b6645f5252a968d988c51e9a8131f0f20eaa80a0d82262d431d8bdaf4e"
+    },
+    {
+      "path": ".local/native-real-direction-adapter-02/process.json",
+      "bytes": 46,
+      "sha256": "9b9621e938314c1751f8a39a43389303314ffd4705a3ae2b2bac07f801f1a57c"
+    },
+    {
+      "path": ".local/native-real-direction-adapter-02/report.json",
+      "bytes": 14347,
+      "sha256": "bcd5d91a1ce6d8b7d9864df10236e7e18b1c4a60b0449bf78ec9daf72c50e795"
+    },
+    {
+      "path": ".local/native-real-direction-adapter-02/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".local/native-real-direction-adapter-02/stdout.jsonl",
+      "bytes": 668565,
+      "sha256": "28c8f6518a7f85f4039b9cf7eb51a58fb9f9cad6f63e0c534a147d1a4cc5181e"
+    },
+    {
+      "path": ".local/native-real-direction-adapter-03/checkpoints.jsonl",
+      "bytes": 19975104,
+      "sha256": "2212064b88ce5615d47b6403640362a27cacac108e16067fe3e0220e006e529c"
+    },
+    {
+      "path": ".local/native-real-direction-adapter-03/comparison.json",
+      "bytes": 346,
+      "sha256": "1cc4365c11001a32fd7fd0ceec2ffa8c7e68485b4cfcc2b98ccabe0f3b167ba5"
+    },
+    {
+      "path": ".local/native-real-direction-adapter-03/configuration.json",
+      "bytes": 606,
+      "sha256": "9996ce1a04ee6a9191f87c80602e3db6362e4839ed25866d3c8e83529fcdd995"
+    },
+    {
+      "path": ".local/native-real-direction-adapter-03/ground-visual.jsonl",
+      "bytes": 429,
+      "sha256": "f73d9b07b1ebadd73d525ee9d0b7b6342f72e713e2498e40a3943e8a4eb88150"
+    },
+    {
+      "path": ".local/native-real-direction-adapter-03/manifest.json",
+      "bytes": 33092,
+      "sha256": "e3602bc9a9599174dbe4c6b593ac4f0d3065079762a273c9dee6b1b95aa7dfa6"
+    },
+    {
+      "path": ".local/native-real-direction-adapter-03/process.json",
+      "bytes": 46,
+      "sha256": "9b9621e938314c1751f8a39a43389303314ffd4705a3ae2b2bac07f801f1a57c"
+    },
+    {
+      "path": ".local/native-real-direction-adapter-03/report.json",
+      "bytes": 14346,
+      "sha256": "207810b3bbb64c494b8328fe1e3e85a6297c13c80a0f95de3c88e40347acdd2c"
+    },
+    {
+      "path": ".local/native-real-direction-adapter-03/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".local/native-real-direction-adapter-03/stdout.jsonl",
+      "bytes": 668564,
+      "sha256": "e3ece9bd514b989a52edc9996de21f2e62d603898db939a15f46c7ed9b1c541a"
+    },
+    {
+      "path": ".local/native-real-direction-adapter-842/manifest.json",
+      "bytes": 33091,
+      "sha256": "7fb7e340ce88589aa5a1e17175e664483cdf9a82e6a48b7b6ff5076dd73f5cc7"
+    },
+    {
+      "path": ".local/native-real-direction-adapter-842/process.json",
+      "bytes": 46,
+      "sha256": "9b9621e938314c1751f8a39a43389303314ffd4705a3ae2b2bac07f801f1a57c"
+    },
+    {
+      "path": ".local/native-real-direction-adapter-842/run-001/checkpoints.jsonl",
+      "bytes": 20444119,
+      "sha256": "3f090a4c14b3f0851f7075cee1f57baf4c56f22b9c8e468927e8a353cd03717a"
+    },
+    {
+      "path": ".local/native-real-direction-adapter-842/run-001/comparison.json",
+      "bytes": 346,
+      "sha256": "4cc0d519a7a15367ab11837b269f874c60e8d27798e05c1911207b2f4aaf870d"
+    },
+    {
+      "path": ".local/native-real-direction-adapter-842/run-001/configuration.json",
+      "bytes": 604,
+      "sha256": "6202280c4dab4bd072d54298f045cc40a4ac3065abecdfbd1bdd7cc36b22430a"
+    },
+    {
+      "path": ".local/native-real-direction-adapter-842/run-001/ground-visual.jsonl",
+      "bytes": 429,
+      "sha256": "f73d9b07b1ebadd73d525ee9d0b7b6342f72e713e2498e40a3943e8a4eb88150"
+    },
+    {
+      "path": ".local/native-real-direction-adapter-842/run-001/report.json",
+      "bytes": 14349,
+      "sha256": "951b729d03d1e1a7a356f9406b3db8c8c8587d2c2584340373e47687f28061e3"
+    },
+    {
+      "path": ".local/native-real-direction-adapter-842/run-002/checkpoints.jsonl",
+      "bytes": 20444119,
+      "sha256": "3f090a4c14b3f0851f7075cee1f57baf4c56f22b9c8e468927e8a353cd03717a"
+    },
+    {
+      "path": ".local/native-real-direction-adapter-842/run-002/comparison.json",
+      "bytes": 346,
+      "sha256": "4cc0d519a7a15367ab11837b269f874c60e8d27798e05c1911207b2f4aaf870d"
+    },
+    {
+      "path": ".local/native-real-direction-adapter-842/run-002/configuration.json",
+      "bytes": 604,
+      "sha256": "6202280c4dab4bd072d54298f045cc40a4ac3065abecdfbd1bdd7cc36b22430a"
+    },
+    {
+      "path": ".local/native-real-direction-adapter-842/run-002/ground-visual.jsonl",
+      "bytes": 429,
+      "sha256": "f73d9b07b1ebadd73d525ee9d0b7b6342f72e713e2498e40a3943e8a4eb88150"
+    },
+    {
+      "path": ".local/native-real-direction-adapter-842/run-002/report.json",
+      "bytes": 14349,
+      "sha256": "19b0c9aeb7e52e1d1f22ed27b2a46c4d34150ceabc66d6f2b7d42906490a197a"
+    },
+    {
+      "path": ".local/native-real-direction-adapter-842/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".local/native-real-direction-adapter-842/stdout.jsonl",
+      "bytes": 865485,
+      "sha256": "b430920573d35b203e50a550ced86bcaa47cfa07c5679d2be3f5fa85675356eb"
+    },
+    {
+      "path": ".local/native-real-direction-host-01/checkpoints.jsonl",
+      "bytes": 19979364,
+      "sha256": "12ee70dfc33a3af711d622a3ad6c62e17277fc88bdc8bd6064be5df53185fef7"
+    },
+    {
+      "path": ".local/native-real-direction-host-01/comparison.json",
+      "bytes": 471,
+      "sha256": "320e875603b4aa593ec1fe12d3b2a5040c5ee8fe5e51a7d2a66b95ff414d6224"
+    },
+    {
+      "path": ".local/native-real-direction-host-01/configuration.json",
+      "bytes": 569,
+      "sha256": "0ce1fe2ebcc4d8b12b1f9710e296c7068df5f0f06790b1bbdfac45bdc7e5781d"
+    },
+    {
+      "path": ".local/native-real-direction-host-01/manifest.json",
+      "bytes": 32896,
+      "sha256": "9ae1533bba900e9bc179e0f908bbf7f121e0f8f1eda7e5171477f0da126ee1fc"
+    },
+    {
+      "path": ".local/native-real-direction-host-01/process.json",
+      "bytes": 46,
+      "sha256": "9b9621e938314c1751f8a39a43389303314ffd4705a3ae2b2bac07f801f1a57c"
+    },
+    {
+      "path": ".local/native-real-direction-host-01/report.json",
+      "bytes": 13478,
+      "sha256": "e6fbde536f3855379026d32407442d42225786ab0e2b891ec9dba24e11fd247d"
+    },
+    {
+      "path": ".local/native-real-direction-host-01/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".local/native-real-direction-host-01/stdout.jsonl",
+      "bytes": 667848,
+      "sha256": "3ae791644143bc3a0b3deeea8d11acdc4a8e7a6da7fd39e38be888139f2dd115"
+    },
+    {
+      "path": ".local/native-real-direction-trace-01/.gitignore",
+      "bytes": 2,
+      "sha256": "cdbcae15105d6b781e620813c79c7e868740d4e9cc53ce6f5fcbbc12387adf4b"
+    },
+    {
+      "path": ".local/native-real-direction-trace-01/armed.json",
+      "bytes": 780,
+      "sha256": "30e7e919eaec03b6f277c38f494b43901985f4b8a7cd85044f1dd7a3ce3803ab"
+    },
+    {
+      "path": ".local/native-real-direction-trace-01/bridge-events.jsonl",
+      "bytes": 237,
+      "sha256": "c6d12cde7eb2c586faa366bed88e6d54d405e4125428af0fe6bae07e7c0ae2df"
+    },
+    {
+      "path": ".local/native-real-direction-trace-01/clocks.jsonl",
+      "bytes": 1448043,
+      "sha256": "277689c235a762673e431dc7628d906af3fd3c73fbf2efd48cc29d9f1fd7e371"
+    },
+    {
+      "path": ".local/native-real-direction-trace-01/complete.json",
+      "bytes": 236,
+      "sha256": "797c16a8de93c217ed7e9bad6f23a452f9444c6cbdb37ced99e1eec8a17fac70"
+    },
+    {
+      "path": ".local/native-real-direction-trace-01/events.jsonl",
+      "bytes": 623661,
+      "sha256": "9eb7e469affbdd9597d38906b5ad7b918243a94197dbe922d7b8861b0064cab4"
+    },
+    {
+      "path": ".local/native-real-direction-trace-01/fixture-before-initialize.json",
+      "bytes": 583604,
+      "sha256": "7c92f9f40240b0e4a50166b70a506bd6448b5474321fcaaf161a45b81d6ddb10"
+    },
+    {
+      "path": ".local/native-real-direction-trace-01/fixture.json",
+      "bytes": 595113,
+      "sha256": "f3d8fffe72b4dd7713555b2c855438d6b8265ecc7d44d5b2762732278cd6f766"
+    },
+    {
+      "path": ".local/native-real-direction-trace-01/frames.jsonl",
+      "bytes": 19648989,
+      "sha256": "9a7f42dcff160f08197b9d6dda19959118fdbc8ae3d795a01b21e12741f21810"
+    },
+    {
+      "path": ".local/native-real-direction-trace-01/initial-runtime-context.json",
+      "bytes": 28,
+      "sha256": "6e9a1b5f5c38bbb273d9f2d78f38615e32e09bc30a8d39b0219da59b3e04636d"
+    },
+    {
+      "path": ".local/native-real-direction-trace-01/plan.json",
+      "bytes": 85,
+      "sha256": "77bc763cd4331876c39eef5e22ff7c60b1de0ceb85369ad2a515f43076ad28a7"
+    },
+    {
+      "path": ".local/native-real-direction-trace-01/sources.json",
+      "bytes": 1816,
+      "sha256": "5ddcc9711e7c05e057af6954b3d83a47456adc5abaa3c0d76dd142e4f000ce77"
+    },
+    {
+      "path": ".local/native-shiro-portable-filtered-01/pack.json",
+      "bytes": 25990,
+      "sha256": "9b35e7c2e998d67552cb110a8062898dba116c151b141607828a35a2effc4715"
+    },
+    {
+      "path": ".local/native-shiro-portable-raw-input-02/pack.json",
+      "bytes": 26151,
+      "sha256": "05b05db3ccbed457dfe32a01195019fbeccdfde106480b074fd2d9fc828693d1"
+    },
+    {
+      "path": ".local/native-v3-legacy-rejection.json",
+      "bytes": 59,
+      "sha256": "886ccf7bc8812de86c94aeaac8d145e25242868aa59bb02ae90968c5d2328364"
+    },
+    {
+      "path": ".local/native-v3-legacy-rejection.stderr.log",
+      "bytes": 1724,
+      "sha256": "f0ebee08e032c4a92f0e85b777aa210fa034649c16e9055e2338ffb0f1f74efa"
+    }
+  ]
+}

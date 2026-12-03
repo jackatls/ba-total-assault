@@ -49,10 +49,10 @@ node --test tools/native-host/input-audit-report.test.cjs
 
 ### 真实整场录制原型与发现的方向差异
 
-`capture-live-reference.cjs` / `live-reference.js` 是独立的实验录制器，需要窗口模式下已有暂停战斗，并接替普通控制桥。它从下一次原始 wrapper.Initialize 的调用前导出配置，在 Begin 后记录卡牌全局计数器及第 0 帧，随后只读记录原生 Update 后的六组状态、逻辑/Unity 时钟与原始技能输入。它不调用 Battle.Update，不修改开局或技能。操作仍通过正常 UI 进行；不要同时运行隔离模拟。输出配置含本地 Raid 信息，整个输出目录禁止提交。
+`capture-live-reference.cjs` / `live-reference.js` 是独立的实验录制器，接替普通控制桥；窗口模式下可从编队/大厅、暂停战斗或结果界面布置录制，进行中的战斗必须先暂停。它从下一次原始 wrapper.Initialize 的调用前导出配置，在 Begin 后记录卡牌全局计数器及第 0 帧，随后只读记录原生 Update 后的六组状态、逻辑/Unity 时钟与原始技能输入。它不调用 Battle.Update，不修改开局或技能。操作仍通过正常 UI 进行；不要同时运行隔离模拟。输出配置含本地 Raid 信息，整个输出目录禁止提交。
 
 ```powershell
-# 在已有暂停战斗中执行；在另一个进程使用正常 UI 重试/开战。
+# 在编队或暂停界面执行；在另一个进程使用正常 UI 重试/开战。
 node portable-kit/tools/ba-control/control.cjs stop
 node tools/native-host/capture-live-reference.cjs .local/real-live-reference
 # 录制结束后仍保留控制桥；不再需要时停止并恢复普通桥。
@@ -64,7 +64,21 @@ node portable-kit/tools/ba-control/control.cjs start
 
 本地原型已实际录完 Binah Hardcore、种子 **842** 的真实 UI 战斗。开局三张牌为 16019、26011、26016，诊断控制器等待的 Pina 不在手牌，因此没有强行出牌，最终成为无 EX 基线。双方均在第 **3002** 帧 Clear。使用调用前配置与同一卡牌计数器独立重演，完整记录 **3003** 个状态；六组字段比较在第 **2666** 帧首次失败：Boss 的 Direction 不同，差异持续到 2807 帧，共 **142** 帧。其他所比较字段，包括初始牌、费用、位置、血量、行为和结局一致；没有因此忽略方向字段或宣布等价通过。
 
-方向写入是否来自客户端画面层、以及是否影响其他种子的结果，尚待跟踪。该录制尚未证明真实 UI 出牌重演、多分辨率/帧率等价或完整内部状态一致。原生负例与录制器源码哈希见 `evidence/20261204-real-ui-direction-gap.json`。本次实际运行使用同探针源码的本地启动器；公开启动器另加版本/进程路径检查，已做语法检查，完整启动流程仍需进一步实测。
+该次录制尚未证明真实 UI 出牌重演、多分辨率/帧率等价或完整内部状态一致。原生负例与录制器源码哈希见 `evidence/20261204-real-ui-direction-gap.json`。随后已用公开启动器录制另一场练习战斗，并定位、补齐所测方向写回，见下节。
+
+### 场地视觉回调对逻辑方向的写回
+
+给录制命令加 `--trace-directions` 可观察 Boss 的 BattleEntity.set_Direction、Body2D.set_Forward 调用栈，以及两次逻辑 Update 之间的方向变化。种子 **895** 的真实练习战斗录制了 2934 个状态，第 2666 帧再次出现相同差异。调用栈定位为 GroundCommandForceMoveToGroundPoint.Execute → VisualizeDelegate → GroundCommandForceMoveToGroundPointVisual.Visualize → CharacterVisual.SetDirectionImmediately → 原生方向 setter。整个调用发生在 Battle.Update 内；本次没有观察到两次逻辑 Update 之间的方向变化。画面层因此含有必须保留的逻辑副作用。
+
+`run-battle.py --ground-visual-directions` 默认关闭。启用后，`ground_visual.py` 对当前 GroundStage 的对应命令安装托管委托，由原始 Execute 在原时机触发；目标角色列表、目标点、方向均读取原始命令状态，最终调用原生 set_Direction。它移植的是通用回调中的写回条件和调用，**没有复用完整 Visualize 画面方法**，也没有写入 Boss 名称、特定帧或方向常量。非瞬移命令不产生写回，与所审计原方法一致；该方法本身没有在此处检查 UseGroundPointDirection。缺失角色列表、目标角色或原生方法、委托参数不符、回调异常、已有委托被覆盖以及 GroundStage 更换都明确失败。尚未实现异步画面角色创建的等待语义，也未审计所有其他视觉回调。
+
+最初直接用 ctypes 地址构造托管委托，在首次回调时使独立测试进程异常退出，失败日志保留。当前使用真实 MethodInfo 建立委托，再设置回调入口；每个绑定在开战前实际调用一次、验证参数身份，测试调用不执行方向写回。结束后解除绑定，再释放本轮对象。代码未修改客户端进程或原始 DLL。
+
+实际结果：种子 895 的 native-direct、native-batch 各 2934 帧通过；种子 842 在开启观测/战斗对象释放后连续两轮，各 3003 帧通过，共 **11874 个逐帧状态**匹配真实 UI 参考的六组字段，包含先前失败的方向。日志记录了非瞬移回调不写入、瞬移回调写入一名 Boss 的原始方向；卡牌、费用、血量、位置、行为及结局也通过。本轮使用的都是已参与诊断的种子，没有宣称新的留出种子通过。各阶段源码哈希均保存；最终增加缺失依赖检查后的代码以 native-batch 和下述场景包实测。
+
+场景包升级为 v3，携带 `ground_visual.py`，运行时仍需显式加 `--ground-visual-directions`。v1/v2 仍可校验和按原模式运行；要求旧包启用新适配时在启动前拒绝。v3 从 Windows 临时目录实际独立运行两轮，每轮 12 个检查点匹配真实 UI 参考，未加载 BlueArchive.exe 或 UnityPlayer.dll。此时客户端进程仍运行，未把该次包测试描述为关闭客户端测试。关闭适配的对照保留旧方向差异。
+
+这只是所测无 EX 战斗的 JSON 数值状态对照，比较器不区分正负零，尚未证明所有浮点位模式、完整内部世界、真实 UI 出牌、其他 Boss 或渲染配置等价。适配仍是实验开关；旧隔离基准的速度不能直接当作新增 UI 等价路径的速度。本轮没有新增性能或搜索成绩。公开记录见 `evidence/20261204-ground-visual-directions.json`。
 
 ### 原始技能输入重演
 
