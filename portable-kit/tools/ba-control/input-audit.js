@@ -83,8 +83,12 @@ function inputAudit(action,options={}){
       s.receiveMethods=[...receivers.values()].map(entry=>({rva:entry.address.sub(mod.base).toString(),classes:entry.classes}));
       for(const {address} of receivers.values())s.hooks.push(Interceptor.attach(address,{onEnter(args){
         if(!guard())return;try{
-          const owner=invoke(args[0],'get_OwnerEntity');
-          if(owner.isNull()||!invoke(owner,'get_Battle').equals(s.battle))return;
+          // Entity has no get_Battle in this client. Bind by the actual card
+          // objects in this battle's manager, refreshed as cards are replaced.
+          // This also excludes isolated simulations running in the same process.
+          const current=[...collection(invoke(manager,'get_Hand')).map(slot=>ref(slot,'SkillCard')),
+            ...collection(invoke(manager,'get_Deck'))];
+          if(!current.some(card=>card.equals(args[0])))return;
           if(s.inputs.length>=64){s.limitReached='inputs';s.recording=false;return;}
           s.inputs.push({kind:'native-receive-input',receiveRva:address.sub(mod.base).toString(),clock:inputAuditClock(s),
             card:cardSnapshot(args[0]),inputInfos:readNativeSkillInputs(args[1])});
