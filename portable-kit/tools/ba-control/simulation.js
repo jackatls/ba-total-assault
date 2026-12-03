@@ -179,8 +179,9 @@ function simulationInput(s, options) {
     return {submitted:true,accepted:false,needsLogicUpdate:true,input:entry,card:cardSnapshot(card)};
   }finally{handles.forEach(h=>a.gcFree(h));}
 }
-function simulationBuffs(s, entityId, includeSupport=false) {
-  const until=Date.now()+80,entities=[],gaps=[];
+function simulationBuffs(s, entityId, includeSupport=false, budgetMs=80) {
+  if(!Number.isSafeInteger(budgetMs)||budgetMs<1||budgetMs>5000)throw Error('INVALID_BUFF_OBSERVATION_BUDGET');
+  const until=Date.now()+budgetMs,entities=[],gaps=[];
   const source=collection(invoke(s.battle,'get_AllActiveCharacters'));
   if(includeSupport)for(const group of ['PlayerSupporters','EnemySupporters'])source.push(...collection(invoke(s.battle,'get_'+group)));
   const all=[...new Map(source.map(e=>[e.toString(),e])).values()].filter(e=>entityId===undefined||simple(invoke(e,'get_EntityId'))===entityId);

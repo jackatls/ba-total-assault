@@ -9,11 +9,20 @@ const beforeLiveReferenceShutdown=rpc.exports.shutdown;
 rpc.exports.shutdown=async()=>{stopLiveReference();return beforeLiveReferenceShutdown();};
 rpc.exports.armLiveReference=(options={})=>main(()=>{
  if(liveReference?.active)throw Error('LIVE_REFERENCE_ALREADY_ARMED');
- if(Object.keys(options).some(key=>key!=='traceDirections')||
-   (options.traceDirections!==undefined&&typeof options.traceDirections!=='boolean'))throw Error('LIVE_REFERENCE_INVALID_OPTIONS');
+ if(Object.keys(options).some(key=>!['traceDirections','extendedState'].includes(key))||
+   ['traceDirections','extendedState'].some(key=>options[key]!==undefined&&typeof options[key]!=='boolean'))throw Error('LIVE_REFERENCE_INVALID_OPTIONS');
  const prior=battleRoot();
  if(prior&&!bool(invoke(prior.scene,'get_PauseUpdate'))&&readProps(prior.scene,['BattleState']).BattleState.label!=='ShowResult')throw Error('PAUSE_SOURCE_BATTLE_FIRST');
  if(bool(call(core.screen,'get_fullScreen')))throw Error('WINDOWED_CLIENT_REQUIRED');
+ // The managed vSync getter is stripped in this build. Read the original
+ // Unity icall if registered; do not infer sync state from targetFrameRate.
+ const resolveIcall=api('resolve_icall','pointer',['pointer']);let vSyncGetter=null;
+ for(const name of ['UnityEngine.QualitySettings::get_vSyncCount()','UnityEngine.QualitySettings::get_vSyncCount']){
+  const p=resolveIcall(Memory.allocUtf8String(name));if(!p.isNull()){vSyncGetter=new NativeFunction(p,'int',[]);break;}
+ }
+ const display=()=>({width:num(call(core.screen,'get_width')),height:num(call(core.screen,'get_height')),
+  fullScreen:bool(call(core.screen,'get_fullScreen')),targetFrameRate:num(call(core.application,'get_targetFrameRate')),
+  vSyncCount:vSyncGetter?vSyncGetter():{unavailable:true}});
  stopLiveReference();
  const s={active:true,started:Date.now(),hooks:[],handles:prior?[a.gcHandle(prior.battle,0)]:[],
   prior:prior?.battle,id:'real-ui-reference',sourceBattleId:null,computeMs:0,cloneObjects:0,patches:[],updateCalls:0,
@@ -21,7 +30,8 @@ rpc.exports.armLiveReference=(options={})=>main(()=>{
   bosses:new Map(),bodies:new Map(),directionWrites:0,externalSequence:0,controlCount:0};
  liveReference=s;
  const fail=e=>{if(!s.active)return;s.active=false;liveReferenceEmit('failure',{message:String(e),lastFrame:s.lastFrame});};
- const guard=()=>{if(s.active&&Date.now()-s.started>300000)fail('LIVE_REFERENCE_WALL_LIMIT');return s.active;};
+ const wallLimitSeconds=options.extendedState?600:300;
+ const guard=()=>{if(s.active&&Date.now()-s.started>wallLimitSeconds*1000)fail('LIVE_REFERENCE_WALL_LIMIT');return s.active;};
  const capture=kind=>{
   const root=battleRoot();
   if(root&&root.battle.equals(s.battle)){s.scene=root.scene;s.confirmed=true;}
@@ -30,6 +40,13 @@ rpc.exports.armLiveReference=(options={})=>main(()=>{
   if(frame===s.lastFrame)return;
   if(frame!==s.lastFrame+1)throw Error('LIVE_REFERENCE_FRAME_GAP '+s.lastFrame+' -> '+frame);
   if(frame>7800)throw Error('LIVE_REFERENCE_FRAME_LIMIT');
+  if(options.extendedState){
+   const buffs=simulationBuffs(s,undefined,true,1000);
+   if(buffs.coverage.gaps.length)throw Error('LIVE_REFERENCE_BUFF_OBSERVATION_INCOMPLETE '+JSON.stringify(buffs.coverage.gaps));
+   value.buffs={frame:buffs.frame,entities:buffs.entities};
+   value.internals=simulationInternals(s,true);
+   value.world=simulationWorld(s);
+  }
   s.lastFrame=frame;
   if(options.traceDirections){
    s.bosses.clear();s.bodies.clear();
@@ -39,9 +56,9 @@ rpc.exports.armLiveReference=(options={})=>main(()=>{
     s.bosses.set(entity.toString(),row);s.bodies.set(ref(entity,'<Body>k__BackingField').toString(),row);
    }
   }
-  liveReferenceEmit('frame',{kind,unityFrame:nowFrame(),state:value,
+  liveReferenceEmit('frame',{kind,unityFrame:nowFrame(),display:display(),state:value,
    clock:s.scene?inputAuditClock(s):null});
-  if(value.logicState.value===3){s.active=false;liveReferenceEmit('complete',{lastFrame:frame,sceneConfirmed:s.confirmed,inputs:s.inputCount,summary:value.summary});}
+  if(value.logicState.value===3){s.active=false;liveReferenceEmit('complete',{lastFrame:frame,sceneConfirmed:s.confirmed,inputs:s.inputCount,controls:s.controlCount,extendedState:options.extendedState===true,summary:value.summary});}
  };
  const wrapper=cls('MX.Visual.Battles','O8f21dd90e67fff9582ce4c4bcb9a1629bd328d2a99a6a6c561d20a404b87ff56');
  s.hooks.push(Interceptor.attach(method(wrapper,'Initialize',1).readPointer(),{
@@ -125,5 +142,8 @@ rpc.exports.armLiveReference=(options={})=>main(()=>{
     insideBattleUpdate:s.updateDepth>0,card:cardSnapshot(args[0]),inputInfos:readNativeSkillInputs(args[1])});
   }catch(e){fail(e);}
  }}));
- return {armed:true,client:state(),traceDirections:options.traceDirections===true,receiveMethods:[...receivers.keys()],limits:{frames:7800,seconds:300,inputs:64,directionWrites:2000},observation:'basic six state groups',diagnostic:true};
+ return {armed:true,client:state(),display:display(),traceDirections:options.traceDirections===true,extendedState:options.extendedState===true,
+  receiveMethods:[...receivers.keys()],controlMethods:['SetBulletTime','set_IsBulletTime'],
+  limits:{frames:7800,seconds:wallLimitSeconds,inputs:64,directionWrites:2000,controls:2000,buffReadMs:options.extendedState?1000:80},
+  observation:options.extendedState?'basic six plus RNG/clock/queue payloads, runtime buffs including supporters, and registered world state':'basic six state groups',diagnostic:true};
 });

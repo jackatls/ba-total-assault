@@ -104,6 +104,30 @@ v4 场景包增加 `native_controls.py`，v1/v2/v3 仍能校验并使用各自�
 
 原生错误前置条件负例在写入前失败；5 项控制顺序/拒绝契约测试和 6 项原始输入契约测试通过。代码、种子、完整时间轴和失败记录保留在本地，公开证据索引见 `evidence/20261204-real-ui-ex-replay.json`。真实 UI 的更多种子、内部状态、分辨率/帧率与 Boss 机制覆盖仍需继续验证。
 
+### 扩展真实 UI 对照：内部状态、场上对象与显示条件
+
+`capture-live-reference.cjs --extended-state` 在六组基础状态之外，每个逻辑帧同时读取：完整 MT RNG 数组/索引/序列、原生逻辑时钟、延迟效果队列的托管载荷图、活动及支援角色的属性 Buff/状态/DoT，以及登记的场上对象、变换、Boss 阶段/眩晕和已支持的特殊状态。任何既有读取器报告的缺口仍失败，不删掉读不到的字段。它增加的是观测，不改变 Battle.Update 或原生输入。
+
+```powershell
+node tools/native-host/capture-live-reference.cjs .local/real-extended --trace-directions --extended-state
+# 正常 UI 完成战斗后，先用 prepare-live-replay.py 导出配置，再重演：
+python tools/native-host/run-battle.py --game .local/native-host-runtime --data-dir .local/native-data-compact-02 --fixture .local/real-live-replay/fixture.json --plan .local/real-live-replay/plan.json --output .local/real-extended-host --checkpoint-frames 1 --engine native-direct --ground-visual-directions --release-observation-roots --release-battle-roots --internals --queues --buffs --support --world
+```
+
+首次扩展录制因 Buff 读取的旧 80 ms 预算耗尽，在 362 帧之后明确失败。前 363 个状态与同长度后台前缀的九组字段一致，但不是完整战斗；该后台故意限制更新预算，也以未完成状态退出。扩展录制现在单独使用 1000 ms Buff 读取预算和 600 秒总录制上限，原有调用仍默认 80 ms，普通录制仍限 300 秒。没有放宽字段完整性要求，也没有用失败前缀冒充完整结果。
+
+重录的 Binah 种子 **371** 在 2735 帧结束，三次 EX 接受帧为 **528、929、1696**；后台及固定种子再运行各 **2736 个逐帧状态**通过全部九组字段比较。另一场新种子 **932** 在 800×450 窗口运行，接受帧 **528、928、1643**，第 2567 帧结束，后台的 **2568 个逐帧状态**也通过。三轮完整后台对照共 **8040 个状态**。此处增加了此前真实 UI 六组对照未覆盖的内部字段，仍没有宣称所有隐藏状态或全部浮点位模式等价。
+
+种子 371 的实际观测覆盖了非空延迟队列（最多 16 项）、属性 Buff、状态、DoT、支援、地面效果区、投射物、光环、普通攻击、生成器和场景障碍。部分登记组全程为空，例如 Beam、敌方支援、运行时/屏障障碍；这些机制不能由本次结果推定已覆盖。Update 后的命令队列全程为空，也不能把它描述为活跃命令载荷验证。
+
+显示实验发现本版本剥离了托管 `QualitySettings.get_vSyncCount`，原有读取显示 unavailable。原始 Unity icall 仍注册，录制器现在只读调用它，并在每帧时钟记录中保存窗口尺寸、全屏状态、帧率目标和垂直同步。单独把目标设为 30 时，菜单帧间隔仍接近 60 FPS；读到 vSyncCount=1，使用原始 setter 关闭垂直同步后，菜单采样间隔约 33 ms。种子 932 的全部 2568 个状态对应 800×450、窗口模式、目标 30、vSyncCount=0。测试后实际读回恢复为 960×540、目标 60、vSyncCount=1，没有全屏启动。
+
+**这不是实际 30/60 FPS 下的整场复现证明。** 扩展逐帧观测非常重：两场录制的 Unity 帧计数差除以墙钟时间约为 5.08/4.20 Hz，多个逻辑更新会发生在同一 Unity 帧。原生逻辑帧率仍为 30。两场使用不同种子和各自真实 UI 输入，验证的是这些录制条件下的后台重放，不能据此声称分辨率/渲染时序对同一鼠标轴没有影响。录制耗时不计为后台速度成绩；本轮未新增性能或搜索成绩。
+
+另外，白黑原生场景没有 ForceMoveToGroundPoint 指令，旧方向适配器因此直接拒绝运行。现在非空场景指令清单中没有该类型时，显式报告 `applicable:false`、0 绑定/调用/写回；空清单、缺失原生方法、异常回调及阶段替换仍失败。白黑三 EX 通过原有客户端内隔离参考的 **13 个九组检查点**；这没有证明白黑真实 UI 的其他视觉副作用等价。最终代码再次完整重演上述 Binah 种子 371，并由新 v4 场景包从 Windows 临时目录独立运行两轮，共 **22 个九组检查点**通过真实 UI 参考，未加载游戏 EXE/UnityPlayer。测试期间客户端与私服仍运行。
+
+22 项相关 Node 测试、2 项场景指令清单契约测试通过；原生成功/失败、显示设置前后、配置、种子、源码哈希和完整时间轴均保留在本地。公开索引见 `evidence/20261204-real-ui-extended-state.json`。低开销渲染时序验证、更多 Boss 的真实 UI 参考、未覆盖状态及依赖最小性仍需继续处理。
+
 ### 原始技能输入重演
 
 独立宿主与客户端内隔离模拟器新增 `nativeInput`，与便捷的 `target` 互斥。八项字段必须全部提供，不推断目标、补方向或采用构造器默认值。三个向量要求有限且能精确表示的 float32；负零用 JSON 字符串 `"-0"` 保留符号。SelectTargets 保留 null、空数组、顺序和重复项；非空目标必须以 EntityId、Name、GroupTag 三项同时匹配当前实体。目前目标解析覆盖活动角色和双方支援，其他实体类型未支持。

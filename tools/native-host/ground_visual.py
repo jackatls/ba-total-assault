@@ -73,8 +73,11 @@ class GroundVisualDirections:
             if self.o.field(command, 'VisualizeDelegate') != action:
                 raise RuntimeError('Ground visual delegate readback mismatch')
             self.bindings.append((command, definition, action))
-        if not self.bindings:
-            raise RuntimeError('No supported ground visual commands in initial stage')
+        if not commands:
+            raise RuntimeError('Ground stage command inventory is empty')
+        # A valid stage can contain no ForceMoveToGroundPoint commands. There
+        # is nothing for this specific adapter to bind; that does not verify
+        # other visual side effects. Keep reporting the full command inventory.
 
     def _receive(self, visual, battle, method):
         # Never unwind Python exceptions through a native delegate invocation.
@@ -128,8 +131,8 @@ class GroundVisualDirections:
             self.r.field_set_object(command, definition, None)
 
     def report(self):
-        return {'enabled': True, 'mode': 'ground-force-move-direction-adapter',
-                'nativeSetterUsed': True, 'originalVisualMethodReused': False,
+        return {'enabled': True, 'applicable': bool(self.bindings), 'mode': 'ground-force-move-direction-adapter',
+                'nativeSetterUsed': self.writes > 0, 'originalVisualMethodReused': False,
                 'boundCommands': len(self.bindings), 'commandTypes': self.command_types,
                 'delegateInvocationChecks': self.validations,
                 'calls': self.calls, 'writes': self.writes, 'errors': self.errors,

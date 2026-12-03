@@ -1,0 +1,534 @@
+{
+  "format": "ba-real-ui-extended-state-evidence-v1",
+  "date": "2026-12-04",
+  "baseCommit": "bb370c9251ee795c6b3176fd7f65b6844ba948c0",
+  "sourceFiles": [
+    {
+      "path": "portable-kit/tools/ba-control/simulation.js",
+      "bytes": 31672,
+      "sha256": "cb5b0555c2e37734067e5954dac681e162ef6d47c42367206150cf0ee6d8bc59"
+    },
+    {
+      "path": "tools/native-host/live-reference.js",
+      "bytes": 10858,
+      "sha256": "574b31697b918955e925668fdf04e53f6db7536fb25a5f84d82c6d30e4bbcfba"
+    },
+    {
+      "path": "tools/native-host/capture-live-reference.cjs",
+      "bytes": 4242,
+      "sha256": "ab5ee4bcc0a78e440a10f8d259f2ef3812613a8b82361c947b66283e9d49c1f3"
+    },
+    {
+      "path": "tools/native-host/ground_visual.py",
+      "bytes": 7976,
+      "sha256": "9418e1ab157aea3f7ad208c7e686558e1db1c6c24f13f56d8d61342638307c8e"
+    },
+    {
+      "path": "tools/native-host/test_ground_visual_inventory.py",
+      "bytes": 1605,
+      "sha256": "5e4a2dd4ad0e6b666a2f02af6b2033cde58b00735d841b1e4fa2b0f09175c50f"
+    }
+  ],
+  "fullComparisons": [
+    {
+      "path": ".local/native-real-ui-extended-host-02",
+      "seed": 371,
+      "comparison": {
+        "same_observed_state": true,
+        "reference_checkpoints": 2736,
+        "candidate_checkpoints": 2736,
+        "compared_fields": [
+          "battle",
+          "logicState",
+          "entities",
+          "summary",
+          "cards",
+          "skillUses",
+          "buffs",
+          "internals",
+          "world"
+        ],
+        "first_difference": null,
+        "complete_world_equivalence_verified": false,
+        "ui_equivalence_verified": false
+      },
+      "acceptedFrames": [
+        528,
+        929,
+        1696
+      ],
+      "finalInventoryCode": false
+    },
+    {
+      "path": ".local/native-real-ui-extended-host-04",
+      "seed": 932,
+      "comparison": {
+        "same_observed_state": true,
+        "reference_checkpoints": 2568,
+        "candidate_checkpoints": 2568,
+        "compared_fields": [
+          "battle",
+          "logicState",
+          "entities",
+          "summary",
+          "cards",
+          "skillUses",
+          "buffs",
+          "internals",
+          "world"
+        ],
+        "first_difference": null,
+        "complete_world_equivalence_verified": false,
+        "ui_equivalence_verified": false
+      },
+      "acceptedFrames": [
+        528,
+        928,
+        1643
+      ],
+      "finalInventoryCode": false
+    },
+    {
+      "path": ".local/native-real-ui-extended-host-371-repeat",
+      "seed": 371,
+      "comparison": {
+        "same_observed_state": true,
+        "reference_checkpoints": 2736,
+        "candidate_checkpoints": 2736,
+        "compared_fields": [
+          "battle",
+          "logicState",
+          "entities",
+          "summary",
+          "cards",
+          "skillUses",
+          "buffs",
+          "internals",
+          "world"
+        ],
+        "first_difference": null,
+        "complete_world_equivalence_verified": false,
+        "ui_equivalence_verified": false
+      },
+      "acceptedFrames": [
+        528,
+        929,
+        1696
+      ],
+      "finalInventoryCode": true
+    }
+  ],
+  "fullComparedStates": 8040,
+  "fullWorldEquivalenceVerified": false,
+  "sameInputAcrossDisplayConfigurationsVerified": false,
+  "uninstrumented30Or60FPSBattleVerified": false,
+  "newSpeedOrSearchResult": false,
+  "observedCoverageSeed371": {
+    "states": 2736,
+    "maxWorldGroupCounts": {
+      "AllActiveCharacters": 5,
+      "PlayerSupporters": 2,
+      "EnemySupporters": 0,
+      "BattleItems": 0,
+      "GroundEffectAreas": 1,
+      "GroundProjectiles": 3,
+      "Beams": 0,
+      "Auras": 3,
+      "NormalAttacks": 44,
+      "Spawners": 11,
+      "GroundObstacles": 51,
+      "RuntimeObstacles": 0,
+      "BarrierObstacles": 0
+    },
+    "maxBuffCountsPerEntity": {
+      "stats": 12,
+      "statuses": 4,
+      "dots": 2
+    },
+    "observedRuntimeEffectTypes": [
+      "MX.Logic.BattleEntities.DotAbility",
+      "MX.Logic.BattleEntities.StatusResult",
+      "MX.Logic.Skills.LogicEffects.StatChangeEffect"
+    ],
+    "maxQueueCounts": {
+      "commands": 0,
+      "delayedEffects": 16
+    }
+  },
+  "instrumentedDisplayRuns": [
+    {
+      "states": 2736,
+      "wallSeconds": 206.425,
+      "unityFrameDifference": 1048,
+      "approxObservedUnityFramesPerSecond": 5.076904444713576,
+      "recordingIsInstrumented": true,
+      "uninstrumentedRenderFPSVerified": false,
+      "displayEveryFrame": false,
+      "displayVariants": []
+    },
+    {
+      "states": 2568,
+      "wallSeconds": 199.113,
+      "unityFrameDifference": 837,
+      "approxObservedUnityFramesPerSecond": 4.203643157403083,
+      "recordingIsInstrumented": true,
+      "uninstrumentedRenderFPSVerified": false,
+      "displayEveryFrame": true,
+      "displayVariants": [
+        {
+          "fullScreen": false,
+          "height": 450,
+          "targetFrameRate": 30,
+          "vSyncCount": 0,
+          "width": 800
+        }
+      ]
+    }
+  ],
+  "displayRestored": {
+    "screen": {
+      "width": 960,
+      "height": 540,
+      "fullScreen": false
+    },
+    "targetFrameRate": 60,
+    "vSyncCount": 1
+  },
+  "partialFailure": {
+    "recorderFailure": {
+      "message": "Error: LIVE_REFERENCE_BUFF_OBSERVATION_INCOMPLETE [{\"entityId\":16777217,\"group\":\"stats\",\"reason\":\"budget\"},{\"entityId\":16777217,\"group\":\"dots\",\"reason\":\"budget\"},{\"entityId\":16777218,\"group\":\"stats\",\"reason\":\"budget\"},{\"entityId\":16777219,\"group\":\"stats\",\"reason\":\"budget\"},{\"entityId\":16777220,\"group\":\"stats\",\"reason\":\"budget\"},{\"entityId\":1073741825,\"group\":\"stats\",\"reason\":\"budget\"},{\"entityId\":1073741826,\"group\":\"stats\",\"reason\":\"budget\"}]",
+      "lastFrame": 362
+    },
+    "prefixComparison": {
+      "same_observed_state": true,
+      "reference_checkpoints": 363,
+      "candidate_checkpoints": 363,
+      "compared_fields": [
+        "battle",
+        "logicState",
+        "entities",
+        "summary",
+        "cards",
+        "skillUses",
+        "buffs",
+        "internals",
+        "world"
+      ],
+      "first_difference": null,
+      "complete_world_equivalence_verified": false,
+      "ui_equivalence_verified": false
+    },
+    "prefixBattleCompleted": false,
+    "diagnosticReadBudgetOnlyChanged": {
+      "defaultMs": 80,
+      "extendedMs": 1000
+    }
+  },
+  "shiroInventoryCompatibility": {
+    "sameObservedState": true,
+    "checkpoints": 13,
+    "fields": [
+      "battle",
+      "logicState",
+      "entities",
+      "summary",
+      "cards",
+      "skillUses",
+      "buffs",
+      "internals",
+      "world"
+    ],
+    "referenceKind": "prior client-isolated native reference; not real UI",
+    "adapter": {
+      "enabled": true,
+      "applicable": false,
+      "mode": "ground-force-move-direction-adapter",
+      "nativeSetterUsed": false,
+      "originalVisualMethodReused": false,
+      "boundCommands": 0,
+      "commandTypes": {
+        "GroundCommandSpawnPlayer": 1,
+        "GroundCommandLocateCamera": 2,
+        "GroundCommandStartSection": 3,
+        "GroundCommandEndBattle": 1,
+        "GroundCommandSpawnEntity": 2,
+        "GroundCommandPlayPropAnimation": 5,
+        "GroundCommandWaitSeconds": 4,
+        "GroundCommandFadeOutIn": 1,
+        "GroundCommandForceMoveToFormationBeacon": 1,
+        "GroundCommandPlayTimeline": 1
+      },
+      "delegateInvocationChecks": 0,
+      "calls": 0,
+      "writes": 0,
+      "errors": [],
+      "allVisualSideEffectsVerified": false,
+      "asyncActorAvailabilityModeled": false
+    }
+  },
+  "portablePackage": {
+    "fields": [
+      "battle",
+      "logicState",
+      "entities",
+      "summary",
+      "cards",
+      "skillUses",
+      "buffs",
+      "internals",
+      "world"
+    ],
+    "runs": [
+      {
+        "run": "run-001",
+        "points": 11,
+        "sameObservedState": true,
+        "adapter": {
+          "enabled": true,
+          "applicable": true,
+          "mode": "ground-force-move-direction-adapter",
+          "nativeSetterUsed": true,
+          "originalVisualMethodReused": false,
+          "boundCommands": 2,
+          "commandTypes": {
+            "GroundCommandSpawnPlayer": 1,
+            "GroundCommandLocateCamera": 3,
+            "GroundCommandStartSection": 5,
+            "GroundCommandTemporaryCanUseSkillArea": 5,
+            "GroundCommandEndBattle": 1,
+            "GroundCommandSetStatusImmune": 5,
+            "GroundCommandSpawnEntity": 1,
+            "GroundCommandForceMoveToGroundPoint": 2,
+            "GroundCommandForceMoveToFormationBeacon": 2,
+            "GroundCommandFadeOutIn": 2,
+            "GroundCommandWaitSeconds": 1
+          },
+          "delegateInvocationChecks": 2,
+          "calls": 2,
+          "writes": 1,
+          "errors": [],
+          "allVisualSideEffectsVerified": false,
+          "asyncActorAvailabilityModeled": false
+        }
+      },
+      {
+        "run": "run-002",
+        "points": 11,
+        "sameObservedState": true,
+        "adapter": {
+          "enabled": true,
+          "applicable": true,
+          "mode": "ground-force-move-direction-adapter",
+          "nativeSetterUsed": true,
+          "originalVisualMethodReused": false,
+          "boundCommands": 2,
+          "commandTypes": {
+            "GroundCommandSpawnPlayer": 1,
+            "GroundCommandLocateCamera": 3,
+            "GroundCommandStartSection": 5,
+            "GroundCommandTemporaryCanUseSkillArea": 5,
+            "GroundCommandEndBattle": 1,
+            "GroundCommandSetStatusImmune": 5,
+            "GroundCommandSpawnEntity": 1,
+            "GroundCommandForceMoveToGroundPoint": 2,
+            "GroundCommandForceMoveToFormationBeacon": 2,
+            "GroundCommandFadeOutIn": 2,
+            "GroundCommandWaitSeconds": 1
+          },
+          "delegateInvocationChecks": 2,
+          "calls": 2,
+          "writes": 1,
+          "errors": [],
+          "allVisualSideEffectsVerified": false,
+          "asyncActorAvailabilityModeled": false
+        }
+      }
+    ]
+  },
+  "packageManifest": {
+    "path": ".local/native-real-ui-extended-pack-v4-01/pack.json",
+    "bytes": 24924,
+    "sha256": "4543ca6b2548914a2e1ea6eb88bac65dfe9c3e5c7e14ca90c48b6030d5a806af"
+  },
+  "gameAndServerStillRunningDuringTests": true,
+  "tests": {
+    "relatedNodeTests": 22,
+    "inventoryContractTests": 2
+  },
+  "limitations": [
+    "Nine selected groups; not every internal field, all float bit patterns, or all Boss mechanisms",
+    "World groups remaining empty and post-Update command queue remaining empty are not active-branch coverage",
+    "Recorded display configurations differ, but seeds and UI input timelines also differ; render independence not established",
+    "Heavy full-state probes lower observed Unity frame rates; no uninstrumented 30/60 FPS claim",
+    "Shiro check uses prior client-isolated reference only; real UI visual effects remain unverified",
+    "Other visual callbacks, async actor availability, changing GroundStage, minimal dependency proof and maximum acceleration remain incomplete"
+  ],
+  "localArtifacts": 166,
+  "localArtifactIndex": {
+    "path": ".local/live-ui-extended-artifact-index.json",
+    "bytes": 31114,
+    "sha256": "dfd918f03f86ecf92b3fd0555e6def68139aa3c84fa7703d93d590494164b405"
+  },
+  "selectedArtifacts": [
+    {
+      "path": ".local/native-real-ui-extended-host-02/comparison.json",
+      "bytes": 392,
+      "sha256": "3de88efcc1f6833281acf30974d01729f0dad5e0a30b3151882f195378b9dee1"
+    },
+    {
+      "path": ".local/native-real-ui-extended-host-02/report.json",
+      "bytes": 238917,
+      "sha256": "247162c7168707f7c9f83a47d7cc437f085614b8e24514ae7b99412f197a86f4"
+    },
+    {
+      "path": ".local/native-real-ui-extended-host-04/comparison.json",
+      "bytes": 392,
+      "sha256": "735be1eb602f2497d2d3b3caf01a46d9683cbfed6fc70ccc3c12be4c1960c2c1"
+    },
+    {
+      "path": ".local/native-real-ui-extended-host-04/report.json",
+      "bytes": 230701,
+      "sha256": "03d3fd171e9f327075a3c960b32a4dfc9ac9da99d5f190f716089b221ac8f7e7"
+    },
+    {
+      "path": ".local/native-real-ui-extended-host-371-repeat/comparison.json",
+      "bytes": 392,
+      "sha256": "3de88efcc1f6833281acf30974d01729f0dad5e0a30b3151882f195378b9dee1"
+    },
+    {
+      "path": ".local/native-real-ui-extended-host-371-repeat/report.json",
+      "bytes": 238944,
+      "sha256": "f1b155b922311bbe8b407eb8ece791a0b3158426600d9eb8c49e6f9032feccb1"
+    },
+    {
+      "path": ".local/native-real-ui-extended-pack-run-01/comparison.json",
+      "bytes": 2362,
+      "sha256": "06629467fbc81660a8b036daec3b9604b9636555ccd46922a208298e193b67e7"
+    },
+    {
+      "path": ".local/native-real-ui-extended-pack-run-01/run-001/report.json",
+      "bytes": 238983,
+      "sha256": "cd7163d8b51dfbd79a93c08d12c21dcab4bdf244ea138209ae285f4be6f9bc9f"
+    },
+    {
+      "path": ".local/native-real-ui-extended-pack-run-01/run-002/report.json",
+      "bytes": 238989,
+      "sha256": "83d04fcbba3d6a5a9ee67ca33966771febc866e9af78e494cac59de528d07314"
+    },
+    {
+      "path": ".local/native-real-ui-extended-pack-v4-01/pack.json",
+      "bytes": 24924,
+      "sha256": "4543ca6b2548914a2e1ea6eb88bac65dfe9c3e5c7e14ca90c48b6030d5a806af"
+    },
+    {
+      "path": ".local/native-real-ui-extended-prefix-01/comparison.json",
+      "bytes": 390,
+      "sha256": "20d0e7cc96a6d25463a6ca4ee084c738691496579fb64474efaad7dd32bebcae"
+    },
+    {
+      "path": ".local/native-real-ui-extended-prefix-01/report.json",
+      "bytes": 188457,
+      "sha256": "94f912b44ddb9e2f5da490b0085af5dd9419c7728816e0645f5abc7d43cacd29"
+    },
+    {
+      "path": ".local/native-real-ui-extended-reference-01/armed.json",
+      "bytes": 981,
+      "sha256": "16ae88a8fbc1dfc250089cd4b6cfab44ecf4a1d9c89309e1a197e82891ea2c08"
+    },
+    {
+      "path": ".local/native-real-ui-extended-reference-01/driver-failure.json",
+      "bytes": 62,
+      "sha256": "1da8f509988af073ececac3e423cb3615c68e81742ffd814ef58f0c1960506b2"
+    },
+    {
+      "path": ".local/native-real-ui-extended-reference-01/failure.json",
+      "bytes": 555,
+      "sha256": "0a506e7a43d4694f93b82b6be0b5a024bf412770b88fb1c5ccef05d827f1e45c"
+    },
+    {
+      "path": ".local/native-real-ui-extended-reference-01/sources.json",
+      "bytes": 1816,
+      "sha256": "53baab7b1d662d8b620c4b6b7f0e70114afc89bbe7c23887cf12b9ab8600c616"
+    },
+    {
+      "path": ".local/native-real-ui-extended-reference-02/armed.json",
+      "bytes": 986,
+      "sha256": "963fff6a32f6077521bde72a2784f0a952216de1316bd646781e0b821b4fb3f3"
+    },
+    {
+      "path": ".local/native-real-ui-extended-reference-02/complete.json",
+      "bytes": 278,
+      "sha256": "43e10837deb12721d275889c8251d6e22c3c4dea0cddcfae93a593fd1512f97a"
+    },
+    {
+      "path": ".local/native-real-ui-extended-reference-02/coverage-summary.json",
+      "bytes": 734,
+      "sha256": "07a8ed405742a2cc84326cc4d063845dfe9499e9a24efb6f22aef167993a7d22"
+    },
+    {
+      "path": ".local/native-real-ui-extended-reference-02/display-summary.json",
+      "bytes": 280,
+      "sha256": "96fba2cc971775d68263909b968e63069564086dca1e787924045421cfadf7f6"
+    },
+    {
+      "path": ".local/native-real-ui-extended-reference-02/sources.json",
+      "bytes": 1816,
+      "sha256": "e2c47c7014c00916b90149057783d0af08f59a98ace606b37dda6b71a77f4794"
+    },
+    {
+      "path": ".local/native-real-ui-extended-reference-03/armed.json",
+      "bytes": 1003,
+      "sha256": "ac0cf38a948b2767111f64cb29b79f2cea706aaa595c08ea56c56f00331744f2"
+    },
+    {
+      "path": ".local/native-real-ui-extended-reference-03/sources.json",
+      "bytes": 1816,
+      "sha256": "e2c47c7014c00916b90149057783d0af08f59a98ace606b37dda6b71a77f4794"
+    },
+    {
+      "path": ".local/native-real-ui-extended-reference-04/armed.json",
+      "bytes": 1132,
+      "sha256": "89e5974e658010ab2c65dff7e0792fa1e8d499ff31cac5634efb83ebcd06272a"
+    },
+    {
+      "path": ".local/native-real-ui-extended-reference-04/complete.json",
+      "bytes": 278,
+      "sha256": "4b1c3704903bb016cc855fb17a3f75316852eddec16f191025771ce06800fccd"
+    },
+    {
+      "path": ".local/native-real-ui-extended-reference-04/display-summary.json",
+      "bytes": 420,
+      "sha256": "28c86ebf49cda0ef62ab74f410ae539755b0b8284dc0439abab2e7f053efa302"
+    },
+    {
+      "path": ".local/native-real-ui-extended-reference-04/driver-attempt-01-failure.json",
+      "bytes": 101,
+      "sha256": "af2011463cb862a9da920aebbe583dd43933f19b7aecb71738626cfaec019f23"
+    },
+    {
+      "path": ".local/native-real-ui-extended-reference-04/sources.json",
+      "bytes": 1816,
+      "sha256": "7c5c4f4309ac8e8eaad3ab756783ca386a9626841c1cde3d190b3fb296fb528b"
+    },
+    {
+      "path": ".local/native-real-ui-extended-replay-02/provenance.json",
+      "bytes": 1140,
+      "sha256": "586eda4be5481e58f828f0cc83f015b5753f10284d473e79d513ee4ca99e491d"
+    },
+    {
+      "path": ".local/native-real-ui-extended-replay-04/provenance.json",
+      "bytes": 1140,
+      "sha256": "42624dd86bea51f4063c95795f923b80e91eb19364a104d77ca1343c898b02e4"
+    },
+    {
+      "path": ".local/native-shiro-ground-visual-compatibility-02/comparison.json",
+      "bytes": 1124,
+      "sha256": "31e03c102b547fe70b41a1cc51d2960e8a4ed105aabe3dcc3aa5e31cbdaefc13"
+    },
+    {
+      "path": ".local/native-shiro-ground-visual-compatibility-02/report.json",
+      "bytes": 200107,
+      "sha256": "0d7f3e7fa7eb2e27a578371bb2a5acfda81ed95a4cb2d00ac6b952fc7567a69d"
+    }
+  ]
+}
