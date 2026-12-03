@@ -66,6 +66,17 @@ class Runtime:
             self.handles.append(self.api('gchandle_new', C.c_uint32, P, C.c_bool)(obj, False))
         return obj
 
+    def release_since(self, mark):
+        """Release temporary roots only after all their native pointers are unused."""
+        if not 0 <= mark <= len(self.handles):
+            raise ValueError('Invalid native handle scope')
+        release = self.api('gchandle_free', None, C.c_uint32)
+        count = len(self.handles) - mark
+        for handle in reversed(self.handles[mark:]):
+            release(handle)
+        del self.handles[mark:]
+        return count
+
     def string(self, value):
         return self.keep(self.api('string_new', P, C.c_char_p)(value.encode('utf-8')))
 

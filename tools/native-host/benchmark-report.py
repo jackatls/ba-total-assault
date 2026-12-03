@@ -45,12 +45,14 @@ for directory in args.runs:
             raise ValueError('Incomplete benchmark: ' + str(run))
         timings = report['timings_ms']
         results.append(dict(run=run.name, reused_data=report['reused_data'], timings_ms=timings,
+                            native_roots=report.get('native_roots'),
                             warm_total_ms=sum(timings[k] for k in ('load', 'initialize', 'battle_with_observation')),
                             same_observed_state=True, checkpoints=len(rows)))
     if not results:
         raise ValueError('No benchmark rounds')
     warm = [row for row in results if row['reused_data']]
     engines.append(dict(directory=str(directory), engine=report['loop'], rounds=results,
+                        release_observation_roots=config.get('release_observation_roots', False),
                         median_warm_compute_ms=statistics.median(row['timings_ms']['compute_with_host_calls'] for row in warm),
                         median_warm_battle_ms=statistics.median(row['timings_ms']['battle_with_observation'] for row in warm),
                         median_warm_total_ms=statistics.median(row['warm_total_ms'] for row in warm)))

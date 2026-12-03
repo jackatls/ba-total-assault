@@ -1,0 +1,366 @@
+{
+  "optimization": "Release temporary observation/control GC handles after complete observations; opt-in, no observed speedup",
+  "baseline_comparisons": [
+    {
+      "same_observed_state": true,
+      "reference_checkpoints": 2756,
+      "candidate_checkpoints": 2756,
+      "compared_fields": [
+        "battle",
+        "logicState",
+        "entities",
+        "summary",
+        "cards",
+        "skillUses",
+        "internals"
+      ],
+      "first_difference": null,
+      "complete_world_equivalence_verified": false,
+      "ui_equivalence_verified": false
+    },
+    {
+      "same_observed_state": true,
+      "reference_checkpoints": 2756,
+      "candidate_checkpoints": 2756,
+      "compared_fields": [
+        "buffs"
+      ],
+      "first_difference": null,
+      "complete_world_equivalence_verified": false,
+      "ui_equivalence_verified": false
+    }
+  ],
+  "heldout_comparison": {
+    "same_observed_state": true,
+    "reference_checkpoints": 2904,
+    "candidate_checkpoints": 2904,
+    "compared_fields": [
+      "battle",
+      "logicState",
+      "entities",
+      "summary",
+      "cards",
+      "skillUses",
+      "internals"
+    ],
+    "first_difference": null,
+    "complete_world_equivalence_verified": false,
+    "ui_equivalence_verified": false
+  },
+  "baseline_roots": {
+    "retained": 160530,
+    "released_observations": 5976460,
+    "release_observation_roots": true
+  },
+  "heldout_roots": {
+    "retained": 160530,
+    "released_observations": 1402632,
+    "release_observation_roots": true
+  },
+  "benchmark": {
+    "reference": ".local\\native-queue-reference-01\\frames.jsonl",
+    "compared_fields": [
+      "battle",
+      "logicState",
+      "entities",
+      "summary",
+      "cards",
+      "skillUses"
+    ],
+    "engines": [
+      {
+        "directory": ".local\\native-roots-benchmark-retained",
+        "engine": "native-direct",
+        "rounds": [
+          {
+            "run": "run-001",
+            "reused_data": false,
+            "timings_ms": {
+              "load": 3661.2281000016083,
+              "initialize": 137.3511999991024,
+              "compute_with_host_calls": 526.3068000022031,
+              "battle_with_observation": 593.7970000013593
+            },
+            "native_roots": {
+              "retained": 166320,
+              "released_observations": 0,
+              "release_observation_roots": false
+            },
+            "warm_total_ms": 4392.37630000207,
+            "same_observed_state": true,
+            "checkpoints": 11
+          },
+          {
+            "run": "run-002",
+            "reused_data": true,
+            "timings_ms": {
+              "load": 38.96330000134185,
+              "initialize": 33.70309999809251,
+              "compute_with_host_calls": 467.2251000047254,
+              "battle_with_observation": 532.9944000004616
+            },
+            "native_roots": {
+              "retained": 174564,
+              "released_observations": 0,
+              "release_observation_roots": false
+            },
+            "warm_total_ms": 605.660799999896,
+            "same_observed_state": true,
+            "checkpoints": 11
+          },
+          {
+            "run": "run-003",
+            "reused_data": true,
+            "timings_ms": {
+              "load": 31.345800001872703,
+              "initialize": 32.700799998565344,
+              "compute_with_host_calls": 468.3363000040117,
+              "battle_with_observation": 531.5450999987661
+            },
+            "native_roots": {
+              "retained": 182808,
+              "released_observations": 0,
+              "release_observation_roots": false
+            },
+            "warm_total_ms": 595.5916999992041,
+            "same_observed_state": true,
+            "checkpoints": 11
+          },
+          {
+            "run": "run-004",
+            "reused_data": true,
+            "timings_ms": {
+              "load": 31.495399998675566,
+              "initialize": 31.449500002054265,
+              "compute_with_host_calls": 446.20559999748366,
+              "battle_with_observation": 509.53020000088145
+            },
+            "native_roots": {
+              "retained": 191052,
+              "released_observations": 0,
+              "release_observation_roots": false
+            },
+            "warm_total_ms": 572.4751000016113,
+            "same_observed_state": true,
+            "checkpoints": 11
+          },
+          {
+            "run": "run-005",
+            "reused_data": true,
+            "timings_ms": {
+              "load": 26.855399999476504,
+              "initialize": 29.47660000063479,
+              "compute_with_host_calls": 504.1730999946594,
+              "battle_with_observation": 571.0906999993313
+            },
+            "native_roots": {
+              "retained": 199296,
+              "released_observations": 0,
+              "release_observation_roots": false
+            },
+            "warm_total_ms": 627.4226999994426,
+            "same_observed_state": true,
+            "checkpoints": 11
+          },
+          {
+            "run": "run-006",
+            "reused_data": true,
+            "timings_ms": {
+              "load": 31.65170000283979,
+              "initialize": 32.67599999890081,
+              "compute_with_host_calls": 433.23269999746117,
+              "battle_with_observation": 495.09279999983846
+            },
+            "native_roots": {
+              "retained": 207540,
+              "released_observations": 0,
+              "release_observation_roots": false
+            },
+            "warm_total_ms": 559.4205000015791,
+            "same_observed_state": true,
+            "checkpoints": 11
+          },
+          {
+            "run": "run-007",
+            "reused_data": true,
+            "timings_ms": {
+              "load": 24.87019999898621,
+              "initialize": 24.203900000429712,
+              "compute_with_host_calls": 492.9378999986511,
+              "battle_with_observation": 555.723699999362
+            },
+            "native_roots": {
+              "retained": 215784,
+              "released_observations": 0,
+              "release_observation_roots": false
+            },
+            "warm_total_ms": 604.7977999987779,
+            "same_observed_state": true,
+            "checkpoints": 11
+          }
+        ],
+        "release_observation_roots": false,
+        "median_warm_compute_ms": 467.78070000436855,
+        "median_warm_battle_ms": 532.2697499996139,
+        "median_warm_total_ms": 600.194749998991
+      },
+      {
+        "directory": ".local\\native-roots-benchmark-released",
+        "engine": "native-direct",
+        "rounds": [
+          {
+            "run": "run-001",
+            "reused_data": false,
+            "timings_ms": {
+              "load": 3658.0027000018163,
+              "initialize": 140.9505999981775,
+              "compute_with_host_calls": 501.0306000112905,
+              "battle_with_observation": 569.0157999997609
+            },
+            "native_roots": {
+              "retained": 160530,
+              "released_observations": 5790,
+              "release_observation_roots": true
+            },
+            "warm_total_ms": 4367.969099999755,
+            "same_observed_state": true,
+            "checkpoints": 11
+          },
+          {
+            "run": "run-002",
+            "reused_data": true,
+            "timings_ms": {
+              "load": 28.817700000217883,
+              "initialize": 31.19210000295425,
+              "compute_with_host_calls": 433.76550000175484,
+              "battle_with_observation": 497.6459999998042
+            },
+            "native_roots": {
+              "retained": 162988,
+              "released_observations": 5786,
+              "release_observation_roots": true
+            },
+            "warm_total_ms": 557.6558000029763,
+            "same_observed_state": true,
+            "checkpoints": 11
+          },
+          {
+            "run": "run-003",
+            "reused_data": true,
+            "timings_ms": {
+              "load": 31.873699997959193,
+              "initialize": 33.80269999979646,
+              "compute_with_host_calls": 486.96140000538435,
+              "battle_with_observation": 555.7006000017282
+            },
+            "native_roots": {
+              "retained": 165446,
+              "released_observations": 5786,
+              "release_observation_roots": true
+            },
+            "warm_total_ms": 621.3769999994838,
+            "same_observed_state": true,
+            "checkpoints": 11
+          },
+          {
+            "run": "run-004",
+            "reused_data": true,
+            "timings_ms": {
+              "load": 26.30739999949583,
+              "initialize": 40.171500000724336,
+              "compute_with_host_calls": 459.7389000009571,
+              "battle_with_observation": 527.6937999988149
+            },
+            "native_roots": {
+              "retained": 167904,
+              "released_observations": 5786,
+              "release_observation_roots": true
+            },
+            "warm_total_ms": 594.1726999990351,
+            "same_observed_state": true,
+            "checkpoints": 11
+          },
+          {
+            "run": "run-005",
+            "reused_data": true,
+            "timings_ms": {
+              "load": 31.739200003357837,
+              "initialize": 41.72359999938635,
+              "compute_with_host_calls": 490.7513000071049,
+              "battle_with_observation": 556.3873999999487
+            },
+            "native_roots": {
+              "retained": 170362,
+              "released_observations": 5786,
+              "release_observation_roots": true
+            },
+            "warm_total_ms": 629.8502000026929,
+            "same_observed_state": true,
+            "checkpoints": 11
+          },
+          {
+            "run": "run-006",
+            "reused_data": true,
+            "timings_ms": {
+              "load": 30.924099999538157,
+              "initialize": 30.90159999919706,
+              "compute_with_host_calls": 450.66789999691537,
+              "battle_with_observation": 516.0238000025856
+            },
+            "native_roots": {
+              "retained": 172820,
+              "released_observations": 5786,
+              "release_observation_roots": true
+            },
+            "warm_total_ms": 577.8495000013208,
+            "same_observed_state": true,
+            "checkpoints": 11
+          },
+          {
+            "run": "run-007",
+            "reused_data": true,
+            "timings_ms": {
+              "load": 32.98069999800646,
+              "initialize": 32.87339999951655,
+              "compute_with_host_calls": 528.1256999951438,
+              "battle_with_observation": 601.0315999992599
+            },
+            "native_roots": {
+              "retained": 175278,
+              "released_observations": 5786,
+              "release_observation_roots": true
+            },
+            "warm_total_ms": 666.8856999967829,
+            "same_observed_state": true,
+            "checkpoints": 11
+          }
+        ],
+        "release_observation_roots": true,
+        "median_warm_compute_ms": 473.3501500031707,
+        "median_warm_battle_ms": 541.6972000002716,
+        "median_warm_total_ms": 607.7748499992595
+      }
+    ],
+    "complete_world_equivalence_verified": false,
+    "ui_equivalence_verified": false,
+    "parallel_instances_tested": false,
+    "snapshot_restore_used": false
+  },
+  "trace_sha256": {
+    ".local\\native-scoped-roots-frame876\\checkpoints.jsonl": "77f0b359dee8f86c70dba5968df255c56253e85ee67e20debb48c5f6e7ccc1ba",
+    ".local\\native-scoped-roots-frame314159\\checkpoints.jsonl": "0f93ca45c879337ae8b87a7ad9bbe0caecca59bfbc03275e23db7859a9c8b831"
+  },
+  "manifest_sha256": {
+    ".local\\native-scoped-roots-frame876\\manifest.json": "774170215ef78ee426f780e121d1a199ce3c105801bab73f87c3481a5c561dc4",
+    ".local\\native-scoped-roots-frame314159\\manifest.json": "55d2889a368848898ee1045e28746f664a551d70bff674bbbe0766cdbf23053e",
+    ".local\\native-roots-benchmark-retained\\manifest.json": "774170215ef78ee426f780e121d1a199ce3c105801bab73f87c3481a5c561dc4",
+    ".local\\native-roots-benchmark-released\\manifest.json": "ee77e202c0fada931226d57dc6753419efda97c53eca3246706285f299e3781d"
+  },
+  "source_sha256": {
+    "tools\\native-host\\run-battle.py": "caebf378eaa6dd8b79ae55f4d773e29e97dab1aafb4399f0bd8df7bd43f1c5b7",
+    "tools\\native-host\\restore-setting.py": "2fe75b1f218e98af65886b4cc0f881fec35f4fd9dc83147ea41c3689da3ea49b",
+    "tools\\native-host\\benchmark-report.py": "ae8c6715179e1d0b8e9efbbe0e03fc81b7b3b22a9ad9a7288ca778d91ece3c17"
+  },
+  "default_changed": false,
+  "complete_world_equivalence_verified": false
+}

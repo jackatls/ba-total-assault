@@ -117,7 +117,15 @@ python tools/native-host/build-native-loop.py --zig .local/native-build-tools/zi
 python tools/native-host/run-battle.py --game .local/native-host-runtime --fixture .local/new-reference/fixture.json --data-dir .local/native-data-rows --plan .local/new-reference/plan.json --engine native-direct --repeat 3 --output .local/new-benchmark
 ```
 
-## 已实际运行的客户端内基线
+## 临时 GC 引用释放实验
+
+`--release-observation-roots` 在每次完整状态读取结束后，通过原生 `gchandle_free` 释放本次观察及控制产生的临时引用；原始数据、当前战斗和初始化引用继续保留，不关闭 GC、不跳过任何战斗更新。它是可选模式，默认路径保持不变。该模式不承诺清理历次战斗初始化留下的全部引用。
+
+种子 876 的 2756 帧通过角色/牌组/输入/RNG/时钟/延迟效果载荷对照，并单独与支援 Buff 基线逐帧比较一致；完整观察共释放 5,976,460 个临时引用，结束时保留 160,530 个。留出种子 314159 的 2904 帧同样通过角色/牌组/输入/RNG/时钟/延迟载荷对照。
+
+两个模式在相同配置和 300 帧观察间隔下各跑 7 局，首局冷启动、后 6 局热运行，所有检查点一致。完整热运行中位数从 600.19 ms 变为 607.77 ms，**这轮没有测出加速收益**；第七局结束时保留引用从 215,784 降至 175,278。此实验的价值是减少观察造成的持有，不作为更快的成绩。结果、配置和轨迹保存在 `.local/native-roots-benchmark-*`；公开摘要见 `evidence/20261204-scoped-roots.json`。
+
+## 客户端内初始基线记录
 
 下表来自原客户端进程中的隔离原生 `Battle`，不是后台程序成绩。客户端 1.96.480345，Binah Hardcore，种子 876，关卡数据 201200004，逻辑 30 帧/秒；前排 16019/16008/16007/16004，支援 26016/26011。原生私服的本次 StageId 为 `4`。
 

@@ -363,6 +363,7 @@ def worker(args, runtime=None):
         raise ValueError('Plan stage mismatch')
     configuration = dict(initial=obs.props(setting, ['RandomSeed', 'StageId', 'BattleDurationInFrame']),
                          plan=plan, checkpoint_frames=args.checkpoint_frames, max_updates=args.max_updates,
+                         release_observation_roots=args.release_observation_roots,
                          inputs=[], equivalence_verified=False)
     (args.output / 'configuration.json').write_text(json.dumps(configuration, indent=2), encoding='utf-8')
     klass = runtime.resolve(WRAPPER)
@@ -380,10 +381,13 @@ def worker(args, runtime=None):
         if sys.stdin.readline().strip() != 'continue':
             raise RuntimeError('Profile handshake missing')
     ready = time.perf_counter()
+    observation_mark, released_roots = len(runtime.handles), 0
     batch = NativeBatch(runtime, battle, args.game / 'ba-loop.dll', args.engine == 'native-direct', args.engine == 'native-profile') if args.engine != 'python' else None
     updates, compute_seconds, step_index, inputs, casts, pending = 0, 0.0, 0, [], [], None
     with (args.output / 'checkpoints.jsonl').open('x', encoding='utf-8') as log:
         state = obs.state(wrapper, battle)
+        if args.release_observation_roots:
+            released_roots += runtime.release_since(observation_mark)
         log.write(json.dumps(state) + '\n')
         log.flush()
         while state['logicState']['value'] != 3 and updates < args.max_updates:
@@ -441,6 +445,8 @@ def worker(args, runtime=None):
                     remaining -= 1
             compute_seconds += time.perf_counter() - batch_start
             state = obs.state(wrapper, battle)
+            if args.release_observation_roots:
+                released_roots += runtime.release_since(observation_mark)
             log.write(json.dumps(state) + '\n')
             log.flush()
             host.emit(check='native_checkpoint', frame=state['battle']['CurrentFrame'], updates=updates)
@@ -452,6 +458,8 @@ def worker(args, runtime=None):
                   reused_data=reuse_data,
                   profile_tsc_buckets=batch.profile if batch else None,
                   timing_is_diagnostic=args.engine == 'native-profile' or args.profile_wait,
+                  native_roots=dict(retained=len(runtime.handles), released_observations=released_roots,
+                                    release_observation_roots=args.release_observation_roots),
                   timings_ms=dict(load=(loaded-started)*1000, initialize=(ready-loaded)*1000,
                                   compute_with_host_calls=compute_seconds*1000,
                                   battle_with_observation=(time.perf_counter()-ready)*1000))
@@ -485,6 +493,7 @@ if __name__ == '__main__':
     parser.add_argument('--internals', action='store_true', help='Observe complete RNG state, logic clock, and queue counts')
     parser.add_argument('--support', action='store_true', help='Include player/enemy supporters in buff observations')
     parser.add_argument('--queues', action='store_true', help='Read queued effect graphs; requires --internals')
+    parser.add_argument('--release-observation-roots', action='store_true', help='Release temporary managed roots after each complete observation')
     parser.add_argument('--engine', choices=['python', 'native-batch', 'native-direct', 'native-profile'], default='python')
     parser.add_argument('--repeat', type=int, default=1, help='Sequential new battles with shared loaded data; no battle snapshot reuse')
     parser.add_argument('--timeout-seconds', type=int, default=60, help='Worker wall-time limit per requested round')
