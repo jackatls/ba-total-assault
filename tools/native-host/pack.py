@@ -145,7 +145,7 @@ def run(args):
         command += ['--max-updates', str(args.max_updates)]
     if not args.api_cache:
         command.append('--no-api-cache')
-    for name in ('buffs', 'internals', 'support', 'queues', 'world', 'release_observation_roots'):
+    for name in ('buffs', 'internals', 'support', 'queues', 'world', 'release_observation_roots', 'release_battle_roots'):
         if getattr(args, name):
             command.append('--' + name.replace('_', '-'))
     environment = os.environ.copy()
@@ -177,7 +177,7 @@ def main():
     execute.add_argument('--seed', type=int)
     execute.add_argument('--max-updates', type=int)
     execute.add_argument('--api-cache', action=argparse.BooleanOptionalAction, default=True)
-    for name in ('buffs', 'internals', 'support', 'queues', 'world', 'release-observation-roots'):
+    for name in ('buffs', 'internals', 'support', 'queues', 'world', 'release-observation-roots', 'release-battle-roots'):
         execute.add_argument('--' + name, action='store_true')
     args = parser.parse_args()
     if args.action == 'create':

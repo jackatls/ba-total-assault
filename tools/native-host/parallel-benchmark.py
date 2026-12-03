@@ -46,6 +46,10 @@ def run_job(job, args, group):
     if args.full_observations:
         command += ['--' + name for name in case['observations']]
         command += ['--release-observation-roots']
+    elif args.release_observation_roots:
+        command += ['--release-observation-roots']
+    if args.release_battle_roots:
+        command += ['--release-battle-roots']
     began = time.perf_counter_ns()
     with (group / f'job-{index:03}.stdout.log').open('xb') as stdout, (group / f'job-{index:03}.stderr.log').open('xb') as stderr:
         process = subprocess.Popen(command, stdout=stdout, stderr=stderr, creationflags=subprocess.CREATE_NO_WINDOW)
@@ -109,6 +113,8 @@ def main():
     parser.add_argument('--repeat', type=int, default=12)
     parser.add_argument('--checkpoint-frames', type=int, default=300)
     parser.add_argument('--full-observations', action='store_true', help='Use each case observation flags/fields for correctness checks')
+    parser.add_argument('--release-observation-roots', action='store_true')
+    parser.add_argument('--release-battle-roots', action='store_true')
     parser.add_argument('--timeout-seconds', type=int, default=120)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
@@ -152,6 +158,8 @@ def main():
     (args.output / '.gitignore').write_text('*\n', encoding='utf-8')
     write(args.output / 'configuration.json', dict(cases=cases, workers=args.workers, copies=args.copies, repeat=args.repeat,
           checkpoint_frames=args.checkpoint_frames, full_observations=args.full_observations, timeout_seconds=args.timeout_seconds))
+    write(args.output / 'ownership-options.json', dict(release_battle_roots=args.release_battle_roots,
+          release_observation_roots=args.release_observation_roots or args.full_observations))
     write(args.output / 'source-manifest.json', manifest)
     jobs = [(i + 1, case) for i, case in enumerate(cases * args.copies)]
     groups = []

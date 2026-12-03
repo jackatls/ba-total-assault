@@ -387,6 +387,7 @@ def worker(args, runtime=None):
     started = time.perf_counter()
     reuse_data = runtime is not None
     runtime = runtime or host.Runtime(args.game.resolve(), cache_api=args.api_cache)
+    round_root_mark = len(runtime.handles)
     if args.trace:
         host.emit(check='trace_ready', pid=os.getpid())
         if sys.stdin.readline().strip() != 'continue':
@@ -397,6 +398,11 @@ def worker(args, runtime=None):
         for path in sorted(args.data_dir.glob('*.json')):
             runtime.register_data_row(json.loads(path.read_text(encoding='utf-8')))
     runtime.bootstrap_repository()
+    if not reuse_data:
+        # Keep shared data and the first initial-setting graph rooted. Later
+        # rounds restore fresh settings inside their own scope. No load order
+        # or native initialization behavior changes for this ownership option.
+        round_root_mark = len(runtime.handles)
     loaded = time.perf_counter()
     obs = Observation(runtime, args.stats, args.buffs, args.internals, args.support, args.queues, args.world)
     context = fixture.get('initialRuntimeContext')
@@ -427,6 +433,7 @@ def worker(args, runtime=None):
     configuration = dict(initial=initial,
                          plan=plan, checkpoint_frames=args.checkpoint_frames, max_updates=max_updates,
                          release_observation_roots=args.release_observation_roots,
+                         release_battle_roots=args.release_battle_roots,
                          api_cache=args.api_cache,
                          observations={name: getattr(args, name) for name in ('stats', 'buffs', 'internals', 'support', 'queues', 'world')},
                          inputs=[], equivalence_verified=False)
@@ -518,6 +525,10 @@ def worker(args, runtime=None):
     modules = runtime.module_paths()
     if Path(modules['GameAssembly.dll']).resolve() != (args.game / 'GameAssembly.dll').resolve():
         raise RuntimeError('Native assembly loaded outside requested runtime')
+    # Every observation/input/report value is now plain Python data. The old
+    # wrapper, Battle, and batch-context pointers must never be invoked again.
+    roots_before_release = len(runtime.handles)
+    released_battle_roots = runtime.release_since(round_root_mark) if args.release_battle_roots else 0
     report = dict(engine='original GameAssembly in standalone Python process', loop=args.engine,
                   worker_pid=os.getpid(), execution_interval_ns=[execution_started_ns, time.perf_counter_ns()],
                   worker_cpu_seconds=time.process_time()-cpu_started, process_memory_bytes=process_memory(),
@@ -530,6 +541,8 @@ def worker(args, runtime=None):
                   profile_tsc_buckets=batch.profile if batch else None,
                   timing_is_diagnostic=args.engine == 'native-profile' or args.profile_wait or args.trace,
                   native_roots=dict(retained=len(runtime.handles), released_observations=released_roots,
+                                    round_baseline=round_root_mark, before_battle_release=roots_before_release,
+                                    released_battle=released_battle_roots, release_battle_roots=args.release_battle_roots,
                                     release_observation_roots=args.release_observation_roots),
                   api_cache=dict(enabled=runtime.cache_api, signatures=len(runtime.api_cache)),
                   timings_ms=dict(load=(loaded-started)*1000, initialize=(ready-loaded)*1000,
@@ -567,6 +580,7 @@ if __name__ == '__main__':
     parser.add_argument('--queues', action='store_true', help='Read queued effect graphs; requires --internals')
     parser.add_argument('--world', action='store_true', help='Observe registered entities, transforms, boss phase/groggy and special state')
     parser.add_argument('--release-observation-roots', action='store_true', help='Release temporary managed roots after each complete observation')
+    parser.add_argument('--release-battle-roots', action='store_true', help='Release per-round host GC roots after capturing the final native state')
     parser.add_argument('--api-cache', action=argparse.BooleanOptionalAction, default=True, help='Cache typed native API bindings; --no-api-cache retains baseline behavior')
     parser.add_argument('--engine', choices=['python', 'native-batch', 'native-direct', 'native-profile'], default='python')
     parser.add_argument('--repeat', type=int, default=1, help='Sequential new battles with shared loaded data; no battle snapshot reuse')

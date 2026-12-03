@@ -1,0 +1,898 @@
+{
+  "format": "ba-native-batch-lifetime-evidence-v1",
+  "date": "2026-12-04",
+  "base_commit": "a9d54e679bd6cbbf3dfc4637080b396b60c9a829",
+  "scope": "ShiroKuro Hardcore EX, seeds 876 and 314159; initial graph and native logic unchanged",
+  "full_observation_regressions": [
+    {
+      "workers": 2,
+      "completed_battles": 4,
+      "elapsed_seconds": 294.1167569,
+      "battles_per_second": 0.013600041161068577,
+      "peak_overlapping_native_battles": 2,
+      "distinct_native_pids": 2,
+      "median_warm_round_ms": 105395.53089999936,
+      "maximum_worker_peak_working_set_bytes": 334475264,
+      "same_observed_state": true,
+      "checkpoint_count": 15074
+    },
+    {
+      "workers": 1,
+      "completed_battles": 2,
+      "elapsed_seconds": 49.5786905,
+      "battles_per_second": 0.04033991176108211,
+      "peak_overlapping_native_battles": 1,
+      "distinct_native_pids": 1,
+      "median_warm_round_ms": 22589.035100005276,
+      "maximum_worker_peak_working_set_bytes": 319787008,
+      "same_observed_state": true,
+      "checkpoint_count": 5512
+    }
+  ],
+  "full_observation_checkpoints": 20586,
+  "comparisons": [
+    {
+      "mode": "short-retained",
+      "workers": 16,
+      "rounds_per_process": 12,
+      "elapsed_seconds": [
+        55.2323312,
+        53.3021807
+      ],
+      "battles_per_trial": 768,
+      "combined_battles_per_second": 14.152180473389128,
+      "median_warm_round_ms": 631.1859499983257,
+      "maximum_worker_peak_working_set_bytes": 462139392,
+      "median_last_round_working_set_bytes": 445550592.0,
+      "checkpoints": 21504,
+      "trajectories": [
+        {
+          "round": 1,
+          "median_working_set_bytes": 320530432.0,
+          "median_private_bytes": 260343808.0,
+          "median_retained_roots": 209666.5
+        },
+        {
+          "round": 2,
+          "median_working_set_bytes": 332128256.0,
+          "median_private_bytes": 272359424.0,
+          "median_retained_roots": 219136.0
+        },
+        {
+          "round": 3,
+          "median_working_set_bytes": 348598272.0,
+          "median_private_bytes": 296730624.0,
+          "median_retained_roots": 228605.5
+        },
+        {
+          "round": 4,
+          "median_working_set_bytes": 356548608.0,
+          "median_private_bytes": 306788352.0,
+          "median_retained_roots": 238075.0
+        },
+        {
+          "round": 5,
+          "median_working_set_bytes": 366946304.0,
+          "median_private_bytes": 314632192.0,
+          "median_retained_roots": 247544.5
+        },
+        {
+          "round": 6,
+          "median_working_set_bytes": 376743936.0,
+          "median_private_bytes": 331804672.0,
+          "median_retained_roots": 257014.0
+        },
+        {
+          "round": 7,
+          "median_working_set_bytes": 389767168.0,
+          "median_private_bytes": 332861440.0,
+          "median_retained_roots": 266483.5
+        },
+        {
+          "round": 8,
+          "median_working_set_bytes": 400424960.0,
+          "median_private_bytes": 350838784.0,
+          "median_retained_roots": 275953.0
+        },
+        {
+          "round": 9,
+          "median_working_set_bytes": 412164096.0,
+          "median_private_bytes": 366850048.0,
+          "median_retained_roots": 285422.5
+        },
+        {
+          "round": 10,
+          "median_working_set_bytes": 419704832.0,
+          "median_private_bytes": 368488448.0,
+          "median_retained_roots": 294892.0
+        },
+        {
+          "round": 11,
+          "median_working_set_bytes": 433950720.0,
+          "median_private_bytes": 385574912.0,
+          "median_retained_roots": 304361.5
+        },
+        {
+          "round": 12,
+          "median_working_set_bytes": 445550592.0,
+          "median_private_bytes": 401829888.0,
+          "median_retained_roots": 313831.0
+        }
+      ]
+    },
+    {
+      "mode": "long-retained",
+      "workers": 16,
+      "rounds_per_process": 48,
+      "elapsed_seconds": [
+        40.7831503,
+        40.2363857
+      ],
+      "battles_per_trial": 768,
+      "combined_battles_per_second": 18.95839048004422,
+      "median_warm_round_ms": 637.858199999755,
+      "maximum_worker_peak_working_set_bytes": 878567424,
+      "median_last_round_working_set_bytes": 814561280.0,
+      "checkpoints": 21504,
+      "trajectories": [
+        {
+          "round": 1,
+          "median_working_set_bytes": 320643072.0,
+          "median_private_bytes": 260352000.0,
+          "median_retained_roots": 209666.5
+        },
+        {
+          "round": 2,
+          "median_working_set_bytes": 332355584.0,
+          "median_private_bytes": 272429056.0,
+          "median_retained_roots": 219136.0
+        },
+        {
+          "round": 3,
+          "median_working_set_bytes": 348508160.0,
+          "median_private_bytes": 296669184.0,
+          "median_retained_roots": 228605.5
+        },
+        {
+          "round": 4,
+          "median_working_set_bytes": 361639936.0,
+          "median_private_bytes": 313835520.0,
+          "median_retained_roots": 238075.0
+        },
+        {
+          "round": 5,
+          "median_working_set_bytes": 364816384.0,
+          "median_private_bytes": 314509312.0,
+          "median_retained_roots": 247544.5
+        },
+        {
+          "round": 6,
+          "median_working_set_bytes": 381706240.0,
+          "median_private_bytes": 331802624.0,
+          "median_retained_roots": 257014.0
+        },
+        {
+          "round": 7,
+          "median_working_set_bytes": 389017600.0,
+          "median_private_bytes": 332279808.0,
+          "median_retained_roots": 266483.5
+        },
+        {
+          "round": 8,
+          "median_working_set_bytes": 400406528.0,
+          "median_private_bytes": 350539776.0,
+          "median_retained_roots": 275953.0
+        },
+        {
+          "round": 9,
+          "median_working_set_bytes": 412311552.0,
+          "median_private_bytes": 367075328.0,
+          "median_retained_roots": 285422.5
+        },
+        {
+          "round": 10,
+          "median_working_set_bytes": 419715072.0,
+          "median_private_bytes": 367978496.0,
+          "median_retained_roots": 294892.0
+        },
+        {
+          "round": 11,
+          "median_working_set_bytes": 432969728.0,
+          "median_private_bytes": 385060864.0,
+          "median_retained_roots": 304361.5
+        },
+        {
+          "round": 12,
+          "median_working_set_bytes": 448854016.0,
+          "median_private_bytes": 401881088.0,
+          "median_retained_roots": 313831.0
+        },
+        {
+          "round": 13,
+          "median_working_set_bytes": 453427200.0,
+          "median_private_bytes": 402683904.0,
+          "median_retained_roots": 323300.5
+        },
+        {
+          "round": 14,
+          "median_working_set_bytes": 462788608.0,
+          "median_private_bytes": 403587072.0,
+          "median_retained_roots": 332770.0
+        },
+        {
+          "round": 15,
+          "median_working_set_bytes": 472252416.0,
+          "median_private_bytes": 420173824.0,
+          "median_retained_roots": 342239.5
+        },
+        {
+          "round": 16,
+          "median_working_set_bytes": 483002368.0,
+          "median_private_bytes": 437053440.0,
+          "median_retained_roots": 351709.0
+        },
+        {
+          "round": 17,
+          "median_working_set_bytes": 499587072.0,
+          "median_private_bytes": 454793216.0,
+          "median_retained_roots": 361178.5
+        },
+        {
+          "round": 18,
+          "median_working_set_bytes": 512356352.0,
+          "median_private_bytes": 457541632.0,
+          "median_retained_roots": 370648.0
+        },
+        {
+          "round": 19,
+          "median_working_set_bytes": 516988928.0,
+          "median_private_bytes": 465039360.0,
+          "median_retained_roots": 380117.5
+        },
+        {
+          "round": 20,
+          "median_working_set_bytes": 522364928.0,
+          "median_private_bytes": 474585088.0,
+          "median_retained_roots": 389587.0
+        },
+        {
+          "round": 21,
+          "median_working_set_bytes": 530835456.0,
+          "median_private_bytes": 475023360.0,
+          "median_retained_roots": 399056.5
+        },
+        {
+          "round": 22,
+          "median_working_set_bytes": 543594496.0,
+          "median_private_bytes": 492296192.0,
+          "median_retained_roots": 408526.0
+        },
+        {
+          "round": 23,
+          "median_working_set_bytes": 555640832.0,
+          "median_private_bytes": 509458432.0,
+          "median_retained_roots": 417995.5
+        },
+        {
+          "round": 24,
+          "median_working_set_bytes": 572489728.0,
+          "median_private_bytes": 526200832.0,
+          "median_retained_roots": 427465.0
+        },
+        {
+          "round": 25,
+          "median_working_set_bytes": 583020544.0,
+          "median_private_bytes": 527382528.0,
+          "median_retained_roots": 436934.5
+        },
+        {
+          "round": 26,
+          "median_working_set_bytes": 591646720.0,
+          "median_private_bytes": 542617600.0,
+          "median_retained_roots": 446404.0
+        },
+        {
+          "round": 27,
+          "median_working_set_bytes": 594190336.0,
+          "median_private_bytes": 544446464.0,
+          "median_retained_roots": 455873.5
+        },
+        {
+          "round": 28,
+          "median_working_set_bytes": 604022784.0,
+          "median_private_bytes": 560373760.0,
+          "median_retained_roots": 465343.0
+        },
+        {
+          "round": 29,
+          "median_working_set_bytes": 611031040.0,
+          "median_private_bytes": 561631232.0,
+          "median_retained_roots": 474812.5
+        },
+        {
+          "round": 30,
+          "median_working_set_bytes": 619307008.0,
+          "median_private_bytes": 562124800.0,
+          "median_retained_roots": 484282.0
+        },
+        {
+          "round": 31,
+          "median_working_set_bytes": 629057536.0,
+          "median_private_bytes": 579205120.0,
+          "median_retained_roots": 493751.5
+        },
+        {
+          "round": 32,
+          "median_working_set_bytes": 644321280.0,
+          "median_private_bytes": 596451328.0,
+          "median_retained_roots": 503221.0
+        },
+        {
+          "round": 33,
+          "median_working_set_bytes": 664711168.0,
+          "median_private_bytes": 614146048.0,
+          "median_retained_roots": 512690.5
+        },
+        {
+          "round": 34,
+          "median_working_set_bytes": 678389760.0,
+          "median_private_bytes": 630011904.0,
+          "median_retained_roots": 522160.0
+        },
+        {
+          "round": 35,
+          "median_working_set_bytes": 685445120.0,
+          "median_private_bytes": 631799808.0,
+          "median_retained_roots": 531629.5
+        },
+        {
+          "round": 36,
+          "median_working_set_bytes": 703461376.0,
+          "median_private_bytes": 648871936.0,
+          "median_retained_roots": 541099.0
+        },
+        {
+          "round": 37,
+          "median_working_set_bytes": 707057664.0,
+          "median_private_bytes": 650569728.0,
+          "median_retained_roots": 550568.5
+        },
+        {
+          "round": 38,
+          "median_working_set_bytes": 714360832.0,
+          "median_private_bytes": 666042368.0,
+          "median_retained_roots": 560038.0
+        },
+        {
+          "round": 39,
+          "median_working_set_bytes": 722051072.0,
+          "median_private_bytes": 670402560.0,
+          "median_retained_roots": 569507.5
+        },
+        {
+          "round": 40,
+          "median_working_set_bytes": 729204736.0,
+          "median_private_bytes": 683837440.0,
+          "median_retained_roots": 578977.0
+        },
+        {
+          "round": 41,
+          "median_working_set_bytes": 738418688.0,
+          "median_private_bytes": 687702016.0,
+          "median_retained_roots": 588446.5
+        },
+        {
+          "round": 42,
+          "median_working_set_bytes": 748220416.0,
+          "median_private_bytes": 704249856.0,
+          "median_retained_roots": 597916.0
+        },
+        {
+          "round": 43,
+          "median_working_set_bytes": 759689216.0,
+          "median_private_bytes": 705607680.0,
+          "median_retained_roots": 607385.5
+        },
+        {
+          "round": 44,
+          "median_working_set_bytes": 768464896.0,
+          "median_private_bytes": 722343936.0,
+          "median_retained_roots": 616855.0
+        },
+        {
+          "round": 45,
+          "median_working_set_bytes": 779882496.0,
+          "median_private_bytes": 723019776.0,
+          "median_retained_roots": 626324.5
+        },
+        {
+          "round": 46,
+          "median_working_set_bytes": 795613184.0,
+          "median_private_bytes": 747937792.0,
+          "median_retained_roots": 635794.0
+        },
+        {
+          "round": 47,
+          "median_working_set_bytes": 806287360.0,
+          "median_private_bytes": 757727232.0,
+          "median_retained_roots": 645263.5
+        },
+        {
+          "round": 48,
+          "median_working_set_bytes": 814561280.0,
+          "median_private_bytes": 758028288.0,
+          "median_retained_roots": 654733.0
+        }
+      ]
+    },
+    {
+      "mode": "long-released",
+      "workers": 16,
+      "rounds_per_process": 48,
+      "elapsed_seconds": [
+        38.1064481,
+        40.3730992
+      ],
+      "battles_per_trial": 768,
+      "combined_battles_per_second": 19.571978341419406,
+      "median_warm_round_ms": 650.4338000013377,
+      "maximum_worker_peak_working_set_bytes": 404873216,
+      "median_last_round_working_set_bytes": 356685824.0,
+      "checkpoints": 21504,
+      "trajectories": [
+        {
+          "round": 1,
+          "median_working_set_bytes": 320505856.0,
+          "median_private_bytes": 260372480.0,
+          "median_retained_roots": 202641.0
+        },
+        {
+          "round": 2,
+          "median_working_set_bytes": 331620352.0,
+          "median_private_bytes": 278398976.0,
+          "median_retained_roots": 202641.0
+        },
+        {
+          "round": 3,
+          "median_working_set_bytes": 332275712.0,
+          "median_private_bytes": 272234496.0,
+          "median_retained_roots": 202641.0
+        },
+        {
+          "round": 4,
+          "median_working_set_bytes": 338040832.0,
+          "median_private_bytes": 278706176.0,
+          "median_retained_roots": 202641.0
+        },
+        {
+          "round": 5,
+          "median_working_set_bytes": 345300992.0,
+          "median_private_bytes": 285452288.0,
+          "median_retained_roots": 202641.0
+        },
+        {
+          "round": 6,
+          "median_working_set_bytes": 345382912.0,
+          "median_private_bytes": 289396736.0,
+          "median_retained_roots": 202641.0
+        },
+        {
+          "round": 7,
+          "median_working_set_bytes": 346105856.0,
+          "median_private_bytes": 294551552.0,
+          "median_retained_roots": 202641.0
+        },
+        {
+          "round": 8,
+          "median_working_set_bytes": 346040320.0,
+          "median_private_bytes": 294531072.0,
+          "median_retained_roots": 202641.0
+        },
+        {
+          "round": 9,
+          "median_working_set_bytes": 346324992.0,
+          "median_private_bytes": 295028736.0,
+          "median_retained_roots": 202641.0
+        },
+        {
+          "round": 10,
+          "median_working_set_bytes": 347021312.0,
+          "median_private_bytes": 294475776.0,
+          "median_retained_roots": 202641.0
+        },
+        {
+          "round": 11,
+          "median_working_set_bytes": 346507264.0,
+          "median_private_bytes": 294699008.0,
+          "median_retained_roots": 202641.0
+        },
+        {
+          "round": 12,
+          "median_working_set_bytes": 346718208.0,
+          "median_private_bytes": 294060032.0,
+          "median_retained_roots": 202641.0
+        },
+        {
+          "round": 13,
+          "median_working_set_bytes": 345841664.0,
+          "median_private_bytes": 291033088.0,
+          "median_retained_roots": 202641.0
+        },
+        {
+          "round": 14,
+          "median_working_set_bytes": 346681344.0,
+          "median_private_bytes": 293203968.0,
+          "median_retained_roots": 202641.0
+        },
+        {
+          "round": 15,
+          "median_working_set_bytes": 349603840.0,
+          "median_private_bytes": 294506496.0,
+          "median_retained_roots": 202641.0
+        },
+        {
+          "round": 16,
+          "median_working_set_bytes": 346816512.0,
+          "median_private_bytes": 293875712.0,
+          "median_retained_roots": 202641.0
+        },
+        {
+          "round": 17,
+          "median_working_set_bytes": 352571392.0,
+          "median_private_bytes": 294660096.0,
+          "median_retained_roots": 202641.0
+        },
+        {
+          "round": 18,
+          "median_working_set_bytes": 355125248.0,
+          "median_private_bytes": 295321600.0,
+          "median_retained_roots": 202641.0
+        },
+        {
+          "round": 19,
+          "median_working_set_bytes": 348303360.0,
+          "median_private_bytes": 294342656.0,
+          "median_retained_roots": 202641.0
+        },
+        {
+          "round": 20,
+          "median_working_set_bytes": 352090112.0,
+          "median_private_bytes": 294645760.0,
+          "median_retained_roots": 202641.0
+        },
+        {
+          "round": 21,
+          "median_working_set_bytes": 355672064.0,
+          "median_private_bytes": 295684096.0,
+          "median_retained_roots": 202641.0
+        },
+        {
+          "round": 22,
+          "median_working_set_bytes": 350375936.0,
+          "median_private_bytes": 294303744.0,
+          "median_retained_roots": 202641.0
+        },
+        {
+          "round": 23,
+          "median_working_set_bytes": 352512000.0,
+          "median_private_bytes": 294213632.0,
+          "median_retained_roots": 202641.0
+        },
+        {
+          "round": 24,
+          "median_working_set_bytes": 354887680.0,
+          "median_private_bytes": 295030784.0,
+          "median_retained_roots": 202641.0
+        },
+        {
+          "round": 25,
+          "median_working_set_bytes": 354924544.0,
+          "median_private_bytes": 294998016.0,
+          "median_retained_roots": 202641.0
+        },
+        {
+          "round": 26,
+          "median_working_set_bytes": 353521664.0,
+          "median_private_bytes": 294602752.0,
+          "median_retained_roots": 202641.0
+        },
+        {
+          "round": 27,
+          "median_working_set_bytes": 354664448.0,
+          "median_private_bytes": 294916096.0,
+          "median_retained_roots": 202641.0
+        },
+        {
+          "round": 28,
+          "median_working_set_bytes": 355067904.0,
+          "median_private_bytes": 295911424.0,
+          "median_retained_roots": 202641.0
+        },
+        {
+          "round": 29,
+          "median_working_set_bytes": 356106240.0,
+          "median_private_bytes": 296507392.0,
+          "median_retained_roots": 202641.0
+        },
+        {
+          "round": 30,
+          "median_working_set_bytes": 354541568.0,
+          "median_private_bytes": 294973440.0,
+          "median_retained_roots": 202641.0
+        },
+        {
+          "round": 31,
+          "median_working_set_bytes": 355330048.0,
+          "median_private_bytes": 295741440.0,
+          "median_retained_roots": 202641.0
+        },
+        {
+          "round": 32,
+          "median_working_set_bytes": 356982784.0,
+          "median_private_bytes": 297920512.0,
+          "median_retained_roots": 202641.0
+        },
+        {
+          "round": 33,
+          "median_working_set_bytes": 355739648.0,
+          "median_private_bytes": 295753728.0,
+          "median_retained_roots": 202641.0
+        },
+        {
+          "round": 34,
+          "median_working_set_bytes": 355072000.0,
+          "median_private_bytes": 295962624.0,
+          "median_retained_roots": 202641.0
+        },
+        {
+          "round": 35,
+          "median_working_set_bytes": 355854336.0,
+          "median_private_bytes": 295985152.0,
+          "median_retained_roots": 202641.0
+        },
+        {
+          "round": 36,
+          "median_working_set_bytes": 355010560.0,
+          "median_private_bytes": 295673856.0,
+          "median_retained_roots": 202641.0
+        },
+        {
+          "round": 37,
+          "median_working_set_bytes": 355721216.0,
+          "median_private_bytes": 295798784.0,
+          "median_retained_roots": 202641.0
+        },
+        {
+          "round": 38,
+          "median_working_set_bytes": 357263360.0,
+          "median_private_bytes": 298592256.0,
+          "median_retained_roots": 202641.0
+        },
+        {
+          "round": 39,
+          "median_working_set_bytes": 355952640.0,
+          "median_private_bytes": 296022016.0,
+          "median_retained_roots": 202641.0
+        },
+        {
+          "round": 40,
+          "median_working_set_bytes": 355346432.0,
+          "median_private_bytes": 295278592.0,
+          "median_retained_roots": 202641.0
+        },
+        {
+          "round": 41,
+          "median_working_set_bytes": 356100096.0,
+          "median_private_bytes": 296409088.0,
+          "median_retained_roots": 202641.0
+        },
+        {
+          "round": 42,
+          "median_working_set_bytes": 355522560.0,
+          "median_private_bytes": 295737344.0,
+          "median_retained_roots": 202641.0
+        },
+        {
+          "round": 43,
+          "median_working_set_bytes": 355764224.0,
+          "median_private_bytes": 295847936.0,
+          "median_retained_roots": 202641.0
+        },
+        {
+          "round": 44,
+          "median_working_set_bytes": 355696640.0,
+          "median_private_bytes": 295708672.0,
+          "median_retained_roots": 202641.0
+        },
+        {
+          "round": 45,
+          "median_working_set_bytes": 356087808.0,
+          "median_private_bytes": 296347648.0,
+          "median_retained_roots": 202641.0
+        },
+        {
+          "round": 46,
+          "median_working_set_bytes": 356124672.0,
+          "median_private_bytes": 296331264.0,
+          "median_retained_roots": 202641.0
+        },
+        {
+          "round": 47,
+          "median_working_set_bytes": 355913728.0,
+          "median_private_bytes": 295944192.0,
+          "median_retained_roots": 202641.0
+        },
+        {
+          "round": 48,
+          "median_working_set_bytes": 356685824.0,
+          "median_private_bytes": 296675328.0,
+          "median_retained_roots": 202641.0
+        }
+      ]
+    }
+  ],
+  "total_throughput_battles": 4608,
+  "total_throughput_checkpoints": 64512,
+  "combined_improvement_vs_short_retained": 1.3829655704448742,
+  "cleanup_speedup_claim": "Only two paired trials; cleanup alone is not claimed as a stable speedup. Longer batches amortize startup.",
+  "root_ownership": "Shared data and first setting graph remain rooted; per-round host GC handles are freed only after all native observations are materialized. No forced GC, native rule changes, or arbitrary snapshot restoration.",
+  "opt_in": true,
+  "portable": {
+    "files": 144,
+    "bytes": 324730189,
+    "invoked_from": "C:/Windows/Temp",
+    "comparison": {
+      "compared_fields": [
+        "battle",
+        "logicState",
+        "entities",
+        "summary",
+        "cards",
+        "skillUses",
+        "internals",
+        "buffs",
+        "world"
+      ],
+      "rounds": [
+        {
+          "round": "run-001",
+          "checkpoints": 13,
+          "same_observed_state": true,
+          "native_roots": {
+            "retained": 202641,
+            "released_observations": 32524,
+            "round_baseline": 202641,
+            "before_battle_release": 202651,
+            "released_battle": 10,
+            "release_battle_roots": true,
+            "release_observation_roots": true
+          }
+        },
+        {
+          "round": "run-002",
+          "checkpoints": 13,
+          "same_observed_state": true,
+          "native_roots": {
+            "retained": 202641,
+            "released_observations": 32520,
+            "round_baseline": 202641,
+            "before_battle_release": 205099,
+            "released_battle": 2458,
+            "release_battle_roots": true,
+            "release_observation_roots": true
+          }
+        },
+        {
+          "round": "run-003",
+          "checkpoints": 13,
+          "same_observed_state": true,
+          "native_roots": {
+            "retained": 202641,
+            "released_observations": 32520,
+            "round_baseline": 202641,
+            "before_battle_release": 205099,
+            "released_battle": 2458,
+            "release_battle_roots": true,
+            "release_observation_roots": true
+          }
+        }
+      ],
+      "complete_world_equivalence_verified": false,
+      "ui_equivalence_verified": false
+    }
+  },
+  "unbounded_lifetime_verified": false,
+  "complete_world_equivalence_verified": false,
+  "ui_equivalence_verified": false,
+  "source_sha256": {
+    "tools/native-host/run-battle.py": "39d5ea56048effb393a551c3dfe03f1d03aafdadaf7eea111af5d9716f5e3e71",
+    "tools/native-host/parallel-benchmark.py": "fa8f317ca879e6a73cb7d848ff9671b26518bf22ed258434feb96550a42e2cb0",
+    "tools/native-host/pack.py": "33bd8df801ffedc607c33bbcd8df54ec54fb16ce0781eb14d173863e98c4e513"
+  },
+  "local_artifact_manifests_sha256": {
+    ".local/native-batch-short-retained-a/artifact-manifest.json": "1029b64da1343681a851fba34cd500b29e598504ad55d4801a4201c3a2940664",
+    ".local/native-batch-short-retained-b/artifact-manifest.json": "d715e57ff0c8ebd1bd8f6ca2cc8f711dd57577d4b59401a133f48c1357c87037",
+    ".local/native-batch-long-retained-a/artifact-manifest.json": "0b56bc76fd635146797985d4b5fcb4bf66ebd77e797aac76a52110c6c373d77a",
+    ".local/native-batch-long-retained-b/artifact-manifest.json": "b4c86559077f73c0914bb4ddc781628072c9f1781fda0dd6109cf6f527d42f80",
+    ".local/native-batch-long-released-a/artifact-manifest.json": "c0051fcd7df0959daaeb993b8b5b81a10864736c1527d62ac7de181b86301a27",
+    ".local/native-batch-long-released-b/artifact-manifest.json": "db0459ca68eb0921640ac556e5270f68d7b721b823d59abb176c56b1422e9e1d",
+    ".local/native-round-roots-full-check-01/artifact-manifest.json": "c5e9a8d36320bfcffd900d9cc8883817ca7504db16c3dec670f41b3d3f8e69f2",
+    ".local/native-binah-round-roots-check-01/artifact-manifest.json": "060a8eacb53c55eb1d4b2423459871fe8afa67ed5fa263a4b593048ca9aafaac",
+    ".local/native-shiro-portable-run-04/artifact-manifest.json": "79f54f829ecd75019f96d03d150f7f4ce2af2122bdc60696bdc53dd2975eff99",
+    ".local/native-lifetime-unseen-reference-20261204/artifact-manifest.json": "bb9d74b0cb022a19b0d56d2c9cd25c8f3f379e66d798188c58d7102faaf016ac",
+    ".local/native-lifetime-unseen-standalone-20261204/artifact-manifest.json": "b126a4e4e435c1067afd30f11d8edb5fb05cd16533785a3f979147420798f357"
+  },
+  "orchestration_sha256": "11a8ef0092214ffbe46cbeb9d9f50edd166e471d70a0633944ccd5f04d897494",
+  "unseen_seed_validation": {
+    "seed": 20261204,
+    "scenario": "ShiroKuro Hardcore, no EX",
+    "selected_after_code_and_batch_parameters_frozen": true,
+    "freeze_sha256": "0b685d50c97d527fd7504ab32139a6d5c2c940abfde3d7061eb08c8a11d43c20",
+    "source_matches_completed_benchmarks": true,
+    "clear_frame": 4149,
+    "total_checkpoints": 8300,
+    "rounds": [
+      {
+        "round": "run-001",
+        "comparison": {
+          "same_observed_state": true,
+          "reference_checkpoints": 4150,
+          "candidate_checkpoints": 4150,
+          "compared_fields": [
+            "battle",
+            "logicState",
+            "entities",
+            "summary",
+            "cards",
+            "skillUses",
+            "internals",
+            "world"
+          ],
+          "first_difference": null,
+          "complete_world_equivalence_verified": false,
+          "ui_equivalence_verified": false
+        },
+        "native_roots": {
+          "retained": 202641,
+          "released_observations": 3407068,
+          "round_baseline": 202641,
+          "before_battle_release": 202651,
+          "released_battle": 10,
+          "release_battle_roots": true,
+          "release_observation_roots": true
+        }
+      },
+      {
+        "round": "run-002",
+        "comparison": {
+          "same_observed_state": true,
+          "reference_checkpoints": 4150,
+          "candidate_checkpoints": 4150,
+          "compared_fields": [
+            "battle",
+            "logicState",
+            "entities",
+            "summary",
+            "cards",
+            "skillUses",
+            "internals",
+            "world"
+          ],
+          "first_difference": null,
+          "complete_world_equivalence_verified": false,
+          "ui_equivalence_verified": false
+        },
+        "native_roots": {
+          "retained": 202641,
+          "released_observations": 3407068,
+          "round_baseline": 202641,
+          "before_battle_release": 205099,
+          "released_battle": 2458,
+          "release_battle_roots": true,
+          "release_observation_roots": true
+        }
+      }
+    ]
+  },
+  "total_full_observation_checkpoints": 28886
+}

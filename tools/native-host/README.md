@@ -101,6 +101,33 @@ python tools/native-host/parallel-benchmark.py --cases tools/native-host/example
 
 这些结果覆盖两个固定种子的白黑三次 EX 场景、每个进程 12 局，并包含反复启动的代价。重复执行会保留更多原生对象和内存；目前依靠批次结束时退出进程回收资源，**未证明无限期常驻运行的内存稳定性**。下一步需验证更长的数据复用批次及对象生命周期，在不改变原生结果的前提下降低初始化占比。此处还没有新的搜索高分、完整四分钟局或真实 UI 复现成绩。
 
+### 每局宿主引用释放与长批次
+
+`--release-battle-roots` 是显式选项：完成全部原生观察并转成 Python 数据后，用原始 `gchandle_free` 释放本局宿主持有的强引用，原生 GC 自行决定回收时机。共享数据及第一次恢复的初始设置图保持常驻；后续每局恢复的新设置、wrapper、Battle 和临时观察值属于本局作用域。原来的数据加载顺序、创建新 Battle 的方式以及原生更新/出牌逻辑保持不变。`--release-observation-roots` 仍可在局内释放临时观察引用；完整逐帧导出建议同时启用两项。场景包入口转发这两个选项。
+
+白黑两个种子各连续两局的 15,074 个逐帧状态，以及 Binah 连续两局的 5512 个逐帧状态通过所选字段对照，覆盖释放后再次创建战斗的情况。白黑独立场景包从 `C:\Windows\Temp` 连跑三局，39 个检查点的角色/牌组/输入、RNG/时钟、Buff、延迟载荷及所选场上对象字段也通过。
+
+代码和批次参数固定后，另选此前未参与这些验证的种子 `20261204`：白黑无 EX 在 4149 帧 Clear，连续两局各 4150 个状态通过角色/牌组/输入、完整 RNG/时钟及所选场上对象对照。两局结束时宿主引用均回到 202,641；此次未额外采集 Buff 和延迟载荷。公开记录保留冻结代码哈希及两次比较结果，本轮逐帧回归与新种子验证合计 28,886 个状态。
+
+同为 16 进程、每组 768 局，按短批次/长批次/清理长批次及反序各测一次：
+
+| 每进程局数与引用管理 | 两次耗时（秒） | 合并吞吐（局/秒） | 单进程峰值工作集上界（MiB） |
+| --- | --- | ---: | ---: |
+| 12 局，保留引用 | 55.23 / 53.30 | 14.15 | 440.7 |
+| 48 局，保留引用 | 40.78 / 40.24 | 18.96 | 837.9 |
+| 48 局，每局结束释放 | 38.11 / 40.37 | 19.57 | 386.1 |
+
+4608 局的 64,512 个检查点全部通过。48 局并释放引用相对本轮同预算的短批次吞吐提高约 38%；主要收益来自摊薄启动和初始化成本。清理本身的速度差异较小且样本只有两次，暂不声明其单独带来稳定加速。其明确收益是减少内存占用：48 局结束时各进程工作集的中位数由约 776.8 MiB 降至 340.2 MiB，已验证场景中每局结束后宿主引用数均回到 202,641。工作集仍可能包含尚未回收或已保留的 GC 堆页，这不是无限期内存稳定性的证明。
+
+```powershell
+# 三种布局每组均为 768 局；另按反序重复，保留每组的新输出目录。
+python tools/native-host/parallel-benchmark.py --cases tools/native-host/examples/shirokuro-parallel-cases.json --workers 16 --copies 32 --repeat 12 --output .local/batch-short
+python tools/native-host/parallel-benchmark.py --cases tools/native-host/examples/shirokuro-parallel-cases.json --workers 16 --copies 8 --repeat 48 --output .local/batch-long-retained
+python tools/native-host/parallel-benchmark.py --cases tools/native-host/examples/shirokuro-parallel-cases.json --workers 16 --copies 8 --repeat 48 --release-battle-roots --output .local/batch-long-released
+```
+
+代码、对照范围、内存随局数变化的记录及完整本地日志清单哈希见 `evidence/20261204-batch-lifetime.json`。这些是固定场景的后台吞吐和生命周期验证，尚未新增搜索高分或真实 UI 复现成绩。
+
 ## 本地可搬移场景包
 
 `pack.py create` 把已经提取的场景数据、初始配置、输入轴、宿主源码、原生 DLL/metadata 和捕获的场景资源汇总到新目录。它不会从游戏安装目录猜测依赖，不会把尚未验证的任意 Boss 声称为可用。包内保留文件大小/SHA256、编译器与批量循环源码/DLL 哈希；`verify` 和 `run` 拒绝缺失、修改、额外文件与路径逃逸。输出目录自带 `.gitignore`，含游戏二进制和资产的包只留本地，不推送到源码仓库。
