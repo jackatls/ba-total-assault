@@ -245,6 +245,11 @@ rpc.exports.simulation = (action, options={}) => main(() => {
   if(action==='drop')return dropSimulation(options.id);
   const s=simulations.get(options.id); if(!s)throw Error('SIMULATION_NOT_FOUND');
   if(action==='state')return simulationState(s);
+    if(action==='stats')return {frame:num(invoke(s.battle,'get_CurrentFrame')),
+      entities:collection(invoke(s.battle,'get_AllActiveCharacters')).map(e=>({
+        ...readProps(e,['EntityId','Name']),
+        stats:Object.fromEntries(collectionEntries(ref(invoke(e,'get_CurrentStat'),'valueTable')).entries.map(entry=>[simple(entry.key).label,scalar(entry.value)]))
+      }))};
   if(action==='exportInitial')return exportInitialSetting(s.template);
   if(action==='buffs')return simulationBuffs(s,options.entityId);
   if(action==='effects')return observeEffects(s.battle,options.entityId,options.options??{});

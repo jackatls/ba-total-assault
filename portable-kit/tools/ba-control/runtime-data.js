@@ -9,8 +9,54 @@ function runtimeData(action,options={}) {
     return {path:options.path,extension:options.extension,length:root.length,hex:root.hex,source:'native TableService.LoadBytes'};
   }
   const manager=cls('MX.Data','DataManager');
+  function repositoryReader(name){
+    if(!/^MX\.GameData\.Repository\.(SkillLogic|SkillVisual|LogicEffect)DAORepository$/.test(name))throw Error('REPOSITORY_READER_SELECTION');
+    const root=a.fieldObject(field(manager,'<Repository>k__BackingField'),ptr(0));
+    const group=ref(root,'_memoryPackSqLiteRepository');
+    const reader=collectionEntries(ref(group,'_dictionary')).entries.map(e=>e.value).find(o=>typeName(a.objectClass(o))===name);
+    if(!reader)throw Error('REPOSITORY_READER_NOT_FOUND');return reader;
+  }
+  if(action==='exportRepositoryField'||action==='exportRepositoryLRU'){
+    if(action==='exportRepositoryLRU')options={...options,field:'lruCache'};
+    if(!/^[A-Za-z0-9_]+$/.test(options.field)||/secret|password|token|credential|ticket/i.test(options.field))throw Error('REPOSITORY_FIELD_SELECTION');
+    const reader=repositoryReader(options.reader),source=fieldObject(reader,options.field);
+    const entries=collectionEntries(action==='exportRepositoryLRU'?ref(source,'cache'):source).entries;
+    if(entries.length>256)throw Error('REPOSITORY_FIELD_TOO_LARGE');
+    return {format:'ba-managed-data-field-v1',rows:entries.map(entry=>({...exportInitialSetting(action==='exportRepositoryLRU'?fieldObject(entry.value,'Item2'):entry.value,{dataRow:true}),
+      selection:{repository:options.reader,field:options.field,...(action==='exportRepositoryLRU'?{kind:'lru',capacity:scalar(fieldObject(source,'capacity'))}:{}),key:exportInitialSetting(entry.key,{dataRow:true})}})),minimalityVerified:false};
+  }
   const registry=a.fieldObject(field(manager,'dataDic'),ptr(0));
   let services=collectionEntries(registry).entries.map(e=>e.value);
+  if(action==='exportExcelCache'){
+    if(options.service!=='MX.Data.CharacterPotentialData'||!/^MX\.Data\.Excel\.CharacterPotential(?:Stat)?ExcelRepository$/.test(options.repository))throw Error('EXCEL_CACHE_SELECTION');
+    const service=services.find(o=>typeName(a.objectClass(o))===options.service);
+    if(!service)throw Error('DATA_SERVICE_NOT_LOADED');
+    const repository=collectionEntries(ref(service,'repositoryDic')).entries.map(e=>e.value).find(o=>typeName(a.objectClass(o))===options.repository);
+    if(!repository)throw Error('EXCEL_REPOSITORY_NOT_FOUND');
+    return {format:'ba-native-excel-cache-v1',selection:options,
+      cache:exportInitialSetting(ref(repository,'cache'),{dataRow:true}),
+      index:exportInitialSetting(arrayAt(ref(repository,'cacheByIndex'),0),{dataRow:true}),
+      minimalityVerified:false};
+  }
+  if(action==='skillGroups'){
+    if(!Array.isArray(options.groups)||options.groups.length>32)throw Error('SKILL_GROUP_SELECTION');
+    const wanted=new Set(options.groups.map(String)),names=new Set();let rows=0;
+    const service=services.find(o=>typeName(a.objectClass(o))==='MX.Data.CharacterData');
+    for(const entry of collectionEntries(ref(service,'characterSkillDic')).entries){
+      if(!wanted.has(String(simple(fieldObject(entry.key,'Item1')))))continue;
+      rows++;
+      const klass=a.objectClass(entry.value),iterator=Memory.alloc(8);iterator.writePointer(ptr(0));
+      const get=(name,args=[])=>invokeMethod(method(klass,name,args.length),a.unbox(entry.value),args);
+      for(;;){const m=a.classMethods(klass,iterator);if(m.isNull())break;
+        const name=a.methodName(m).readUtf8String();
+        if(!name.endsWith('SkillGroupId')||a.paramCount(m)!==1)continue;
+        const count=scalar(get('get_'+name+'Length'));
+        if(!Number.isSafeInteger(count)||count<0||count>100)throw Error('SKILL_LIST_LENGTH');
+        for(let i=0;i<count;i++){const value=text(get(name,[val('i32',i)]));if(value)names.add(value);}
+      }
+    }
+    return {characterSkillRows:rows,groups:[...names].sort(),source:'original CharacterSkillListExcel getters',completeDynamicSkillClosure:false};
+  }
   if(['exportRow','exportField','exportValue','exportScalars'].includes(action)){
     if(!/^MX\.Data\.[A-Za-z0-9]+Data$/.test(options.service)||(action!=='exportScalars'&&(!/^(?:[A-Za-z0-9_]+|<[A-Za-z0-9_]+>k__BackingField)$/.test(options.field)||/secret|password|token|credential|ticket|key/i.test(options.field))))throw Error('DATA_EXPORT_SELECTION');
     const service=services.find(o=>typeName(a.objectClass(o))===options.service);
@@ -52,7 +98,9 @@ function runtimeData(action,options={}) {
     return {...exportInitialSetting(entry.value,{dataRow:true}),selection:{service:options.service,field:options.field,key:exportInitialSetting(entry.key,{dataRow:true})}};
   }
   if(action==='repositories'){
-    let object=a.fieldObject(field(manager,'<Repository>k__BackingField'),ptr(0));
+    if(options.service&&!/^MX\.Data\.[A-Za-z0-9]+Data$/.test(options.service))throw Error('DATA_SERVICE_SELECTION');
+    let object=options.service?services.find(o=>typeName(a.objectClass(o))===options.service):options.reader?repositoryReader(options.reader):a.fieldObject(field(manager,'<Repository>k__BackingField'),ptr(0));
+    if(!object)throw Error('DATA_SERVICE_NOT_LOADED');
     for(const name of options.path||[]){
       if(!/^[A-Za-z0-9_]+$/.test(name)||/secret|password|token|credential|ticket|key/i.test(name))throw Error('REPOSITORY_FIELD_EXCLUDED');
       object=fieldObject(object,name);if(object.isNull())break;
@@ -79,6 +127,9 @@ function runtimeData(action,options={}) {
         fields.push(row);
       }
     }
-    return {type:typeName(klass),fields};
+    const methods=[];
+    if(options.methods){const iterator=Memory.alloc(8);iterator.writePointer(ptr(0));
+      for(;;){const m=a.classMethods(klass,iterator);if(m.isNull())break;methods.push({name:a.methodName(m).readUtf8String(),args:a.paramCount(m)});}}
+    return {type:typeName(klass),fields,...(options.methods?{methods}:{} )};
   });
 }

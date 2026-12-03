@@ -11,11 +11,26 @@
 
 已在 Windows Server 2022、Python 3.13.17 上单独加载原始 `GameAssembly.dll`、`baselib.dll` 和 metadata，初始化 IL2CPP。这个 Python 进程不加载 `BlueArchive.exe` 或 `UnityPlayer.dll`。唯一已补充的 Unity 环境接口是 `Application.dataPath`，返回本地数据目录；没有替换战斗、随机数、时钟、伤害或技能算法。
 
-**完整后台战斗尚未跑通，等价与加速目标尚未完成。** 当前正在补齐技能和运行时数据依赖。已经恢复真实开局配置并逐字段回读：245 个节点、1,023 个字段、821 个标量、49 个数组通过。恢复配置不等于恢复任意帧快照。
+**独立后台已经跑通首场原生战斗，完整等价与极致加速目标尚未完成。** 2026-12-04 的 Binah Hardcore、种子 876、无手动 EX 测试在第 3021 帧 Clear，与客户端基线相同；12 个检查点的 `battle`、`logicState`、`entities`、`summary` 精确一致。此结论尚不包含完整隐藏状态、逐帧 Buff、初始牌、实际出牌、UI 输入和留出种子验证。已经恢复真实开局配置并逐字段回读：245 个节点、1,023 个字段、821 个标量、49 个数组通过。恢复配置不等于恢复任意帧快照。
 
 目前已调用原生代码加载本场关卡网格、节点层、阶段和障碍物资源，并从运行中的客户端导出角色、武器、阵型、战斗常量等所需数据。部分小表暂时完整保留，**尚未证明依赖集合最小**。新 Boss 使用同一原生引擎和相应数据闭包，但仍需单独验证机制覆盖，不能根据 Binah 的结果推断全部 Boss 等价。
 
 数据仓库仅调用构造器是不够的：未加载的原生仓库可能返回空值，导致机制被静默跳过。后台启动必须调用原生文件仓库的 `Load` 并检查 `LoadComplete`，后续还要核对所有缺失查找与原客户端是否一致。缺失依赖不能补成零值或空实现。
+
+## 首场独立后台对照记录
+
+本机证据位于 `.local/native-standalone-13/`：`stdout.jsonl`、`stderr.log`、`process.json`、`checkpoints.jsonl`、`report.json`、`comparison.json`。参照 `.local/native-baseline-20261203-01/run-a.jsonl`，12 个检查点全部通过上述四组字段对照。当前耗时为数据加载/恢复 7513.20 ms、战斗初始化 175.36 ms、含 Python 调用的推进 869.48 ms、推进加检查点观测 1332.06 ms。该局模拟时间 100.7 秒，**不是四分钟完整局，也不是已优化的纯原生批处理基准**。
+
+中间失败结果保留：缺失星级成长、潜能、属性限制表时，开局属性偏低；缺失技能弹种映射时，属性已经一致，但伤害偏低，最终 5400 帧超时。补入原始数据后，3021 帧通关结果及检查点一致。没有调整公式或把结果补到目标值。
+
+恢复器按字段的声明类型区分值类型和装箱对象引用。普通字典通过原生 `Clear`/`Add` 重建并逐键回读，避免直接沿用另一个进程的哈希桶；Excel 查询索引通过原生 `Cache` 重建。部分潜能/技能表目前整体导出，后续必须缩小到本场实际查询闭包，不能声称已取得最小依赖。
+
+```powershell
+python tools/native-host/run-battle.py --game .local/native-host-runtime --fixture .local/native-initial-setting.json --data-dir .local/native-data-rows --output .local/new-standalone-run
+python tools/native-host/compare-checkpoints.py .local/native-baseline-20261203-01/run-a.jsonl .local/new-standalone-run/checkpoints.jsonl --output .local/new-standalone-run/comparison.json
+```
+
+输出目录必须为新目录，防止覆盖历史记录。`run-battle.py` 当前只跑无手动 EX 轴；`capture-stat-checkpoints.cjs` 对照客户端内 0/300/600 帧的原生当前属性，不等于完整状态验证。
 
 ## 已实际运行的客户端内基线
 

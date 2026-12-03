@@ -9,7 +9,7 @@ async function main(){
   fs.mkdirSync(directory,{recursive:true});
   const manifest={createdAt:new Date().toISOString(),sourceGamePid:session.gamePid,clientVersion:'1.96.480345',minimalityVerified:false,files:[]};
   for(const selection of config){
-    if(!/^[a-z0-9_-]+\.json$/.test(selection.name)||!['exportRow','exportField','exportValue','exportScalars'].includes(selection.action))throw Error('Invalid selection');
+    if(!/^[a-z0-9_-]+\.json$/.test(selection.name)||!['exportRow','exportField','exportValue','exportScalars','exportRepositoryField','exportRepositoryLRU','exportExcelCache'].includes(selection.action))throw Error('Invalid selection');
     const output=path.join(directory,selection.name);
     if(fs.existsSync(output))throw Error('Output exists: '+selection.name);
     const response=await fetch(session.url+'/rpc',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.token},

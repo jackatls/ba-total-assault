@@ -29,6 +29,7 @@ class Runtime:
             raise ValueError('Unsupported native assembly')
         self.dll = C.WinDLL(str(image))
         self.handles, self.types, self.services = [], {}, {}
+        self.repository, self.readers = None, {}
         self.api('set_data_dir', None, C.c_char_p)(str(directory / 'BlueArchive_Data/il2cpp_data').encode())
         if not self.api('init', C.c_int, C.c_char_p)(b'BAInitialSettingHost'):
             raise RuntimeError('IL2CPP init failed')
@@ -134,6 +135,8 @@ class Runtime:
                 return None
             if value.get('kind') == 'string':
                 return self.string(value['value'])
+            if value.get('kind') == 'type':
+                return self.call(self.type_class,'GetType',None,[self.string(value['name'])])
             if value.get('kind') == 'value':
                 klass = self.resolve(value['type'])
                 raw = bytes.fromhex(value['hex'])
@@ -171,7 +174,8 @@ class Runtime:
                     if not definition:
                         raise RuntimeError('Field not found: ' + field['name'])
                     member = materialize(field['value'])
-                    if member and self.is_value(self.object_class(member)):
+                    declared=self.api('class_from_type',P,P)(self.api('field_get_type',P,P)(definition))
+                    if member and self.is_value(declared):
                         self.field_set(obj, definition, self.unbox(member))
                     else:
                         self.field_set_object(obj, definition, member)
@@ -185,11 +189,14 @@ class Runtime:
         # preserve aliasing. Do not include any field values in failures/logs.
         seen, checked = set(), {'fields':0, 'scalars':0, 'arrays':0}
         field_object = self.api('field_get_value_object', P, P, P)
-        def verify(value, actual):
+        def verify(value, actual, path='$'):
             if value is None:
                 if actual: raise ValueError('Restored null mismatch')
                 return
             if not actual: raise ValueError('Restored object missing')
+            if value.get('kind') == 'type':
+                if self.api('class_from_system_type',P,P)(actual)!=self.resolve(value['name']): raise ValueError('Restored managed type mismatch')
+                return
             if value.get('kind') == 'string':
                 length=self.api('string_length', C.c_int, P)(actual)
                 address=self.api('string_chars', P, P)(actual)
@@ -198,7 +205,7 @@ class Runtime:
                 return
             if value.get('kind') == 'value':
                 expected=bytes.fromhex(value['hex'])
-                if C.string_at(self.unbox(actual),len(expected))!=expected: raise ValueError('Restored scalar mismatch')
+                if C.string_at(self.unbox(actual),len(expected))!=expected: raise ValueError('Restored scalar mismatch at '+path)
                 checked['scalars']+=1
                 return
             index=value['$ref'];node=nodes[index]
@@ -217,25 +224,102 @@ class Runtime:
                 for i,item in enumerate(node['items']):
                     address=actual+32+i*size
                     member=self.keep(self.api('value_box',P,P,P)(element,address)) if self.is_value(element) else P.from_address(address).value
-                    verify(item,member)
+                    verify(item,member,path+'['+str(i)+']')
                 checked['arrays']+=1
             else:
                 for item in node['fields']:
                     definition=self.field(self.resolve(item['owner']),item['name'].encode())
-                    verify(item['value'],self.keep(field_object(definition,actual)))
+                    verify(item['value'],self.keep(field_object(definition,actual)),path+'.'+item['name'])
                     checked['fields']+=1
         verify(fixture['root'],result)
         emit(check='managed_graph_readback', passed=True, **checked)
+        # Stored hash codes are process-local for some composite keys. Copying
+        # dictionary buckets can pass field readback while native lookups miss.
+        # Preserve entries/comparers but rebuild buckets through original Add.
+        dictionaries=0
+        for node in nodes:
+            if not node['type'].startswith('System.Collections.Generic.Dictionary`2['):
+                continue
+            obj=objects[node['id']]
+            klass=self.object_class(obj)
+            iterator=self.call(klass,'GetEnumerator',obj)
+            typ=self.object_class(iterator)
+            receiver=self.unbox(iterator) if self.is_value(typ) else iterator
+            entries=[]
+            while C.c_bool.from_address(self.unbox(self.call(typ,'MoveNext',receiver))).value:
+                pair=self.call(typ,'get_Current',receiver)
+                pair_type=self.object_class(pair)
+                pair_receiver=self.unbox(pair) if self.is_value(pair_type) else pair
+                entries.append((self.call(pair_type,'get_Key',pair_receiver),self.call(pair_type,'get_Value',pair_receiver)))
+            add=self.method(klass,b'Add',2)
+            parameters=[self.api('class_from_type',P,P)(self.api('method_get_param',P,P,C.c_uint32)(add,i)) for i in range(2)]
+            def argument(value,declared):
+                return self.unbox(value) if value and self.is_value(declared) else value
+            self.call(klass,'Clear',obj)
+            for key,value in entries:
+                self.call(klass,'Add',obj,[argument(key,parameters[0]),argument(value,parameters[1])])
+            for key,value in entries:
+                actual=self.call(klass,'get_Item',obj,[argument(key,parameters[0])])
+                if self.is_value(parameters[1]):
+                    size=self.value_size(parameters[1],None)
+                    if C.string_at(self.unbox(actual),size)!=C.string_at(self.unbox(value),size):
+                        raise ValueError('Rebuilt dictionary value mismatch')
+                elif actual!=value:
+                    raise ValueError('Rebuilt dictionary reference mismatch')
+            dictionaries+=1
+        if dictionaries:
+            emit(check='native_dictionary_rehash',passed=True,dictionaries=dictionaries)
         return result
 
     def register_data_row(self, fixture):
+        if fixture['format']=='ba-native-excel-cache-v1':
+            selection=fixture['selection']
+            service=self.services[selection['service']]
+            klass=self.resolve(selection['repository']+', BlueArchive')
+            repository=self.keep(self.object_new(klass))
+            self.call(klass,'.ctor',repository)
+            cache=self.restore(fixture['cache'])
+            self.field_set_object(repository,self.field(klass,b'cache'),cache)
+            # Enumerate the captured index without consulting its hash buckets;
+            # rebuild every query index with the original repository Cache method.
+            index=self.restore(fixture['index'])
+            def items(obj):
+                iterator=self.call(self.object_class(obj),'GetEnumerator',obj)
+                typ=self.object_class(iterator)
+                instance=self.unbox(iterator) if self.is_value(typ) else iterator
+                current='get_Current'
+                if not self.method(typ,current.encode(),0):
+                    cursor=P()
+                    while candidate:=self.api('class_get_methods',P,P,C.POINTER(P))(typ,C.byref(cursor)):
+                        name=self.api('method_get_name',C.c_char_p,P)(candidate).decode()
+                        if name.endswith('.get_Current'):
+                            current=name
+                            break
+                while C.c_bool.from_address(self.unbox(self.call(typ,'MoveNext',instance))).value:
+                    yield self.call(typ,current,instance)
+            entries=[entry for group in items(index) for entry in items(group)]
+            if not entries: raise RuntimeError('Empty native Excel cache index')
+            tuple_type=self.object_class(entries[0])
+            array=self.keep(self.api('array_new',P,P,C.c_size_t)(tuple_type,len(entries)))
+            size=self.element_size(self.object_class(array))
+            for i,entry in enumerate(entries):
+                C.memmove(array+32+i*size,self.unbox(entry),size)
+            self.call(klass,'Cache',repository,[array])
+            registry=self.keep(self.api('field_get_value_object',P,P,P)(self.field(self.object_class(service),b'repositoryDic'),service))
+            key=self.keep(self.api('type_get_object',P,P)(self.api('class_get_type',P,P)(klass)))
+            self.call(self.object_class(registry),'Add',registry,[key,repository])
+            emit(check='native_excel_cache_registered',repository=selection['repository'],rows=len(entries))
+            return
         if fixture['format']=='ba-managed-data-field-v1':
             for row in fixture['rows']:
                 self.register_data_row(row)
             return
         selection = fixture['selection']
-        service_name = selection['service']
-        if service_name not in self.services:
+        service_name = selection.get('service',selection.get('repository'))
+        if selection.get('repository'):
+            self.bootstrap_repository()
+            service=self.readers[service_name]
+        elif service_name not in self.services:
             klass = self.resolve(service_name + ', BlueArchive')
             service = self.keep(self.object_new(klass))
             self.call(klass, '.ctor', service)
@@ -245,7 +329,8 @@ class Runtime:
             key = self.keep(self.api('type_get_object', P, P)(self.api('class_get_type', P, P)(klass)))
             self.call(self.object_class(registry), 'Add', registry, [key, service])
             self.services[service_name] = service
-        service = self.services[service_name]
+        if not selection.get('repository'):
+            service = self.services[service_name]
         if selection.get('kind')=='field':
             value=self.restore(fixture)
             definition=self.field(self.object_class(service),selection['field'].encode())
@@ -256,21 +341,29 @@ class Runtime:
             emit(check='data_field_registered',service=service_name,field=selection['field'])
             return
         dictionary = self.keep(self.api('field_get_value_object', P, P, P)(self.field(self.object_class(service), selection['field'].encode()), service))
+        if selection.get('kind')=='lru':
+            capacity=self.api('field_get_value_object',P,P,P)(self.field(self.object_class(dictionary),b'capacity'),dictionary)
+            if C.c_int32.from_address(self.unbox(capacity)).value!=selection['capacity']:
+                raise RuntimeError('Native LRU capacity differs from source')
         key = self.restore(selection['key'])
         value = self.restore(fixture)
         def argument(obj):
+            if not obj: return None
             return self.unbox(obj) if self.is_value(self.object_class(obj)) else obj
         self.call(self.object_class(dictionary), 'Add', dictionary, [argument(key), argument(value)])
-        module_type = self.object_class(value)
-        module_name = self.api('class_get_name', C.c_char_p, P)(module_type).decode()
+        module_type = self.object_class(value) if value else None
+        module_name = self.api('class_get_name', C.c_char_p, P)(module_type).decode() if module_type else None
         emit(check='data_row_registered', service=service_name, field=selection['field'], value_type=module_name)
 
     def bootstrap_repository(self):
+        if self.repository:
+            return
         klass=self.resolve('MX.AppData.Repository.AppRepository, BlueArchive')
         repository=self.keep(self.object_new(klass))
         self.call(klass,'.ctor',repository)
         manager=self.resolve('MX.Data.DataManager, BlueArchive')
         self.call(manager,'set_Repository',None,[repository])
+        self.repository=repository
         emit(check='native_repository_constructed', type='MX.AppData.Repository.AppRepository')
         # A constructed but unloaded reader silently returns misses. Invoke its
         # original loader and require completion before any battle execution.
@@ -290,6 +383,17 @@ class Runtime:
             if not C.c_bool.from_address(self.unbox(complete)).value:
                 raise RuntimeError('Native file repository load incomplete')
             emit(check='native_file_reader_loaded',type=self.api('class_get_name',C.c_char_p,P)(reader_class).decode())
+        sql_repository=self.keep(get_field(self.field(klass,b'_memoryPackSqLiteRepository'),repository))
+        readers=self.keep(get_field(self.field(self.object_class(sql_repository),b'_dictionary'),sql_repository))
+        values=self.call(self.object_class(readers),'get_Values',readers)
+        iterator=self.call(self.object_class(values),'GetEnumerator',values)
+        iterator_class=self.object_class(iterator)
+        instance=self.unbox(iterator) if self.is_value(iterator_class) else iterator
+        while C.c_bool.from_address(self.unbox(self.call(iterator_class,'MoveNext',instance))).value:
+            reader=self.call(iterator_class,'get_Current',instance)
+            reader_class=self.object_class(reader)
+            name=self.api('class_get_namespace',C.c_char_p,P)(reader_class).decode()+'.'+self.api('class_get_name',C.c_char_p,P)(reader_class).decode()
+            self.readers[name]=reader
 
 
 def worker(args):

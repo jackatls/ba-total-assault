@@ -10,7 +10,7 @@ function exportInitialSetting(root, options={}) {
     if(!name)throw Error('INITIAL_EXPORT_TYPE_IDENTITY_MISSING');
     types.set(key,name);return name;
   }
-  function visit(o){
+  function visit(o,path='$'){
     if(o.isNull())return null;
     if(Date.now()>deadline||nodes.length>=50000)throw Error('INITIAL_EXPORT_BUDGET_EXCEEDED');
     const c=a.objectClass(o),name=typeName(c),type=identity(c);
@@ -38,7 +38,8 @@ function exportInitialSetting(root, options={}) {
       const size=valueSize(c,Memory.alloc(4));if(size<1||size>32)throw Error('INITIAL_EXPORT_SCALAR_SIZE');
       return {kind:'value',type,hex:Array.from(new Uint8Array(a.unbox(o).readByteArray(size)),b=>b.toString(16).padStart(2,'0')).join('')};
     }
-    if(name==='System.IntPtr'||name==='System.UIntPtr'||name.includes('Delegate'))throw Error('INITIAL_EXPORT_NATIVE_REFERENCE '+name);
+    if(name==='System.RuntimeType')return {kind:'type',name:text(invoke(o,'get_AssemblyQualifiedName'))};
+    if(name==='System.IntPtr'||name==='System.UIntPtr'||name.includes('Delegate'))throw Error('INITIAL_EXPORT_NATIVE_REFERENCE '+name+' at '+path.slice(-500));
     const key=o.toString();if(seen.has(key))return {$ref:seen.get(key)};
     const node={id:nodes.length,type,valueType:!!a.isValue(c)};seen.set(key,node.id);nodes.push(node);
     if(name==='System.Byte[]'&&options.dataRow){
@@ -51,7 +52,7 @@ function exportInitialSetting(root, options={}) {
       const length=a.arrayLength(o).toNumber(),element=a.elementClass(c),size=a.elementSize(c);
       if(length>100000)throw Error('INITIAL_EXPORT_ARRAY_LIMIT');
       node.kind='array';node.items=[];
-      for(let i=0;i<length;i++){const address=o.add(32+i*size);node.items.push(visit(a.isValue(element)?a.box(element,address):address.readPointer()));}
+      for(let i=0;i<length;i++){const address=o.add(32+i*size);node.items.push(visit(a.isValue(element)?a.box(element,address):address.readPointer(),path+'['+i+']'));}
     }else{
       node.kind='object';node.fields=[];
       for(let k=c;!k.isNull();k=a.parent(k)){
@@ -62,7 +63,7 @@ function exportInitialSetting(root, options={}) {
           // fixture local; unrelated login/session credentials remain forbidden.
           const raidCode=typeName(k)==='MX.Logic.Data.RaidSetting'&&['<SecretCode>k__BackingField','<IsTicket>k__BackingField'].includes(fieldName);
           if(!raidCode&&/secret|password|token|credential|ticket/i.test(fieldName))throw Error('INITIAL_EXPORT_CREDENTIAL_FIELD '+typeName(k)+'.'+fieldName);
-          node.fields.push({owner:identity(k),name:fieldName,value:visit(a.fieldObject(f,o))});
+          node.fields.push({owner:identity(k),name:fieldName,value:visit(a.fieldObject(f,o),path+'.'+fieldName)});
         }
       }
     }

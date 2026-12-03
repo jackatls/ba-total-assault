@@ -60,8 +60,12 @@ def main():
     runtime.call(wrapper_class, '.ctor', wrapper)
     try:
         runtime.call(wrapper_class, 'Initialize', wrapper, [setting])
+        module.emit(check='initialize', passed=True)
     except RuntimeError as error:
         module.emit(check='initialize', error=str(error))
+        raise
+    if '--metadata' not in sys.argv:
+        return
     # This metadata slot is resolved by Battle::.ctor before the failure.
     singleton_class = P.from_address(runtime.dll._handle + 0xdd61dd8).value
     module.emit(check='coroutine_service_owner', **describe(runtime, singleton_class))

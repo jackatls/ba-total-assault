@@ -7,13 +7,17 @@ const readline = require('node:readline');
 const frida = require(process.env.BA_FRIDA_MODULE || 'frida');
 
 async function main() {
-  const [python, runtime, fixture, output, dataDirectory] = process.argv.slice(2);
+  const [python, runtime, fixture, output, dataDirectory, battleOutput] = process.argv.slice(2);
   if (!output) throw Error('Usage: trace-dependencies.cjs python runtime fixture output.jsonl');
   const log = fs.createWriteStream(output, {flags:'wx'});
   const write = row => log.write(JSON.stringify(row)+'\n');
-  const child = spawn(python, [path.join(__dirname,'probe-dependencies.py'), runtime, fixture, '--trace', ...(dataDirectory?['--data-dir',dataDirectory]:[])],
+  if(battleOutput) fs.mkdirSync(battleOutput,{recursive:false});
+  const command=battleOutput?[path.join(__dirname,'run-battle.py'),'--worker','--trace','--game',runtime,'--fixture',fixture,'--data-dir',dataDirectory,'--output',battleOutput]:[path.join(__dirname,'probe-dependencies.py'),runtime,fixture,'--trace',...(dataDirectory?['--data-dir',dataDirectory]:[])];
+  const child = spawn(python, command,
     {windowsHide:true, stdio:['pipe','pipe','pipe']});
-  const timeout = setTimeout(()=>child.kill(), 30000);
+  let workerPid;
+  function stopChild(){if(workerPid&&workerPid!==child.pid){try{process.kill(workerPid);}catch{}}child.kill();}
+  const timeout = setTimeout(stopChild, 30000);
   let session, script;
   const exit = new Promise(resolve=>child.on('exit',(code,signal)=>resolve({code,signal})));
   child.stderr.on('data',data=>write({stderr:data.toString()}));
@@ -21,9 +25,12 @@ async function main() {
     for await (const line of readline.createInterface({input:child.stdout})) {
       const row=JSON.parse(line);write(row);
       if(row.check !== 'trace_ready') continue;
+      workerPid=row.pid;
       session=await (await frida.getLocalDevice()).attach(row.pid);
       script=await session.createScript(`
         const mod=Process.getModuleByName('GameAssembly.dll');
+        Process.setExceptionHandler(details=>{send({event:'native_exception',type:details.type,address:details.address.sub(mod.base).toString(),backtrace:Thread.backtrace(details.context,Backtracer.ACCURATE).map(p=>({rva:p.sub(mod.base).toString(),module:Process.findModuleByAddress(p)?.name}))});return false;});
+        Interceptor.attach(mod.getExportByName('il2cpp_resolve_icall'),{onEnter(args){send({event:'resolve_icall',name:args[0].readUtf8String()});}});
         const returnType=new NativeFunction(mod.getExportByName('il2cpp_method_get_return_type'),'pointer',['pointer']);
         const typeName=new NativeFunction(mod.getExportByName('il2cpp_type_get_name'),'pointer',['pointer']);
         const free=new NativeFunction(mod.getExportByName('il2cpp_free'),'void',['pointer']);
@@ -69,9 +76,10 @@ async function main() {
   } finally {
     clearTimeout(timeout);
     if(session) await session.detach().catch(()=>{});
-    child.kill();
+    stopChild();
     await new Promise(resolve=>log.end(resolve));
   }
-  console.log(JSON.stringify({log:path.resolve(output),battleExecuted:false,equivalenceVerified:false}));
+  const report=battleOutput&&fs.existsSync(path.join(battleOutput,'report.json'))?JSON.parse(fs.readFileSync(path.join(battleOutput,'report.json'),'utf8')):null;
+  console.log(JSON.stringify({log:path.resolve(output),battleExecuted:report?.battle_executed??null,completed:report?.completed??false,equivalenceVerified:false}));
 }
 main().catch(error=>{console.error(error);process.exitCode=1;});
