@@ -1,0 +1,248 @@
+{
+  "format": "ba-native-cache-filter-evidence-v1",
+  "date": "2026-12-04",
+  "base_commit": "178fb9c3f4ef65e0a4195e735933d1ae1ef5660c",
+  "scope": "ShiroKuro Hardcore, same six characters; EX seeds 876/314159, no-EX validation seed 20261204",
+  "removed_rows": 24,
+  "source_bytes": 36946992,
+  "output_bytes": 35161990,
+  "files": 127,
+  "filtered_files": [
+    {
+      "file": "repository-lru-logiceffectdaorepository.json",
+      "source_sha256": "88f053d82d229be7b8590cbac6f2b652852bac58e879a8c3ea23e387987611c5",
+      "source_bytes": 1141338,
+      "removed_rows": 12,
+      "source_rows": 115,
+      "retained_rows": 103,
+      "output_sha256": "5e7adf2cc139aa87dcd4bb162e333fe3e63f77374c24018310ef15662b663665",
+      "output_bytes": 1007322
+    },
+    {
+      "file": "repository-lru-skillvisualdaorepository.json",
+      "source_sha256": "07fb293d6a5a3cb6f3b7f387e89fa4c5910fa47710e5c4b549e5ad9f85852120",
+      "source_bytes": 4793572,
+      "removed_rows": 6,
+      "source_rows": 36,
+      "retained_rows": 30,
+      "output_sha256": "a86e1bcfca2d3be3888e63caafb10634e8fcbb23aa9d9fbdd6eaea2d490cdae1",
+      "output_bytes": 4494062
+    },
+    {
+      "file": "repository-passiveskilldatadic.json",
+      "source_sha256": "80aa8cdf453f4ea29ea79f938b62dc774cdf184392c6a3692aefb1e09f6d07d5",
+      "source_bytes": 1103119,
+      "removed_rows": 2,
+      "source_rows": 16,
+      "retained_rows": 14,
+      "output_sha256": "bc809f8d99eb68da0bcfac6d8985ee25e23f5827fffaeb6fe590f43957d3c91c",
+      "output_bytes": 899848
+    },
+    {
+      "file": "repository-skillactiondatadic.json",
+      "source_sha256": "0465d81ca94ab75241167a07ff40e3662e6ca50c4aa434df52b80bd61edc675f",
+      "source_bytes": 10962124,
+      "removed_rows": 4,
+      "source_rows": 37,
+      "retained_rows": 33,
+      "output_sha256": "dc81f98fa4a609255976caf9a66875de4adb0e7196df4ddb8c018a61bd49e6c9",
+      "output_bytes": 9813919
+    }
+  ],
+  "retained_graphs_unchanged": true,
+  "source_directory_unchanged": true,
+  "full_regressions": {
+    "workers": 2,
+    "completed_battles": 4,
+    "elapsed_seconds": 288.2641726,
+    "battles_per_second": 0.013876160758799758,
+    "peak_overlapping_native_battles": 2,
+    "distinct_native_pids": 2,
+    "median_warm_round_ms": 104170.06474999653,
+    "maximum_worker_peak_working_set_bytes": 330067968,
+    "same_observed_state": true,
+    "checkpoint_count": 15074
+  },
+  "heldout_validation": {
+    "fields": [
+      "battle",
+      "logicState",
+      "entities",
+      "summary",
+      "cards",
+      "skillUses",
+      "internals",
+      "world"
+    ],
+    "rounds": [
+      {
+        "round": "run-001",
+        "seed": 20261204,
+        "checkpoints": 4150,
+        "same_observed_state": true,
+        "native_roots": {
+          "retained": 191723,
+          "released_observations": 3407068,
+          "round_baseline": 191723,
+          "before_battle_release": 191733,
+          "released_battle": 10,
+          "release_battle_roots": true,
+          "release_observation_roots": true
+        }
+      },
+      {
+        "round": "run-002",
+        "seed": 20261204,
+        "checkpoints": 4150,
+        "same_observed_state": true,
+        "native_roots": {
+          "retained": 191723,
+          "released_observations": 3407068,
+          "round_baseline": 191723,
+          "before_battle_release": 194181,
+          "released_battle": 2458,
+          "release_battle_roots": true,
+          "release_observation_roots": true
+        }
+      }
+    ],
+    "complete_world_equivalence_verified": false,
+    "ui_equivalence_verified": false
+  },
+  "full_observation_checkpoints": 23374,
+  "portable": {
+    "files": 144,
+    "bytes": 322945187,
+    "invoked_from": "C:/Windows/Temp",
+    "comparison": {
+      "fields": [
+        "battle",
+        "logicState",
+        "entities",
+        "summary",
+        "cards",
+        "skillUses",
+        "internals",
+        "world",
+        "buffs"
+      ],
+      "rounds": [
+        {
+          "round": "run-001",
+          "seed": 314159,
+          "checkpoints": 13,
+          "same_observed_state": true,
+          "native_roots": {
+            "retained": 191723,
+            "released_observations": 32524,
+            "round_baseline": 191723,
+            "before_battle_release": 191733,
+            "released_battle": 10,
+            "release_battle_roots": true,
+            "release_observation_roots": true
+          }
+        },
+        {
+          "round": "run-002",
+          "seed": 314159,
+          "checkpoints": 13,
+          "same_observed_state": true,
+          "native_roots": {
+            "retained": 191723,
+            "released_observations": 32520,
+            "round_baseline": 191723,
+            "before_battle_release": 194181,
+            "released_battle": 2458,
+            "release_battle_roots": true,
+            "release_observation_roots": true
+          }
+        }
+      ],
+      "complete_world_equivalence_verified": false,
+      "ui_equivalence_verified": false
+    },
+    "manifest_sha256": "9b35e7c2e998d67552cb110a8062898dba116c151b141607828a35a2effc4715"
+  },
+  "negative_control": {
+    "removed": "PinaNormal01 action cache row",
+    "process": {
+      "exit_hex": "0x1",
+      "timeout": false
+    },
+    "expected_failure": "Initialize: NullReferenceException"
+  },
+  "benchmarks": [
+    {
+      "mode": "baseline",
+      "workers": 1,
+      "battles_per_trial": 14,
+      "elapsed_seconds": [
+        18.7106652,
+        18.7246356
+      ],
+      "combined_battles_per_second": 0.7479571260717638,
+      "cold_load_ms": [
+        3928.3039000001736,
+        4022.949099999096,
+        3906.9584000026225,
+        3987.877200001094
+      ],
+      "median_cold_load_ms": 3958.090550000634,
+      "median_warm_total_ms": 619.5996999995259,
+      "median_warm_compute_ms": 463.0399499947089,
+      "retained_roots": [
+        202641
+      ],
+      "checkpoints": 392,
+      "maximum_worker_peak_working_set_bytes": 347590656
+    },
+    {
+      "mode": "filtered",
+      "workers": 1,
+      "battles_per_trial": 14,
+      "elapsed_seconds": [
+        17.7308656,
+        17.4132227
+      ],
+      "combined_battles_per_second": 0.796720056044248,
+      "cold_load_ms": [
+        3749.4554000004428,
+        3517.9866999969818,
+        3508.804400000372,
+        3656.9303999931435
+      ],
+      "median_cold_load_ms": 3587.4585499950626,
+      "median_warm_total_ms": 597.5663499993971,
+      "median_warm_compute_ms": 447.2633000004862,
+      "retained_roots": [
+        191723
+      ],
+      "checkpoints": 392,
+      "maximum_worker_peak_working_set_bytes": 359907328
+    }
+  ],
+  "total_timed_battles": 56,
+  "total_timed_checkpoints": 784,
+  "timing_scope": "ABBA order; same two cases, seven new battles per case and one worker. Full-state diagnostics finished before timing. Four cold and 24 warm rounds per mode.",
+  "minimality_verified": false,
+  "complete_world_equivalence_verified": false,
+  "ui_equivalence_verified": false,
+  "unit_tests_passed": 5,
+  "source_sha256": {
+    "tools/native-host/filter-data.py": "2ca3b36f91ea4f5be8c65403a4a36110e45026009698f10f8dafcd5acd8c3a01",
+    "tools/native-host/test-filter-data.py": "6f38e47fc6734aa46a3e527ac9bc8eba20ab095d3feb9280ba98699a931aedff",
+    "tools/native-host/examples/shirokuro-cache-filter.json": "1c56d932af76ea3c4c23cd85918e0352d1a51ab6f932e902b8df80df9daee3d0"
+  },
+  "local_artifact_manifests_sha256": {
+    ".local/native-shiro-filtered-full-check-01/artifact-manifest.json": "652d4516d3d35bedc53156afc00c91d9278c47024d08b897d11045a6f5f8417e",
+    ".local/native-shiro-filtered-heldout-01/artifact-manifest.json": "2dbd7a834a3151830fa9c32f0749e183cf5e54371644a19ba3562241dbd052f9",
+    ".local/native-shiro-portable-filtered-run-01/artifact-manifest.json": "3a71340e005f15b83971616a51e43f2afb44fde781a4ab12520e89130e1a6bce",
+    ".local/native-shiro-filter-negative-run-01/artifact-manifest.json": "48220ded9e281f8fd9151291ef31a69ea6f1b5907839438b69a0026cca18b456",
+    ".local/native-shiro-filter-bench-baseline-a/artifact-manifest.json": "da5c2ab0b5bb8d20d12046592ece547af933d7de0820425cc92dc1c97e747ee1",
+    ".local/native-shiro-filter-bench-baseline-b/artifact-manifest.json": "1581829430ed5c289efea3ec4f5f66be73cbd25af7113d0d43c9c376d0edd720",
+    ".local/native-shiro-filter-bench-filtered-a/artifact-manifest.json": "bc3df7d0ece9a81e83c5c16fc47593e4252ca707d3488dc12e7f78cb232f553b",
+    ".local/native-shiro-filter-bench-filtered-b/artifact-manifest.json": "14609182596183be7fc2a6313611a56fc733e4319a1951eddc384f9f28c457fd"
+  },
+  "data_manifest_sha256": "1cb0046dba2518ddabdc0264eff3a76300cb3245230c6bba8ebbdb649224ee24",
+  "orchestration_sha256": "7a0b4eb8373078596b15deda4aaf9e8f137a2376266d84934243b5e8c1665f7f"
+}

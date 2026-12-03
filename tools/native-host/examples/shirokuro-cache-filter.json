@@ -1,0 +1,10 @@
+{
+  "format": "ba-native-cache-filter-v1",
+  "scope": "Candidate for captured ShiroKuro Hardcore data; differential replay required",
+  "rules": [
+    {"file": "repository-skillactiondatadic.json", "drop_key_prefixes": ["Binah"], "expected_removed_rows": 4},
+    {"file": "repository-passiveskilldatadic.json", "drop_key_prefixes": ["Binah"], "expected_removed_rows": 2},
+    {"file": "repository-lru-skillvisualdaorepository.json", "drop_key_prefixes": ["Binah"], "expected_removed_rows": 6},
+    {"file": "repository-lru-logiceffectdaorepository.json", "drop_key_prefixes": ["Binah"], "expected_removed_rows": 12}
+  ]
+}

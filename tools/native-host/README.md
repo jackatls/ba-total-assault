@@ -11,7 +11,7 @@
 
 已在 Windows Server 2022、Python 3.13.17 上单独加载原始 `GameAssembly.dll`、`baselib.dll` 和 metadata，初始化 IL2CPP。这个 Python 进程不加载 `BlueArchive.exe` 或 `UnityPlayer.dll`。唯一已补充的 Unity 环境接口是 `Application.dataPath`，返回本地数据目录；没有替换战斗、随机数、时钟、伤害或技能算法。
 
-**独立后台已经跑通原生战斗，完整等价与极致加速目标尚未完成。** Binah Hardcore、种子 876、三次 EX 的 2756 个逐帧状态已与客户端原生基线精确对照，包含初始牌/补牌/费用、输入接受记录、角色状态、属性 Buff/状态/DoT（含支援角色）、完整战斗 RNG 状态、逻辑时钟及延迟效果托管载荷。留出种子 314159 的 2904 帧通过角色/牌组/输入记录、RNG/时钟与延迟效果载荷对照；种子 17 的原轴抽牌失败也一致复现。未完成全部隐藏效果载荷、其他 Boss、真实 UI 操作与跨分辨率验证。已经恢复真实开局配置并逐字段回读：245 个节点、1,023 个字段、821 个标量、49 个数组通过。恢复配置不等于恢复任意帧快照。
+**独立后台已经跑通原生战斗，完整等价与极致加速目标尚未完成。** Binah Hardcore、种子 876、三次 EX 的 2756 个逐帧状态已与客户端原生基线精确对照，包含初始牌/补牌/费用、输入接受记录、角色状态、属性 Buff/状态/DoT（含支援角色）、完整战斗 RNG 状态、逻辑时钟及延迟效果托管载荷。留出种子 314159 的 2904 帧通过角色/牌组/输入记录、RNG/时钟与延迟效果载荷对照；种子 17 的原轴抽牌失败也一致复现。白黑双阶段、三次 EX 及所选场上对象也已通过下文列出的对照。未完成全部隐藏效果载荷、更多 Boss 和机制分支、真实 UI 操作与跨分辨率验证。已经恢复真实开局配置并逐字段回读：245 个节点、1,023 个字段、821 个标量、49 个数组通过。恢复配置不等于恢复任意帧快照。
 
 目前已调用原生代码加载本场关卡网格、节点层、阶段和障碍物资源，并从运行中的客户端导出角色、武器、阵型、战斗常量等所需数据。部分小表暂时完整保留，**尚未证明依赖集合最小**。新 Boss 使用同一原生引擎和相应数据闭包，但仍需单独验证机制覆盖，不能根据 Binah 的结果推断全部 Boss 等价。
 
@@ -227,6 +227,29 @@ node tools/native-host/profile-native.cjs python .local/native-host-runtime .loc
 ```
 
 ## 数据依赖缩减记录
+
+### 按场景排除已有缓存行
+
+`filter-data.py` 按显式规则构造新的本地候选目录。它只支持独立捕获的字典行，以字符串键或 ValueTuple 的字符串 `Item1` 筛选；保留行的托管字段图、数值、引用关系及加载顺序不变，未修改文件逐字节复制。每条规则必须声明预期删除行数，文件缺失、数量不符、键类型不支持或清空整个表均拒绝。原始目录不改动，已有输出目录不覆盖；`filter-manifest.jsonl` 保存规则、被排除键、源码及每个输入/输出文件的哈希。
+
+这只是可追溯的数据筛选工具，不自动发现依赖，也不将生成候选视为等价证明。`examples/shirokuro-cache-filter.json` 专门排除白黑数据中先前保留的 24 条 Binah 动作、被动、效果和视觉缓存，不能用于仍需要这些缓存的 Binah 场景。没有删掉角色其他形态的好感表，也没有把视觉类缓存整体当作无用数据。每个新场景或筛选规则仍须用原生参考验证。
+
+实测数据仍为 127 个 JSON，从 36,946,992 缩到 35,161,990 字节。白黑 EX 种子 876/314159 各连续两局共 15,074 个逐帧状态通过原有各自字段范围对照；额外无 EX 种子 20261204 连续两局共 8300 个状态通过角色/牌组/输入、完整 RNG/时钟和所选场上对象对照。从临时目录启动的独立包为 144 文件、322,945,187 字节，两局共 26 个检查点通过全部九组字段对照，且未加载游戏 EXE 或 UnityPlayer。另作负对照：故意移除必需的 `PinaNormal01` 动作缓存，原生初始化报 `NullReferenceException`，保留失败记录；它没有被补成空实现并计为成功。
+
+完整诊断结束后，按「原数据→筛选数据→筛选数据→原数据」顺序计时，每组单进程、同两种子各 7 局；每个模式有 4 次冷启动和 24 次热运行。56 局的 784 个检查点全部通过：
+
+| 数据 | 两组总耗时（秒，各 14 局） | 冷加载中位数（ms） | 完整热运行中位数（ms） |
+| --- | --- | ---: | ---: |
+| 原捕获数据 | 18.71 / 18.72 | 3958.09 | 619.60 |
+| 筛选后的数据 | 17.73 / 17.41 | 3587.46 | 597.57 |
+
+本轮冷加载约少 9.4%，热运行约少 3.6%，合并整批吞吐约提高 6.5%；这是单进程、短批次实测，不与前面的 16 进程吞吐直接比较。每局结束的宿主引用从 202,641 降到 191,723，但单进程峰值工作集上界从约 331.5 MiB 到 343.2 MiB，没有据此宣称工作集下降。源码、实际规则、完整本地日志清单哈希及各次计时见 `evidence/20261204-cache-filter.json`。5 项工具测试检查原图保留、输入不变、错误数量、目录覆盖和键类型限制；它们不代替原生对照。该子集仍未证明全局最小，也不代表所有轴和所有 Boss 已验证。
+
+```powershell
+python tools/native-host/filter-data.py --source .local/native-shiro-data-01 --rules tools/native-host/examples/shirokuro-cache-filter.json --output .local/shiro-filtered-data
+python tools/native-host/run-battle.py --game .local/native-shiro-runtime-02 --fixture .local/native-shiro-all-reference-seed314159/fixture.json --data-dir .local/shiro-filtered-data --plan .local/native-shiro-all-reference-seed314159/plan.json --engine native-direct --internals --queues --buffs --support --world --checkpoint-frames 1 --release-observation-roots --release-battle-roots --timeout-seconds 420 --output .local/shiro-filtered-check
+python tools/native-host/compare-checkpoints.py .local/native-shiro-all-reference-seed314159/frames.jsonl .local/shiro-filtered-check/checkpoints.jsonl --output .local/shiro-filtered-check/comparison.json --fields battle logicState entities summary cards skillUses internals buffs world
+```
 
 原始调试目录 `.local/native-data-rows/` 共 121 个 JSON、72,417,203 字节；候选目录 `.local/native-data-compact-02/` 保留 121 个 JSON、30,097,647 字节。文件数量不变，缩减的是原生表中的无关行和索引，不是游戏规则。
 
