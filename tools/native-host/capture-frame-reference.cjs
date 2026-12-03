@@ -3,12 +3,13 @@
 const fs=require('node:fs'),path=require('node:path');
 const {run}=require('../../portable-kit/tools/ba-control/simulation.cjs');
 async function main(){
-  const [output,planFile,seedText,observation]=process.argv.slice(2);
+  const [output,planFile,seedText,observation,createOptionsFile]=process.argv.slice(2);
   const modes=new Set((observation||'').split(','));
-  if(!output)throw Error('Usage: capture-frame-reference.cjs output [plan.json] [seed]');
+  if(!output)throw Error('Usage: capture-frame-reference.cjs output [plan.json] [seed] [observation modes] [create-options.json]');
   if(modes.has('queues')&&!modes.has('internals'))throw Error('queues observation requires internals');
   fs.mkdirSync(output,{recursive:false});
   const plan=planFile?JSON.parse(fs.readFileSync(planFile,'utf8').replace(/^\uFEFF/,'')):{schemaVersion:1,stageId:'4',requireWin:false,timeoutMs:120000,steps:[]};
+  const createOptions=createOptionsFile?JSON.parse(fs.readFileSync(createOptionsFile,'utf8').replace(/^\uFEFF/,'')):{};
   plan.timeoutMs=modes.has('buffs')||modes.has('queues')?600000:120000;
   const session=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../../portable-kit/.local/ba-control/session.json'),'utf8'));
   const trace=fs.openSync(path.join(output,'frames.jsonl'),'wx');
@@ -23,9 +24,10 @@ async function main(){
   }
   let initial;
   try{
-    const seed=seedText===undefined?876:Number(seedText);
+    const sourceSeed=createOptions.raidStage?.seed??876;
+    const seed=seedText===undefined?sourceSeed:Number(seedText);
     if(!Number.isSafeInteger(seed)||seed<-2147483648||seed>2147483647)throw Error('Int32 seed required');
-    initial=await io('create',{resetRaidDamage:true,...(seed!==876?{patches:[{path:['RandomSeed'],expected:876,value:seed}]}:{})});
+    initial=await io('create',{...createOptions,resetRaidDamage:true,patches:[...(createOptions.patches??[]),...(seed!==sourceSeed?[{path:['RandomSeed'],expected:sourceSeed,value:seed}]:[])]});
     if(modes.has('buffs')){const buffs=await io('buffs',{id:initial.id,includeSupport:modes.has('support')});if(buffs.coverage.gaps.length)throw Error('BUFF_OBSERVATION_INCOMPLETE '+JSON.stringify(buffs.coverage.gaps));initial.buffs={frame:buffs.frame,entities:buffs.entities};}
     if(modes.has('internals'))initial.internals=await io('internals',{id:initial.id,includeQueues:modes.has('queues')});
     write('initial.json',initial);fs.writeSync(trace,JSON.stringify(initial)+'\n');

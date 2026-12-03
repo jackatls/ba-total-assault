@@ -1,0 +1,26 @@
+[
+  {
+    "path": "RawData/Ground/Grid/rb_01_shirokuro_p01_d",
+    "extension": ".bytes"
+  },
+  {
+    "path": "RawData/Ground/NodeLayer/rb_01_shirokuro_p01_d_nodelayer",
+    "extension": ".bytes"
+  },
+  {
+    "path": "RawData/Ground/Stage/Bytes/203104_raid_shirokuro_street_hardcore",
+    "extension": ".bytes"
+  },
+  {
+    "path": "RawData/Ground/Stage/Bytes/203104_raid_shirokuro_street_hardcore_start2phase",
+    "extension": ".bytes"
+  },
+  {
+    "path": "RawData/Table/Battle/ObstacleData",
+    "extension": ".bin"
+  },
+  {
+    "path": "RawData/RootMotion/Shiro_Original",
+    "extension": ".bytes"
+  }
+]

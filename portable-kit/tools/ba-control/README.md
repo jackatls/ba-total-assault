@@ -1,6 +1,6 @@
 # 本地实战控制 CLI（开发中）
 
-脱离游戏 EXE 的后台提取实验、2026-12-03 两个目标及实测边界见 [原生后台运行时](../../../tools/native-host/README.md)。独立后台已跑通 Binah 原生战斗，并对照逐帧角色/牌组、Buff、随机数状态与延迟效果；全部机制、UI 输入条件及极致加速尚未完成。
+脱离游戏 EXE 的后台提取实验、2026-12-03 两个目标及实测边界见 [原生后台运行时](../../../tools/native-host/README.md)。独立后台已跑通 Binah 与白黑双阶段原生战斗：Binah 已对照逐帧角色/牌组、Buff、随机数状态与延迟效果；白黑两种子已对照逐帧角色/牌组及 RNG/时钟，并确认原始 RootMotion 曲线属于必要战斗依赖。全部机制、UI 输入条件及极致加速尚未完成。
 
 后续开发位于 `feature/raid-axis-control`，包含模拟器与加速、真实键鼠、视觉识别和调轴 skill。私服搭建与启动器后续在 `master` 维护。最新未完成项和已选 HP 模型见 [BRANCH-STATUS.md](BRANCH-STATUS.md)。
 

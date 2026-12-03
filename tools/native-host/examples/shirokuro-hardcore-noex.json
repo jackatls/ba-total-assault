@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "stageId": "24",
+  "requireWin": false,
+  "timeoutMs": 600000,
+  "steps": []
+}

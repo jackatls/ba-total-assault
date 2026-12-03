@@ -38,7 +38,7 @@ def main():
         if name in seen:
             parser.error('Duplicate captured asset path')
         seen.add(name)
-        if not name.startswith(('RawData/Ground/', 'RawData/Table/Battle/')) or Path(name).suffix not in ('.bytes', '.json', '.bin'):
+        if not name.startswith(('RawData/Ground/', 'RawData/RootMotion/', 'RawData/Table/Battle/')) or Path(name).suffix not in ('.bytes', '.json', '.bin'):
             parser.error('Unexpected captured asset path')
         source = confined(args.assets / 'assets', name)
         if source.stat().st_size != entry['bytes'] or digest(source) != entry['sha256']:

@@ -77,6 +77,11 @@ test('simulation run requires game-recorded skill spending and clear summary',as
   assert.equal(r.won,true);assert.equal(r.acceptedSteps,1);assert.equal(r.casts[0].actual.frame,'11');
   assert.equal(r.uiEquivalentVerified,false);assert.equal(r.settlementVerified,false);
 });
+test('isolated no-EX baseline runs to the original end without submitting input',async()=>{
+  const f=runFixture(),r=await run(f.io,'a',{...simPlan(),steps:[]});
+  assert.equal(r.won,true);assert.equal(r.acceptedSteps,0);
+  assert.deepEqual(r.final.skillUses,[]);assert.equal(r.final.battle.CurrentFrame,60);
+});
 test('input submission alone cannot count as an accepted simulated skill',async()=>{
   const f=runFixture(false);await assert.rejects(run(f.io,'a',simPlan()),/SKILL_ACCEPTANCE_TIMEOUT/);
 });

@@ -2,6 +2,9 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const {runTimeline, targetFor}=require('./timeline.cjs');
+test('live timeline still rejects an empty plan before touching the client',async()=>{
+  await assert.rejects(runTimeline({schemaVersion:1,steps:[]},()=>{throw Error('unexpected client access');}),/INVALID_PLAN/);
+});
 function snapshot(frame=0) {
   return {active:true,battleId:'battle-A',initial:{RandomSeed:1},scene:{PauseUpdate:false,BattleState:{label:'InBattle'}},
     battle:{StageId:'25',CurrentFrame:frame,RemainGameTimeFrame:7200-frame,IsPlayerWin:false},

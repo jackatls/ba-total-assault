@@ -1,7 +1,7 @@
 // Read-only inventory of original runtime data. Never exports credentials.
 function runtimeData(action,options={}) {
   if(action==='exportAsset'){
-    if(!/^RawData\/(Ground|Table\/Battle)\/[A-Za-z0-9_/-]+$/.test(options.path)||options.path.includes('..')||!/^\.(bytes|json|bin)$/.test(options.extension))throw Error('DATA_ASSET_SELECTION');
+    if(!/^RawData\/(Ground|RootMotion|Table\/Battle)\/[A-Za-z0-9_/-]+$/.test(options.path)||options.path.includes('..')||!/^\.(bytes|json|bin)$/.test(options.extension))throw Error('DATA_ASSET_SELECTION');
     const bytes=call(cls('','TableService'),'LoadBytes',null,[a.stringNew(Memory.allocUtf8String(options.path)),a.stringNew(Memory.allocUtf8String(options.extension)),val('bool',false)]);
     if(bytes.isNull())throw Error('DATA_ASSET_NOT_FOUND');
     const graph=exportInitialSetting(bytes,{dataRow:true});
@@ -27,6 +27,32 @@ function runtimeData(action,options={}) {
   }
   const registry=a.fieldObject(field(manager,'dataDic'),ptr(0));
   let services=collectionEntries(registry).entries.map(e=>e.value);
+  if(action==='rows'){
+    if(!/^MX\.Data\.[A-Za-z0-9]+Data$/.test(options.service)||!/^[A-Za-z0-9_]+$/.test(options.field)||/secret|password|token|credential|ticket/i.test(options.field))throw Error('DATA_ROW_SELECTION');
+    const service=services.find(o=>typeName(a.objectClass(o))===options.service);if(!service)throw Error('DATA_SERVICE_NOT_LOADED');
+    const properties=options.properties??[],arrays=options.arrays??[],limit=options.limit??20,offset=options.offset??0;
+    if(!Array.isArray(properties)||properties.length>16||properties.some(name=>!/^[A-Za-z0-9_]+$/.test(name)||/secret|password|token|credential|ticket/i.test(name)))throw Error('DATA_ROW_PROPERTIES');
+    if(!Array.isArray(arrays)||arrays.length>4||arrays.some(name=>!/^[A-Za-z0-9_]+$/.test(name)||/secret|password|token|credential|ticket/i.test(name)))throw Error('DATA_ROW_ARRAYS');
+    if(!Number.isSafeInteger(limit)||limit<1||limit>128||!Number.isSafeInteger(offset)||offset<0)throw Error('DATA_ROW_PAGE');
+    if(options.match&&(!/^[A-Za-z0-9_]+$/.test(options.match.property)||/secret|password|token|credential|ticket/i.test(options.match.property)||typeof options.match.contains!=='string'||options.match.contains.length>128))throw Error('DATA_ROW_MATCH');
+    if(options.keys&&(!Array.isArray(options.keys)||options.keys.length>256))throw Error('DATA_ROW_KEYS');
+    const all=collectionEntries(fieldObject(service,options.field)).entries;
+    const available=new Set();
+    if(all.length){for(let c=a.objectClass(all[0].value);!c.isNull();c=a.parent(c)){
+      const iterator=Memory.alloc(8);iterator.writePointer(ptr(0));for(;;){const m=a.classMethods(c,iterator);if(m.isNull())break;
+        const name=a.methodName(m).readUtf8String();if(name.startsWith('get_')&&a.paramCount(m)===0&&!/secret|password|token|credential|ticket/i.test(name))available.add(name.slice(4));}
+    }}
+    function get(row,name){const c=a.objectClass(row),m=method(c,'get_'+name,0);if(m.isNull())throw Error('DATA_ROW_PROPERTY_NOT_FOUND '+name);
+      return simple(invokeMethod(m,a.isValue(c)?a.unbox(row):row,[]));}
+    const wanted=options.keys?new Set(options.keys.map(String)):null;
+    const match=row=>{const value=get(row,options.match.property);return String(value?.label??value).toLowerCase().includes(options.match.contains.toLowerCase());};
+    const selected=all.filter(entry=>(!wanted||wanted.has(String(simple(entry.key))))&&(!options.match||match(entry.value)));
+    return {service:options.service,field:options.field,total:all.length,matched:selected.length,availableProperties:[...available].sort(),
+      rows:selected.slice(offset,offset+limit).map(entry=>({key:simple(entry.key),type:typeName(a.objectClass(entry.value)),values:Object.fromEntries(properties.map(name=>[name,get(entry.value,name)])),
+        ...(arrays.length?{arrays:Object.fromEntries(arrays.map(name=>{const count=get(entry.value,name+'Length');if(!Number.isSafeInteger(count)||count<0||count>128)throw Error('DATA_ROW_ARRAY_LENGTH');
+          const c=a.objectClass(entry.value),m=method(c,name,1);if(m.isNull())throw Error('DATA_ROW_ARRAY_NOT_FOUND');
+          return [name,Array.from({length:count},(_,index)=>simple(invokeMethod(m,a.isValue(c)?a.unbox(entry.value):entry.value,[val('i32',index)])))];}))}:{})}))};
+  }
   if(action==='exportExcelCache'){
     if(options.service!=='MX.Data.CharacterPotentialData'||!/^MX\.Data\.Excel\.CharacterPotential(?:Stat)?ExcelRepository$/.test(options.repository))throw Error('EXCEL_CACHE_SELECTION');
     const service=services.find(o=>typeName(a.objectClass(o))===options.service);

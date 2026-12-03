@@ -104,7 +104,7 @@ function patchSetting(root, patches) {
     if(!Object.prototype.hasOwnProperty.call(patch,'expected')||JSON.stringify(patch.expected)!==JSON.stringify(before))throw Error('SETTING_PRECONDITION_FAILED '+patch.path.join('.'));
     const p=Memory.alloc(16),v=patch.value;
     if(t==='System.Int32'&&Number.isSafeInteger(v)&&v>=-2147483648&&v<=2147483647)p.writeS32(v);
-    else if(t==='System.Int64'&&typeof v==='string'&&/^-?\d+$/.test(v)&&BigInt(v)>=-9223372036854775808n&&BigInt(v)<=9223372036854775807n)p.writeS64(v);
+    else if(t==='System.Int64'&&typeof v==='string'&&/^-?\d+$/.test(v)&&BigInt(v)>=-9223372036854775808n&&BigInt(v)<=9223372036854775807n)p.writeS64(new Int64(v));
     else if(t==='System.Single'&&Number.isFinite(v)&&Math.abs(v)<=3.402823466e38)p.writeFloat(v);
     else if(t==='System.Boolean'&&typeof v==='boolean')p.writeU8(v?1:0);
     else throw Error('SETTING_VALUE_TYPE_UNSUPPORTED '+t);
@@ -239,7 +239,51 @@ function simulationInternals(s,includeQueues=false){
   return {random:{sequence:scalar(fieldObject(random,'<Sequence>k__BackingField')),seed:scalar(fieldObject(mt,'<Seed>k__BackingField')),index:scalar(fieldObject(mt,'mti')),arrays},clock:time,
     commandQueueCount:collection(queue).length,delayedEffectCounts:delayed,queuePayloadsObserved:includeQueues,...(includeQueues?{queuePayloads}:{})};
 }
+function buildRaidSettingFromStage(options){
+  if(typeof options.stageId!=='string'||!/^\d+$/.test(options.stageId)||BigInt(options.stageId)<1n||BigInt(options.stageId)>9223372036854775807n||!Number.isSafeInteger(options.echelonNumber)||options.echelonNumber<0||options.echelonNumber>20)throw Error('INVALID_RAID_STAGE_OPTIONS');
+  const bossIndex=options.bossIndex??0,seed=options.seed??876;
+  // This factory adapter models a fresh practice attempt, not a resumed raid.
+  if(bossIndex!==0||!Number.isSafeInteger(seed)||seed<-2147483648||seed>2147483647)throw Error('INVALID_RAID_STAGE_INDEX_OR_SEED');
+  const handles=[],keep=o=>{handles.push(a.gcHandle(o,0));return o;},i64=value=>{const p=Memory.alloc(8);p.writeS64(new Int64(value));return p;};
+  const make=(ns,name)=>{const value=keep(a.newObject(cls(ns,name)));invoke(value,'.ctor');return value;};
+  try{
+    const manager=cls('MX.Data','DataManager'),services=collectionEntries(a.fieldObject(field(manager,'dataDic'),ptr(0))).entries.map(e=>e.value);
+    const raidData=services.find(o=>typeName(a.objectClass(o))==='MX.Data.RaidData'),characterData=services.find(o=>typeName(a.objectClass(o))==='MX.Data.CharacterData');
+    if(!raidData||!characterData)throw Error('RAID_STAGE_DATA_NOT_LOADED');
+    const stage=invokeMethod(typedMethod(a.objectClass(raidData),'GetStage',['FlatData.ContentType','System.Int64']),raidData,[val('i32',10),i64(options.stageId)]);if(stage.isNull())throw Error('RAID_STAGE_NOT_FOUND');keep(stage);
+    const bossIds=collection(invoke(stage,'get_BossCharacterIds')).map(scalar);if(!bossIds.length||bossIndex>=bossIds.length)throw Error('RAID_STAGE_BOSS_INDEX');
+    const raid=make('MX.GameLogic.DBModel','RaidDB'),battle=make('MX.GameLogic.DBModel','RaidBattleDB');
+    for(const object of [raid,battle])invoke(object,'set_ContentType',[val('i32',10)]);
+    invoke(raid,'set_UniqueId',[i64(options.stageId)]);invoke(raid,'set_IsPractice',[val('bool',true)]);
+    invoke(raid,'set_SecretCode',[keep(a.stringNew(Memory.allocUtf8String('0')))]);
+    invoke(battle,'set_RaidUniqueId',[i64(options.stageId)]);invoke(battle,'set_RaidBossIndex',[val('i32',bossIndex)]);
+    const members=make('MX.Logic.Data','RaidMemberCollection');invoke(battle,'set_RaidMembers',[members]);
+    const fromType=api('class_from_type','pointer',['pointer']),listClass=fromType(a.fieldType(field(a.objectClass(raid),'<RaidBossDBs>k__BackingField')));
+    const bosses=keep(a.newObject(listClass));invoke(bosses,'.ctor');
+    const stats=collectionEntries(ref(characterData,'statDic')).entries,hitPoints=[];
+    bossIds.forEach((id,index)=>{
+      const row=stats.find(entry=>String(scalar(entry.key))===String(id));if(!row)throw Error('RAID_BOSS_STAT_MISSING '+id);
+      const hp=keep(invokeMethod(method(a.objectClass(row.value),'get_MaxHP100',0),a.unbox(row.value),[]));
+      const boss=make('MX.GameLogic.DBModel','RaidBossDB');invoke(boss,'set_ContentType',[val('i32',10)]);invoke(boss,'set_BossIndex',[val('i32',index)]);
+      invoke(boss,'set_BossCurrentHP',[a.unbox(hp)]);invoke(bosses,'Add',[boss]);hitPoints.push(scalar(hp));
+      if(index===bossIndex)invoke(battle,'set_CurrentBossHP',[a.unbox(hp)]);
+    });
+    invoke(raid,'set_RaidBossDBs',[bosses]);
+    const factory=typedMethod(cls('','BattleSettingFactory'),'CreateSingleRaid',['MX.GameLogic.DBModel.RaidDB','MX.GameLogic.DBModel.RaidBattleDB','System.Int32','MX.GameLogic.DBModel.AssistCharacterDB']);
+    const setting=keep(invokeMethod(factory,ptr(0),[raid,battle,val('i32',options.echelonNumber),ptr(0)]));
+    if(setting.isNull())throw Error('RAID_FACTORY_SETTING_MISSING');invoke(setting,'set_RandomSeed',[val('i32',seed)]);
+    return {value:setting,handles,provenance:{factory:'original BattleSettingFactory.CreateSingleRaid(RaidDB,RaidBattleDB,echelonNumber,assist)',
+      stageId:options.stageId,bossIndex,bossIds,initialBossHPs:hitPoints,seed,source:'RaidData stage getters and original CharacterStatExcel.MaxHP100; mirrors private server initial boss HP source',
+      stage:readProps(stage,['GroundId','BattleDuration','RaidBossGroup','Difficulty','EchelonExtensionType'])}};
+  }catch(error){handles.forEach(h=>a.gcFree(h));throw error;}
+}
 rpc.exports.simulation = (action, options={}) => main(() => {
+  if(action==='previewRaidSetting'){
+    const live=battleRoot();if(!live||!bool(invoke(live.scene,'get_PauseUpdate')))throw Error('PAUSED_LIVE_BATTLE_REQUIRED');
+    const built=buildRaidSettingFromStage(options);try{return {source:built.provenance,
+      summary:readProps(built.value,['GroundUniqueId','GroundSceneName','GroundGridFileName','GroundStageName','StageId','BattleDurationInFrame','RandomSeed','StageTopography']),
+      fixture:exportInitialSetting(built.value)};}finally{built.handles.forEach(h=>a.gcFree(h));}
+  }
   if(action==='create') {
     if(simulations.size>=2)throw Error('SIMULATION_LIMIT');
     const live=battleRoot(); if(!live)throw Error('NO_SOURCE_BATTLE');
@@ -247,8 +291,13 @@ rpc.exports.simulation = (action, options={}) => main(() => {
     if(!scene.PauseUpdate && scene.BattleState?.label!=='ShowResult')throw Error('PAUSE_LIVE_BATTLE_FIRST');
     const parent=options.from?simulations.get(options.from):null;
     if(options.from&&!parent)throw Error('SIMULATION_NOT_FOUND');
-    const copied=cloneSetting(parent?parent.template:invoke(live.battle,'get_Setting'));
+    if(parent&&options.raidStage)throw Error('RAID_FACTORY_CANNOT_REPLACE_FORK_TEMPLATE');
+    let built,copied;
+    try{built=options.raidStage?buildRaidSettingFromStage(options.raidStage):null;
+      copied=cloneSetting(built?built.value:parent?parent.template:invoke(live.battle,'get_Setting'));
+    }finally{built?.handles.forEach(h=>a.gcFree(h));}
     const id='sim-'+(++simulationSerial), s={id,handles:copied.handles,cloneObjects:copied.objects,
+      sourceFactory:built?.provenance??parent?.sourceFactory??null,
       sourceBattleId:parent?.sourceBattleId??ensureBattle(live.battle),computeMs:0,updateCalls:0,events:[],eventCount:0,inputs:[]};
     try {
       s.patches=[...(parent?.patches??[]),...patchSetting(copied.value,options.patches??[])];
@@ -282,7 +331,7 @@ rpc.exports.simulation = (action, options={}) => main(() => {
         ...readProps(e,['EntityId','Name']),
         stats:Object.fromEntries(collectionEntries(ref(invoke(e,'get_CurrentStat'),'valueTable')).entries.map(entry=>[simple(entry.key).label,scalar(entry.value)]))
       }))};
-    if(action==='exportInitial')return {...exportInitialSetting(s.template),initialRuntimeContext:s.initialRuntimeContext};
+    if(action==='exportInitial')return {...exportInitialSetting(s.template),initialRuntimeContext:s.initialRuntimeContext,sourceFactory:s.sourceFactory};
   if(action==='buffs')return simulationBuffs(s,options.entityId,options.includeSupport===true);
   if(action==='effects')return observeEffects(s.battle,options.entityId,options.options??{});
   if(action==='objects'){

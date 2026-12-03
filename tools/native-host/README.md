@@ -17,6 +17,29 @@
 
 数据仓库仅调用构造器是不够的：未加载的原生仓库可能返回空值，导致机制被静默跳过。后台启动必须调用原生文件仓库的 `Load` 并检查 `LoadComplete`，后续还要核对所有缺失查找与原客户端是否一致。缺失依赖不能补成零值或空实现。
 
+## 第二个 Boss：白黑双阶段原生对照
+
+2026-12-04 新增 ShiroKuro Hardcore（街道、StageId `24`、GroundId `203100004`）的独立后台验证。通过原生四参数 `BattleSettingFactory.CreateSingleRaid` 构造新练习战斗，阶段、场景、240 秒时限和阵容由原工厂产生。适配器按当前私服的初始 HP 来源，用原始 `CharacterStatExcel.MaxHP100` 建立 RaidDB/RaidBattleDB；两个 Boss 初始 HP 分别为 1,200,000、1,330,000。它不写服务器，不支持已有伤害的续战、指定中间阶段或助战借人。仅传 GroundId 的三参数工厂会产生不同的默认配置，因此未作为此接口开放。
+
+同一组六名角色、不出 EX，种子 876 在第 4201 帧 Clear，4202 个状态与客户端内的隔离原生引擎精确一致；留出种子 314159 在第 4068 帧 Clear，4069 个状态同样一致。比较包含角色状态、位置/血量、初始牌与牌组费用、技能消费记录、完整战斗 RNG 与逻辑时钟。两个阶段都由同一原生 Battle 自行推进，没有重写白黑机制。这轮尚未覆盖白黑 EX 轴、完整世界对象、该 Boss 的 Buff/延迟载荷以及真实 UI 输入。
+
+依赖记录为 127 个本地 JSON（36,946,992 字节）和 6 项原始资源。新发现的必要资源是 `RawData/RootMotion/Shiro_Original.bytes`：它参与逻辑位移，不能当作纯渲染数据删除。缺失时原生代码没有抛异常；第 1906 帧 Boss 位置开始不同，错误版本在 4021 帧提前 Clear。补回原始曲线后两种子均通过完整逐帧对照。初始化时缺少出生模板索引的失败实验也保留了。**跑完战斗或不加载 UnityPlayer 并不意味着等价**；还需扩展缺失资源审计。
+
+同一进程依次新建 7 局，后 6 局的总热耗时中位数 **628.60 ms**，其中推进及控制调用 **468.08 ms**。每 300 帧及结算读取检查点，全部与参考一致。该局逻辑时间 140.03 秒，约 **223 倍实时**；不是完整四分钟局的耗时，也不是本次相对旧版本的加速比。首次数据装载和完整逐帧验证开销另计。没有使用任意帧快照或多实例并行。完整本地日志与公开哈希摘要见 `evidence/20261204-shirokuro-native.json`。
+
+在暂停的原生战斗中，先跑参考局以加载该场景实际用到的技能缓存，再导出依赖：
+
+```powershell
+node tools/native-host/capture-frame-reference.cjs .local/shiro-reference tools/native-host/examples/shirokuro-hardcore-noex.json 876 internals tools/native-host/examples/shirokuro-hardcore-create.json
+node tools/native-host/capture-dependencies.cjs tools/native-host/examples/shirokuro-hardcore-selections.json .local/shiro-data
+node tools/native-host/capture-assets.cjs tools/native-host/examples/shirokuro-hardcore-assets.json .local/shiro-assets
+python tools/native-host/prepare-runtime.py --client $env:BA_GAME_DIRECTORY --metadata .local/private/original-global-metadata.dat --assets .local/shiro-assets --loop-library .local/native-host-runtime/ba-loop.dll --output .local/shiro-runtime
+python tools/native-host/run-battle.py --game .local/shiro-runtime --fixture .local/shiro-reference/fixture.json --data-dir .local/shiro-data --plan .local/shiro-reference/plan.json --engine native-direct --internals --checkpoint-frames 1 --max-updates 7800 --timeout-seconds 180 --output .local/shiro-run
+python tools/native-host/compare-checkpoints.py .local/shiro-reference/frames.jsonl .local/shiro-run/checkpoints.jsonl --output .local/shiro-run/comparison.json --fields battle logicState entities summary cards skillUses internals
+```
+
+提取配置仍保留部分共用表和先前加载的技能缓存，并未证明全局最小；变化的养成、阵容或输入可能需要新依赖。空轴仅允许隔离模拟器用于无 EX 基线，真实 UI 轴仍拒绝空计划。`runtimedata rows` 可只读查询原始表 getter 与数组，用于选择关卡和依赖；不是另一份战斗规则实现。
+
 ## 本地可搬移场景包
 
 `pack.py create` 把已经提取的场景数据、初始配置、输入轴、宿主源码、原生 DLL/metadata 和捕获的场景资源汇总到新目录。它不会从游戏安装目录猜测依赖，不会把尚未验证的任意 Boss 声称为可用。包内保留文件大小/SHA256、编译器与批量循环源码/DLL 哈希；`verify` 和 `run` 拒绝缺失、修改、额外文件与路径逃逸。输出目录自带 `.gitignore`，含游戏二进制和资产的包只留本地，不推送到源码仓库。

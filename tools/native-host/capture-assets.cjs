@@ -6,7 +6,7 @@ async function main(){
   if(!directory)throw Error('Usage: capture-assets.cjs selections.json new-output-directory');
   const selections=JSON.parse(fs.readFileSync(selectionFile,'utf8').replace(/^\uFEFF/,''));
   if(!Array.isArray(selections)||!selections.length)throw Error('Asset selections required');
-  for(const item of selections)if(!/^RawData\/(Ground|Table\/Battle)\/[A-Za-z0-9_/-]+$/.test(item.path)||item.path.includes('..')||!/^\.(bytes|json|bin)$/.test(item.extension))throw Error('Invalid native asset selection');
+  for(const item of selections)if(!/^RawData\/(Ground|RootMotion|Table\/Battle)\/[A-Za-z0-9_/-]+$/.test(item.path)||item.path.includes('..')||!/^\.(bytes|json|bin)$/.test(item.extension))throw Error('Invalid native asset selection');
   const session=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../../portable-kit/.local/ba-control/session.json'),'utf8'));
   fs.mkdirSync(directory,{recursive:false});
   const files=[];

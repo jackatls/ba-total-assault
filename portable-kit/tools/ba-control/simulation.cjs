@@ -78,7 +78,7 @@ function diagnose(s,characterId) {
     card,hand:s.cards.hand,deck:s.cards.deck};
 }
 async function run(io,id,plan,options={}) {
-  require('./timeline.cjs').validate(plan);
+  require('./timeline.cjs').validate(plan,{allowEmpty:true});
   const now=options.now??Date.now,began=now(),deadline=began+(plan.timeoutMs??30000),casts=[];
   let s=await io('state',{id});
   if(options.resume!==true&&s.battle.CurrentFrame!==0)throw fail('SIMULATION_START_AT_ZERO_REQUIRED');

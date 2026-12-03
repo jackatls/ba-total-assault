@@ -3,8 +3,8 @@ const {cast, chooseCard} = require('./cast.cjs');
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 const retryable = new Set(['CARD_NOT_IN_HAND', 'CARD_UI_NOT_READY', 'CARD_ANIMATING', 'CARD_UNAVAILABLE', 'TARGET_NOT_READY']);
 function fail(code, detail) { const e = Error(code); e.detail = detail; return e; }
-function validate(plan) {
-  if (plan.schemaVersion !== 1 || !Array.isArray(plan.steps) || !plan.steps.length) throw fail('INVALID_PLAN');
+function validate(plan, {allowEmpty = false} = {}) {
+  if (plan.schemaVersion !== 1 || !Array.isArray(plan.steps) || (!allowEmpty && !plan.steps.length)) throw fail('INVALID_PLAN');
   let previous = -1;
   for (const step of plan.steps) {
     if (!Number.isSafeInteger(step.atFrame) || step.atFrame < previous ||
