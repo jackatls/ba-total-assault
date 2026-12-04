@@ -1,0 +1,1597 @@
+{
+  "clientVersion": "1.96.480345",
+  "seed": 371,
+  "observationStride": 30,
+  "manualExInputs": 0,
+  "comparedFields": [
+    "battle",
+    "logicState",
+    "entities",
+    "summary",
+    "cards",
+    "skillUses",
+    "buffs",
+    "internals"
+  ],
+  "completeWorldEquivalenceVerified": false,
+  "uiEquivalenceVerified": false,
+  "grandAssault": {
+    "counts": {
+      "observed_mismatch": 8,
+      "worker_failed": 34,
+      "reference_unavailable": 15,
+      "observed_match": 15
+    },
+    "matchedCheckpointPairs": 815,
+    "results": [
+      {
+        "stageId": "2012407",
+        "groundId": "6012407",
+        "group": "Binah_Outdoor_ElasticArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "observed_mismatch",
+        "referenceEndFrame": 1932,
+        "process": {
+          "exit_hex": "0x0",
+          "timeout": false
+        },
+        "updates": 3867,
+        "wallSeconds": 20.51729520000663,
+        "timingsMs": {
+          "load": 14863.358899994637,
+          "initialize": 111.66590000357246,
+          "compute_with_host_calls": 514.7318000090308,
+          "battle_with_observation": 3158.5874000011245
+        },
+        "comparedPairs": 2,
+        "backgroundEndFrame": 3867,
+        "firstDifference": {
+          "path": "$.internals.random.sequence",
+          "reason": "value",
+          "left": 7,
+          "right": 6,
+          "frame": 60
+        }
+      },
+      {
+        "stageId": "2012207",
+        "groundId": "6012207",
+        "group": "Binah_Outdoor_HeavyArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "observed_mismatch",
+        "referenceEndFrame": 1932,
+        "process": {
+          "exit_hex": "0x0",
+          "timeout": false
+        },
+        "updates": 3867,
+        "wallSeconds": 20.846258400000806,
+        "timingsMs": {
+          "load": 14944.574000001012,
+          "initialize": 120.23190000036266,
+          "compute_with_host_calls": 524.5129000104498,
+          "battle_with_observation": 3262.5425000005635
+        },
+        "comparedPairs": 2,
+        "backgroundEndFrame": 3867,
+        "firstDifference": {
+          "path": "$.internals.random.sequence",
+          "reason": "value",
+          "left": 7,
+          "right": 6,
+          "frame": 60
+        }
+      },
+      {
+        "stageId": "2012107",
+        "groundId": "6012107",
+        "group": "Binah_Outdoor_LightArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "observed_mismatch",
+        "referenceEndFrame": 1932,
+        "process": {
+          "exit_hex": "0x0",
+          "timeout": false
+        },
+        "updates": 3867,
+        "wallSeconds": 20.491099699996994,
+        "timingsMs": {
+          "load": 14847.06109999388,
+          "initialize": 131.58170000679092,
+          "compute_with_host_calls": 531.5122999745654,
+          "battle_with_observation": 3162.6671999983955
+        },
+        "comparedPairs": 2,
+        "backgroundEndFrame": 3867,
+        "firstDifference": {
+          "path": "$.internals.random.sequence",
+          "reason": "value",
+          "left": 7,
+          "right": 6,
+          "frame": 60
+        }
+      },
+      {
+        "stageId": "2012307",
+        "groundId": "6012307",
+        "group": "Binah_Outdoor_Unarmed",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "observed_mismatch",
+        "referenceEndFrame": 1932,
+        "process": {
+          "exit_hex": "0x0",
+          "timeout": false
+        },
+        "updates": 3867,
+        "wallSeconds": 20.632221200001368,
+        "timingsMs": {
+          "load": 14886.485300005006,
+          "initialize": 130.404899995483,
+          "compute_with_host_calls": 490.0769000450964,
+          "battle_with_observation": 3099.6421000018017
+        },
+        "comparedPairs": 2,
+        "backgroundEndFrame": 3867,
+        "firstDifference": {
+          "path": "$.internals.random.sequence",
+          "reason": "value",
+          "left": 7,
+          "right": 6,
+          "frame": 60
+        }
+      },
+      {
+        "stageId": "2011407",
+        "groundId": "6011407",
+        "group": "Binah_Street_ElasticArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "observed_mismatch",
+        "referenceEndFrame": 1550,
+        "process": {
+          "exit_hex": "0x0",
+          "timeout": false
+        },
+        "updates": 4153,
+        "wallSeconds": 20.376955899999302,
+        "timingsMs": {
+          "load": 14738.504499997362,
+          "initialize": 131.2945000026957,
+          "compute_with_host_calls": 586.75430007861,
+          "battle_with_observation": 3457.368499999575
+        },
+        "comparedPairs": 2,
+        "backgroundEndFrame": 4153,
+        "firstDifference": {
+          "path": "$.internals.random.sequence",
+          "reason": "value",
+          "left": 7,
+          "right": 6,
+          "frame": 60
+        }
+      },
+      {
+        "stageId": "2011207",
+        "groundId": "6011207",
+        "group": "Binah_Street_HeavyArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "observed_mismatch",
+        "referenceEndFrame": 1550,
+        "process": {
+          "exit_hex": "0x0",
+          "timeout": false
+        },
+        "updates": 4153,
+        "wallSeconds": 20.037733299999672,
+        "timingsMs": {
+          "load": 14517.312299998594,
+          "initialize": 127.60909999633441,
+          "compute_with_host_calls": 548.147199988307,
+          "battle_with_observation": 3327.6846000007936
+        },
+        "comparedPairs": 2,
+        "backgroundEndFrame": 4153,
+        "firstDifference": {
+          "path": "$.internals.random.sequence",
+          "reason": "value",
+          "left": 7,
+          "right": 6,
+          "frame": 60
+        }
+      },
+      {
+        "stageId": "2011107",
+        "groundId": "6011107",
+        "group": "Binah_Street_LightArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "observed_mismatch",
+        "referenceEndFrame": 1550,
+        "process": {
+          "exit_hex": "0x0",
+          "timeout": false
+        },
+        "updates": 4153,
+        "wallSeconds": 19.839193499996327,
+        "timingsMs": {
+          "load": 14306.978199994774,
+          "initialize": 119.23650000244379,
+          "compute_with_host_calls": 559.010600016336,
+          "battle_with_observation": 3366.2747999987914
+        },
+        "comparedPairs": 2,
+        "backgroundEndFrame": 4153,
+        "firstDifference": {
+          "path": "$.internals.random.sequence",
+          "reason": "value",
+          "left": 7,
+          "right": 6,
+          "frame": 60
+        }
+      },
+      {
+        "stageId": "2011307",
+        "groundId": "6011307",
+        "group": "Binah_Street_Unarmed",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "observed_mismatch",
+        "referenceEndFrame": 1550,
+        "process": {
+          "exit_hex": "0x0",
+          "timeout": false
+        },
+        "updates": 4153,
+        "wallSeconds": 19.86844050000218,
+        "timingsMs": {
+          "load": 14446.535099996254,
+          "initialize": 120.20930000289809,
+          "compute_with_host_calls": 558.7168999845744,
+          "battle_with_observation": 3380.545299994992
+        },
+        "comparedPairs": 2,
+        "backgroundEndFrame": 4153,
+        "firstDifference": {
+          "path": "$.internals.random.sequence",
+          "reason": "value",
+          "left": 7,
+          "right": 6,
+          "frame": 60
+        }
+      },
+      {
+        "stageId": "2033407",
+        "groundId": "6023407",
+        "group": "Chesed_Indoor_ElasticArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "worker_failed",
+        "referenceEndFrame": 1263,
+        "process": {
+          "exit_hex": "0xc0000409",
+          "timeout": false
+        },
+        "wallSeconds": 16.678410300002724
+      },
+      {
+        "stageId": "2033207",
+        "groundId": "6023207",
+        "group": "Chesed_Indoor_HeavyArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "worker_failed",
+        "referenceEndFrame": 1261,
+        "process": {
+          "exit_hex": "0xc0000409",
+          "timeout": false
+        },
+        "wallSeconds": 16.352900999998383
+      },
+      {
+        "stageId": "2033107",
+        "groundId": "6023107",
+        "group": "Chesed_Indoor_LightArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "worker_failed",
+        "referenceEndFrame": 1261,
+        "process": {
+          "exit_hex": "0xc0000409",
+          "timeout": false
+        },
+        "wallSeconds": 16.97600020000391
+      },
+      {
+        "stageId": "2033307",
+        "groundId": "6023307",
+        "group": "Chesed_Indoor_Unarmed",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_failed",
+        "backgroundStatus": "reference_unavailable",
+        "referenceError": "{\"code\":\"ELIMINATE_NATIVE_SEASON_MISSING\",\"message\":\"ELIMINATE_NATIVE_SEASON_MISSING Chesed_Indoor_Unarmed\"}"
+      },
+      {
+        "stageId": "2032407",
+        "groundId": "6022407",
+        "group": "Chesed_Outdoor_ElasticArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "worker_failed",
+        "referenceEndFrame": 1258,
+        "process": {
+          "exit_hex": "0xc0000409",
+          "timeout": false
+        },
+        "wallSeconds": 16.896194300003117
+      },
+      {
+        "stageId": "2032207",
+        "groundId": "6022207",
+        "group": "Chesed_Outdoor_HeavyArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "worker_failed",
+        "referenceEndFrame": 1356,
+        "process": {
+          "exit_hex": "0xc0000409",
+          "timeout": false
+        },
+        "wallSeconds": 15.978863199998159
+      },
+      {
+        "stageId": "2032107",
+        "groundId": "6022107",
+        "group": "Chesed_Outdoor_LightArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "worker_failed",
+        "referenceEndFrame": 1356,
+        "process": {
+          "exit_hex": "0xc0000409",
+          "timeout": false
+        },
+        "wallSeconds": 16.3435587999993
+      },
+      {
+        "stageId": "2032307",
+        "groundId": "6022307",
+        "group": "Chesed_Outdoor_Unarmed",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "worker_failed",
+        "referenceEndFrame": 1258,
+        "process": {
+          "exit_hex": "0xc0000409",
+          "timeout": false
+        },
+        "wallSeconds": 16.771354500000598
+      },
+      {
+        "stageId": "2093407",
+        "groundId": "6093407",
+        "group": "EN0005_Indoor_ElasticArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_failed",
+        "backgroundStatus": "reference_unavailable",
+        "referenceError": "{\"code\":\"ELIMINATE_NATIVE_SEASON_MISSING\",\"message\":\"ELIMINATE_NATIVE_SEASON_MISSING EN0005_Indoor_ElasticArmor\"}"
+      },
+      {
+        "stageId": "2093207",
+        "groundId": "6093207",
+        "group": "EN0005_Indoor_HeavyArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "worker_failed",
+        "referenceEndFrame": 2053,
+        "process": {
+          "exit_hex": "0xe06d7363",
+          "timeout": false
+        },
+        "wallSeconds": 16.204397100002097
+      },
+      {
+        "stageId": "2093107",
+        "groundId": "6093107",
+        "group": "EN0005_Indoor_LightArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "worker_failed",
+        "referenceEndFrame": 2053,
+        "process": {
+          "exit_hex": "0xe06d7363",
+          "timeout": false
+        },
+        "wallSeconds": 16.20243820000178
+      },
+      {
+        "stageId": "2093307",
+        "groundId": "6093307",
+        "group": "EN0005_Indoor_Unarmed",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "worker_failed",
+        "referenceEndFrame": 2053,
+        "process": {
+          "exit_hex": "0xe06d7363",
+          "timeout": false
+        },
+        "wallSeconds": 16.712472100000014
+      },
+      {
+        "stageId": "2111407",
+        "groundId": "6111407",
+        "group": "EN0006_Street_ElasticArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "worker_failed",
+        "referenceEndFrame": 2667,
+        "process": {
+          "exit_hex": "0x1",
+          "timeout": false
+        },
+        "wallSeconds": 16.48743739999918
+      },
+      {
+        "stageId": "2111207",
+        "groundId": "6111207",
+        "group": "EN0006_Street_HeavyArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_failed",
+        "backgroundStatus": "reference_unavailable",
+        "referenceError": "{\"code\":\"ELIMINATE_NATIVE_SEASON_MISSING\",\"message\":\"ELIMINATE_NATIVE_SEASON_MISSING EN0006_Street_HeavyArmor\"}"
+      },
+      {
+        "stageId": "2111107",
+        "groundId": "6111107",
+        "group": "EN0006_Street_LightArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "worker_failed",
+        "referenceEndFrame": 2667,
+        "process": {
+          "exit_hex": "0x1",
+          "timeout": false
+        },
+        "wallSeconds": 16.327504400003818
+      },
+      {
+        "stageId": "2111307",
+        "groundId": "6111307",
+        "group": "EN0006_Street_Unarmed",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "worker_failed",
+        "referenceEndFrame": 2667,
+        "process": {
+          "exit_hex": "0x1",
+          "timeout": false
+        },
+        "wallSeconds": 16.09368340000219
+      },
+      {
+        "stageId": "2083407",
+        "groundId": "6083407",
+        "group": "Goz_Indoor_ElasticArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "missing_native_ground",
+        "backgroundStatus": "reference_unavailable"
+      },
+      {
+        "stageId": "2083207",
+        "groundId": "6083207",
+        "group": "Goz_Indoor_HeavyArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_failed",
+        "backgroundStatus": "reference_unavailable",
+        "referenceError": "{\"code\":\"ELIMINATE_NATIVE_SEASON_MISSING\",\"message\":\"ELIMINATE_NATIVE_SEASON_MISSING Goz_Indoor_HeavyArmor\"}"
+      },
+      {
+        "stageId": "2083107",
+        "groundId": "6083107",
+        "group": "Goz_Indoor_LightArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_failed",
+        "backgroundStatus": "reference_unavailable",
+        "referenceError": "{\"code\":\"ELIMINATE_NATIVE_SEASON_MISSING\",\"message\":\"ELIMINATE_NATIVE_SEASON_MISSING Goz_Indoor_LightArmor\"}"
+      },
+      {
+        "stageId": "2083307",
+        "groundId": "6083307",
+        "group": "Goz_Indoor_Unarmed",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_failed",
+        "backgroundStatus": "reference_unavailable",
+        "referenceError": "{\"code\":\"ELIMINATE_NATIVE_SEASON_MISSING\",\"message\":\"ELIMINATE_NATIVE_SEASON_MISSING Goz_Indoor_Unarmed\"}"
+      },
+      {
+        "stageId": "2082407",
+        "groundId": "6082307",
+        "group": "Goz_Outdoor_ElasticArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_failed",
+        "backgroundStatus": "reference_unavailable",
+        "referenceError": "{\"code\":\"ELIMINATE_NATIVE_SEASON_MISSING\",\"message\":\"ELIMINATE_NATIVE_SEASON_MISSING Goz_Outdoor_ElasticArmor\"}"
+      },
+      {
+        "stageId": "2082207",
+        "groundId": "6082207",
+        "group": "Goz_Outdoor_HeavyArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "worker_failed",
+        "referenceEndFrame": 1451,
+        "process": {
+          "exit_hex": "0xe06d7363",
+          "timeout": false
+        },
+        "wallSeconds": 17.904352199999266
+      },
+      {
+        "stageId": "2082107",
+        "groundId": "6082107",
+        "group": "Goz_Outdoor_LightArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "worker_failed",
+        "referenceEndFrame": 1881,
+        "process": {
+          "exit_hex": "0xe06d7363",
+          "timeout": false
+        },
+        "wallSeconds": 18.16854659999808
+      },
+      {
+        "stageId": "2082307",
+        "groundId": "6082307",
+        "group": "Goz_Outdoor_Unarmed",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "worker_failed",
+        "referenceEndFrame": 1274,
+        "process": {
+          "exit_hex": "0xe06d7363",
+          "timeout": false
+        },
+        "wallSeconds": 17.655006600005436
+      },
+      {
+        "stageId": "2073407",
+        "groundId": "6073407",
+        "group": "HOD_Indoor_ElasticArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "worker_failed",
+        "referenceEndFrame": 3824,
+        "process": {
+          "exit_hex": "0xe06d7363",
+          "timeout": false
+        },
+        "wallSeconds": 16.910330599996087
+      },
+      {
+        "stageId": "2073207",
+        "groundId": "6073207",
+        "group": "HOD_Indoor_HeavyArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "worker_failed",
+        "referenceEndFrame": 3824,
+        "process": {
+          "exit_hex": "0xe06d7363",
+          "timeout": false
+        },
+        "wallSeconds": 17.078410100002657
+      },
+      {
+        "stageId": "2073107",
+        "groundId": "6073107",
+        "group": "HOD_Indoor_LightArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "worker_failed",
+        "referenceEndFrame": 3824,
+        "process": {
+          "exit_hex": "0xe06d7363",
+          "timeout": false
+        },
+        "wallSeconds": 17.635732000002463
+      },
+      {
+        "stageId": "2073307",
+        "groundId": "6073307",
+        "group": "HOD_Indoor_Unarmed",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_failed",
+        "backgroundStatus": "reference_unavailable",
+        "referenceError": "{\"code\":\"ELIMINATE_NATIVE_SEASON_MISSING\",\"message\":\"ELIMINATE_NATIVE_SEASON_MISSING HOD_Indoor_Unarmed\"}"
+      },
+      {
+        "stageId": "2071407",
+        "groundId": "6071407",
+        "group": "HOD_Street_ElasticArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_failed",
+        "backgroundStatus": "reference_unavailable",
+        "referenceError": "{\"code\":\"ELIMINATE_NATIVE_SEASON_MISSING\",\"message\":\"ELIMINATE_NATIVE_SEASON_MISSING HOD_Street_ElasticArmor\"}"
+      },
+      {
+        "stageId": "2071207",
+        "groundId": "6071207",
+        "group": "HOD_Street_HeavyArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "worker_failed",
+        "referenceEndFrame": 3824,
+        "process": {
+          "exit_hex": "0xe06d7363",
+          "timeout": false
+        },
+        "wallSeconds": 17.17771499999799
+      },
+      {
+        "stageId": "2071107",
+        "groundId": "6071107",
+        "group": "HOD_Street_LightArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "worker_failed",
+        "referenceEndFrame": 3824,
+        "process": {
+          "exit_hex": "0xe06d7363",
+          "timeout": false
+        },
+        "wallSeconds": 16.437626899998577
+      },
+      {
+        "stageId": "2071307",
+        "groundId": "6071307",
+        "group": "HOD_Street_Unarmed",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "worker_failed",
+        "referenceEndFrame": 3824,
+        "process": {
+          "exit_hex": "0xe06d7363",
+          "timeout": false
+        },
+        "wallSeconds": 16.640198999994027
+      },
+      {
+        "stageId": "2041407",
+        "groundId": "6041407",
+        "group": "Hieronymus_Street_ElasticArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "worker_failed",
+        "referenceEndFrame": 4874,
+        "process": {
+          "exit_hex": "0xc0000409",
+          "timeout": false
+        },
+        "wallSeconds": 16.501067799996235
+      },
+      {
+        "stageId": "2041207",
+        "groundId": "6041207",
+        "group": "Hieronymus_Street_HeavyArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "worker_failed",
+        "referenceEndFrame": 4874,
+        "process": {
+          "exit_hex": "0xc0000409",
+          "timeout": false
+        },
+        "wallSeconds": 16.36372479999409
+      },
+      {
+        "stageId": "2041107",
+        "groundId": "6041107",
+        "group": "Hieronymus_Street_LightArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "worker_failed",
+        "referenceEndFrame": 4874,
+        "process": {
+          "exit_hex": "0xc0000409",
+          "timeout": false
+        },
+        "wallSeconds": 16.37523749999673
+      },
+      {
+        "stageId": "2041307",
+        "groundId": "6041307",
+        "group": "Hieronymus_Street_Unarmed",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "worker_failed",
+        "referenceEndFrame": 4874,
+        "process": {
+          "exit_hex": "0xc0000409",
+          "timeout": false
+        },
+        "wallSeconds": 16.491046000002825
+      },
+      {
+        "stageId": "2102407",
+        "groundId": "6102407",
+        "group": "HoverCraft_Outdoor_ElasticArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "worker_failed",
+        "referenceEndFrame": 1149,
+        "process": {
+          "exit_hex": "0xe06d7363",
+          "timeout": false
+        },
+        "wallSeconds": 16.544863199997053
+      },
+      {
+        "stageId": "2102207",
+        "groundId": "6102207",
+        "group": "HoverCraft_Outdoor_HeavyArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "worker_failed",
+        "referenceEndFrame": 1149,
+        "process": {
+          "exit_hex": "0xe06d7363",
+          "timeout": false
+        },
+        "wallSeconds": 16.820419600000605
+      },
+      {
+        "stageId": "2102107",
+        "groundId": "6102107",
+        "group": "HoverCraft_Outdoor_LightArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "worker_failed",
+        "referenceEndFrame": 1149,
+        "process": {
+          "exit_hex": "0xe06d7363",
+          "timeout": false
+        },
+        "wallSeconds": 16.164988899996388
+      },
+      {
+        "stageId": "2102307",
+        "groundId": "6102307",
+        "group": "HoverCraft_Outdoor_Unarmed",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "worker_failed",
+        "referenceEndFrame": 1149,
+        "process": {
+          "exit_hex": "0xe06d7363",
+          "timeout": false
+        },
+        "wallSeconds": 16.62048859999777
+      },
+      {
+        "stageId": "2052407",
+        "groundId": "6052407",
+        "group": "Kaitenger_Outdoor_ElasticArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "observed_match",
+        "referenceEndFrame": 1416,
+        "process": {
+          "exit_hex": "0x0",
+          "timeout": false
+        },
+        "updates": 1416,
+        "wallSeconds": 18.139652700003353,
+        "timingsMs": {
+          "load": 14598.470600001747,
+          "initialize": 173.04259999946225,
+          "compute_with_host_calls": 410.8938999706879,
+          "battle_with_observation": 1514.03809999465
+        },
+        "comparedPairs": 49,
+        "backgroundEndFrame": 1416
+      },
+      {
+        "stageId": "2052207",
+        "groundId": "6052207",
+        "group": "Kaitenger_Outdoor_HeavyArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "observed_match",
+        "referenceEndFrame": 1416,
+        "process": {
+          "exit_hex": "0x0",
+          "timeout": false
+        },
+        "updates": 1416,
+        "wallSeconds": 18.14565969999967,
+        "timingsMs": {
+          "load": 14596.10740000062,
+          "initialize": 158.8199000034365,
+          "compute_with_host_calls": 383.4772000045632,
+          "battle_with_observation": 1496.7103000017232
+        },
+        "comparedPairs": 49,
+        "backgroundEndFrame": 1416
+      },
+      {
+        "stageId": "2052107",
+        "groundId": "6052107",
+        "group": "Kaitenger_Outdoor_LightArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "observed_match",
+        "referenceEndFrame": 1416,
+        "process": {
+          "exit_hex": "0x0",
+          "timeout": false
+        },
+        "updates": 1416,
+        "wallSeconds": 18.015666899998905,
+        "timingsMs": {
+          "load": 14555.666100000963,
+          "initialize": 145.5400999984704,
+          "compute_with_host_calls": 392.3267999998643,
+          "battle_with_observation": 1493.4053999968455
+        },
+        "comparedPairs": 49,
+        "backgroundEndFrame": 1416
+      },
+      {
+        "stageId": "2052307",
+        "groundId": "6052307",
+        "group": "Kaitenger_Outdoor_Unarmed",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "observed_match",
+        "referenceEndFrame": 1416,
+        "process": {
+          "exit_hex": "0x0",
+          "timeout": false
+        },
+        "updates": 1416,
+        "wallSeconds": 18.045974699998624,
+        "timingsMs": {
+          "load": 14513.309999994817,
+          "initialize": 138.37190000049304,
+          "compute_with_host_calls": 498.04340002447134,
+          "battle_with_observation": 1618.1130000040866
+        },
+        "comparedPairs": 49,
+        "backgroundEndFrame": 1416
+      },
+      {
+        "stageId": "2051407",
+        "groundId": "6051407",
+        "group": "Kaitenger_Street_ElasticArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_failed",
+        "backgroundStatus": "reference_unavailable",
+        "referenceError": "{\"code\":\"ELIMINATE_NATIVE_SEASON_MISSING\",\"message\":\"ELIMINATE_NATIVE_SEASON_MISSING Kaitenger_Street_ElasticArmor\"}"
+      },
+      {
+        "stageId": "2051207",
+        "groundId": "6051207",
+        "group": "Kaitenger_Street_HeavyArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "observed_match",
+        "referenceEndFrame": 1416,
+        "process": {
+          "exit_hex": "0x0",
+          "timeout": false
+        },
+        "updates": 1416,
+        "wallSeconds": 17.438855799999146,
+        "timingsMs": {
+          "load": 14143.74819999648,
+          "initialize": 138.69179999892367,
+          "compute_with_host_calls": 359.8580000252696,
+          "battle_with_observation": 1456.088400002045
+        },
+        "comparedPairs": 49,
+        "backgroundEndFrame": 1416
+      },
+      {
+        "stageId": "2051107",
+        "groundId": "6051107",
+        "group": "Kaitenger_Street_LightArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "observed_match",
+        "referenceEndFrame": 1416,
+        "process": {
+          "exit_hex": "0x0",
+          "timeout": false
+        },
+        "updates": 1416,
+        "wallSeconds": 17.813433700001042,
+        "timingsMs": {
+          "load": 14418.64109999733,
+          "initialize": 146.98089999728836,
+          "compute_with_host_calls": 367.365999998583,
+          "battle_with_observation": 1459.6483999994234
+        },
+        "comparedPairs": 49,
+        "backgroundEndFrame": 1416
+      },
+      {
+        "stageId": "2051307",
+        "groundId": "6051307",
+        "group": "Kaitenger_Street_Unarmed",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "observed_match",
+        "referenceEndFrame": 1416,
+        "process": {
+          "exit_hex": "0x0",
+          "timeout": false
+        },
+        "updates": 1416,
+        "wallSeconds": 17.746820000000298,
+        "timingsMs": {
+          "load": 14429.880099996808,
+          "initialize": 140.07349999883445,
+          "compute_with_host_calls": 371.31419999786885,
+          "battle_with_observation": 1491.9197000053828
+        },
+        "comparedPairs": 49,
+        "backgroundEndFrame": 1416
+      },
+      {
+        "stageId": "2063407",
+        "groundId": "6063407",
+        "group": "Perorozilla_Indoor_ElasticArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_failed",
+        "backgroundStatus": "reference_unavailable",
+        "referenceError": "{\"code\":\"ELIMINATE_NATIVE_SEASON_MISSING\",\"message\":\"ELIMINATE_NATIVE_SEASON_MISSING Perorozilla_Indoor_ElasticArmor\"}"
+      },
+      {
+        "stageId": "2063207",
+        "groundId": "6063207",
+        "group": "Perorozilla_Indoor_HeavyArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_failed",
+        "backgroundStatus": "reference_unavailable",
+        "referenceError": "{\"code\":\"ELIMINATE_NATIVE_SEASON_MISSING\",\"message\":\"ELIMINATE_NATIVE_SEASON_MISSING Perorozilla_Indoor_HeavyArmor\"}"
+      },
+      {
+        "stageId": "2063107",
+        "groundId": "6063107",
+        "group": "Perorozilla_Indoor_LightArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_failed",
+        "backgroundStatus": "reference_unavailable",
+        "referenceError": "{\"code\":\"ELIMINATE_NATIVE_SEASON_MISSING\",\"message\":\"ELIMINATE_NATIVE_SEASON_MISSING Perorozilla_Indoor_LightArmor\"}"
+      },
+      {
+        "stageId": "2063307",
+        "groundId": "6063307",
+        "group": "Perorozilla_Indoor_Unarmed",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_failed",
+        "backgroundStatus": "reference_unavailable",
+        "referenceError": "{\"code\":\"ELIMINATE_NATIVE_SEASON_MISSING\",\"message\":\"ELIMINATE_NATIVE_SEASON_MISSING Perorozilla_Indoor_Unarmed\"}"
+      },
+      {
+        "stageId": "2062407",
+        "groundId": "6062407",
+        "group": "Perorozilla_Outdoor_ElasticArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "worker_failed",
+        "referenceEndFrame": 3194,
+        "process": {
+          "exit_hex": "0xe06d7363",
+          "timeout": false
+        },
+        "wallSeconds": 16.218511899998703
+      },
+      {
+        "stageId": "2062207",
+        "groundId": "6062207",
+        "group": "Perorozilla_Outdoor_HeavyArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "worker_failed",
+        "referenceEndFrame": 3242,
+        "process": {
+          "exit_hex": "0xe06d7363",
+          "timeout": false
+        },
+        "wallSeconds": 16.178469600003154
+      },
+      {
+        "stageId": "2062107",
+        "groundId": "6062107",
+        "group": "Perorozilla_Outdoor_LightArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "worker_failed",
+        "referenceEndFrame": 3194,
+        "process": {
+          "exit_hex": "0xe06d7363",
+          "timeout": false
+        },
+        "wallSeconds": 16.192949399999634
+      },
+      {
+        "stageId": "2062307",
+        "groundId": "6062307",
+        "group": "Perorozilla_Outdoor_Unarmed",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "worker_failed",
+        "referenceEndFrame": 3194,
+        "process": {
+          "exit_hex": "0xe06d7363",
+          "timeout": false
+        },
+        "wallSeconds": 16.431872099994507
+      },
+      {
+        "stageId": "2023407",
+        "groundId": "6033407",
+        "group": "ShiroKuro_Indoor_ElasticArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "observed_match",
+        "referenceEndFrame": 1725,
+        "process": {
+          "exit_hex": "0x0",
+          "timeout": false
+        },
+        "updates": 1725,
+        "wallSeconds": 18.012304100004258,
+        "timingsMs": {
+          "load": 14389.723899999808,
+          "initialize": 130.51200000336394,
+          "compute_with_host_calls": 331.9644999792217,
+          "battle_with_observation": 1702.6508999988437
+        },
+        "comparedPairs": 59,
+        "backgroundEndFrame": 1725
+      },
+      {
+        "stageId": "2023207",
+        "groundId": "6033207",
+        "group": "ShiroKuro_Indoor_HeavyArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "observed_match",
+        "referenceEndFrame": 1725,
+        "process": {
+          "exit_hex": "0x0",
+          "timeout": false
+        },
+        "updates": 1725,
+        "wallSeconds": 18.04942679999658,
+        "timingsMs": {
+          "load": 14418.939200004388,
+          "initialize": 122.91239999467507,
+          "compute_with_host_calls": 348.60909998678835,
+          "battle_with_observation": 1749.896000001172
+        },
+        "comparedPairs": 59,
+        "backgroundEndFrame": 1725
+      },
+      {
+        "stageId": "2023107",
+        "groundId": "6033107",
+        "group": "ShiroKuro_Indoor_LightArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "observed_match",
+        "referenceEndFrame": 1725,
+        "process": {
+          "exit_hex": "0x0",
+          "timeout": false
+        },
+        "updates": 1725,
+        "wallSeconds": 18.201148000000103,
+        "timingsMs": {
+          "load": 14567.958899999212,
+          "initialize": 154.95109999756096,
+          "compute_with_host_calls": 349.3195999835734,
+          "battle_with_observation": 1724.5581000024686
+        },
+        "comparedPairs": 59,
+        "backgroundEndFrame": 1725
+      },
+      {
+        "stageId": "2023307",
+        "groundId": "6033307",
+        "group": "ShiroKuro_Indoor_Unarmed",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "observed_match",
+        "referenceEndFrame": 1725,
+        "process": {
+          "exit_hex": "0x0",
+          "timeout": false
+        },
+        "updates": 1725,
+        "wallSeconds": 18.277073400000518,
+        "timingsMs": {
+          "load": 14700.57739999902,
+          "initialize": 148.88490000157617,
+          "compute_with_host_calls": 367.06069999490865,
+          "battle_with_observation": 1772.3738999993657
+        },
+        "comparedPairs": 59,
+        "backgroundEndFrame": 1725
+      },
+      {
+        "stageId": "2021407",
+        "groundId": "6031407",
+        "group": "ShiroKuro_Street_ElasticArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "observed_match",
+        "referenceEndFrame": 1725,
+        "process": {
+          "exit_hex": "0x0",
+          "timeout": false
+        },
+        "updates": 1725,
+        "wallSeconds": 18.42853379999724,
+        "timingsMs": {
+          "load": 14780.54140000313,
+          "initialize": 164.65579999930924,
+          "compute_with_host_calls": 374.37830003909767,
+          "battle_with_observation": 1754.9060999954236
+        },
+        "comparedPairs": 59,
+        "backgroundEndFrame": 1725
+      },
+      {
+        "stageId": "2021207",
+        "groundId": "6031207",
+        "group": "ShiroKuro_Street_HeavyArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "observed_match",
+        "referenceEndFrame": 1725,
+        "process": {
+          "exit_hex": "0x0",
+          "timeout": false
+        },
+        "updates": 1725,
+        "wallSeconds": 18.597048600000562,
+        "timingsMs": {
+          "load": 14846.388199999637,
+          "initialize": 160.5206000022008,
+          "compute_with_host_calls": 349.8628000234021,
+          "battle_with_observation": 1738.458100000571
+        },
+        "comparedPairs": 59,
+        "backgroundEndFrame": 1725
+      },
+      {
+        "stageId": "2021107",
+        "groundId": "6031107",
+        "group": "ShiroKuro_Street_LightArmor",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "observed_match",
+        "referenceEndFrame": 1725,
+        "process": {
+          "exit_hex": "0x0",
+          "timeout": false
+        },
+        "updates": 1725,
+        "wallSeconds": 18.26746290000301,
+        "timingsMs": {
+          "load": 14574.092999995628,
+          "initialize": 148.811700004444,
+          "compute_with_host_calls": 340.1934999928926,
+          "battle_with_observation": 1694.1025999985868
+        },
+        "comparedPairs": 59,
+        "backgroundEndFrame": 1725
+      },
+      {
+        "stageId": "2021307",
+        "groundId": "6031307",
+        "group": "ShiroKuro_Street_Unarmed",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "observed_match",
+        "referenceEndFrame": 1725,
+        "process": {
+          "exit_hex": "0x0",
+          "timeout": false
+        },
+        "updates": 1725,
+        "wallSeconds": 18.780069799999183,
+        "timingsMs": {
+          "load": 15060.255500000494,
+          "initialize": 154.37549999478506,
+          "compute_with_host_calls": 390.62509998620953,
+          "battle_with_observation": 1805.8034000059706
+        },
+        "comparedPairs": 59,
+        "backgroundEndFrame": 1725
+      }
+    ]
+  },
+  "multiFloor": {
+    "counts": {
+      "worker_failed": 2,
+      "observed_mismatch": 4
+    },
+    "matchedCheckpointPairs": 0,
+    "results": [
+      {
+        "stageId": "124",
+        "groundId": "10012319",
+        "group": "EN0008",
+        "difficulty": 124,
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "worker_failed",
+        "referenceEndFrame": 2603,
+        "process": {
+          "exit_hex": "0xe06d7363",
+          "timeout": false
+        },
+        "wallSeconds": 17.501334000000497
+      },
+      {
+        "stageId": "248",
+        "groundId": "10012119",
+        "group": "EN0008_LightArmor",
+        "difficulty": 124,
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "worker_failed",
+        "referenceEndFrame": 2603,
+        "process": {
+          "exit_hex": "0xe06d7363",
+          "timeout": false
+        },
+        "wallSeconds": 16.83377710000059
+      },
+      {
+        "stageId": "10124",
+        "groundId": "10022319",
+        "group": "EN0009",
+        "difficulty": 124,
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "observed_mismatch",
+        "referenceEndFrame": 2196,
+        "process": {
+          "exit_hex": "0x0",
+          "timeout": false
+        },
+        "updates": 4101,
+        "wallSeconds": 24.854889499998535,
+        "timingsMs": {
+          "load": 14263.215200000559,
+          "initialize": 171.36339999706252,
+          "compute_with_host_calls": 1500.1330999366473,
+          "battle_with_observation": 8637.250100000529
+        },
+        "comparedPairs": 0,
+        "backgroundEndFrame": 4101,
+        "firstDifference": {
+          "path": "$.entities[0].HitPoint",
+          "reason": "value",
+          "left": "76402",
+          "right": "76063",
+          "frame": 0
+        }
+      },
+      {
+        "stageId": "11124",
+        "groundId": "10022219",
+        "group": "EN0009_HeavyArmor",
+        "difficulty": 124,
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "observed_mismatch",
+        "referenceEndFrame": 2196,
+        "process": {
+          "exit_hex": "0x0",
+          "timeout": false
+        },
+        "updates": 4101,
+        "wallSeconds": 24.566548099995998,
+        "timingsMs": {
+          "load": 14182.95770000259,
+          "initialize": 192.40240000362974,
+          "compute_with_host_calls": 1467.0009999899776,
+          "battle_with_observation": 8504.863599999226
+        },
+        "comparedPairs": 0,
+        "backgroundEndFrame": 4101,
+        "firstDifference": {
+          "path": "$.entities[0].HitPoint",
+          "reason": "value",
+          "left": "76402",
+          "right": "76063",
+          "frame": 0
+        }
+      },
+      {
+        "stageId": "30124",
+        "groundId": "10032419",
+        "group": "EN0011",
+        "difficulty": 124,
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "observed_mismatch",
+        "referenceEndFrame": 1611,
+        "process": {
+          "exit_hex": "0x0",
+          "timeout": false
+        },
+        "updates": 2424,
+        "wallSeconds": 21.06781399999454,
+        "timingsMs": {
+          "load": 15146.96169999661,
+          "initialize": 130.28640000266023,
+          "compute_with_host_calls": 814.5461999738473,
+          "battle_with_observation": 3837.1664000005694
+        },
+        "comparedPairs": 0,
+        "backgroundEndFrame": 2424,
+        "firstDifference": {
+          "path": "$.entities[0].HitPoint",
+          "reason": "value",
+          "left": "76402",
+          "right": "76063",
+          "frame": 0
+        }
+      },
+      {
+        "stageId": "31124",
+        "groundId": "10032219",
+        "group": "EN0011_HeavyArmor",
+        "difficulty": 124,
+        "referenceStatus": "native_reference_completed",
+        "backgroundStatus": "observed_mismatch",
+        "referenceEndFrame": 1611,
+        "process": {
+          "exit_hex": "0x0",
+          "timeout": false
+        },
+        "updates": 2424,
+        "wallSeconds": 20.210688600003778,
+        "timingsMs": {
+          "load": 14404.818800001522,
+          "initialize": 153.5202000013669,
+          "compute_with_host_calls": 800.5634000073769,
+          "battle_with_observation": 3804.8975999990944
+        },
+        "comparedPairs": 0,
+        "backgroundEndFrame": 2424,
+        "firstDifference": {
+          "path": "$.entities[0].HitPoint",
+          "reason": "value",
+          "left": "76402",
+          "right": "76063",
+          "frame": 0
+        }
+      }
+    ]
+  }
+}

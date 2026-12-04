@@ -1,5 +1,6 @@
 """Replay saved native references in isolated workers and record each comparison."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
 import re
@@ -84,6 +85,7 @@ def main():
     parser.add_argument('--data-dir', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--stage', action='append', help='Select one or more stage IDs')
+    parser.add_argument('--workers', type=int, default=1, help='Explicit independent process limit; no shared native state')
     parser.add_argument('--timeout-seconds', type=int, default=120)
     args = parser.parse_args()
     rows = [json.loads(line) for line in (args.references / 'results.jsonl').read_text(encoding='utf-8-sig').splitlines()]
@@ -92,23 +94,27 @@ def main():
         parser.error('Expected unique numeric stage IDs')
     if args.stage and not set(args.stage) <= set(ids):
         parser.error('Selected stage missing from the reference suite')
+    if args.workers < 1:
+        parser.error('Worker count must be positive')
+    selected = [source for source in rows if not args.stage or source['stageId'] in args.stage]
     args.output.mkdir(parents=True, exist_ok=False)
+
+    def run(source):
+        try:
+            return run_stage(source, args)
+        except (OSError, ValueError, KeyError) as error:
+            return dict(stageId=source['stageId'], group=source['group'], status='invalid_inputs',
+                        observedEquivalent=False, error=str(error))
+
     passed = True
-    with (args.output / 'results.jsonl').open('x', encoding='utf-8') as log:
-        for source in rows:
-            if args.stage and source['stageId'] not in args.stage:
-                continue
-            try:
-                result = run_stage(source, args)
-            except (OSError, ValueError, KeyError) as error:
-                result = dict(stageId=source['stageId'], group=source['group'], status='invalid_inputs',
-                              observedEquivalent=False, error=str(error))
+    with ThreadPoolExecutor(max_workers=args.workers) as pool, (args.output / 'results.jsonl').open('x', encoding='utf-8') as log:
+        for result in pool.map(run, selected):
             line = json.dumps(result)
             log.write(line + '\n')
             log.flush()
             print(line, flush=True)
             passed &= result['observedEquivalent']
-    return 0 if rows and passed else 1
+    return 0 if selected and passed else 1
 
 
 if __name__ == '__main__':
