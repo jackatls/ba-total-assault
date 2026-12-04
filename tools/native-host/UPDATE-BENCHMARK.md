@@ -386,3 +386,28 @@ $coroutineCleanup = "$run/ba-coroutine-cleanup.dll"
 ```
 
 工作进程使用 `--experimental-coroutine-cleanup $coroutineCleanup`。打包时加 `--coroutine-cleanup $coroutineCleanup`，包内的 `run.cmd` 使用不带路径的 `--experimental-coroutine-cleanup`。
+
+## 角色候选列表遍历实验
+
+`FindCharacterTSSCandidates` 的原生列表路径先装箱枚举器，再逐项执行去重、规则判定和结果追加。实验路径直接遍历同一个列表，使用当前数组和版本号，在原有顺序中调用原生去重与规则判定，保留结果列表的写屏障、追加和扩容行为。集合接口、枚举器实现或元数据初始化不满足条件时，进入原生枚举路径。
+
+盖布拉 TM 固定轴上的 20,229 次筛选均进入直接遍历。原版记录到 20,229 次装箱枚举，实验组为零。两组的 167,235 次规则调用按原生实体编号、调用顺序及返回值逐项一致，追加的 63,872 个结果顺序和列表版本也一致。
+
+| 同批等预算热跑中位数 | 先前组合 | 直接候选遍历 |
+| --- | ---: | ---: |
+| 默认 GC 单局耗时 | 2,096.728 ms | 2,113.330 ms |
+| 默认 GC 终局私有内存 | 275.742 MiB | 275.391 MiB |
+| 延迟 GC 单局耗时，含赛后回收 | 1,922.546 ms | 1,870.872 ms |
+| 延迟 GC 采样峰值私有内存 | 501.480 MiB | 501.508 MiB |
+| 延迟 GC 原生 `Battle.Update` TSC 计数 | 3,949,273,563 | 3,950,026,911 |
+
+同批四组按 A1、B1、B2、A2 顺序执行，每个版本 6 次热跑和 2 次冷跑，观察间隔为 600 帧。延迟 GC 组单局中位数减少 2.69%，其原生 TSC 计数相差 0.02%。默认 GC 组耗时增加 0.79%。这项实验保存在独立实验分支，供复现候选顺序和计时结果。
+
+默认和延迟 GC 配置各通过 7,201 条逐帧记录，解压后的原始记录逐字节一致。52 次 EX 均被接受，Boss 在该轴上经过阶段 0。两种离线配置各通过 241 个完整字段采样点。[运行、计时、内存和候选序列证据](evidence/20261204-geburah-character-candidates.json)
+
+```powershell
+$characterCandidates = "$run/ba-character-candidates.dll"
+& $py tools/native-host/build-native-loop.py --zig $zig --output $characterCandidates --character-candidates
+```
+
+工作进程用 `--experimental-character-candidates $characterCandidates`。打包时传入 `--character-candidates $characterCandidates`，包内的 `run.cmd` 通过不带路径的 `--experimental-character-candidates` 启用。

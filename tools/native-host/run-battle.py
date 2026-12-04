@@ -558,6 +558,13 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
         if previous_update := getattr(runtime, 'update_optimization', None):
             cleanup_report['other_optimizations'] = previous_update
         runtime.update_optimization = cleanup_report
+    character_candidates = getattr(args, 'experimental_character_candidates', None)
+    if character_candidates and not reuse_data:
+        from native_character_candidates import install_character_candidates
+        candidate_report = install_character_candidates(runtime, args.game, character_candidates)
+        if previous_update := getattr(runtime, 'update_optimization', None):
+            candidate_report['other_optimizations'] = previous_update
+        runtime.update_optimization = candidate_report
     round_root_mark = len(runtime.handles)
     if args.trace:
         host.emit(check='trace_ready', pid=os.getpid())
@@ -826,6 +833,8 @@ if __name__ == '__main__':
                         help='Reject absent skill slots before allocating managed lookup keys')
     parser.add_argument('--experimental-coroutine-cleanup', type=Path, metavar='DLL',
                         help='Use a typed scan for the four native coroutine cleanup sites')
+    parser.add_argument('--experimental-character-candidates', type=Path, metavar='DLL',
+                        help='Use a typed list traversal for native character candidate filtering')
     parser.add_argument('--worker', action='store_true')
     parser.add_argument('--trace', action='store_true')
     parser.add_argument('--plan', type=Path)
@@ -872,7 +881,8 @@ if __name__ == '__main__':
                                      args.experimental_binary_expression, args.experimental_entity_traversal,
                                      args.experimental_passive_scan, args.experimental_aura_effect_scan,
                                      args.experimental_effect_constraints, args.experimental_late_expiry,
-                                     args.experimental_skill_miss, args.experimental_coroutine_cleanup) if path),
+                                     args.experimental_skill_miss, args.experimental_coroutine_cleanup,
+                                     args.experimental_character_candidates) if path),
                  *data_files(args),
                  *sorted(args.game.rglob('*')), *sorted(Path(__file__).parent.glob('*.py'))]
         manifest = [{'path': str(path.resolve()), 'bytes': path.stat().st_size,

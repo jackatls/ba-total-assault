@@ -45,6 +45,8 @@ NATIVE_HELPERS = (
      'native-skill-miss.c', 'ba-skill-miss.dll'),
     ('coroutine_cleanup', ('native_coroutine_cleanup.py', 'native_position_center.py'),
      'native-coroutine-cleanup.c', 'ba-coroutine-cleanup.dll'),
+    ('character_candidates', ('native_character_candidates.py', 'native_entity_traversal.py', 'native_position_center.py'),
+     'native-character-candidates.c', 'ba-character-candidates.dll'),
 )
 COROUTINE_UPDATE_FILES = ('host/native_update.py', 'host/native_coroutines.py')
 RUN_FLAGS = ('buffs', 'internals', 'support', 'queues', 'world', 'boss_state', 'compress_checkpoints',
