@@ -544,6 +544,13 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
         if previous_update := getattr(runtime, 'update_optimization', None):
             late_report['other_optimizations'] = previous_update
         runtime.update_optimization = late_report
+    skill_miss = getattr(args, 'experimental_skill_miss', None)
+    if skill_miss and not reuse_data:
+        from native_skill_miss import install_skill_miss
+        skill_report = install_skill_miss(runtime, args.game, skill_miss)
+        if previous_update := getattr(runtime, 'update_optimization', None):
+            skill_report['other_optimizations'] = previous_update
+        runtime.update_optimization = skill_report
     round_root_mark = len(runtime.handles)
     if args.trace:
         host.emit(check='trace_ready', pid=os.getpid())
@@ -808,6 +815,8 @@ if __name__ == '__main__':
                         help='Evaluate native effect count predicates without temporary delegates')
     parser.add_argument('--experimental-late-expiry', type=Path, metavar='DLL',
                         help='Allocate the native LateUpdate expiration action on the branch that uses it')
+    parser.add_argument('--experimental-skill-miss', type=Path, metavar='DLL',
+                        help='Reject absent skill slots before allocating managed lookup keys')
     parser.add_argument('--worker', action='store_true')
     parser.add_argument('--trace', action='store_true')
     parser.add_argument('--plan', type=Path)
@@ -853,7 +862,8 @@ if __name__ == '__main__':
                                      args.experimental_passive_schedule, args.experimental_expiry,
                                      args.experimental_binary_expression, args.experimental_entity_traversal,
                                      args.experimental_passive_scan, args.experimental_aura_effect_scan,
-                                     args.experimental_effect_constraints, args.experimental_late_expiry) if path),
+                                     args.experimental_effect_constraints, args.experimental_late_expiry,
+                                     args.experimental_skill_miss) if path),
                  *data_files(args),
                  *sorted(args.game.rglob('*')), *sorted(Path(__file__).parent.glob('*.py'))]
         manifest = [{'path': str(path.resolve()), 'bytes': path.stat().st_size,

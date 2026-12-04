@@ -1,0 +1,1124 @@
+{
+  "scenario": {
+    "stage": 1122107,
+    "seed": 371,
+    "frames": 7200,
+    "axis": {
+      "path": "tools/native-host/examples/geburah-torment-best-axis.json",
+      "bytes": 32402,
+      "sha256": "58fb7b0a42d74ee85ba530336f0698b728d2e675abbf4a15611e697b034cd47c"
+    }
+  },
+  "build": {
+    "command": {
+      "path": ".local/geburah-skill-miss-01/build/ba-skill-miss.build.json",
+      "bytes": 684,
+      "sha256": "cd86e5f8a0200f2dbb2112e7c53b9dc05e942c050fb54b988640dce846074f18"
+    },
+    "helper": {
+      "path": ".local/geburah-skill-miss-01/build/ba-skill-miss.dll",
+      "bytes": 166400,
+      "sha256": "02862c2b931af3f777c3ff53556c30909e8ce056c742388e14d2c3db505c8ed6"
+    }
+  },
+  "benchmarks": {
+    "bench-default": {
+      "report": {
+        "path": ".local/geburah-skill-miss-01/bench-default-skill-miss.summary.json",
+        "bytes": 4108,
+        "sha256": "0cdf371eb98b107cc07d11aa443b54bec26cd22ff056403ee40514e5a01bac21"
+      },
+      "result": {
+        "A": {
+          "ms": 2054.1907000006177,
+          "mib": 275.251953125,
+          "runs": [
+            {
+              "reused_data": false,
+              "ms": 2076.3467000069795,
+              "mib": 269.63671875,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-skill-miss-01/bench-default-skill-miss-A1/run-001/report.json",
+                "bytes": 71757,
+                "sha256": "94d2f6d3dce3f680a986a4d0884ec21bf893a255202fa12dcf378c104daac8e7"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 2048.5914000018965,
+              "mib": 288.26953125,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-skill-miss-01/bench-default-skill-miss-A1/run-002/report.json",
+                "bytes": 71758,
+                "sha256": "e23c1ece0d1b71b15f9f3cfb2fe6d1bc63431a374d3ec00c6d767d0ed971bb9a"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 2059.7899999993388,
+              "mib": 274.36328125,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-skill-miss-01/bench-default-skill-miss-A1/run-003/report.json",
+                "bytes": 71757,
+                "sha256": "0fa2889580cf42543f9ca6baf57ccb2f5bcca16b94cd0971984c6e2a2aec8975"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 2139.0754000021843,
+              "mib": 275.49609375,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-skill-miss-01/bench-default-skill-miss-A1/run-004/report.json",
+                "bytes": 71754,
+                "sha256": "5438037ffc4082c9584df342a42b8ce02785902df7b38167ffc61d7c2a41dfc6"
+              }
+            },
+            {
+              "reused_data": false,
+              "ms": 1994.1805000125896,
+              "mib": 257.53515625,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-skill-miss-01/bench-default-skill-miss-A2/run-001/report.json",
+                "bytes": 71755,
+                "sha256": "7a0eb73a00521dba31a7e2f915588c12230b42033f7a6222af35c4451116de4f"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 2040.435000002617,
+              "mib": 288.20703125,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-skill-miss-01/bench-default-skill-miss-A2/run-002/report.json",
+                "bytes": 71757,
+                "sha256": "1b92429df14a55e3b54da4113d15dfa5f1b45220293a1779ba61afaacab56873"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 2043.3764999906998,
+              "mib": 273.85546875,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-skill-miss-01/bench-default-skill-miss-A2/run-003/report.json",
+                "bytes": 71759,
+                "sha256": "ee3ba2053e344159346f6b76dbb6c844a3150d0e179948eb7c3f50bd1e2dcf80"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 2088.223000013386,
+              "mib": 275.0078125,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-skill-miss-01/bench-default-skill-miss-A2/run-004/report.json",
+                "bytes": 71756,
+                "sha256": "a04b435812ffb208a3395df89ee73fca5abd4db0c3dd19c5494c35f8db138914"
+              }
+            }
+          ]
+        },
+        "B": {
+          "ms": 2026.9865000009304,
+          "mib": 275.873046875,
+          "runs": [
+            {
+              "reused_data": false,
+              "ms": 1995.2287000051,
+              "mib": 257.62890625,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-skill-miss-01/bench-default-skill-miss-B1/run-001/report.json",
+                "bytes": 72017,
+                "sha256": "092e10e5d28c10a736451383da0f3518f35d13fd7f000089395ee9e4592c9390"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1996.5750999981537,
+              "mib": 287.97265625,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-skill-miss-01/bench-default-skill-miss-B1/run-002/report.json",
+                "bytes": 72017,
+                "sha256": "e2f73718287c2f99802132dc601c93aaf56dbd88664f47b29aa6373a0f7cc3be"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 2050.9167999989586,
+              "mib": 274.97265625,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-skill-miss-01/bench-default-skill-miss-B1/run-003/report.json",
+                "bytes": 72020,
+                "sha256": "638d0b82c41efd30326dd27f3115559b899b1822b88a509e05ce7fa334d8683f"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1940.6923000060488,
+              "mib": 275.1796875,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-skill-miss-01/bench-default-skill-miss-B1/run-004/report.json",
+                "bytes": 72019,
+                "sha256": "284d6a88c75c7e56daaca281fb5d1214f4f8c3092ccffe6a87258c5f83b67220"
+              }
+            },
+            {
+              "reused_data": false,
+              "ms": 2087.7326000045286,
+              "mib": 271.37890625,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-skill-miss-01/bench-default-skill-miss-B2/run-001/report.json",
+                "bytes": 72017,
+                "sha256": "c302c9981b2787243d785266bf6f908361d2ef37ccf4f043f9133875945924ef"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 2003.0562000029022,
+              "mib": 275.57421875,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-skill-miss-01/bench-default-skill-miss-B2/run-002/report.json",
+                "bytes": 72017,
+                "sha256": "c494d5ea095acf0483e0e9d4bc2c4c392907b24b67c65ffb21c42b2df6ff3328"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 2076.4349999953993,
+              "mib": 276.171875,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-skill-miss-01/bench-default-skill-miss-B2/run-003/report.json",
+                "bytes": 72019,
+                "sha256": "7c55237990dd82c090c812cde2659a0caae220c9e853c70b39b3d574eaa58854"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 2081.5423000021838,
+              "mib": 277.49609375,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-skill-miss-01/bench-default-skill-miss-B2/run-004/report.json",
+                "bytes": 72018,
+                "sha256": "61e14342100fb67de46697d198b9d8a8905355dffec057cac91d04d1801ded39"
+              }
+            }
+          ]
+        }
+      },
+      "logs": {
+        "A1": {
+          "command": {
+            "path": ".local/geburah-skill-miss-01/bench-default-skill-miss-A1.command.json",
+            "bytes": 1921,
+            "sha256": "1857a799137f8bf405e73aea187b235f9ee00ca00695c36890c8e8c407caa3ec"
+          },
+          "stdout": {
+            "path": ".local/geburah-skill-miss-01/bench-default-skill-miss-A1/stdout.jsonl",
+            "bytes": 732655,
+            "sha256": "24c35a6ec340c50a870fafa974ee7bea0b22f4280db6e597c8faef318719e1cd"
+          },
+          "process": {
+            "path": ".local/geburah-skill-miss-01/bench-default-skill-miss-A1/process.json",
+            "bytes": 37,
+            "sha256": "3912586d53bed00c39aa70d4edf9ac0e338b48f3e21e30178663a1c81463dc57"
+          }
+        },
+        "B1": {
+          "command": {
+            "path": ".local/geburah-skill-miss-01/bench-default-skill-miss-B1.command.json",
+            "bytes": 2045,
+            "sha256": "80ec53c36f97cb1d42bd83c604b38274b6649e8e7519f779ab2e4875f65b0df0"
+          },
+          "stdout": {
+            "path": ".local/geburah-skill-miss-01/bench-default-skill-miss-B1/stdout.jsonl",
+            "bytes": 733246,
+            "sha256": "e05bb9f99657215ac230d04345529efc386ac55f772889ab63e1defb45ab4897"
+          },
+          "process": {
+            "path": ".local/geburah-skill-miss-01/bench-default-skill-miss-B1/process.json",
+            "bytes": 37,
+            "sha256": "3912586d53bed00c39aa70d4edf9ac0e338b48f3e21e30178663a1c81463dc57"
+          }
+        },
+        "B2": {
+          "command": {
+            "path": ".local/geburah-skill-miss-01/bench-default-skill-miss-B2.command.json",
+            "bytes": 2045,
+            "sha256": "2b0aff4e21291d5ed38920c9662359a6958ec0fd85e36cde9a72bc4faa7f1c78"
+          },
+          "stdout": {
+            "path": ".local/geburah-skill-miss-01/bench-default-skill-miss-B2/stdout.jsonl",
+            "bytes": 733244,
+            "sha256": "3ec2af1f960a6b2a0eb5abf72844a2d44bed7cae2cd3e9fc0d113288ff8d68e2"
+          },
+          "process": {
+            "path": ".local/geburah-skill-miss-01/bench-default-skill-miss-B2/process.json",
+            "bytes": 37,
+            "sha256": "3912586d53bed00c39aa70d4edf9ac0e338b48f3e21e30178663a1c81463dc57"
+          }
+        },
+        "A2": {
+          "command": {
+            "path": ".local/geburah-skill-miss-01/bench-default-skill-miss-A2.command.json",
+            "bytes": 1921,
+            "sha256": "7c2d25a0f6f146418292143fa54d0fdd6a051ac3cc077d9079965db05712045e"
+          },
+          "stdout": {
+            "path": ".local/geburah-skill-miss-01/bench-default-skill-miss-A2/stdout.jsonl",
+            "bytes": 732656,
+            "sha256": "093dde76d5f627001b5bdba5e22f42989acffbbd920cd77ffe3fff2eb1d37b0a"
+          },
+          "process": {
+            "path": ".local/geburah-skill-miss-01/bench-default-skill-miss-A2/process.json",
+            "bytes": 37,
+            "sha256": "3912586d53bed00c39aa70d4edf9ac0e338b48f3e21e30178663a1c81463dc57"
+          }
+        }
+      },
+      "checkpoint_equivalence": {
+        "path": ".local/geburah-skill-miss-01/bench-default-skill-miss.checkpoints.json",
+        "bytes": 64136,
+        "sha256": "5bb2829b50b5db120e3ad0cd6acfeec666ac968f781cc6e353fdffc19950fcc1"
+      }
+    },
+    "bench-deferred": {
+      "report": {
+        "path": ".local/geburah-skill-miss-01/bench-deferred-skill-miss.summary.json",
+        "bytes": 4114,
+        "sha256": "fc74f23ce92290dd43b70c4e83e36433eea53e22361c1f51cc3d6333dce4795b"
+      },
+      "result": {
+        "A": {
+          "ms": 1864.3838499920093,
+          "mib": 502.08984375,
+          "runs": [
+            {
+              "reused_data": false,
+              "ms": 1995.3354000026593,
+              "mib": 484.640625,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-skill-miss-01/bench-deferred-skill-miss-A1/run-001/report.json",
+                "bytes": 71755,
+                "sha256": "a207e3660488f9d36e623e78b8902f5b3e0e7e0c682fa6a7b24c4092df13adf1"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1893.0519999848912,
+              "mib": 485.99609375,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-skill-miss-01/bench-deferred-skill-miss-A1/run-002/report.json",
+                "bytes": 71758,
+                "sha256": "5ec8152a0b689be5193c17dce858febd85c2344ab11c2a6557b1f07f924f6e7d"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1967.1894000057364,
+              "mib": 502.27734375,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-skill-miss-01/bench-deferred-skill-miss-A1/run-003/report.json",
+                "bytes": 71756,
+                "sha256": "e74884440e8c67ed612ac1b198d19b86fe8949b853a42ab26f4259f2acad7ee5"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1908.6380999942776,
+              "mib": 503.078125,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-skill-miss-01/bench-deferred-skill-miss-A1/run-004/report.json",
+                "bytes": 71758,
+                "sha256": "2381c4b8e96df2b7c16fdab81ad4d3023c9c4b84b468167f978edef3dbdb9220"
+              }
+            },
+            {
+              "reused_data": false,
+              "ms": 1880.7813999883365,
+              "mib": 484.203125,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-skill-miss-01/bench-deferred-skill-miss-A2/run-001/report.json",
+                "bytes": 71758,
+                "sha256": "b01dc1cf3347ad66caa30cbfbf1f35bc0abb35f8487a75ddfb800fa80ec09a57"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1835.7156999991275,
+              "mib": 485.55859375,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-skill-miss-01/bench-deferred-skill-miss-A2/run-002/report.json",
+                "bytes": 71760,
+                "sha256": "4dd93d12e5171d937eaf92c0303dc4c9f89078bf2858346f20bbadcf0425c846"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1767.8530999837676,
+              "mib": 502.08984375,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-skill-miss-01/bench-deferred-skill-miss-A2/run-003/report.json",
+                "bytes": 71759,
+                "sha256": "4d34f997ecdd8703f1ddb880b75f01632dfaafbde3629e14e48c4461b2260b0b"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1785.9082000068156,
+              "mib": 502.08984375,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-skill-miss-01/bench-deferred-skill-miss-A2/run-004/report.json",
+                "bytes": 71757,
+                "sha256": "48eda9e94d47a894c5fc376f8dce368717a10d3f4b735211392275919f323914"
+              }
+            }
+          ]
+        },
+        "B": {
+          "ms": 1795.7835499910288,
+          "mib": 484.51953125,
+          "runs": [
+            {
+              "reused_data": false,
+              "ms": 1920.3486000042176,
+              "mib": 466.45703125,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-skill-miss-01/bench-deferred-skill-miss-B1/run-001/report.json",
+                "bytes": 72020,
+                "sha256": "8c8a980234139c9b9de9282875fc74607d5199b6b12128181e302f9c1b0620e3"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1903.8087999942945,
+              "mib": 483.84375,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-skill-miss-01/bench-deferred-skill-miss-B1/run-002/report.json",
+                "bytes": 72019,
+                "sha256": "682d3dfed0da45fee04f9105c2af4a8eab2c3ae3c6d569b09efa7a0a5ce6c014"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1736.0467000107747,
+              "mib": 484.09375,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-skill-miss-01/bench-deferred-skill-miss-B1/run-003/report.json",
+                "bytes": 72018,
+                "sha256": "ac871bb9ac4bcafa53ef4dd9dd963a22c5af8aaa01a0574aeafb2fd66d2550f3"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1853.1566000019666,
+              "mib": 484.59375,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-skill-miss-01/bench-deferred-skill-miss-B1/run-004/report.json",
+                "bytes": 72016,
+                "sha256": "2fd1f3d78960d53d40b0036564204fae223a98ada6630a68ec659e17e8e4dd03"
+              }
+            },
+            {
+              "reused_data": false,
+              "ms": 2140.7406000071205,
+              "mib": 467.05859375,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-skill-miss-01/bench-deferred-skill-miss-B2/run-001/report.json",
+                "bytes": 72018,
+                "sha256": "911111532842b292866c314f826aafe0e5054f10043d2c152e2c75415f6ad1b3"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 2014.0807999996468,
+              "mib": 484.4453125,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-skill-miss-01/bench-deferred-skill-miss-B2/run-002/report.json",
+                "bytes": 72018,
+                "sha256": "271267f269ffa84d7772f669f25da5615ce5b0233f93b0e83eced211d948d140"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1714.9227000045357,
+              "mib": 484.6953125,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-skill-miss-01/bench-deferred-skill-miss-B2/run-003/report.json",
+                "bytes": 72017,
+                "sha256": "41e1e50bc4f200ead9a41b4b20a145e23b81775852eeed120be5f9f07e8e4222"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1738.4104999800911,
+              "mib": 485.49609375,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-skill-miss-01/bench-deferred-skill-miss-B2/run-004/report.json",
+                "bytes": 72020,
+                "sha256": "9dd14708086bab24db4cd5261f7fc4d61addc546204cae493a0029e81b15200e"
+              }
+            }
+          ]
+        }
+      },
+      "logs": {
+        "A1": {
+          "command": {
+            "path": ".local/geburah-skill-miss-01/bench-deferred-skill-miss-A1.command.json",
+            "bytes": 1946,
+            "sha256": "9aa27ffab70946f148d7dfaba4662f3578176091f26a0dd2d57f7c39bca76eb1"
+          },
+          "stdout": {
+            "path": ".local/geburah-skill-miss-01/bench-deferred-skill-miss-A1/stdout.jsonl",
+            "bytes": 732656,
+            "sha256": "67be26ecbcf0097dad40317c035ba6ac33d5a5fbecbd48051d1898cbdcf7b047"
+          },
+          "process": {
+            "path": ".local/geburah-skill-miss-01/bench-deferred-skill-miss-A1/process.json",
+            "bytes": 37,
+            "sha256": "3912586d53bed00c39aa70d4edf9ac0e338b48f3e21e30178663a1c81463dc57"
+          }
+        },
+        "B1": {
+          "command": {
+            "path": ".local/geburah-skill-miss-01/bench-deferred-skill-miss-B1.command.json",
+            "bytes": 2070,
+            "sha256": "9adb7ff3ed4bb2c0642ce26789cafab2679167e6b29b03aed46531688161c8d1"
+          },
+          "stdout": {
+            "path": ".local/geburah-skill-miss-01/bench-deferred-skill-miss-B1/stdout.jsonl",
+            "bytes": 733246,
+            "sha256": "cf39d73e6dc5a47ce6aa1a6b01306de2a6b201b4ada25e5ddd27d0643236661e"
+          },
+          "process": {
+            "path": ".local/geburah-skill-miss-01/bench-deferred-skill-miss-B1/process.json",
+            "bytes": 37,
+            "sha256": "3912586d53bed00c39aa70d4edf9ac0e338b48f3e21e30178663a1c81463dc57"
+          }
+        },
+        "B2": {
+          "command": {
+            "path": ".local/geburah-skill-miss-01/bench-deferred-skill-miss-B2.command.json",
+            "bytes": 2070,
+            "sha256": "b83f7068778d20bbaf9d8faece27cebbdfc4c8b044029e9a7494ac9b506f2a96"
+          },
+          "stdout": {
+            "path": ".local/geburah-skill-miss-01/bench-deferred-skill-miss-B2/stdout.jsonl",
+            "bytes": 733246,
+            "sha256": "1179b92d29570cf610f06271b9f5fc32de3786d7beb911415c3a70cc33d1cf8e"
+          },
+          "process": {
+            "path": ".local/geburah-skill-miss-01/bench-deferred-skill-miss-B2/process.json",
+            "bytes": 37,
+            "sha256": "3912586d53bed00c39aa70d4edf9ac0e338b48f3e21e30178663a1c81463dc57"
+          }
+        },
+        "A2": {
+          "command": {
+            "path": ".local/geburah-skill-miss-01/bench-deferred-skill-miss-A2.command.json",
+            "bytes": 1946,
+            "sha256": "087a9a6db6e5107b5aefaeb6d133567e8ef80d3a5fe32ff0ff0de1db6cddffd9"
+          },
+          "stdout": {
+            "path": ".local/geburah-skill-miss-01/bench-deferred-skill-miss-A2/stdout.jsonl",
+            "bytes": 732663,
+            "sha256": "79a3f2bcd7d9f3d6a97dbf30a9c17bc3b463f18a55d275186a53c130f8fe0301"
+          },
+          "process": {
+            "path": ".local/geburah-skill-miss-01/bench-deferred-skill-miss-A2/process.json",
+            "bytes": 37,
+            "sha256": "3912586d53bed00c39aa70d4edf9ac0e338b48f3e21e30178663a1c81463dc57"
+          }
+        }
+      },
+      "checkpoint_equivalence": {
+        "path": ".local/geburah-skill-miss-01/bench-deferred-skill-miss.checkpoints.json",
+        "bytes": 64156,
+        "sha256": "61a7ba2aa3805ed2ef7e4bcb034e5999870cb2da5188256c99b4d91dc4d7ff02"
+      }
+    },
+    "cycles-deferred": {
+      "report": {
+        "path": ".local/geburah-skill-miss-01/cycles-deferred-skill-miss.summary.json",
+        "bytes": 4299,
+        "sha256": "1dbb957e784673ed4f61d8b42353399e84de15aaeed03ab7f9991e46283826dd"
+      },
+      "result": {
+        "A": {
+          "ms": 1908.9492999992217,
+          "mib": 500.572265625,
+          "update_tsc": 4172989031.5,
+          "runs": [
+            {
+              "reused_data": false,
+              "ms": 1993.6859000008553,
+              "mib": 482.96484375,
+              "update_tsc": 4468901015,
+              "raw_report": {
+                "path": ".local/geburah-skill-miss-01/cycles-deferred-skill-miss-A1/run-001/report.json",
+                "bytes": 71847,
+                "sha256": "2ba9898c96df2f2db300fc88c8869fbe315510541aef0311191df015fb0daf92"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1831.2996000022395,
+              "mib": 484.31640625,
+              "update_tsc": 4025484867,
+              "raw_report": {
+                "path": ".local/geburah-skill-miss-01/cycles-deferred-skill-miss-A1/run-002/report.json",
+                "bytes": 71848,
+                "sha256": "b74d225c7397cbbab68a1f48b7606aece632ae91a352f6f58f1bfaa1ee315eef"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1860.7500999933109,
+              "mib": 500.6015625,
+              "update_tsc": 4090709521,
+              "raw_report": {
+                "path": ".local/geburah-skill-miss-01/cycles-deferred-skill-miss-A1/run-003/report.json",
+                "bytes": 71848,
+                "sha256": "4181c82f8257c760d7702f7d815fa233792fa19ce740f1ab79ac38416fda0e58"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1915.3556000092067,
+              "mib": 500.8671875,
+              "update_tsc": 4236567544,
+              "raw_report": {
+                "path": ".local/geburah-skill-miss-01/cycles-deferred-skill-miss-A1/run-004/report.json",
+                "bytes": 71846,
+                "sha256": "ab48e5170e884162db77afeec0cd978a7d7c21aa06e2a5c3239c8dd42a585030"
+              }
+            },
+            {
+              "reused_data": false,
+              "ms": 2022.6828000013484,
+              "mib": 482.90625,
+              "update_tsc": 4437883253,
+              "raw_report": {
+                "path": ".local/geburah-skill-miss-01/cycles-deferred-skill-miss-A2/run-001/report.json",
+                "bytes": 71847,
+                "sha256": "b62a64de01b1fcbd6f8b3e20f9375de19e7fc04e4efc367e9f3dd3bc6a1cc556"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1938.1788000027882,
+              "mib": 484.26171875,
+              "update_tsc": 4194063201,
+              "raw_report": {
+                "path": ".local/geburah-skill-miss-01/cycles-deferred-skill-miss-A2/run-002/report.json",
+                "bytes": 71845,
+                "sha256": "bdace442171721cb24958708cd55988c09789cd6775f90cecaa0e15266e73f05"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1902.5429999892367,
+              "mib": 500.54296875,
+              "update_tsc": 4151914862,
+              "raw_report": {
+                "path": ".local/geburah-skill-miss-01/cycles-deferred-skill-miss-A2/run-003/report.json",
+                "bytes": 71850,
+                "sha256": "6afd8d9c8d7d583233c84cb99fa0cbc7963fa17abbf1b21545d0e30f983db25f"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1999.4574000011198,
+              "mib": 501.34375,
+              "update_tsc": 4508756440,
+              "raw_report": {
+                "path": ".local/geburah-skill-miss-01/cycles-deferred-skill-miss-A2/run-004/report.json",
+                "bytes": 71846,
+                "sha256": "3c243f15cbf058f987af6a202de2a6d6d5f88389bfe87d470e9e04be66c3950b"
+              }
+            }
+          ]
+        },
+        "B": {
+          "ms": 1820.0725500064436,
+          "mib": 485.20703125,
+          "update_tsc": 4011527007.5,
+          "runs": [
+            {
+              "reused_data": false,
+              "ms": 1961.6747999971267,
+              "mib": 467.7265625,
+              "update_tsc": 4387891690,
+              "raw_report": {
+                "path": ".local/geburah-skill-miss-01/cycles-deferred-skill-miss-B1/run-001/report.json",
+                "bytes": 72108,
+                "sha256": "e461dc647c00ed9a9fa2102f3e0ed4e5af141fb8be488fb9b0cf47800c5a5b8e"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1771.5982000081567,
+              "mib": 485.11328125,
+              "update_tsc": 3915156252,
+              "raw_report": {
+                "path": ".local/geburah-skill-miss-01/cycles-deferred-skill-miss-B1/run-002/report.json",
+                "bytes": 72109,
+                "sha256": "cd1b066a7693d30ca5901f19de9acc090771a4182ab5af82e690969c84e7876e"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1873.996199996327,
+              "mib": 485.36328125,
+              "update_tsc": 4068256068,
+              "raw_report": {
+                "path": ".local/geburah-skill-miss-01/cycles-deferred-skill-miss-B1/run-003/report.json",
+                "bytes": 72111,
+                "sha256": "4947888df1e04a6e46ec9ab547e1f5860975e89ac9e5038ca79dc260d64f046e"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1866.9155000097817,
+              "mib": 486.16796875,
+              "update_tsc": 4110934179,
+              "raw_report": {
+                "path": ".local/geburah-skill-miss-01/cycles-deferred-skill-miss-B1/run-004/report.json",
+                "bytes": 72106,
+                "sha256": "973c0546196416af4a6c39b908f760d4577368412f0953f3e2046e4a71fc99ec"
+              }
+            },
+            {
+              "reused_data": false,
+              "ms": 1908.1965999939712,
+              "mib": 467.41796875,
+              "update_tsc": 4292744952,
+              "raw_report": {
+                "path": ".local/geburah-skill-miss-01/cycles-deferred-skill-miss-B2/run-001/report.json",
+                "bytes": 72106,
+                "sha256": "180d81b23086418e3a35d8b165375664760bfe215a7b53ba4286f60cbaba47dc"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1789.167599999928,
+              "mib": 484.80078125,
+              "update_tsc": 3962051775,
+              "raw_report": {
+                "path": ".local/geburah-skill-miss-01/cycles-deferred-skill-miss-B2/run-002/report.json",
+                "bytes": 72109,
+                "sha256": "cb328ff233a46fe8113e6828377d9be4e9b6ee79f9154ac5f647f13647ba106d"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1778.4439000097336,
+              "mib": 485.05078125,
+              "update_tsc": 3869049297,
+              "raw_report": {
+                "path": ".local/geburah-skill-miss-01/cycles-deferred-skill-miss-B2/run-003/report.json",
+                "bytes": 72106,
+                "sha256": "5bd27649dc6d2b95729e128a271908ce1245e43146b74742f6120384df87bf69"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1850.9775000129594,
+              "mib": 485.30078125,
+              "update_tsc": 4061002240,
+              "raw_report": {
+                "path": ".local/geburah-skill-miss-01/cycles-deferred-skill-miss-B2/run-004/report.json",
+                "bytes": 72109,
+                "sha256": "c853866b83f65a51e38e124ba1c2aa283a74602b870c13626c7c7ad1ffa5d1dc"
+              }
+            }
+          ]
+        }
+      },
+      "logs": {
+        "A1": {
+          "command": {
+            "path": ".local/geburah-skill-miss-01/cycles-deferred-skill-miss-A1.command.json",
+            "bytes": 1948,
+            "sha256": "fa5dce907eb086e2bb8bcb4a55b5684efbe9d1db3c710bd18752d82a3959d156"
+          },
+          "stdout": {
+            "path": ".local/geburah-skill-miss-01/cycles-deferred-skill-miss-A1/stdout.jsonl",
+            "bytes": 732938,
+            "sha256": "2c6630c140368ff8787eb2041f28f8b3afdb992818f10a0d3d3f6a5bc10ef31e"
+          },
+          "process": {
+            "path": ".local/geburah-skill-miss-01/cycles-deferred-skill-miss-A1/process.json",
+            "bytes": 37,
+            "sha256": "3912586d53bed00c39aa70d4edf9ac0e338b48f3e21e30178663a1c81463dc57"
+          }
+        },
+        "B1": {
+          "command": {
+            "path": ".local/geburah-skill-miss-01/cycles-deferred-skill-miss-B1.command.json",
+            "bytes": 2072,
+            "sha256": "374a7353b081c8b01800ed324c67cbeb0174cd8565b2ff3117745d26828636e8"
+          },
+          "stdout": {
+            "path": ".local/geburah-skill-miss-01/cycles-deferred-skill-miss-B1/stdout.jsonl",
+            "bytes": 733527,
+            "sha256": "f68143166e44cdc2bb87c6fd59e46f72e582035edb86dd43fd8f113d3477a5a0"
+          },
+          "process": {
+            "path": ".local/geburah-skill-miss-01/cycles-deferred-skill-miss-B1/process.json",
+            "bytes": 37,
+            "sha256": "3912586d53bed00c39aa70d4edf9ac0e338b48f3e21e30178663a1c81463dc57"
+          }
+        },
+        "B2": {
+          "command": {
+            "path": ".local/geburah-skill-miss-01/cycles-deferred-skill-miss-B2.command.json",
+            "bytes": 2072,
+            "sha256": "ebb965714e071180798ee7e60a9a9a709457fa115612e2b60af92dd757cfa3be"
+          },
+          "stdout": {
+            "path": ".local/geburah-skill-miss-01/cycles-deferred-skill-miss-B2/stdout.jsonl",
+            "bytes": 733523,
+            "sha256": "0f81ae64445ee0925688fe4463cf9948a382ce4d8932c9f401af21fe750ea610"
+          },
+          "process": {
+            "path": ".local/geburah-skill-miss-01/cycles-deferred-skill-miss-B2/process.json",
+            "bytes": 37,
+            "sha256": "3912586d53bed00c39aa70d4edf9ac0e338b48f3e21e30178663a1c81463dc57"
+          }
+        },
+        "A2": {
+          "command": {
+            "path": ".local/geburah-skill-miss-01/cycles-deferred-skill-miss-A2.command.json",
+            "bytes": 1948,
+            "sha256": "c1590045f68655f4d65d38f632cc8887cfbbd264c7ae11ba3aa4a475ebbbb7db"
+          },
+          "stdout": {
+            "path": ".local/geburah-skill-miss-01/cycles-deferred-skill-miss-A2/stdout.jsonl",
+            "bytes": 732937,
+            "sha256": "eb0d7b4a59ef0dd7c006907955b98acd1a85ce40cdc578824de4d2f6055d40b0"
+          },
+          "process": {
+            "path": ".local/geburah-skill-miss-01/cycles-deferred-skill-miss-A2/process.json",
+            "bytes": 37,
+            "sha256": "3912586d53bed00c39aa70d4edf9ac0e338b48f3e21e30178663a1c81463dc57"
+          }
+        }
+      }
+    }
+  },
+  "benchmark_order": [
+    "A1",
+    "B1",
+    "B2",
+    "A2"
+  ],
+  "timing_observation_stride": 600,
+  "deferred_timing_includes_postbattle_gc": true,
+  "prototype_evidence": {
+    "path": ".local/geburah-late-expiry-01/skill-miss-evidence.json",
+    "bytes": 783,
+    "sha256": "6ac9d935347b34349ac90dfc58aec72c63f300601fbe534faaa1f782c2f910c2"
+  },
+  "allocation_probe": {
+    "A": {
+      "source": {
+        "path": ".local/geburah-late-expiry-01/probe-skill-keys/profile.json",
+        "bytes": 526859,
+        "sha256": "3c04a5f7c956a6b6246a7ab41d3086e0b0af9bd810d7673f4f6155ac7aae5152"
+      },
+      "key_allocations": 267366,
+      "whole_battle_allocations": 2388938
+    },
+    "B": {
+      "source": {
+        "path": ".local/geburah-late-expiry-01/probe-skill-miss/profile.json",
+        "bytes": 527142,
+        "sha256": "f68042d4a2b8185c1d33129b196ccc6ed407c0faf944d28524e46877a4a0b3a3"
+      },
+      "key_allocations": 61356,
+      "whole_battle_allocations": 2182928
+    }
+  },
+  "phase_budget": {
+    "command": {
+      "path": ".local/geburah-skill-miss-01/phase-budget.command.json",
+      "bytes": 1868,
+      "sha256": "c007fa1d9234ebb4a0258516d3a168fe185fac053777668038b934cdcb581bbc"
+    },
+    "probe": {
+      "path": ".local/geburah-skill-miss-01/profile_phase_budget.cjs",
+      "bytes": 7357,
+      "sha256": "c379bed35b811cc36084cc4b962ab28331b4059bab3990a49427bfee40e6df74"
+    },
+    "raw": {
+      "path": ".local/geburah-skill-miss-01/profile-deferred-phase-budget/profile.json",
+      "bytes": 3874,
+      "sha256": "6cdf1cd45de82fc5055aaffb88f0d57d90095f04efcd6245b7dfdd7d39a19865"
+    },
+    "summary": {
+      "profile_only": true,
+      "frames": 7200,
+      "target_microseconds_per_frame": 6.944444444444445,
+      "native_update_ms": 1605.411,
+      "phase_exclusive_ms": {
+        "entities": 634.2504,
+        "passives": 256.2122,
+        "effect processing": 210.0522,
+        "other and probe overhead": 178.5017,
+        "coroutines": 161.225,
+        "characters": 140.3518,
+        "summary and events": 24.8177
+      },
+      "diagnostic_remaining_ms_if_entity_work_zero": 971.1606
+    }
+  },
+  "harnesses": [
+    {
+      "path": ".local/geburah-skill-miss-01/verify_release.py",
+      "bytes": 3931,
+      "sha256": "8096cfd3410700c265e1c819cc247cddf2920e2b48f47231033f6fbc55d7f27c"
+    },
+    {
+      "path": ".local/geburah-skill-miss-01/bench_release.py",
+      "bytes": 3894,
+      "sha256": "f0c2af15bf1151b56f5fd6f1d22bdd98f5976845f34cb0d3656d6fd872ff2d00"
+    },
+    {
+      "path": ".local/geburah-skill-miss-01/profile_phase_budget.py",
+      "bytes": 2194,
+      "sha256": "9071b452f7b1bca0706e1566e8f5a9234a0ff0745aff50236474b1ff1b1eb6cc"
+    }
+  ],
+  "full_replays": {
+    "default": {
+      "comparison": {
+        "original": "c5c6f464fb4ff5704c6a75f28978506964dc0288ed87689f4164e7cdc94cf0fc",
+        "candidate": "c5c6f464fb4ff5704c6a75f28978506964dc0288ed87689f4164e7cdc94cf0fc",
+        "records": 7201,
+        "matched": true,
+        "updates": 7200,
+        "accepted_ex": 52,
+        "boss": {
+          "CurrentBattlePlayerDamage": "32651415",
+          "RaidBossHPRate": "7563",
+          "RaidBossAIPhase": "0",
+          "TotalGroggyPoint": "28274773",
+          "GroggyProgressValue": "28274773",
+          "MaxGroggyPoint": "80400000",
+          "GroggyCount": "0"
+        }
+      },
+      "command": {
+        "path": ".local/geburah-skill-miss-01/full-default.command.json",
+        "bytes": 2107,
+        "sha256": "a4b747a2c067dd42ee0c1347e3344ab196070cbe397fdb0fd1194af39552a71f"
+      },
+      "configuration": {
+        "path": ".local/geburah-skill-miss-01/full-default/configuration.json",
+        "bytes": 38646,
+        "sha256": "8dea4e54c87b61448c8b02998b8a6e2501fab4ac271d8f5d47e6f0f10816c553"
+      },
+      "report": {
+        "path": ".local/geburah-skill-miss-01/full-default/report.json",
+        "bytes": 272855,
+        "sha256": "52431bcda705867e96168c8455c5ced883eef44a188f723948585e18dcd4195a"
+      },
+      "checkpoints": {
+        "path": ".local/geburah-skill-miss-01/full-default/checkpoints.jsonl.gz",
+        "bytes": 57747557,
+        "sha256": "bdf125dfabb2f16468f9ff9d387d5d3cf10f6653190ded3fa3c3994dcbe56354"
+      },
+      "stdout": {
+        "path": ".local/geburah-skill-miss-01/full-default/stdout.jsonl",
+        "bytes": 1090796,
+        "sha256": "5c8469b3cc0eae9c472bf5ac9bffff0c80b860e441b336bb849bb029a9c08874"
+      },
+      "field_comparison": {
+        "path": ".local/geburah-skill-miss-01/full-default-fields.json",
+        "bytes": 2812,
+        "sha256": "8b8956d9cfb03a63cf05ca5a022f188915a744d837498d08104a7c3b8305fdea"
+      }
+    },
+    "deferred": {
+      "comparison": {
+        "original": "c5c6f464fb4ff5704c6a75f28978506964dc0288ed87689f4164e7cdc94cf0fc",
+        "candidate": "c5c6f464fb4ff5704c6a75f28978506964dc0288ed87689f4164e7cdc94cf0fc",
+        "records": 7201,
+        "matched": true,
+        "updates": 7200,
+        "accepted_ex": 52,
+        "boss": {
+          "CurrentBattlePlayerDamage": "32651415",
+          "RaidBossHPRate": "7563",
+          "RaidBossAIPhase": "0",
+          "TotalGroggyPoint": "28274773",
+          "GroggyProgressValue": "28274773",
+          "MaxGroggyPoint": "80400000",
+          "GroggyCount": "0"
+        }
+      },
+      "command": {
+        "path": ".local/geburah-skill-miss-01/full-deferred.command.json",
+        "bytes": 2132,
+        "sha256": "034195bfe37563aab5fcccf76686655e4c27e3b77845d4e5ba38292849c0a62e"
+      },
+      "configuration": {
+        "path": ".local/geburah-skill-miss-01/full-deferred/configuration.json",
+        "bytes": 38646,
+        "sha256": "8dea4e54c87b61448c8b02998b8a6e2501fab4ac271d8f5d47e6f0f10816c553"
+      },
+      "report": {
+        "path": ".local/geburah-skill-miss-01/full-deferred/report.json",
+        "bytes": 272861,
+        "sha256": "c8c292b4f6642de0ce4686926787cbf5ed111ca54fa4a8e00c4a43ead654ea39"
+      },
+      "checkpoints": {
+        "path": ".local/geburah-skill-miss-01/full-deferred/checkpoints.jsonl.gz",
+        "bytes": 57747557,
+        "sha256": "bdf125dfabb2f16468f9ff9d387d5d3cf10f6653190ded3fa3c3994dcbe56354"
+      },
+      "stdout": {
+        "path": ".local/geburah-skill-miss-01/full-deferred/stdout.jsonl",
+        "bytes": 1090802,
+        "sha256": "902b39722acdf404ed1e91ccb7e9f418f3ee2357595fb7739e35a60a0006c040"
+      },
+      "field_comparison": {
+        "path": ".local/geburah-skill-miss-01/full-deferred-fields.json",
+        "bytes": 2812,
+        "sha256": "8b8956d9cfb03a63cf05ca5a022f188915a744d837498d08104a7c3b8305fdea"
+      }
+    }
+  },
+  "offline": {
+    "manifest": {
+      "path": ".local/geburah-skill-miss-01/offline-release/pack.json",
+      "bytes": 297773,
+      "sha256": "60a7bbcbbbdf0f6c76735e59960afdc81bf4602d41477329b6f442a0485c92a4"
+    },
+    "create": {
+      "path": ".local/geburah-skill-miss-01/offline-create.command.json",
+      "bytes": 1646,
+      "sha256": "5de67eb254911f993a69ae3592e14af3231ecbfeba3db67df1529b704daa4157"
+    },
+    "replays": {
+      "default": {
+        "comparison": {
+          "original": "1fd4fd095ffe037519671f5ddb58e110d60a09b03b5451a4ed113aab34b1d96d",
+          "candidate": "1fd4fd095ffe037519671f5ddb58e110d60a09b03b5451a4ed113aab34b1d96d",
+          "records": 241,
+          "matched": true,
+          "updates": 7200,
+          "accepted_ex": 52,
+          "boss": {
+            "CurrentBattlePlayerDamage": "32651415",
+            "RaidBossHPRate": "7563",
+            "RaidBossAIPhase": "0",
+            "TotalGroggyPoint": "28274773",
+            "GroggyProgressValue": "28274773",
+            "MaxGroggyPoint": "80400000",
+            "GroggyCount": "0"
+          }
+        },
+        "command": {
+          "path": ".local/geburah-skill-miss-01/offline-default.command.json",
+          "bytes": 1142,
+          "sha256": "c25a466c822435b3b24d6f47840ee02bbbd960d8827ff98a38842bd0d76d5e90"
+        },
+        "configuration": {
+          "path": ".local/geburah-skill-miss-01/offline-default/configuration.json",
+          "bytes": 38647,
+          "sha256": "910327ae4c3a4ac2f1dc80d235ae56e9448de3cd0b746827ee682cfe957ee86e"
+        },
+        "report": {
+          "path": ".local/geburah-skill-miss-01/offline-default/report.json",
+          "bytes": 272967,
+          "sha256": "1caaada5c86df06f2b862af84eb150ad29b5f3c656666661f8170a80885c2c1c"
+        },
+        "checkpoints": {
+          "path": ".local/geburah-skill-miss-01/offline-default/checkpoints.jsonl.gz",
+          "bytes": 1933092,
+          "sha256": "c34dc4c33cc9cff81772ba4cae5893c06d4726866bc83c4d47e2c1157ce52c6f"
+        },
+        "stdout": {
+          "path": ".local/geburah-skill-miss-01/offline-default/stdout.jsonl",
+          "bytes": 647610,
+          "sha256": "5cd13a802d0008ed6da2bf4bbd9af3e3b3ac38f18b2bd7821dfebe360b2b6e4e"
+        }
+      },
+      "deferred": {
+        "comparison": {
+          "original": "1fd4fd095ffe037519671f5ddb58e110d60a09b03b5451a4ed113aab34b1d96d",
+          "candidate": "1fd4fd095ffe037519671f5ddb58e110d60a09b03b5451a4ed113aab34b1d96d",
+          "records": 241,
+          "matched": true,
+          "updates": 7200,
+          "accepted_ex": 52,
+          "boss": {
+            "CurrentBattlePlayerDamage": "32651415",
+            "RaidBossHPRate": "7563",
+            "RaidBossAIPhase": "0",
+            "TotalGroggyPoint": "28274773",
+            "GroggyProgressValue": "28274773",
+            "MaxGroggyPoint": "80400000",
+            "GroggyCount": "0"
+          }
+        },
+        "command": {
+          "path": ".local/geburah-skill-miss-01/offline-deferred.command.json",
+          "bytes": 1167,
+          "sha256": "13ea7fd83ad1fc3665c128037edea9fae9609f0f74dffe4032baf57dfcbed0e9"
+        },
+        "configuration": {
+          "path": ".local/geburah-skill-miss-01/offline-deferred/configuration.json",
+          "bytes": 38647,
+          "sha256": "910327ae4c3a4ac2f1dc80d235ae56e9448de3cd0b746827ee682cfe957ee86e"
+        },
+        "report": {
+          "path": ".local/geburah-skill-miss-01/offline-deferred/report.json",
+          "bytes": 272967,
+          "sha256": "04eece6906a3b2547afaa9f7d3d50a726bafb8f7a020858e80204fd9baed9dd7"
+        },
+        "checkpoints": {
+          "path": ".local/geburah-skill-miss-01/offline-deferred/checkpoints.jsonl.gz",
+          "bytes": 1933092,
+          "sha256": "9a6d9fd249a677ad61b5ef4f6193f19b7e68d9b5d8e09266192929fb31c2e43f"
+        },
+        "stdout": {
+          "path": ".local/geburah-skill-miss-01/offline-deferred/stdout.jsonl",
+          "bytes": 647610,
+          "sha256": "da27eb20cb6cc9a7fefd55aede54e22266291bdfbf2714d89259bd5d4e6deef0"
+        }
+      }
+    }
+  }
+}
