@@ -1,0 +1,1018 @@
+{
+  "date": "2026-12-04",
+  "phase": "native-reference-import",
+  "seed": 371,
+  "observationStride": 30,
+  "modeCatalogs": {
+    "raid": {
+      "stages": 167,
+      "highestGroups": 22
+    },
+    "eliminate": {
+      "stages": 504,
+      "highestGroups": 72,
+      "foundGrounds": 490,
+      "missingGroundIds": [
+        "6083401",
+        "6083402",
+        "6083403",
+        "6083404",
+        "6083405",
+        "6083406",
+        "6083407"
+      ]
+    },
+    "multifloor": {
+      "stages": 744,
+      "highestGroups": 6
+    }
+  },
+  "originalNativeReferences": {
+    "raid": [
+      {
+        "mode": "raid",
+        "group": "Binah",
+        "stageId": "8",
+        "groundId": "201200008",
+        "difficulty": {
+          "value": 7,
+          "label": "Lunatic"
+        },
+        "highestDifficulty": true,
+        "bossIds": [
+          "7300800"
+        ],
+        "status": "native_reference_completed",
+        "equivalenceVerified": false,
+        "allMechanismsCovered": false,
+        "seed": 371,
+        "observationStride": 30,
+        "control": "no manual EX",
+        "exitCode": 0,
+        "wallMs": 2388.9487,
+        "summary": {
+          "EndType": {
+            "value": 1,
+            "label": "AllNearlyDead"
+          },
+          "EndFrame": 1025,
+          "Winner": {
+            "value": 2,
+            "label": "Group02"
+          }
+        },
+        "frame": 1025
+      },
+      {
+        "mode": "raid",
+        "group": "Binah_Street",
+        "stageId": "1007",
+        "groundId": "201100007",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "highestDifficulty": true,
+        "bossIds": [
+          "7400700"
+        ],
+        "status": "native_reference_completed",
+        "equivalenceVerified": false,
+        "allMechanismsCovered": false,
+        "seed": 371,
+        "observationStride": 30,
+        "control": "no manual EX",
+        "exitCode": 0,
+        "wallMs": 3902.1621,
+        "summary": {
+          "EndType": {
+            "value": 1,
+            "label": "AllNearlyDead"
+          },
+          "EndFrame": 1550,
+          "Winner": {
+            "value": 2,
+            "label": "Group02"
+          }
+        },
+        "frame": 1550
+      },
+      {
+        "mode": "raid",
+        "group": "Chesed",
+        "stageId": "17",
+        "groundId": "202300007",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "highestDifficulty": true,
+        "bossIds": [
+          "7301700"
+        ],
+        "status": "native_reference_completed",
+        "equivalenceVerified": false,
+        "allMechanismsCovered": false,
+        "seed": 371,
+        "observationStride": 30,
+        "control": "no manual EX",
+        "exitCode": 0,
+        "wallMs": 4257.548400000001,
+        "summary": {
+          "EndType": {
+            "value": 1,
+            "label": "AllNearlyDead"
+          },
+          "EndFrame": 1261,
+          "Winner": {
+            "value": 2,
+            "label": "Group02"
+          }
+        },
+        "frame": 1261
+      },
+      {
+        "mode": "raid",
+        "group": "Chesed_Outdoor",
+        "stageId": "1017",
+        "groundId": "202200007",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "highestDifficulty": true,
+        "bossIds": [
+          "7401700"
+        ],
+        "status": "native_reference_completed",
+        "equivalenceVerified": false,
+        "allMechanismsCovered": false,
+        "seed": 371,
+        "observationStride": 30,
+        "control": "no manual EX",
+        "exitCode": 0,
+        "wallMs": 4536.504000000001,
+        "summary": {
+          "EndType": {
+            "value": 1,
+            "label": "AllNearlyDead"
+          },
+          "EndFrame": 1356,
+          "Winner": {
+            "value": 2,
+            "label": "Group02"
+          }
+        },
+        "frame": 1356
+      },
+      {
+        "mode": "raid",
+        "group": "EN0005",
+        "stageId": "88",
+        "groundId": "209300008",
+        "difficulty": {
+          "value": 7,
+          "label": "Lunatic"
+        },
+        "highestDifficulty": true,
+        "bossIds": [
+          "7309800"
+        ],
+        "status": "native_reference_completed",
+        "equivalenceVerified": false,
+        "allMechanismsCovered": false,
+        "seed": 371,
+        "observationStride": 30,
+        "control": "no manual EX",
+        "exitCode": 0,
+        "wallMs": 17756.2436,
+        "summary": {
+          "EndType": {
+            "value": 1,
+            "label": "AllNearlyDead"
+          },
+          "EndFrame": 2052,
+          "Winner": {
+            "value": 2,
+            "label": "Group02"
+          }
+        },
+        "frame": 2052
+      },
+      {
+        "mode": "raid",
+        "group": "EN0006",
+        "stageId": "1111408",
+        "groundId": "211100008",
+        "difficulty": {
+          "value": 7,
+          "label": "Lunatic"
+        },
+        "highestDifficulty": true,
+        "bossIds": [
+          "611140801"
+        ],
+        "status": "native_reference_completed",
+        "equivalenceVerified": false,
+        "allMechanismsCovered": false,
+        "seed": 371,
+        "observationStride": 30,
+        "control": "no manual EX",
+        "exitCode": 0,
+        "wallMs": 8717.8479,
+        "summary": {
+          "EndType": {
+            "value": 1,
+            "label": "AllNearlyDead"
+          },
+          "EndFrame": 2703,
+          "Winner": {
+            "value": 2,
+            "label": "Group02"
+          }
+        },
+        "frame": 2703
+      },
+      {
+        "mode": "raid",
+        "group": "EN0010",
+        "stageId": "1122108",
+        "groundId": "212200008",
+        "difficulty": {
+          "value": 7,
+          "label": "Lunatic"
+        },
+        "highestDifficulty": true,
+        "bossIds": [
+          "612210801"
+        ],
+        "status": "native_reference_completed",
+        "equivalenceVerified": false,
+        "allMechanismsCovered": false,
+        "seed": 371,
+        "observationStride": 30,
+        "control": "no manual EX",
+        "exitCode": 0,
+        "wallMs": 7619.1268000000055,
+        "summary": {
+          "EndType": {
+            "value": 1,
+            "label": "AllNearlyDead"
+          },
+          "EndFrame": 2730,
+          "Winner": {
+            "value": 2,
+            "label": "Group02"
+          }
+        },
+        "frame": 2730
+      },
+      {
+        "mode": "raid",
+        "group": "EN0013",
+        "stageId": "1131408",
+        "groundId": "213100008",
+        "difficulty": {
+          "value": 7,
+          "label": "Lunatic"
+        },
+        "highestDifficulty": true,
+        "bossIds": [
+          "613140801",
+          "613140804",
+          "613140805"
+        ],
+        "status": "native_reference_completed",
+        "equivalenceVerified": false,
+        "allMechanismsCovered": false,
+        "seed": 371,
+        "observationStride": 30,
+        "control": "no manual EX",
+        "exitCode": 0,
+        "wallMs": 4690.783800000005,
+        "summary": {
+          "EndType": {
+            "value": 1,
+            "label": "AllNearlyDead"
+          },
+          "EndFrame": 1420,
+          "Winner": {
+            "value": 2,
+            "label": "Group02"
+          }
+        },
+        "frame": 1420
+      },
+      {
+        "mode": "raid",
+        "group": "EN0022",
+        "stageId": "1141308",
+        "groundId": "214100008",
+        "difficulty": {
+          "value": 7,
+          "label": "Lunatic"
+        },
+        "highestDifficulty": true,
+        "bossIds": [
+          "614130801"
+        ],
+        "status": "native_reference_completed",
+        "equivalenceVerified": false,
+        "allMechanismsCovered": false,
+        "seed": 371,
+        "observationStride": 30,
+        "control": "no manual EX",
+        "exitCode": 0,
+        "wallMs": 2343.6870999999956,
+        "summary": {
+          "EndType": {
+            "value": 1,
+            "label": "AllNearlyDead"
+          },
+          "EndFrame": 548,
+          "Winner": {
+            "value": 2,
+            "label": "Group02"
+          }
+        },
+        "frame": 548
+      },
+      {
+        "mode": "raid",
+        "group": "Goz",
+        "stageId": "78",
+        "groundId": "208300008",
+        "difficulty": {
+          "value": 7,
+          "label": "Lunatic"
+        },
+        "highestDifficulty": true,
+        "bossIds": [
+          "7308800"
+        ],
+        "status": "native_reference_completed",
+        "equivalenceVerified": false,
+        "allMechanismsCovered": false,
+        "seed": 371,
+        "observationStride": 30,
+        "control": "no manual EX",
+        "exitCode": 0,
+        "wallMs": 5619.226199999997,
+        "summary": {
+          "EndType": {
+            "value": 1,
+            "label": "AllNearlyDead"
+          },
+          "EndFrame": 983,
+          "Winner": {
+            "value": 2,
+            "label": "Group02"
+          }
+        },
+        "frame": 983
+      },
+      {
+        "mode": "raid",
+        "group": "Goz_Outdoor",
+        "stageId": "1078",
+        "groundId": "208200008",
+        "difficulty": {
+          "value": 7,
+          "label": "Lunatic"
+        },
+        "highestDifficulty": true,
+        "bossIds": [
+          "7308800"
+        ],
+        "status": "native_reference_completed",
+        "equivalenceVerified": false,
+        "allMechanismsCovered": false,
+        "seed": 371,
+        "observationStride": 30,
+        "control": "no manual EX",
+        "exitCode": 0,
+        "wallMs": 5310.047299999998,
+        "summary": {
+          "EndType": {
+            "value": 1,
+            "label": "AllNearlyDead"
+          },
+          "EndFrame": 983,
+          "Winner": {
+            "value": 2,
+            "label": "Group02"
+          }
+        },
+        "frame": 983
+      },
+      {
+        "mode": "raid",
+        "group": "HOD",
+        "stageId": "68",
+        "groundId": "207100008",
+        "difficulty": {
+          "value": 7,
+          "label": "Lunatic"
+        },
+        "highestDifficulty": true,
+        "bossIds": [
+          "7306800"
+        ],
+        "status": "native_reference_completed",
+        "equivalenceVerified": false,
+        "allMechanismsCovered": false,
+        "seed": 371,
+        "observationStride": 30,
+        "control": "no manual EX",
+        "exitCode": 0,
+        "wallMs": 10253.337800000008,
+        "summary": {
+          "EndType": {
+            "value": 1,
+            "label": "AllNearlyDead"
+          },
+          "EndFrame": 3479,
+          "Winner": {
+            "value": 2,
+            "label": "Group02"
+          }
+        },
+        "frame": 3479
+      },
+      {
+        "mode": "raid",
+        "group": "HOD_Indoor",
+        "stageId": "1067",
+        "groundId": "207300007",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "highestDifficulty": true,
+        "bossIds": [
+          "7406700"
+        ],
+        "status": "native_reference_completed",
+        "equivalenceVerified": false,
+        "allMechanismsCovered": false,
+        "seed": 371,
+        "observationStride": 30,
+        "control": "no manual EX",
+        "exitCode": 0,
+        "wallMs": 11240.198000000004,
+        "summary": {
+          "EndType": {
+            "value": 1,
+            "label": "AllNearlyDead"
+          },
+          "EndFrame": 3824,
+          "Winner": {
+            "value": 2,
+            "label": "Group02"
+          }
+        },
+        "frame": 3824
+      },
+      {
+        "mode": "raid",
+        "group": "Hieronymus",
+        "stageId": "37",
+        "groundId": "204300007",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "highestDifficulty": true,
+        "bossIds": [
+          "7303700"
+        ],
+        "status": "native_reference_completed",
+        "equivalenceVerified": false,
+        "allMechanismsCovered": false,
+        "seed": 371,
+        "observationStride": 30,
+        "control": "no manual EX",
+        "exitCode": 0,
+        "wallMs": 8874.258700000006,
+        "summary": {
+          "EndType": {
+            "value": 1,
+            "label": "AllNearlyDead"
+          },
+          "EndFrame": 3836,
+          "Winner": {
+            "value": 2,
+            "label": "Group02"
+          }
+        },
+        "frame": 3836
+      },
+      {
+        "mode": "raid",
+        "group": "Hieronymus_Street",
+        "stageId": "1038",
+        "groundId": "204100008",
+        "difficulty": {
+          "value": 7,
+          "label": "Lunatic"
+        },
+        "highestDifficulty": true,
+        "bossIds": [
+          "7403800"
+        ],
+        "status": "native_reference_completed",
+        "equivalenceVerified": false,
+        "allMechanismsCovered": false,
+        "seed": 371,
+        "observationStride": 30,
+        "control": "no manual EX",
+        "exitCode": 0,
+        "wallMs": 7270.573499999999,
+        "summary": {
+          "EndType": {
+            "value": 1,
+            "label": "AllNearlyDead"
+          },
+          "EndFrame": 3071,
+          "Winner": {
+            "value": 2,
+            "label": "Group02"
+          }
+        },
+        "frame": 3071
+      },
+      {
+        "mode": "raid",
+        "group": "HoverCraft",
+        "stageId": "1102208",
+        "groundId": "210200008",
+        "difficulty": {
+          "value": 7,
+          "label": "Lunatic"
+        },
+        "highestDifficulty": true,
+        "bossIds": [
+          "610220801",
+          "610220802"
+        ],
+        "status": "native_reference_completed",
+        "equivalenceVerified": false,
+        "allMechanismsCovered": false,
+        "seed": 371,
+        "observationStride": 30,
+        "control": "no manual EX",
+        "exitCode": 0,
+        "wallMs": 5041.82729999999,
+        "summary": {
+          "EndType": {
+            "value": 1,
+            "label": "AllNearlyDead"
+          },
+          "EndFrame": 1135,
+          "Winner": {
+            "value": 2,
+            "label": "Group02"
+          }
+        },
+        "frame": 1135
+      },
+      {
+        "mode": "raid",
+        "group": "Kaitenger",
+        "stageId": "47",
+        "groundId": "205200007",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "highestDifficulty": true,
+        "bossIds": [
+          "7304701",
+          "7304700"
+        ],
+        "status": "native_reference_completed",
+        "equivalenceVerified": false,
+        "allMechanismsCovered": false,
+        "seed": 371,
+        "observationStride": 30,
+        "control": "no manual EX",
+        "exitCode": 0,
+        "wallMs": 11387.383099999992,
+        "summary": {
+          "EndType": {
+            "value": 1,
+            "label": "AllNearlyDead"
+          },
+          "EndFrame": 1416,
+          "Winner": {
+            "value": 2,
+            "label": "Group02"
+          }
+        },
+        "frame": 1416
+      },
+      {
+        "mode": "raid",
+        "group": "Kaitenger_Street",
+        "stageId": "1048",
+        "groundId": "205100008",
+        "difficulty": {
+          "value": 7,
+          "label": "Lunatic"
+        },
+        "highestDifficulty": true,
+        "bossIds": [
+          "7404801",
+          "7404800"
+        ],
+        "status": "native_reference_completed",
+        "equivalenceVerified": false,
+        "allMechanismsCovered": false,
+        "seed": 371,
+        "observationStride": 30,
+        "control": "no manual EX",
+        "exitCode": 0,
+        "wallMs": 3649.1704000000027,
+        "summary": {
+          "EndType": {
+            "value": 1,
+            "label": "AllNearlyDead"
+          },
+          "EndFrame": 1407,
+          "Winner": {
+            "value": 2,
+            "label": "Group02"
+          }
+        },
+        "frame": 1407
+      },
+      {
+        "mode": "raid",
+        "group": "Perorozilla",
+        "stageId": "57",
+        "groundId": "206300007",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "highestDifficulty": true,
+        "bossIds": [
+          "7305700"
+        ],
+        "status": "native_reference_completed",
+        "equivalenceVerified": false,
+        "allMechanismsCovered": false,
+        "seed": 371,
+        "observationStride": 30,
+        "control": "no manual EX",
+        "exitCode": 0,
+        "wallMs": 10007.080099999992,
+        "summary": {
+          "EndType": {
+            "value": 1,
+            "label": "AllNearlyDead"
+          },
+          "EndFrame": 3194,
+          "Winner": {
+            "value": 2,
+            "label": "Group02"
+          }
+        },
+        "frame": 3194
+      },
+      {
+        "mode": "raid",
+        "group": "Perorozilla_Outdoor",
+        "stageId": "1058",
+        "groundId": "206200008",
+        "difficulty": {
+          "value": 7,
+          "label": "Lunatic"
+        },
+        "highestDifficulty": true,
+        "bossIds": [
+          "7405800"
+        ],
+        "status": "native_reference_completed",
+        "equivalenceVerified": false,
+        "allMechanismsCovered": false,
+        "seed": 371,
+        "observationStride": 30,
+        "control": "no manual EX",
+        "exitCode": 0,
+        "wallMs": 4973.596099999995,
+        "summary": {
+          "EndType": {
+            "value": 1,
+            "label": "AllNearlyDead"
+          },
+          "EndFrame": 1582,
+          "Winner": {
+            "value": 2,
+            "label": "Group02"
+          }
+        },
+        "frame": 1582
+      },
+      {
+        "mode": "raid",
+        "group": "ShiroKuro",
+        "stageId": "27",
+        "groundId": "203100007",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "highestDifficulty": true,
+        "bossIds": [
+          "7302700",
+          "7302701"
+        ],
+        "status": "native_reference_completed",
+        "equivalenceVerified": false,
+        "allMechanismsCovered": false,
+        "seed": 371,
+        "observationStride": 30,
+        "control": "no manual EX",
+        "exitCode": 0,
+        "wallMs": 4420.683699999994,
+        "summary": {
+          "EndType": {
+            "value": 1,
+            "label": "AllNearlyDead"
+          },
+          "EndFrame": 1725,
+          "Winner": {
+            "value": 2,
+            "label": "Group02"
+          }
+        },
+        "frame": 1725
+      },
+      {
+        "mode": "raid",
+        "group": "ShiroKuro_Indoor",
+        "stageId": "1027",
+        "groundId": "203300007",
+        "difficulty": {
+          "value": 6,
+          "label": "Torment"
+        },
+        "highestDifficulty": true,
+        "bossIds": [
+          "7402700",
+          "7402701"
+        ],
+        "status": "native_reference_completed",
+        "equivalenceVerified": false,
+        "allMechanismsCovered": false,
+        "seed": 371,
+        "observationStride": 30,
+        "control": "no manual EX",
+        "exitCode": 0,
+        "wallMs": 4317.688499999989,
+        "summary": {
+          "EndType": {
+            "value": 1,
+            "label": "AllNearlyDead"
+          },
+          "EndFrame": 1725,
+          "Winner": {
+            "value": 2,
+            "label": "Group02"
+          }
+        },
+        "frame": 1725
+      }
+    ],
+    "multifloor": [
+      {
+        "mode": "multifloor",
+        "group": "EN0008",
+        "stageId": "124",
+        "groundId": "10012319",
+        "difficulty": 124,
+        "highestDifficulty": true,
+        "bossIds": [
+          "701230108"
+        ],
+        "status": "native_reference_completed",
+        "equivalenceVerified": false,
+        "allMechanismsCovered": false,
+        "seed": 371,
+        "observationStride": 30,
+        "control": "no manual EX",
+        "exitCode": 0,
+        "wallMs": 8283.221,
+        "summary": {
+          "EndType": {
+            "value": 1,
+            "label": "AllNearlyDead"
+          },
+          "EndFrame": 2603,
+          "Winner": {
+            "value": 2,
+            "label": "Group02"
+          }
+        },
+        "frame": 2603
+      },
+      {
+        "mode": "multifloor",
+        "group": "EN0008_LightArmor",
+        "stageId": "248",
+        "groundId": "10012119",
+        "difficulty": 124,
+        "highestDifficulty": true,
+        "bossIds": [
+          "701210105"
+        ],
+        "status": "native_reference_completed",
+        "equivalenceVerified": false,
+        "allMechanismsCovered": false,
+        "seed": 371,
+        "observationStride": 30,
+        "control": "no manual EX",
+        "exitCode": 0,
+        "wallMs": 8400.362000000001,
+        "summary": {
+          "EndType": {
+            "value": 1,
+            "label": "AllNearlyDead"
+          },
+          "EndFrame": 2603,
+          "Winner": {
+            "value": 2,
+            "label": "Group02"
+          }
+        },
+        "frame": 2603
+      },
+      {
+        "mode": "multifloor",
+        "group": "EN0009",
+        "stageId": "10124",
+        "groundId": "10022319",
+        "difficulty": 124,
+        "highestDifficulty": true,
+        "bossIds": [
+          "702230105"
+        ],
+        "status": "native_reference_completed",
+        "equivalenceVerified": false,
+        "allMechanismsCovered": false,
+        "seed": 371,
+        "observationStride": 30,
+        "control": "no manual EX",
+        "exitCode": 0,
+        "wallMs": 7808.049500000001,
+        "summary": {
+          "EndType": {
+            "value": 1,
+            "label": "AllNearlyDead"
+          },
+          "EndFrame": 2196,
+          "Winner": {
+            "value": 2,
+            "label": "Group02"
+          }
+        },
+        "frame": 2196
+      },
+      {
+        "mode": "multifloor",
+        "group": "EN0009_HeavyArmor",
+        "stageId": "11124",
+        "groundId": "10022219",
+        "difficulty": 124,
+        "highestDifficulty": true,
+        "bossIds": [
+          "702220105"
+        ],
+        "status": "native_reference_completed",
+        "equivalenceVerified": false,
+        "allMechanismsCovered": false,
+        "seed": 371,
+        "observationStride": 30,
+        "control": "no manual EX",
+        "exitCode": 0,
+        "wallMs": 7658.986000000001,
+        "summary": {
+          "EndType": {
+            "value": 1,
+            "label": "AllNearlyDead"
+          },
+          "EndFrame": 2196,
+          "Winner": {
+            "value": 2,
+            "label": "Group02"
+          }
+        },
+        "frame": 2196
+      },
+      {
+        "mode": "multifloor",
+        "group": "EN0011",
+        "stageId": "30124",
+        "groundId": "10032419",
+        "difficulty": 124,
+        "highestDifficulty": true,
+        "bossIds": [
+          "704240105"
+        ],
+        "status": "native_reference_completed",
+        "equivalenceVerified": false,
+        "allMechanismsCovered": false,
+        "seed": 371,
+        "observationStride": 30,
+        "control": "no manual EX",
+        "exitCode": 0,
+        "wallMs": 6338.086799999997,
+        "summary": {
+          "EndType": {
+            "value": 1,
+            "label": "AllNearlyDead"
+          },
+          "EndFrame": 1611,
+          "Winner": {
+            "value": 2,
+            "label": "Group02"
+          }
+        },
+        "frame": 1611
+      },
+      {
+        "mode": "multifloor",
+        "group": "EN0011_HeavyArmor",
+        "stageId": "31124",
+        "groundId": "10032219",
+        "difficulty": 124,
+        "highestDifficulty": true,
+        "bossIds": [
+          "704220105"
+        ],
+        "status": "native_reference_completed",
+        "equivalenceVerified": false,
+        "allMechanismsCovered": false,
+        "seed": 371,
+        "observationStride": 30,
+        "control": "no manual EX",
+        "exitCode": 0,
+        "wallMs": 6717.631399999998,
+        "summary": {
+          "EndType": {
+            "value": 1,
+            "label": "AllNearlyDead"
+          },
+          "EndFrame": 1611,
+          "Winner": {
+            "value": 2,
+            "label": "Group02"
+          }
+        },
+        "frame": 1611
+      }
+    ]
+  },
+  "nativeRepeatComparison": {
+    "groups": 22,
+    "same": true,
+    "pairs": 1466,
+    "evidence": {
+      "path": ".local/all-raid-highest-native-repeat-check.json",
+      "sha256": "bbda7d99b09749e03b3e7fffa9444858a01754e7f6817e586eeda475b4a8be52"
+    }
+  },
+  "assets": {
+    "multifloor": {
+      "files": 101,
+      "bytes": 5583853,
+      "completeSelection": true,
+      "failures": [],
+      "manifest": {
+        "path": ".local/all-multifloor-assets-01/manifest.json",
+        "sha256": "b30cda086e811c3475b15c91791c81bfc6d8d28e4acf78ec63b43ad55025f6d4"
+      }
+    },
+    "eliminate_available": {
+      "files": 1309,
+      "bytes": 42104603,
+      "completeSelection": true,
+      "failures": [],
+      "manifest": {
+        "path": ".local/all-eliminate-assets-01/manifest.json",
+        "sha256": "98d0ee3f0f0d95e800e9cd50e7625d34251297a17d2025dc6fbdc63275d41b50"
+      }
+    }
+  },
+  "independentHostVerifiedForThisSuite": false,
+  "allMechanismsCovered": false,
+  "clears": 0,
+  "limitations": [
+    "No manual EX in these references; all end with the player team defeated.",
+    "No inference of lower-difficulty equivalence.",
+    "Grand Assault original factory still raises a system error.",
+    "Seven original Indoor Elastic Goz ground rows are missing.",
+    "Independent host, EX, phase-transition, held-out-seed and performance validation remain required."
+  ]
+}

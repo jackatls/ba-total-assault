@@ -10,7 +10,7 @@ import re
 import zipfile
 
 
-def plan(catalog, client):
+def plan(catalog, client, allow_missing_grounds=False):
     if catalog.get('format') != 'ba-native-raid-catalog-v1' or not catalog.get('stages'):
         raise ValueError('Nonempty original native raid catalog required')
     grounds = {str(row['Id']): row for row in catalog['grounds']}
@@ -24,7 +24,11 @@ def plan(catalog, client):
         assets.setdefault((name + extension).lower(), dict(path=name, extension=extension))
 
     for stage in catalog['stages']:
-        ground = grounds[str(stage['GroundId'])]
+        ground = grounds.get(str(stage['GroundId']))
+        if ground is None:
+            if allow_missing_grounds:
+                continue
+            raise ValueError('Missing original ground: ' + str(stage['GroundId']))
         scene = ground['GroundSceneName'].split('/')[-1]
         if not scene or not ground['StageFileName']:
             raise ValueError('Missing ground asset names')
@@ -48,11 +52,15 @@ def main():
     parser.add_argument('--catalog', type=Path, required=True)
     parser.add_argument('--client', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--allow-missing-grounds', action='store_true', help='Export available scenes only; missing original grounds remain blocked')
     args = parser.parse_args()
-    assets = plan(json.loads(args.catalog.read_bytes()), args.client)
+    catalog = json.loads(args.catalog.read_bytes())
+    assets = plan(catalog, args.client, args.allow_missing_grounds)
     with args.output.open('x', encoding='utf-8') as output:
         json.dump(assets, output, indent=2)
-    print(json.dumps(dict(assets=len(assets), output=str(args.output))))
+    found = {str(row['Id']) for row in catalog['grounds']}
+    missing = sorted({str(row['GroundId']) for row in catalog['stages']} - found)
+    print(json.dumps(dict(assets=len(assets), output=str(args.output), missingGroundIds=missing, completeCatalog=not missing)))
 
 
 if __name__ == '__main__':

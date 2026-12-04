@@ -20,10 +20,13 @@ function runtimeData(action,options={}) {
     if(action==='exportRepositoryLRU')options={...options,field:'lruCache'};
     if(!/^[A-Za-z0-9_]+$/.test(options.field)||/secret|password|token|credential|ticket/i.test(options.field))throw Error('REPOSITORY_FIELD_SELECTION');
     const reader=repositoryReader(options.reader),source=fieldObject(reader,options.field);
-    const entries=collectionEntries(action==='exportRepositoryLRU'?ref(source,'cache'):source).entries;
-    if(entries.length>256)throw Error('REPOSITORY_FIELD_TOO_LARGE');
+    let entries=collectionEntries(action==='exportRepositoryLRU'?ref(source,'cache'):source).entries;
+    const sourceRows=entries.length,offset=options.offset??0,limit=options.limit??256;
+    if(!Number.isSafeInteger(offset)||offset<0||!Number.isSafeInteger(limit)||limit<1||limit>256)throw Error('REPOSITORY_FIELD_PAGE');
+    if(options.offset===undefined&&entries.length>256)throw Error('REPOSITORY_FIELD_TOO_LARGE');
+    entries=entries.slice(offset,offset+limit);
     return {format:'ba-managed-data-field-v1',rows:entries.map(entry=>({...exportInitialSetting(action==='exportRepositoryLRU'?fieldObject(entry.value,'Item2'):entry.value,{dataRow:true}),
-      selection:{repository:options.reader,field:options.field,...(action==='exportRepositoryLRU'?{kind:'lru',capacity:scalar(fieldObject(source,'capacity'))}:{}),key:exportInitialSetting(entry.key,{dataRow:true})}})),minimalityVerified:false};
+      selection:{repository:options.reader,field:options.field,...(action==='exportRepositoryLRU'?{kind:'lru',capacity:scalar(fieldObject(source,'capacity'))}:{}),key:exportInitialSetting(entry.key,{dataRow:true})}})),sourceRows,offset,exportedRows:entries.length,minimalityVerified:false};
   }
   const registry=a.fieldObject(field(manager,'dataDic'),ptr(0));
   let services=collectionEntries(registry).entries.map(e=>e.value);
@@ -36,7 +39,15 @@ function runtimeData(action,options={}) {
     if(!Number.isSafeInteger(limit)||limit<1||limit>128||!Number.isSafeInteger(offset)||offset<0)throw Error('DATA_ROW_PAGE');
     if(options.match&&(!/^[A-Za-z0-9_]+$/.test(options.match.property)||/secret|password|token|credential|ticket/i.test(options.match.property)||typeof options.match.contains!=='string'||options.match.contains.length>128))throw Error('DATA_ROW_MATCH');
     if(options.keys&&(!Array.isArray(options.keys)||options.keys.length>256))throw Error('DATA_ROW_KEYS');
-    const all=collectionEntries(fieldObject(service,options.field)).entries;
+    let all;
+    if(options.repository){
+      if(options.service!=='MX.Data.MultiFloorRaidData'||options.field!=='cache'||options.repository!=='MX.Data.Excel.MultiFloorRaidStageExcelRepository')throw Error('DATA_ROW_REPOSITORY_SELECTION');
+      const repository=collectionEntries(ref(service,'repositoryDic')).entries.map(e=>e.value).find(o=>typeName(a.objectClass(o))===options.repository);
+      if(!repository)throw Error('DATA_ROW_REPOSITORY_NOT_LOADED');
+      all=collection(ref(repository,'cache')).map(value=>{
+        const c=a.objectClass(value);return {key:invokeMethod(method(c,'get_Id',0),a.isValue(c)?a.unbox(value):value,[]),value};
+      });
+    }else all=collectionEntries(fieldObject(service,options.field)).entries;
     const available=new Set();
     if(all.length){for(let c=a.objectClass(all[0].value);!c.isNull();c=a.parent(c)){
       const iterator=Memory.alloc(8);iterator.writePointer(ptr(0));for(;;){const m=a.classMethods(c,iterator);if(m.isNull())break;

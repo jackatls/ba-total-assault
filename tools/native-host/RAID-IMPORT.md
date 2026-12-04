@@ -1,5 +1,8 @@
 # 总力战资源批量缓存与盖布拉 TM
 
+全部 Boss 的最高难度以及大决战、制约解除决战接通进度见
+[全 Boss 验证记录](VALIDATION.md)。下文保留先前总力战导出和盖布拉实测边界。
+
 客户端正常登录大厅后，再启动控制桥。`simulation.create` 提供明确的
 `raidStage` 时，现在可直接调用原生 `BattleSettingFactory.CreateSingleRaid`
 创建隔离战斗，无需先进入真实战斗；已有真实战斗仍必须暂停或结束。

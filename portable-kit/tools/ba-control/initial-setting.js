@@ -42,7 +42,7 @@ function exportInitialSetting(root, options={}) {
     if(name==='System.IntPtr'||name==='System.UIntPtr'||name.includes('Delegate'))throw Error('INITIAL_EXPORT_NATIVE_REFERENCE '+name+' at '+path.slice(-500));
     const key=o.toString();if(seen.has(key))return {$ref:seen.get(key)};
     const node={id:nodes.length,type,valueType:!!a.isValue(c)};seen.set(key,node.id);nodes.push(node);
-    if(name==='System.Byte[]'&&options.dataRow){
+    if(name==='System.Byte[]'){
       const length=a.arrayLength(o).toNumber();if(length>16777216)throw Error('DATA_EXPORT_BYTE_LIMIT');
       node.kind='rawArray';node.length=length;
       const bytes=new Uint8Array(o.add(32).readByteArray(length)),chunks=[];
