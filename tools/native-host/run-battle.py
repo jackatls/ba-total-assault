@@ -530,6 +530,13 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
         if previous_update := getattr(runtime, 'update_optimization', None):
             aura_report['other_optimizations'] = previous_update
         runtime.update_optimization = aura_report
+    effect_constraints = getattr(args, 'experimental_effect_constraints', None)
+    if effect_constraints and not reuse_data:
+        from native_effect_constraints import install_effect_constraints
+        constraint_report = install_effect_constraints(runtime, args.game, effect_constraints)
+        if previous_update := getattr(runtime, 'update_optimization', None):
+            constraint_report['other_optimizations'] = previous_update
+        runtime.update_optimization = constraint_report
     round_root_mark = len(runtime.handles)
     if args.trace:
         host.emit(check='trace_ready', pid=os.getpid())
@@ -790,6 +797,8 @@ if __name__ == '__main__':
                         help='Traverse passive skill entries and native handlers directly')
     parser.add_argument('--experimental-aura-effect-scan', type=Path, metavar='DLL',
                         help='Read the native Aura.ApplyAbility effect lists directly')
+    parser.add_argument('--experimental-effect-constraints', type=Path, metavar='DLL',
+                        help='Evaluate native effect count predicates without temporary delegates')
     parser.add_argument('--worker', action='store_true')
     parser.add_argument('--trace', action='store_true')
     parser.add_argument('--plan', type=Path)
@@ -834,7 +843,8 @@ if __name__ == '__main__':
                  *(path for path in (args.experimental_status_query, args.experimental_position_center,
                                      args.experimental_passive_schedule, args.experimental_expiry,
                                      args.experimental_binary_expression, args.experimental_entity_traversal,
-                                     args.experimental_passive_scan, args.experimental_aura_effect_scan) if path),
+                                     args.experimental_passive_scan, args.experimental_aura_effect_scan,
+                                     args.experimental_effect_constraints) if path),
                  *data_files(args),
                  *sorted(args.game.rglob('*')), *sorted(Path(__file__).parent.glob('*.py'))]
         manifest = [{'path': str(path.resolve()), 'bytes': path.stat().st_size,

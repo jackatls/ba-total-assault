@@ -17,6 +17,7 @@ helpers.add_argument('--binary-expression', action='store_true', help='Build the
 helpers.add_argument('--entity-traversal', action='store_true', help='Build the optional standalone entity traversal helper')
 helpers.add_argument('--passive-scan', action='store_true', help='Build the optional standalone passive entry scan helper')
 helpers.add_argument('--aura-effect-scan', action='store_true', help='Build the optional standalone aura effect scan helper')
+helpers.add_argument('--effect-constraints', action='store_true', help='Build the optional standalone effect constraint helper')
 args = parser.parse_args()
 source_name = 'native-loop.c'
 if args.status_query:
@@ -35,6 +36,8 @@ elif args.passive_scan:
     source_name = 'native-passive-scan.c'
 elif args.aura_effect_scan:
     source_name = 'native-aura-effect-scan.c'
+elif args.effect_constraints:
+    source_name = 'native-effect-constraints.c'
 source = Path(__file__).with_name(source_name).resolve()
 args.output.parent.mkdir(parents=True, exist_ok=True)
 version = subprocess.check_output([str(args.zig.resolve()), 'version'], text=True).strip()

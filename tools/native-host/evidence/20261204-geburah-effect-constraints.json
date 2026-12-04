@@ -1,0 +1,1017 @@
+{
+  "scenario": {
+    "stage": 1122107,
+    "seed": 371,
+    "frames": 7200,
+    "accepted_ex": 52,
+    "axis": {
+      "path": "tools/native-host/examples/geburah-torment-best-axis.json",
+      "sha256": "58fb7b0a42d74ee85ba530336f0698b728d2e675abbf4a15611e697b034cd47c",
+      "bytes": 32402
+    }
+  },
+  "measurement": {
+    "order": [
+      "A1",
+      "B1",
+      "B2",
+      "A2"
+    ],
+    "rounds_per_process": 4,
+    "timing_checkpoint_stride": 600,
+    "includes_deferred_postbattle_gc": true
+  },
+  "benchmarks": {
+    "bench-default": {
+      "cases": {
+        "A1": {
+          "rounds": [
+            {
+              "reused_data": false,
+              "wall_ms": 2031.7784999933792,
+              "battle_with_observation_ms": 2031.7784999933792,
+              "postbattle_gc_ms": 0,
+              "terminal_private_mib": 259.703125,
+              "report": {
+                "path": ".local/geburah-projectile-constraints-01/bench-default-A1/run-001/report.json",
+                "sha256": "7aa7cedf18187cacd3904c6e6050023633eb9390c1bd6fa153ff2864d688a993",
+                "bytes": 71235
+              }
+            },
+            {
+              "reused_data": true,
+              "wall_ms": 2097.3566000029678,
+              "battle_with_observation_ms": 2097.3566000029678,
+              "postbattle_gc_ms": 0,
+              "terminal_private_mib": 288.7421875,
+              "report": {
+                "path": ".local/geburah-projectile-constraints-01/bench-default-A1/run-002/report.json",
+                "sha256": "e4693bc7f5dc88c65385e4a292dcf9aab6c54051fdc0c1b163bc939ea5dd6bf2",
+                "bytes": 71236
+              }
+            },
+            {
+              "reused_data": true,
+              "wall_ms": 2083.5937000083504,
+              "battle_with_observation_ms": 2083.5937000083504,
+              "postbattle_gc_ms": 0,
+              "terminal_private_mib": 275.48828125,
+              "report": {
+                "path": ".local/geburah-projectile-constraints-01/bench-default-A1/run-003/report.json",
+                "sha256": "6e3b99894f2c0decca48e3196e8f973b9e59a94ce04eff1981130c163138eea9",
+                "bytes": 71236
+              }
+            },
+            {
+              "reused_data": true,
+              "wall_ms": 2105.4272999899695,
+              "battle_with_observation_ms": 2105.4272999899695,
+              "postbattle_gc_ms": 0,
+              "terminal_private_mib": 276.3125,
+              "report": {
+                "path": ".local/geburah-projectile-constraints-01/bench-default-A1/run-004/report.json",
+                "sha256": "a25570a811467df74690d3a4a8dc7843ba73d2da54ca1b60aa42050c47502bca",
+                "bytes": 71235
+              }
+            }
+          ],
+          "command": {
+            "path": ".local/geburah-projectile-constraints-01/bench-default-A1.command.json",
+            "sha256": "a229717a35e3799c2226f28d35ab4d69a3544687d26a613966123d6c68dbfa33",
+            "bytes": 1640
+          }
+        },
+        "B1": {
+          "rounds": [
+            {
+              "reused_data": false,
+              "wall_ms": 1974.5316000044113,
+              "battle_with_observation_ms": 1974.5316000044113,
+              "postbattle_gc_ms": 0,
+              "terminal_private_mib": 258.39453125,
+              "report": {
+                "path": ".local/geburah-projectile-constraints-01/bench-default-B1/run-001/report.json",
+                "sha256": "bfab75c72a7dd6b44f76e35316aac828f46cddcc772f374564232a8bdd18efef",
+                "bytes": 71492
+              }
+            },
+            {
+              "reused_data": true,
+              "wall_ms": 1940.1190000062343,
+              "battle_with_observation_ms": 1940.1190000062343,
+              "postbattle_gc_ms": 0,
+              "terminal_private_mib": 275.14453125,
+              "report": {
+                "path": ".local/geburah-projectile-constraints-01/bench-default-B1/run-002/report.json",
+                "sha256": "7d855630fcde28b190bc8fd531617aa85aa4ed654c3e025432322a7cb89d815d",
+                "bytes": 71491
+              }
+            },
+            {
+              "reused_data": true,
+              "wall_ms": 1934.5747000043048,
+              "battle_with_observation_ms": 1934.5747000043048,
+              "postbattle_gc_ms": 0,
+              "terminal_private_mib": 289.51953125,
+              "report": {
+                "path": ".local/geburah-projectile-constraints-01/bench-default-B1/run-003/report.json",
+                "sha256": "3936e572a497329e5c213b7496c6d37c116d7a626275575f7659f6cf1ac0b09e",
+                "bytes": 71491
+              }
+            },
+            {
+              "reused_data": true,
+              "wall_ms": 2037.9950999922585,
+              "battle_with_observation_ms": 2037.9950999922585,
+              "postbattle_gc_ms": 0,
+              "terminal_private_mib": 275.25390625,
+              "report": {
+                "path": ".local/geburah-projectile-constraints-01/bench-default-B1/run-004/report.json",
+                "sha256": "93206c51aebe2856692511f4d3d812a328eac8c85082199447afdf3880de63f7",
+                "bytes": 71491
+              }
+            }
+          ],
+          "command": {
+            "path": ".local/geburah-projectile-constraints-01/bench-default-B1.command.json",
+            "sha256": "d8b334c0ef82b330d2d9d8087ee51f7790f0c43cc6401ba47feb135989e0e0fc",
+            "bytes": 1792
+          }
+        },
+        "B2": {
+          "rounds": [
+            {
+              "reused_data": false,
+              "wall_ms": 2077.3484999954235,
+              "battle_with_observation_ms": 2077.3484999954235,
+              "postbattle_gc_ms": 0,
+              "terminal_private_mib": 259.0703125,
+              "report": {
+                "path": ".local/geburah-projectile-constraints-01/bench-default-B2/run-001/report.json",
+                "sha256": "7da30c2be38842c4f2cee6019ec0f1efcd9ddc79d0704edc52b372a47b8d433f",
+                "bytes": 71492
+              }
+            },
+            {
+              "reused_data": true,
+              "wall_ms": 1985.1661000138847,
+              "battle_with_observation_ms": 1985.1661000138847,
+              "postbattle_gc_ms": 0,
+              "terminal_private_mib": 288.87109375,
+              "report": {
+                "path": ".local/geburah-projectile-constraints-01/bench-default-B2/run-002/report.json",
+                "sha256": "3984e998f8d3fed67561b8ddb71ead9f98a9ae87ce805963c8b6c4988523a1da",
+                "bytes": 71492
+              }
+            },
+            {
+              "reused_data": true,
+              "wall_ms": 2129.707900006906,
+              "battle_with_observation_ms": 2129.707900006906,
+              "postbattle_gc_ms": 0,
+              "terminal_private_mib": 274.75,
+              "report": {
+                "path": ".local/geburah-projectile-constraints-01/bench-default-B2/run-003/report.json",
+                "sha256": "17d0a5ab5e084a36abe1c2347cba92ddbd0b7d3728eea5dd1d061448d5078db5",
+                "bytes": 71491
+              }
+            },
+            {
+              "reused_data": true,
+              "wall_ms": 2075.259000004735,
+              "battle_with_observation_ms": 2075.259000004735,
+              "postbattle_gc_ms": 0,
+              "terminal_private_mib": 274.8828125,
+              "report": {
+                "path": ".local/geburah-projectile-constraints-01/bench-default-B2/run-004/report.json",
+                "sha256": "7cce0d2a59f2d17a32bb608aff67b20903baaeefcdbb0c0ba3e76553f3c11177",
+                "bytes": 71492
+              }
+            }
+          ],
+          "command": {
+            "path": ".local/geburah-projectile-constraints-01/bench-default-B2.command.json",
+            "sha256": "d9bf40d444650950c38c565a82292d200d7a5406dfa4e56fbd7dca679403bf40",
+            "bytes": 1792
+          }
+        },
+        "A2": {
+          "rounds": [
+            {
+              "reused_data": false,
+              "wall_ms": 1985.738000003039,
+              "battle_with_observation_ms": 1985.738000003039,
+              "postbattle_gc_ms": 0,
+              "terminal_private_mib": 258.296875,
+              "report": {
+                "path": ".local/geburah-projectile-constraints-01/bench-default-A2/run-001/report.json",
+                "sha256": "8dc5520ecf4c081ccf047b5ade06fbec1678882527919dabf6646e2c5a807872",
+                "bytes": 71233
+              }
+            },
+            {
+              "reused_data": true,
+              "wall_ms": 2008.1058999930974,
+              "battle_with_observation_ms": 2008.1058999930974,
+              "postbattle_gc_ms": 0,
+              "terminal_private_mib": 288.921875,
+              "report": {
+                "path": ".local/geburah-projectile-constraints-01/bench-default-A2/run-002/report.json",
+                "sha256": "b65df483a5410a68b33447f4379d6dff099797f7ce1935d76365f99a19de0ae6",
+                "bytes": 71234
+              }
+            },
+            {
+              "reused_data": true,
+              "wall_ms": 2136.6718000062974,
+              "battle_with_observation_ms": 2136.6718000062974,
+              "postbattle_gc_ms": 0,
+              "terminal_private_mib": 276.296875,
+              "report": {
+                "path": ".local/geburah-projectile-constraints-01/bench-default-A2/run-003/report.json",
+                "sha256": "45538a340bec61afacea14284ac3c4c6eced3f774e654cd5b2962bebf0158bbb",
+                "bytes": 71236
+              }
+            },
+            {
+              "reused_data": true,
+              "wall_ms": 2175.2999000018463,
+              "battle_with_observation_ms": 2175.2999000018463,
+              "postbattle_gc_ms": 0,
+              "terminal_private_mib": 275.453125,
+              "report": {
+                "path": ".local/geburah-projectile-constraints-01/bench-default-A2/run-004/report.json",
+                "sha256": "3f8a0e4c7fb0ce46f9f02a85658b90643e312b27fb32955b662002a1d4f557cb",
+                "bytes": 71233
+              }
+            }
+          ],
+          "command": {
+            "path": ".local/geburah-projectile-constraints-01/bench-default-A2.command.json",
+            "sha256": "337aafd42a21de4af54ddcf6a06db88af3442de499e9913176b356621f42eeb4",
+            "bytes": 1640
+          }
+        }
+      },
+      "median_warm": {
+        "reference": {
+          "wall_ms": 2101.3919499964686,
+          "terminal_private_mib": 276.3046875
+        },
+        "candidate": {
+          "wall_ms": 2011.5806000030716,
+          "terminal_private_mib": 275.19921875
+        }
+      },
+      "report": {
+        "path": ".local/geburah-projectile-constraints-01/bench-default.json",
+        "sha256": "d0a489304d41cb9bccd7cc316f5abe8be994003ec1965d900815c89db903ceb1",
+        "bytes": 54734
+      }
+    },
+    "bench-deferred": {
+      "cases": {
+        "A1": {
+          "rounds": [
+            {
+              "reused_data": false,
+              "wall_ms": 2049.1125999978976,
+              "battle_with_observation_ms": 2024.4073999929242,
+              "postbattle_gc_ms": 24.70520000497345,
+              "terminal_private_mib": 483.9609375,
+              "report": {
+                "path": ".local/geburah-projectile-constraints-01/bench-deferred-A1/run-001/report.json",
+                "sha256": "558e1d10c4f6508d4c71bdf76c48a36fd665adbf93bf4a14c6929192f6bc337b",
+                "bytes": 71236
+              },
+              "sampled_peak_private_mib": 483.9609375
+            },
+            {
+              "reused_data": true,
+              "wall_ms": 1900.497099995846,
+              "battle_with_observation_ms": 1872.3311999929138,
+              "postbattle_gc_ms": 28.165900002932176,
+              "terminal_private_mib": 501.36328125,
+              "report": {
+                "path": ".local/geburah-projectile-constraints-01/bench-deferred-A1/run-002/report.json",
+                "sha256": "c17062285994fba71c176d28bdaed35bfe1ce3deac5ef6c7429a093765b31fba",
+                "bytes": 71235
+              },
+              "sampled_peak_private_mib": 501.36328125
+            },
+            {
+              "reused_data": true,
+              "wall_ms": 1894.0724000131013,
+              "battle_with_observation_ms": 1852.2560999990674,
+              "postbattle_gc_ms": 41.816300014033914,
+              "terminal_private_mib": 501.61328125,
+              "report": {
+                "path": ".local/geburah-projectile-constraints-01/bench-deferred-A1/run-003/report.json",
+                "sha256": "11f2e0e66c1181c0aef563ee606da94e3fccd6abed81b66f85c6b154aa728a5d",
+                "bytes": 71235
+              },
+              "sampled_peak_private_mib": 501.61328125
+            },
+            {
+              "reused_data": true,
+              "wall_ms": 1856.4814000128536,
+              "battle_with_observation_ms": 1812.460100001772,
+              "postbattle_gc_ms": 44.02130001108162,
+              "terminal_private_mib": 501.86328125,
+              "report": {
+                "path": ".local/geburah-projectile-constraints-01/bench-deferred-A1/run-004/report.json",
+                "sha256": "7cedb61a4ce05a90d16e2669ca18f95a4ae56cc0ce66a94d63f60f7febb28c1d",
+                "bytes": 71233
+              },
+              "sampled_peak_private_mib": 501.86328125
+            }
+          ],
+          "command": {
+            "path": ".local/geburah-projectile-constraints-01/bench-deferred-A1.command.json",
+            "sha256": "166424f34db76ff88f99a5cbad6084b3ddfc11778f0f601af1b2205cee3daeef",
+            "bytes": 1665
+          }
+        },
+        "B1": {
+          "rounds": [
+            {
+              "reused_data": false,
+              "wall_ms": 1892.2654000052717,
+              "battle_with_observation_ms": 1877.4604000063846,
+              "postbattle_gc_ms": 14.80499999888707,
+              "terminal_private_mib": 483.66015625,
+              "report": {
+                "path": ".local/geburah-projectile-constraints-01/bench-deferred-B1/run-001/report.json",
+                "sha256": "13e32e71e0311638a1ac2619a262b914eefeaad277d0c60a5ecd6124b81a5aa8",
+                "bytes": 71492
+              },
+              "sampled_peak_private_mib": 483.66015625
+            },
+            {
+              "reused_data": true,
+              "wall_ms": 1778.1247999955667,
+              "battle_with_observation_ms": 1759.2713999911211,
+              "postbattle_gc_ms": 18.853400004445575,
+              "terminal_private_mib": 485.01171875,
+              "report": {
+                "path": ".local/geburah-projectile-constraints-01/bench-deferred-B1/run-002/report.json",
+                "sha256": "5f01ebf16066acb24a0e84f022a4510604417cee27515d8daf0015fe463df198",
+                "bytes": 71491
+              },
+              "sampled_peak_private_mib": 485.01171875
+            },
+            {
+              "reused_data": true,
+              "wall_ms": 1709.6759999985807,
+              "battle_with_observation_ms": 1686.2953000090783,
+              "postbattle_gc_ms": 23.380699989502318,
+              "terminal_private_mib": 501.29296875,
+              "report": {
+                "path": ".local/geburah-projectile-constraints-01/bench-deferred-B1/run-003/report.json",
+                "sha256": "711a07953b76accfb0e0865ff782739dcdc510b6f0a6b9e952d08a3970577cba",
+                "bytes": 71487
+              },
+              "sampled_peak_private_mib": 501.29296875
+            },
+            {
+              "reused_data": true,
+              "wall_ms": 1790.5296999815619,
+              "battle_with_observation_ms": 1770.2998999884585,
+              "postbattle_gc_ms": 20.22979999310337,
+              "terminal_private_mib": 502.09765625,
+              "report": {
+                "path": ".local/geburah-projectile-constraints-01/bench-deferred-B1/run-004/report.json",
+                "sha256": "a94d760dc1a77910470512e477c07b61c323f4cf0928a7b7c1fd98d413e2de5c",
+                "bytes": 71490
+              },
+              "sampled_peak_private_mib": 502.09765625
+            }
+          ],
+          "command": {
+            "path": ".local/geburah-projectile-constraints-01/bench-deferred-B1.command.json",
+            "sha256": "c0be4f7232ae1fea8c53c206f3cf2c64ccdc38cb85fa37b601f890110845d9dd",
+            "bytes": 1817
+          }
+        },
+        "B2": {
+          "rounds": [
+            {
+              "reused_data": false,
+              "wall_ms": 1774.6278999984497,
+              "battle_with_observation_ms": 1757.9231999989133,
+              "postbattle_gc_ms": 16.704699999536388,
+              "terminal_private_mib": 485.08203125,
+              "report": {
+                "path": ".local/geburah-projectile-constraints-01/bench-deferred-B2/run-001/report.json",
+                "sha256": "d3f378b16162b94eee7524fd78bfafb78a7f601b5b6b27fa3b8a4850f32a6577",
+                "bytes": 71487
+              },
+              "sampled_peak_private_mib": 485.08203125
+            },
+            {
+              "reused_data": true,
+              "wall_ms": 1730.2978000225266,
+              "battle_with_observation_ms": 1713.9014000131283,
+              "postbattle_gc_ms": 16.39640000939835,
+              "terminal_private_mib": 486.43359375,
+              "report": {
+                "path": ".local/geburah-projectile-constraints-01/bench-deferred-B2/run-002/report.json",
+                "sha256": "0efbd991b3cc551491a3a408ccd70117a951857a9e33000ede513367a2ad2148",
+                "bytes": 71492
+              },
+              "sampled_peak_private_mib": 486.43359375
+            },
+            {
+              "reused_data": true,
+              "wall_ms": 1812.777899991488,
+              "battle_with_observation_ms": 1792.731499997899,
+              "postbattle_gc_ms": 20.046399993589148,
+              "terminal_private_mib": 502.71484375,
+              "report": {
+                "path": ".local/geburah-projectile-constraints-01/bench-deferred-B2/run-003/report.json",
+                "sha256": "368db4193af501fc3d5b91b0b532ba00dd13aba7beb5b8539c50bc84ba131535",
+                "bytes": 71492
+              },
+              "sampled_peak_private_mib": 502.71484375
+            },
+            {
+              "reused_data": true,
+              "wall_ms": 1794.2547999991802,
+              "battle_with_observation_ms": 1769.7791999962647,
+              "postbattle_gc_ms": 24.4756000029156,
+              "terminal_private_mib": 503.515625,
+              "report": {
+                "path": ".local/geburah-projectile-constraints-01/bench-deferred-B2/run-004/report.json",
+                "sha256": "0380291f62480bf6fbdfbe26d8de926f74d8e94e134882f0e13f5e5792f87a4b",
+                "bytes": 71492
+              },
+              "sampled_peak_private_mib": 503.515625
+            }
+          ],
+          "command": {
+            "path": ".local/geburah-projectile-constraints-01/bench-deferred-B2.command.json",
+            "sha256": "aeeabcbcf3a48519e060c4535e65fa5ee53c45e920575b56b52bf0c2e1855012",
+            "bytes": 1817
+          }
+        },
+        "A2": {
+          "rounds": [
+            {
+              "reused_data": false,
+              "wall_ms": 1819.8113999969792,
+              "battle_with_observation_ms": 1803.77139999473,
+              "postbattle_gc_ms": 16.040000002249144,
+              "terminal_private_mib": 484.171875,
+              "report": {
+                "path": ".local/geburah-projectile-constraints-01/bench-deferred-A2/run-001/report.json",
+                "sha256": "7f61bba3134a2fd91aae4d1736c322d0b2ebcc0328c9a055b9d07cb6da945f38",
+                "bytes": 71234
+              },
+              "sampled_peak_private_mib": 484.171875
+            },
+            {
+              "reused_data": true,
+              "wall_ms": 1817.5387000082992,
+              "battle_with_observation_ms": 1788.337899997714,
+              "postbattle_gc_ms": 29.200800010585226,
+              "terminal_private_mib": 501.5546875,
+              "report": {
+                "path": ".local/geburah-projectile-constraints-01/bench-deferred-A2/run-002/report.json",
+                "sha256": "8ccf1807ee1dd5e3f9ea1ba0342fa19f0d6d1037bc17c9888ea7bc0f180c6004",
+                "bytes": 71235
+              },
+              "sampled_peak_private_mib": 501.5546875
+            },
+            {
+              "reused_data": true,
+              "wall_ms": 1832.2237000102177,
+              "battle_with_observation_ms": 1797.420200004126,
+              "postbattle_gc_ms": 34.80350000609178,
+              "terminal_private_mib": 501.8046875,
+              "report": {
+                "path": ".local/geburah-projectile-constraints-01/bench-deferred-A2/run-003/report.json",
+                "sha256": "76c79f006860b23b037c438ee4f7e0bbd56cad0e9098e368f2f8548fda652145",
+                "bytes": 71237
+              },
+              "sampled_peak_private_mib": 501.8046875
+            },
+            {
+              "reused_data": true,
+              "wall_ms": 1750.0807999895187,
+              "battle_with_observation_ms": 1721.809900001972,
+              "postbattle_gc_ms": 28.270899987546727,
+              "terminal_private_mib": 502.0546875,
+              "report": {
+                "path": ".local/geburah-projectile-constraints-01/bench-deferred-A2/run-004/report.json",
+                "sha256": "27417c5d82d375147129bb0500265de478a2bfbcfec69fc47a6865eb49e5734c",
+                "bytes": 71235
+              },
+              "sampled_peak_private_mib": 502.0546875
+            }
+          ],
+          "command": {
+            "path": ".local/geburah-projectile-constraints-01/bench-deferred-A2.command.json",
+            "sha256": "554c044c0e92919919d05ae78c7875c2d974fef684833459d139a8087d785a07",
+            "bytes": 1665
+          }
+        }
+      },
+      "median_warm": {
+        "reference": {
+          "wall_ms": 1844.3525500115356,
+          "terminal_private_mib": 501.708984375,
+          "sampled_peak_private_mib": 501.708984375
+        },
+        "candidate": {
+          "wall_ms": 1784.3272499885643,
+          "terminal_private_mib": 501.6953125,
+          "sampled_peak_private_mib": 501.6953125
+        }
+      },
+      "report": {
+        "path": ".local/geburah-projectile-constraints-01/bench-deferred.json",
+        "sha256": "3be6ef1d4a1e7870106f36b2aec09be691ed4f19a84929be65657f956e9d094b",
+        "bytes": 54731
+      }
+    },
+    "cycles-deferred": {
+      "cases": {
+        "A1": {
+          "rounds": [
+            {
+              "reused_data": false,
+              "wall_ms": 1903.3776999858674,
+              "battle_with_observation_ms": 1890.9031999937724,
+              "postbattle_gc_ms": 12.474499992094934,
+              "terminal_private_mib": 483.9296875,
+              "report": {
+                "path": ".local/geburah-projectile-constraints-01/cycles-deferred-A1/run-001/report.json",
+                "sha256": "4a7a05ce38911588d876e1f9398aba5eda67f8cbdf9c78f8b626f66530c290cc",
+                "bytes": 71326
+              },
+              "sampled_peak_private_mib": 483.9296875,
+              "update_tsc": 4293537870
+            },
+            {
+              "reused_data": true,
+              "wall_ms": 1820.088400010718,
+              "battle_with_observation_ms": 1787.4944000068353,
+              "postbattle_gc_ms": 32.594000003882684,
+              "terminal_private_mib": 501.33203125,
+              "report": {
+                "path": ".local/geburah-projectile-constraints-01/cycles-deferred-A1/run-002/report.json",
+                "sha256": "b07707f8c3d9a644e609c2736f534c71e76bcd54ef4d6b6cb366f101e73b8894",
+                "bytes": 71327
+              },
+              "sampled_peak_private_mib": 501.33203125,
+              "update_tsc": 3996826893
+            },
+            {
+              "reused_data": true,
+              "wall_ms": 1792.1021000074688,
+              "battle_with_observation_ms": 1773.5160000011092,
+              "postbattle_gc_ms": 18.58610000635963,
+              "terminal_private_mib": 501.83203125,
+              "report": {
+                "path": ".local/geburah-projectile-constraints-01/cycles-deferred-A1/run-003/report.json",
+                "sha256": "18512c09c98d4f40d7b8ffd520dd62d7d2d4eccd9b93d9185ef7741fef16d25c",
+                "bytes": 71325
+              },
+              "sampled_peak_private_mib": 501.83203125,
+              "update_tsc": 3967819933
+            },
+            {
+              "reused_data": true,
+              "wall_ms": 1830.6510999973398,
+              "battle_with_observation_ms": 1798.946299997624,
+              "postbattle_gc_ms": 31.70479999971576,
+              "terminal_private_mib": 502.08203125,
+              "report": {
+                "path": ".local/geburah-projectile-constraints-01/cycles-deferred-A1/run-004/report.json",
+                "sha256": "6a5f91b3e95ff0880e3a7fe0cc6b05e097ea059df1ba876d3cc724aecb6868da",
+                "bytes": 71325
+              },
+              "sampled_peak_private_mib": 502.08203125,
+              "update_tsc": 3966430253
+            }
+          ],
+          "command": {
+            "path": ".local/geburah-projectile-constraints-01/cycles-deferred-A1.command.json",
+            "sha256": "46e01e675a56bcefb1c73c40df0a50cd7e7e3f27d2d109faa670bd23ce603915",
+            "bytes": 1667
+          }
+        },
+        "B1": {
+          "rounds": [
+            {
+              "reused_data": false,
+              "wall_ms": 2006.485799982329,
+              "battle_with_observation_ms": 1975.8980999904452,
+              "postbattle_gc_ms": 30.58769999188371,
+              "terminal_private_mib": 483.51171875,
+              "report": {
+                "path": ".local/geburah-projectile-constraints-01/cycles-deferred-B1/run-001/report.json",
+                "sha256": "f6d153d425a4956e486ba6e6b112aa20a3eb35ad2589384c44ce4916741641ed",
+                "bytes": 71583
+              },
+              "sampled_peak_private_mib": 483.51171875,
+              "update_tsc": 4560909315
+            },
+            {
+              "reused_data": true,
+              "wall_ms": 1755.005800005165,
+              "battle_with_observation_ms": 1724.235999994562,
+              "postbattle_gc_ms": 30.76980001060292,
+              "terminal_private_mib": 484.8671875,
+              "report": {
+                "path": ".local/geburah-projectile-constraints-01/cycles-deferred-B1/run-002/report.json",
+                "sha256": "7c0c66928dde92868db09bff05b5dcc11210b1ef0e0d217d31ba28f5a202ce10",
+                "bytes": 71582
+              },
+              "sampled_peak_private_mib": 484.8671875,
+              "update_tsc": 3824001277
+            },
+            {
+              "reused_data": true,
+              "wall_ms": 1759.9157999939052,
+              "battle_with_observation_ms": 1725.289399997564,
+              "postbattle_gc_ms": 34.626399996341206,
+              "terminal_private_mib": 501.1484375,
+              "report": {
+                "path": ".local/geburah-projectile-constraints-01/cycles-deferred-B1/run-003/report.json",
+                "sha256": "eb4e9058e56469e5e912e6687ecae7ee9f1fa0d8d7b5c96997e2f4750df84507",
+                "bytes": 71582
+              },
+              "sampled_peak_private_mib": 501.1484375,
+              "update_tsc": 3851106562
+            },
+            {
+              "reused_data": true,
+              "wall_ms": 1777.7946000132943,
+              "battle_with_observation_ms": 1737.842600006843,
+              "postbattle_gc_ms": 39.95200000645127,
+              "terminal_private_mib": 501.94921875,
+              "report": {
+                "path": ".local/geburah-projectile-constraints-01/cycles-deferred-B1/run-004/report.json",
+                "sha256": "91fde23514bdae0330e28cc763b95b49949f5209601eecbdc4b0c776ed2495cb",
+                "bytes": 71582
+              },
+              "sampled_peak_private_mib": 501.94921875,
+              "update_tsc": 3910328303
+            }
+          ],
+          "command": {
+            "path": ".local/geburah-projectile-constraints-01/cycles-deferred-B1.command.json",
+            "sha256": "4c012c8847ec31c517ec893a771a231d2dbd15631ec5dc04abd910e62c2f8c08",
+            "bytes": 1819
+          }
+        },
+        "B2": {
+          "rounds": [
+            {
+              "reused_data": false,
+              "wall_ms": 1884.5286999858217,
+              "battle_with_observation_ms": 1860.8506999880774,
+              "postbattle_gc_ms": 23.677999997744337,
+              "terminal_private_mib": 483.75390625,
+              "report": {
+                "path": ".local/geburah-projectile-constraints-01/cycles-deferred-B2/run-001/report.json",
+                "sha256": "3a77c8525ff8c3c4292b23bbfd3f440e5389bbe0e9cd85ccb4a8ffec7ca4e16a",
+                "bytes": 71582
+              },
+              "sampled_peak_private_mib": 483.75390625,
+              "update_tsc": 4217515559
+            },
+            {
+              "reused_data": true,
+              "wall_ms": 1752.0222000021022,
+              "battle_with_observation_ms": 1726.4562000054866,
+              "postbattle_gc_ms": 25.565999996615574,
+              "terminal_private_mib": 485.10546875,
+              "report": {
+                "path": ".local/geburah-projectile-constraints-01/cycles-deferred-B2/run-002/report.json",
+                "sha256": "a306edeb41bd7e53c6a7ad289b6663a694cd46bcf0817539ca1cef4b5c8452db",
+                "bytes": 71581
+              },
+              "sampled_peak_private_mib": 485.10546875,
+              "update_tsc": 3833812615
+            },
+            {
+              "reused_data": true,
+              "wall_ms": 1785.375199993723,
+              "battle_with_observation_ms": 1760.038299995358,
+              "postbattle_gc_ms": 25.33689999836497,
+              "terminal_private_mib": 501.38671875,
+              "report": {
+                "path": ".local/geburah-projectile-constraints-01/cycles-deferred-B2/run-003/report.json",
+                "sha256": "7266c02c340679c6151307c6ac10d2887e783750aa2bc74af9f8e29415a3b0dd",
+                "bytes": 71581
+              },
+              "sampled_peak_private_mib": 501.38671875,
+              "update_tsc": 3946728552
+            },
+            {
+              "reused_data": true,
+              "wall_ms": 1835.4299999919022,
+              "battle_with_observation_ms": 1793.3903999946779,
+              "postbattle_gc_ms": 42.039599997224286,
+              "terminal_private_mib": 502.19140625,
+              "report": {
+                "path": ".local/geburah-projectile-constraints-01/cycles-deferred-B2/run-004/report.json",
+                "sha256": "293b958391d2fa9d13bb274eb1f4dbfa8c19b5ba92d1ba9d499e0db03b7f7b5e",
+                "bytes": 71582
+              },
+              "sampled_peak_private_mib": 502.19140625,
+              "update_tsc": 3949567913
+            }
+          ],
+          "command": {
+            "path": ".local/geburah-projectile-constraints-01/cycles-deferred-B2.command.json",
+            "sha256": "19a778f85dfe25f92ab08be97078ec13ef5a6b6bf3f66adabf407b99fb791c76",
+            "bytes": 1819
+          }
+        },
+        "A2": {
+          "rounds": [
+            {
+              "reused_data": false,
+              "wall_ms": 1986.2323999986984,
+              "battle_with_observation_ms": 1960.3559999959543,
+              "postbattle_gc_ms": 25.87640000274405,
+              "terminal_private_mib": 484.3984375,
+              "report": {
+                "path": ".local/geburah-projectile-constraints-01/cycles-deferred-A2/run-001/report.json",
+                "sha256": "dadc73783c9619302f531d9f3bbd7d37140bfa352c7e2005fcc4682b3670eb26",
+                "bytes": 71326
+              },
+              "sampled_peak_private_mib": 484.3984375,
+              "update_tsc": 4486565988
+            },
+            {
+              "reused_data": true,
+              "wall_ms": 1928.4105999977328,
+              "battle_with_observation_ms": 1904.5791999960784,
+              "postbattle_gc_ms": 23.8314000016544,
+              "terminal_private_mib": 502.03125,
+              "report": {
+                "path": ".local/geburah-projectile-constraints-01/cycles-deferred-A2/run-002/report.json",
+                "sha256": "269181f354b7422f413868384db8eec158249c20204774e6591ff24412b820b9",
+                "bytes": 71327
+              },
+              "sampled_peak_private_mib": 502.03125,
+              "update_tsc": 4311351700
+            },
+            {
+              "reused_data": true,
+              "wall_ms": 1889.5890999992844,
+              "battle_with_observation_ms": 1861.7109000042547,
+              "postbattle_gc_ms": 27.878199995029718,
+              "terminal_private_mib": 502.03125,
+              "report": {
+                "path": ".local/geburah-projectile-constraints-01/cycles-deferred-A2/run-003/report.json",
+                "sha256": "9ee0e4bafba9965c9c2455a09c0e8be656783d82d9bb3e2deac0dfca7b5ec9c0",
+                "bytes": 71324
+              },
+              "sampled_peak_private_mib": 502.03125,
+              "update_tsc": 4203929581
+            },
+            {
+              "reused_data": true,
+              "wall_ms": 1797.766199990292,
+              "battle_with_observation_ms": 1757.0639999903506,
+              "postbattle_gc_ms": 40.70219999994151,
+              "terminal_private_mib": 502.03125,
+              "report": {
+                "path": ".local/geburah-projectile-constraints-01/cycles-deferred-A2/run-004/report.json",
+                "sha256": "b1919c0266bfc7c5ebb71ab48b2c99b944004edbf48814d4d8fa3f31ed0313cd",
+                "bytes": 71326
+              },
+              "sampled_peak_private_mib": 502.03125,
+              "update_tsc": 3933646188
+            }
+          ],
+          "command": {
+            "path": ".local/geburah-projectile-constraints-01/cycles-deferred-A2.command.json",
+            "sha256": "a82699f6ff3e5609e24042ae701af3f40eb3f2efe1364a393d2df4169164c96a",
+            "bytes": 1667
+          }
+        }
+      },
+      "median_warm": {
+        "reference": {
+          "wall_ms": 1825.369750004029,
+          "terminal_private_mib": 502.03125,
+          "sampled_peak_private_mib": 502.03125,
+          "update_tsc": 3982323413.0
+        },
+        "candidate": {
+          "wall_ms": 1768.8552000035997,
+          "terminal_private_mib": 501.267578125,
+          "sampled_peak_private_mib": 501.267578125,
+          "update_tsc": 3880717432.5
+        }
+      },
+      "report": null
+    }
+  },
+  "diagnostics": {
+    "probe-reference": {
+      "managed_allocations": 2549023,
+      "allocations_at_rewrite_sites": 87304,
+      "shapes": {
+        "13c3ea0:1:active:disabled": 7,
+        "13c4090:1:active:disabled": 7,
+        "13c4270:1:active:disabled": 7,
+        "13c4420:1:active:disabled": 7,
+        "13c4600:1:active:disabled": 7,
+        "13c47d0:1:active:enabled": 7,
+        "13c3ea0:2:active:disabled": 12465,
+        "13c4090:2:active:disabled": 12465,
+        "13c4270:2:active:disabled": 12465,
+        "13c4420:2:active:disabled": 12465,
+        "13c4600:2:active:disabled": 12465,
+        "13c47d0:2:active:enabled": 12465
+      },
+      "delegate_constructions": {
+        "0x13c48d2:0x13c57d0": 12472
+      },
+      "probe": {
+        "path": ".local/geburah-projectile-constraints-01/probe-reference/profile.json",
+        "sha256": "19ba72b4ab1c94cbf1cf8d54575ef45d057ae67565b40d509a000a1b062982c0",
+        "bytes": 517488
+      },
+      "command": {
+        "path": ".local/geburah-projectile-constraints-01/probe-reference-command.json",
+        "sha256": "c3e1391ca89e3bbe89e019c7a62a0f14e0c63833a98225db1095db82942a4831",
+        "bytes": 1442
+      }
+    },
+    "probe-rewrite": {
+      "managed_allocations": 2461726,
+      "allocations_at_rewrite_sites": 7,
+      "shapes": {
+        "13c3ea0:1:active:disabled": 7,
+        "13c4090:1:active:disabled": 7,
+        "13c4270:1:active:disabled": 7,
+        "13c4420:1:active:disabled": 7,
+        "13c4600:1:active:disabled": 7,
+        "13c47d0:1:active:enabled": 7,
+        "13c3ea0:2:active:disabled": 12465,
+        "13c4090:2:active:disabled": 12465,
+        "13c4270:2:active:disabled": 12465,
+        "13c4420:2:active:disabled": 12465,
+        "13c4600:2:active:disabled": 12465,
+        "13c47d0:2:active:enabled": 12465
+      },
+      "delegate_constructions": {
+        "0x13c48d2:0x13c57d0": 1
+      },
+      "probe": {
+        "path": ".local/geburah-projectile-constraints-01/probe-rewrite/profile.json",
+        "sha256": "c0ccebcf8d10ed9e9ff6396a1c6f15a3f7d6745b60ca2db337ebb9216b0ebdc7",
+        "bytes": 517424
+      },
+      "command": {
+        "path": ".local/geburah-projectile-constraints-01/probe-rewrite-command.json",
+        "sha256": "4cc968ce71aa95889826e05d9c939fa8b8d8a7d754ef8c57eb23d5a3bca6a5dc",
+        "bytes": 1562
+      }
+    }
+  },
+  "direct_predicate_comparison": {
+    "calls_per_site": [
+      12472,
+      12472,
+      12472,
+      12472,
+      12472,
+      12472
+    ],
+    "differences": [],
+    "raw": {
+      "path": ".local/geburah-projectile-constraints-01/probe-shadow/profile.json",
+      "sha256": "a5a546b35dc62ca545234dda1eba8f154573846e5363c7c210a6215650e7ff0a",
+      "bytes": 517599
+    }
+  },
+  "original_checkpoint_trace": {
+    "path": ".local/geburah-update-validation-01/baseline-full/checkpoints.jsonl.gz",
+    "sha256": "ce0afa00d92a53952dda6aab55446156caba631b5cb2c55e4f3020e61038efed",
+    "bytes": 57747557
+  },
+  "full_replays": {
+    "default": {
+      "configuration": {
+        "path": ".local/geburah-projectile-constraints-01/full-default-B/configuration.json",
+        "sha256": "eb95c64925e43439435b7f849059e4d13b96bf9489411aa1c306ea7b8bfa80fe",
+        "bytes": 38119
+      },
+      "report": {
+        "path": ".local/geburah-projectile-constraints-01/full-default-B/report.json",
+        "sha256": "b3a291baf64d39875c3e968934c96610d4bc836e9c74ccb082cb8b2cff2003b3",
+        "bytes": 272331
+      },
+      "raw_checkpoints": {
+        "path": ".local/geburah-projectile-constraints-01/full-default-B/checkpoints.jsonl.gz",
+        "sha256": "67c909f450cdeb37980e2b6c59592fa8300eabcc21dbdb3e541e65db10db3066",
+        "bytes": 57747557
+      },
+      "final_damage": 32651415,
+      "final_phase": 0,
+      "matched_records": 7201,
+      "decoded_sha256": "c5c6f464fb4ff5704c6a75f28978506964dc0288ed87689f4164e7cdc94cf0fc",
+      "comparison": {
+        "path": ".local/geburah-projectile-constraints-01/full-default.comparison.json",
+        "sha256": "196cad63ec542d919d9e16bdb73aab49c0889924cb7f70ce0e143824c3a95192",
+        "bytes": 2285
+      }
+    },
+    "deferred": {
+      "configuration": {
+        "path": ".local/geburah-projectile-constraints-01/full-deferred-B/configuration.json",
+        "sha256": "eb95c64925e43439435b7f849059e4d13b96bf9489411aa1c306ea7b8bfa80fe",
+        "bytes": 38119
+      },
+      "report": {
+        "path": ".local/geburah-projectile-constraints-01/full-deferred-B/report.json",
+        "sha256": "2ce7e0af752135a603e91e5e96fccdeca41f736265c52a954511cbd00f9ceab7",
+        "bytes": 272331
+      },
+      "raw_checkpoints": {
+        "path": ".local/geburah-projectile-constraints-01/full-deferred-B/checkpoints.jsonl.gz",
+        "sha256": "67c909f450cdeb37980e2b6c59592fa8300eabcc21dbdb3e541e65db10db3066",
+        "bytes": 57747557
+      },
+      "final_damage": 32651415,
+      "final_phase": 0,
+      "matched_records": 7201,
+      "decoded_sha256": "c5c6f464fb4ff5704c6a75f28978506964dc0288ed87689f4164e7cdc94cf0fc",
+      "comparison": {
+        "path": ".local/geburah-projectile-constraints-01/full-deferred.comparison.json",
+        "sha256": "196cad63ec542d919d9e16bdb73aab49c0889924cb7f70ce0e143824c3a95192",
+        "bytes": 2285
+      }
+    }
+  },
+  "build": {
+    "path": ".local/geburah-projectile-constraints-01/build/ba-effect-constraints.build.json",
+    "sha256": "5121a10b9e1d06e9090dcceb07c2da150cc9c357e98aae950477161856ba599c",
+    "bytes": 724
+  },
+  "offline_pack": {
+    "manifest": {
+      "path": ".local/geburah-projectile-constraints-01/offline-release/pack.json",
+      "sha256": "386ee2f4ee7999c2ed7dee94a7a2dd9a25c4658334bf464c9238885b1abb2b17",
+      "bytes": 296250
+    },
+    "create_command": {
+      "path": ".local/geburah-projectile-constraints-01/offline-create-command.json",
+      "sha256": "7f52ef6d960ad213296b9195905b78198965c4e9c846428ba198e187bfe05e49",
+      "bytes": 1445
+    },
+    "replays": {
+      "default": {
+        "configuration": {
+          "path": ".local/geburah-projectile-constraints-01/offline-default/configuration.json",
+          "sha256": "5608a1a7edefbc9d30768ae0fa992f4db4ce8aed96d83a778914c28c5e0b687f",
+          "bytes": 38120
+        },
+        "report": {
+          "path": ".local/geburah-projectile-constraints-01/offline-default/report.json",
+          "sha256": "451e937c3ddeff6402b053a6d430caacc7788781141fb98ba2ca46c36d609dcd",
+          "bytes": 272477
+        },
+        "raw_checkpoints": {
+          "path": ".local/geburah-projectile-constraints-01/offline-default/checkpoints.jsonl.gz",
+          "sha256": "b8fe259c787d70a79c421d41657af046f585de449e2b972702086b03da239cb9",
+          "bytes": 1933092
+        },
+        "final_damage": 32651415,
+        "final_phase": 0,
+        "matched_records": 241,
+        "decoded_sha256": "1fd4fd095ffe037519671f5ddb58e110d60a09b03b5451a4ed113aab34b1d96d"
+      },
+      "deferred": {
+        "configuration": {
+          "path": ".local/geburah-projectile-constraints-01/offline-deferred/configuration.json",
+          "sha256": "5608a1a7edefbc9d30768ae0fa992f4db4ce8aed96d83a778914c28c5e0b687f",
+          "bytes": 38120
+        },
+        "report": {
+          "path": ".local/geburah-projectile-constraints-01/offline-deferred/report.json",
+          "sha256": "e08d5adf5d34096bf21c1dfd13ed97f824a569313e8e8558144f883010eb64d4",
+          "bytes": 272477
+        },
+        "raw_checkpoints": {
+          "path": ".local/geburah-projectile-constraints-01/offline-deferred/checkpoints.jsonl.gz",
+          "sha256": "efbe4410586e620fc564a7bf587e5d1746a896286c7e6ede5e453ceeef1f26f9",
+          "bytes": 1933092
+        },
+        "final_damage": 32651415,
+        "final_phase": 0,
+        "matched_records": 241,
+        "decoded_sha256": "1fd4fd095ffe037519671f5ddb58e110d60a09b03b5451a4ed113aab34b1d96d"
+      }
+    }
+  }
+}

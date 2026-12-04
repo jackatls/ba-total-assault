@@ -37,6 +37,8 @@ NATIVE_HELPERS = (
      'native-passive-scan.c', 'ba-passive-scan.dll'),
     ('aura_effect_scan', ('native_aura_effect_scan.py', 'native_position_center.py'),
      'native-aura-effect-scan.c', 'ba-aura-effect-scan.dll'),
+    ('effect_constraints', ('native_effect_constraints.py', 'native_position_center.py'),
+     'native-effect-constraints.c', 'ba-effect-constraints.dll'),
 )
 COROUTINE_UPDATE_FILES = ('host/native_update.py', 'host/native_coroutines.py')
 RUN_FLAGS = ('buffs', 'internals', 'support', 'queues', 'world', 'boss_state', 'compress_checkpoints',

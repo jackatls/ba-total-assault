@@ -278,3 +278,25 @@ $auraEffectScan = "$run/ba-aura-effect-scan.dll"
 向工作进程传入 `--experimental-aura-effect-scan $auraEffectScan` 启用。打包时添加 `--aura-effect-scan $auraEffectScan`，包内用 `--experimental-aura-effect-scan`。
 
 复用现有辅助库及其构建清单时，打包会校验源码字节的 SHA-256。换行格式发生变化后，可用当前源码重新编译对应的辅助库。
+
+## 命中时的效果计数条件
+
+追踪弹命中链会依次检查六个原生条件。已初始化的空过滤器直接返回原方法的缺省布尔值。已核对的效果种类条件按原顺序读取效果列表，用原生 `HashSet.Contains` 匹配种类，并按原有的有符号上下限和匹配模式得出结果。列表版本变化和数组边界沿用原生异常。其他启用的过滤器和初始化路径由原方法处理。
+
+| 同批等预算热跑中位数 | 已启用光环效果查询 | 加效果计数条件 |
+| --- | ---: | ---: |
+| 默认 GC 单局耗时 | 2,101.392 ms | 2,011.581 ms |
+| 默认 GC 终局进程私有内存 | 276.31 MiB | 275.20 MiB |
+| 延迟 GC 单局耗时，含赛后回收 | 1,844.353 ms | 1,784.327 ms |
+| 延迟 GC 采样峰值私有内存 | 501.71 MiB | 501.70 MiB |
+
+采用 ABBA 顺序，每组 6 次热跑和 2 次冷跑，观测间隔为 600 帧。默认 GC 和延迟 GC 的中位数分别缩短 4.27% 和 3.25%。另行采集的 `Battle.Update` 原生计数器中位数减少 2.55%。插桩记录的托管对象分配减少 87,297 次。六个调用点各对照 12,472 次原生返回值，未出现差异。[计时、返回值对照与原始日志索引](evidence/20261204-geburah-effect-constraints.json)
+
+默认和延迟 GC 各通过 7,201 条逐帧状态对照，解压后的记录与原版逐字节一致，52 次 EX 全部接受。两种配置都用包内 Python 从临时目录离线复跑，各通过 241 个状态采样点。
+
+```powershell
+$constraints = "$run/ba-effect-constraints.dll"
+& $py tools/native-host/build-native-loop.py --zig $zig --output $constraints --effect-constraints
+```
+
+向工作进程传入 `--experimental-effect-constraints $constraints`。打包时添加 `--effect-constraints $constraints`，运行包时用 `--experimental-effect-constraints`。
