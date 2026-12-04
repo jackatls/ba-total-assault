@@ -20,6 +20,7 @@ helpers.add_argument('--aura-effect-scan', action='store_true', help='Build the 
 helpers.add_argument('--effect-constraints', action='store_true', help='Build the optional standalone effect constraint helper')
 helpers.add_argument('--late-expiry', action='store_true', help='Build the optional standalone late expiration helper')
 helpers.add_argument('--skill-miss', action='store_true', help='Build the optional native absent skill slot helper')
+helpers.add_argument('--coroutine-cleanup', action='store_true', help='Build the optional typed native coroutine cleanup helper')
 args = parser.parse_args()
 source_name = 'native-loop.c'
 if args.status_query:
@@ -44,6 +45,8 @@ elif args.late_expiry:
     source_name = 'native-late-expiry.c'
 elif args.skill_miss:
     source_name = 'native-skill-miss.c'
+elif args.coroutine_cleanup:
+    source_name = 'native-coroutine-cleanup.c'
 source = Path(__file__).with_name(source_name).resolve()
 args.output.parent.mkdir(parents=True, exist_ok=True)
 version = subprocess.check_output([str(args.zig.resolve()), 'version'], text=True).strip()

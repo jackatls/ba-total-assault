@@ -362,3 +362,27 @@ $skillMiss = "$run/ba-skill-miss.dll"
 按这次探针的时间分布，将实体阶段耗时按零估算后仍有 971.16 ms。50 ms 分给 7,200 帧，每帧约有 6.94 微秒。主要候选是跨实体、被动技能和效果的连续数据布局，以及在依赖和回调顺序允许的情况下合并同帧的遍历。阶段级改造需单独量出分配、调度和数据布局的代价，并用同一套逐帧记录验证。
 
 未插桩的延迟 GC 热跑中，优化组的记录耗时与计算及控制调用耗时之差的中位数为 106.39 ms。若端到端也设 50 ms 目标，需单独优化相同观测预算下的读取和编码。分段探针只用于定位，单局成绩使用上表的未插桩重复热跑。[阶段计数及原始日志指纹](evidence/20261204-geburah-skill-miss.json)
+
+## 协程列表清理
+
+`BattleCoroutineManager.Update` 和 `LateUpdate` 各有两次原生清理。两类清理分别读取当前协程取消标记和待移除列表。辅助库在原调用位置直接扫描底层数组。待移除列表仅在原生默认比较器及各条目的 `Object.Equals` 确认为引用比较时，直接比较当次调用中的对象身份。识别失败时执行原生 `RemoveAll`。命中后按原顺序压紧，沿用原生写屏障、清空区间及版本更新。队列处理、迭代器推进与原生回调仍在原顺序执行。
+
+固定轴的四处清理各执行 7,200 次。调用探针记录到的两种标记委托调用共 1,959,451 次，协程阶段的原生 `ObjectEqualityComparer.IndexOf` 调用共 379,321 次。启用后这三处计数均为零，专用清理执行 28,800 次。四个清理点的活动列表和待移除列表从原版到优化版的 28,800 对摘要一致，涵盖顺序、计数、集合版本、协程剩余等待值及取消标记。
+
+| 等预算热跑中位数 | 先前组合 | 加协程列表清理 |
+| --- | ---: | ---: |
+| 默认 GC 单局耗时 | 2,083.371 ms | 2,083.979 ms |
+| 默认 GC 终局进程私有内存 | 275.832 MiB | 275.660 MiB |
+| 延迟 GC 单局耗时，含赛后回收 | 1,901.197 ms | 1,789.717 ms |
+| 延迟 GC 采样峰值私有内存 | 500.344 MiB | 501.234 MiB |
+
+每组 6 次热跑、2 次冷跑，按 A1、B1、B2、A2 顺序执行，观察间隔均为 600 帧。延迟 GC 热跑中位数降低 5.86%，独立的原生 `Battle.Update` TSC 计数降低 4.11%。默认 GC 样本中位数相差 0.608 ms。
+
+默认和延迟 GC 各通过 7,201 条逐帧记录，记录解压后与原版逐字节一致。52 次 EX 全部接受，终局伤害均为 32,651,415，固定轴的 Boss 路径处于阶段 0。独立离线包的两种 GC 配置各通过 241 个完整字段采样点。[原始日志指纹、队列摘要和计时样本](evidence/20261204-geburah-coroutine-cleanup.json)
+
+```powershell
+$coroutineCleanup = "$run/ba-coroutine-cleanup.dll"
+& $py tools/native-host/build-native-loop.py --zig $zig --output $coroutineCleanup --coroutine-cleanup
+```
+
+工作进程使用 `--experimental-coroutine-cleanup $coroutineCleanup`。打包时加 `--coroutine-cleanup $coroutineCleanup`，包内的 `run.cmd` 使用不带路径的 `--experimental-coroutine-cleanup`。

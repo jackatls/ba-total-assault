@@ -1,0 +1,1261 @@
+{
+  "scenario": {
+    "stage": 1122107,
+    "seed": 371,
+    "frames": 7200,
+    "axis": {
+      "path": "tools/native-host/examples/geburah-torment-best-axis.json",
+      "bytes": 32402,
+      "sha256": "58fb7b0a42d74ee85ba530336f0698b728d2e675abbf4a15611e697b034cd47c"
+    }
+  },
+  "build": {
+    "command": {
+      "path": ".local/geburah-aura-kernel-01/build/ba-coroutine-cleanup.build.json",
+      "bytes": 700,
+      "sha256": "d4f0e25f8d97ca3165249e7890f40489f15ba94b9ed1c72dc4dab2859f8e49ca"
+    },
+    "helper": {
+      "path": ".local/geburah-aura-kernel-01/build/ba-coroutine-cleanup.dll",
+      "bytes": 167424,
+      "sha256": "edec0a5d18e36aa39a28c5a6b36bdc88ab2f030a79f53702bb11d1354b2483f4"
+    }
+  },
+  "benchmarks": {
+    "bench-default": {
+      "report": {
+        "path": ".local/geburah-aura-kernel-01/bench-default-coroutine-cleanup.summary.json",
+        "bytes": 4224,
+        "sha256": "484bb86061de7d029e36b184a458fe2ffc9f4e5c5c5f9392c89dfe1d7fdb39c6"
+      },
+      "result": {
+        "A": {
+          "ms": 2083.371199994872,
+          "mib": 275.83203125,
+          "runs": [
+            {
+              "reused_data": false,
+              "ms": 2134.4093999941833,
+              "mib": 270.65625,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-aura-kernel-01/bench-default-coroutine-cleanup-A1/run-001/report.json",
+                "bytes": 71759,
+                "sha256": "7ab214406dcd961beeeabd6c290ad2619ef8afaa2f241713aea7a9bf2a134bc5"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 2049.932900001295,
+              "mib": 289.30859375,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-aura-kernel-01/bench-default-coroutine-cleanup-A1/run-002/report.json",
+                "bytes": 71758,
+                "sha256": "a8d83888869fbcdb5143826da6822bc61446204c6546640ecaac88ebe26d8cf3"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 2060.6834999925923,
+              "mib": 274.58203125,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-aura-kernel-01/bench-default-coroutine-cleanup-A1/run-003/report.json",
+                "bytes": 71758,
+                "sha256": "926c85adcffcb3643d1e735c5f6a0cf8020951ac46bcb3c6ba54198506bc76bf"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 2114.332099998137,
+              "mib": 275.46875,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-aura-kernel-01/bench-default-coroutine-cleanup-A1/run-004/report.json",
+                "bytes": 71758,
+                "sha256": "3fae95cadc2a72d8e49198c977f2498619fd7998233f2a1cdf85992fea02b10b"
+              }
+            },
+            {
+              "reused_data": false,
+              "ms": 2204.1941000061342,
+              "mib": 270.46875,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-aura-kernel-01/bench-default-coroutine-cleanup-A2/run-001/report.json",
+                "bytes": 71756,
+                "sha256": "bd04c226cbef753fcc7c952b3898e28293a64b67f1e0c6c7ab5a02d5e4fcc61a"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 2084.8867999884533,
+              "mib": 289.1015625,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-aura-kernel-01/bench-default-coroutine-cleanup-A2/run-002/report.json",
+                "bytes": 71757,
+                "sha256": "c36bcdac7c1f639b363b62c317e5e401da163142eff0b3f5e40d5c3cf239eb57"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 2081.8556000012904,
+              "mib": 275.66796875,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-aura-kernel-01/bench-default-coroutine-cleanup-A2/run-003/report.json",
+                "bytes": 71758,
+                "sha256": "ef10602f05552320bc33e1897b992483396a1071b6f2e35b09a88c53b70ad2fa"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 2129.5345000107773,
+              "mib": 275.99609375,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-aura-kernel-01/bench-default-coroutine-cleanup-A2/run-004/report.json",
+                "bytes": 71758,
+                "sha256": "25e34c4ebd6db9fa1ce66f3b0eb69a2a38971fb21cf187c1cc4b3b0610579797"
+              }
+            }
+          ]
+        },
+        "B": {
+          "ms": 2083.9785499920254,
+          "mib": 275.66015625,
+          "runs": [
+            {
+              "reused_data": false,
+              "ms": 1958.7447000085376,
+              "mib": 258.51953125,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-aura-kernel-01/bench-default-coroutine-cleanup-B1/run-001/report.json",
+                "bytes": 72018,
+                "sha256": "9453dcc2d96973803c1bb565cab2cf4ad885f834f298d688d7d795a9d4549b18"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1997.6022000046214,
+              "mib": 288.6171875,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-aura-kernel-01/bench-default-coroutine-cleanup-B1/run-002/report.json",
+                "bytes": 72015,
+                "sha256": "eb9bea04d4600801753e94098ce5ec400429347f9eb045b7ddb4693d7cef6546"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 2074.1666999965673,
+              "mib": 275.54296875,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-aura-kernel-01/bench-default-coroutine-cleanup-B1/run-003/report.json",
+                "bytes": 72018,
+                "sha256": "21213fe652e3f054a38e9ffff940862f7fbac91a5745515269e7ae8e17314c8e"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 2133.0258999951184,
+              "mib": 275.1328125,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-aura-kernel-01/bench-default-coroutine-cleanup-B1/run-004/report.json",
+                "bytes": 72018,
+                "sha256": "cd337234378b8e11e429e8c8350f8a638605b5ed15ed45de4ad4eb79b9c1eb72"
+              }
+            },
+            {
+              "reused_data": false,
+              "ms": 2048.6213999975007,
+              "mib": 258.07421875,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-aura-kernel-01/bench-default-coroutine-cleanup-B2/run-001/report.json",
+                "bytes": 72017,
+                "sha256": "9a503a2e13c13d85122a1f7aa2fe523ffd4f60a091ba71b2a94de187f6d0eec6"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 2025.99320000445,
+              "mib": 288.609375,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-aura-kernel-01/bench-default-coroutine-cleanup-B2/run-002/report.json",
+                "bytes": 72016,
+                "sha256": "3217890c679c8ce21b4a916d79c123804f5924b09c3e063ba6bc264f51872f35"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 2106.1102999956347,
+              "mib": 275.77734375,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-aura-kernel-01/bench-default-coroutine-cleanup-B2/run-003/report.json",
+                "bytes": 72016,
+                "sha256": "38522205007b4c01dab4f469efb1463eba98a5ba83b8b7c8266a15c7a23d03e9"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 2093.7903999874834,
+              "mib": 275.17578125,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-aura-kernel-01/bench-default-coroutine-cleanup-B2/run-004/report.json",
+                "bytes": 72017,
+                "sha256": "cfe00356ffc55554013a287c3952df0bcf29c6d0be61a6569a0d8506fddad935"
+              }
+            }
+          ]
+        }
+      },
+      "logs": {
+        "A1": {
+          "command": {
+            "path": ".local/geburah-aura-kernel-01/bench-default-coroutine-cleanup-A1.command.json",
+            "bytes": 1930,
+            "sha256": "efebd8edbf9db9f99ecea90a98867359e4be3291e25c6790a967112b6f1468ea"
+          },
+          "stdout": {
+            "path": ".local/geburah-aura-kernel-01/bench-default-coroutine-cleanup-A1/stdout.jsonl",
+            "bytes": 732662,
+            "sha256": "2784b319de9f26b8e3fc2d7a7dfa160e2693ef7c2482a913c5813adf1440a4c2"
+          },
+          "process": {
+            "path": ".local/geburah-aura-kernel-01/bench-default-coroutine-cleanup-A1/process.json",
+            "bytes": 37,
+            "sha256": "3912586d53bed00c39aa70d4edf9ac0e338b48f3e21e30178663a1c81463dc57"
+          }
+        },
+        "B1": {
+          "command": {
+            "path": ".local/geburah-aura-kernel-01/bench-default-coroutine-cleanup-B1.command.json",
+            "bytes": 2069,
+            "sha256": "05eb2d13fe4eb5e72cdff2677f0b181047b9e4a82607bda97783a4a7f7926087"
+          },
+          "stdout": {
+            "path": ".local/geburah-aura-kernel-01/bench-default-coroutine-cleanup-B1/stdout.jsonl",
+            "bytes": 733242,
+            "sha256": "1234aa64b8d809dc6681d231853b9877b87fabadc77075bd1513d62b8d33a6d2"
+          },
+          "process": {
+            "path": ".local/geburah-aura-kernel-01/bench-default-coroutine-cleanup-B1/process.json",
+            "bytes": 37,
+            "sha256": "3912586d53bed00c39aa70d4edf9ac0e338b48f3e21e30178663a1c81463dc57"
+          }
+        },
+        "B2": {
+          "command": {
+            "path": ".local/geburah-aura-kernel-01/bench-default-coroutine-cleanup-B2.command.json",
+            "bytes": 2069,
+            "sha256": "104f2c91bcd37f01abe9c4cd482a0ebdeb8d7fdb433058ba133edfc9838e8fd0"
+          },
+          "stdout": {
+            "path": ".local/geburah-aura-kernel-01/bench-default-coroutine-cleanup-B2/stdout.jsonl",
+            "bytes": 733239,
+            "sha256": "62c08d4c9ad43326d788918071da9358d7848c796b703b660eba971d7f1679a2"
+          },
+          "process": {
+            "path": ".local/geburah-aura-kernel-01/bench-default-coroutine-cleanup-B2/process.json",
+            "bytes": 37,
+            "sha256": "3912586d53bed00c39aa70d4edf9ac0e338b48f3e21e30178663a1c81463dc57"
+          }
+        },
+        "A2": {
+          "command": {
+            "path": ".local/geburah-aura-kernel-01/bench-default-coroutine-cleanup-A2.command.json",
+            "bytes": 1930,
+            "sha256": "b7f2f7e18a49be52f79e57f00aa1c4a5c4fdb8eb4e7d7c44e09d8fcdfcb84625"
+          },
+          "stdout": {
+            "path": ".local/geburah-aura-kernel-01/bench-default-coroutine-cleanup-A2/stdout.jsonl",
+            "bytes": 732658,
+            "sha256": "c2197a57a0ef5111683f3ed2b2c68140a57aaac4c8be3b1f3073a8fd172d243f"
+          },
+          "process": {
+            "path": ".local/geburah-aura-kernel-01/bench-default-coroutine-cleanup-A2/process.json",
+            "bytes": 37,
+            "sha256": "3912586d53bed00c39aa70d4edf9ac0e338b48f3e21e30178663a1c81463dc57"
+          }
+        }
+      },
+      "checkpoint_equivalence": {
+        "path": ".local/geburah-aura-kernel-01/bench-default-coroutine-cleanup.checkpoints.json",
+        "bytes": 64173,
+        "sha256": "08783952c8256028bca1029a34753ab8537ea30e386e548406da1aa8af387300"
+      }
+    },
+    "bench-deferred": {
+      "report": {
+        "path": ".local/geburah-aura-kernel-01/bench-deferred-coroutine-cleanup.summary.json",
+        "bytes": 4240,
+        "sha256": "5537e8c6204ee38a55c1705b3f478097bc414f773d953a97239e148905618313"
+      },
+      "result": {
+        "A": {
+          "ms": 1901.1972499865806,
+          "mib": 500.34375,
+          "runs": [
+            {
+              "reused_data": false,
+              "ms": 2226.7948999942746,
+              "mib": 482.90234375,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-aura-kernel-01/bench-deferred-coroutine-cleanup-A1/run-001/report.json",
+                "bytes": 71755,
+                "sha256": "62c44dc9c3d4b2d70bb1871b75955298fa66c0153620b29044901a00f7f6b709"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1924.3129000096815,
+              "mib": 484.2578125,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-aura-kernel-01/bench-deferred-coroutine-cleanup-A1/run-002/report.json",
+                "bytes": 71758,
+                "sha256": "d2311d4f9226e06bb636437fdcd6ce4b7681243b97ad9f4b6c08ecc3276535c2"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1825.2288000076078,
+              "mib": 500.5390625,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-aura-kernel-01/bench-deferred-coroutine-cleanup-A1/run-003/report.json",
+                "bytes": 71754,
+                "sha256": "eb7e967186183244da0389b3a2e8b96b46f6c095ae2d0e27d2ac5855eda49383"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1904.3638999864925,
+              "mib": 501.08984375,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-aura-kernel-01/bench-deferred-coroutine-cleanup-A1/run-004/report.json",
+                "bytes": 71754,
+                "sha256": "1a5f740383ac72d142edaf7ead4a7fc5c491a833cbcee087876b9b08a655645c"
+              }
+            },
+            {
+              "reused_data": false,
+              "ms": 1903.7130999931833,
+              "mib": 482.515625,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-aura-kernel-01/bench-deferred-coroutine-cleanup-A2/run-001/report.json",
+                "bytes": 71757,
+                "sha256": "4b19a69a48e29d4e3edf029f7254d92e8b586d4ae833cee8381cb3c99651a3d8"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1783.5294000105932,
+              "mib": 484.1171875,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-aura-kernel-01/bench-deferred-coroutine-cleanup-A2/run-002/report.json",
+                "bytes": 71759,
+                "sha256": "4475abbf83dd2425f6bb447321cd84a63b0656d6c7d90f42233583c5a2ce7f67"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1898.0305999866687,
+              "mib": 500.1484375,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-aura-kernel-01/bench-deferred-coroutine-cleanup-A2/run-003/report.json",
+                "bytes": 71759,
+                "sha256": "79aa8bdb8d9260dfcdfeb20e2334cd3952dade971c1fec1879614fc3192441bd"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 2026.4383000176167,
+              "mib": 501.19921875,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-aura-kernel-01/bench-deferred-coroutine-cleanup-A2/run-004/report.json",
+                "bytes": 71758,
+                "sha256": "51df724a5d67d7117aff3dcf1ef70dd3c262eaeefa9f4e2aed93bdeefb757472"
+              }
+            }
+          ]
+        },
+        "B": {
+          "ms": 1789.716799998132,
+          "mib": 501.234375,
+          "runs": [
+            {
+              "reused_data": false,
+              "ms": 1934.4387000019196,
+              "mib": 483.67578125,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-aura-kernel-01/bench-deferred-coroutine-cleanup-B1/run-001/report.json",
+                "bytes": 72011,
+                "sha256": "0c91fe54b7d8caab4230b69a891663eb0e18c5570eb75996bae41d044b3bfe7a"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1875.046300003305,
+              "mib": 485.02734375,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-aura-kernel-01/bench-deferred-coroutine-cleanup-B1/run-002/report.json",
+                "bytes": 72017,
+                "sha256": "27161badf02dd286269c96d2214820f78d3f07fcf89ebad17761cb6d4f0f1d11"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1914.2158000031486,
+              "mib": 501.30859375,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-aura-kernel-01/bench-deferred-coroutine-cleanup-B1/run-003/report.json",
+                "bytes": 72019,
+                "sha256": "962b8a90a5c9fce38b93f1f8602cf70abdf9f0b339bd9914df9f87960e69ee11"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1751.599499999429,
+              "mib": 501.30859375,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-aura-kernel-01/bench-deferred-coroutine-cleanup-B1/run-004/report.json",
+                "bytes": 72016,
+                "sha256": "a329ed358d4c5d6a6d064e15097a76f05e8250cc5b441395b4a796ef3877e0a5"
+              }
+            },
+            {
+              "reused_data": false,
+              "ms": 1882.977100001881,
+              "mib": 483.77734375,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-aura-kernel-01/bench-deferred-coroutine-cleanup-B2/run-001/report.json",
+                "bytes": 72019,
+                "sha256": "bcf8011c16e4b671001e6fa96f26fa48fbac37a040c96569ef842cae3c6104c3"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1751.516200005426,
+              "mib": 485.12890625,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-aura-kernel-01/bench-deferred-coroutine-cleanup-B2/run-002/report.json",
+                "bytes": 72016,
+                "sha256": "54e9a5ccf4c404802d83a4f829353c81d35efdd3e4e0ebff6dc890cc18470b08"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1758.0606999981683,
+              "mib": 501.16015625,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-aura-kernel-01/bench-deferred-coroutine-cleanup-B2/run-003/report.json",
+                "bytes": 72017,
+                "sha256": "c08816015f8d0296995ab75882e8e1e8c12ae61502bc179ab6451234c43e74b8"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1821.3728999980958,
+              "mib": 502.21875,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-aura-kernel-01/bench-deferred-coroutine-cleanup-B2/run-004/report.json",
+                "bytes": 72019,
+                "sha256": "9692ccb255aa6b0fce43b556dea0b2d67371dd5ccfab25c9c113a207953913c8"
+              }
+            }
+          ]
+        }
+      },
+      "logs": {
+        "A1": {
+          "command": {
+            "path": ".local/geburah-aura-kernel-01/bench-deferred-coroutine-cleanup-A1.command.json",
+            "bytes": 1955,
+            "sha256": "6131914a79cabd6822c0b79bf93bec4eeac5d1b0836eb6e0aee1bfe9812c29a3"
+          },
+          "stdout": {
+            "path": ".local/geburah-aura-kernel-01/bench-deferred-coroutine-cleanup-A1/stdout.jsonl",
+            "bytes": 732650,
+            "sha256": "ac89cc5639118c9609229e3e0f00963b3b0c119689d4f40be7882781d4e291b5"
+          },
+          "process": {
+            "path": ".local/geburah-aura-kernel-01/bench-deferred-coroutine-cleanup-A1/process.json",
+            "bytes": 37,
+            "sha256": "3912586d53bed00c39aa70d4edf9ac0e338b48f3e21e30178663a1c81463dc57"
+          }
+        },
+        "B1": {
+          "command": {
+            "path": ".local/geburah-aura-kernel-01/bench-deferred-coroutine-cleanup-B1.command.json",
+            "bytes": 2094,
+            "sha256": "8d459e671e1845a37ae982f3d6bc1aa2089da1ce0648e8e3131c5ef482dd60d6"
+          },
+          "stdout": {
+            "path": ".local/geburah-aura-kernel-01/bench-deferred-coroutine-cleanup-B1/stdout.jsonl",
+            "bytes": 733236,
+            "sha256": "ec05816420cf639a2d9725fcfd5eefc0efb91a30416ce3cb2189c7e5d81fb61c"
+          },
+          "process": {
+            "path": ".local/geburah-aura-kernel-01/bench-deferred-coroutine-cleanup-B1/process.json",
+            "bytes": 37,
+            "sha256": "3912586d53bed00c39aa70d4edf9ac0e338b48f3e21e30178663a1c81463dc57"
+          }
+        },
+        "B2": {
+          "command": {
+            "path": ".local/geburah-aura-kernel-01/bench-deferred-coroutine-cleanup-B2.command.json",
+            "bytes": 2094,
+            "sha256": "35ef4d8a8907df0ef1e3025ec74fab4686d88c2d1321a00f01bac682e7a8fe60"
+          },
+          "stdout": {
+            "path": ".local/geburah-aura-kernel-01/bench-deferred-coroutine-cleanup-B2/stdout.jsonl",
+            "bytes": 733244,
+            "sha256": "97f6029b4931f4a15c557d5687cbbdf98a7c14b9ef22ac445a4864b8a5bf706a"
+          },
+          "process": {
+            "path": ".local/geburah-aura-kernel-01/bench-deferred-coroutine-cleanup-B2/process.json",
+            "bytes": 37,
+            "sha256": "3912586d53bed00c39aa70d4edf9ac0e338b48f3e21e30178663a1c81463dc57"
+          }
+        },
+        "A2": {
+          "command": {
+            "path": ".local/geburah-aura-kernel-01/bench-deferred-coroutine-cleanup-A2.command.json",
+            "bytes": 1955,
+            "sha256": "7f118cbda8489df2876cb1bc98a39369398467d41984b1d43ef642a3109df3d4"
+          },
+          "stdout": {
+            "path": ".local/geburah-aura-kernel-01/bench-deferred-coroutine-cleanup-A2/stdout.jsonl",
+            "bytes": 732662,
+            "sha256": "5e38fb7d24b26dc28bd57b7df413e1a244c0792cfc86d18b640efc212edb5618"
+          },
+          "process": {
+            "path": ".local/geburah-aura-kernel-01/bench-deferred-coroutine-cleanup-A2/process.json",
+            "bytes": 37,
+            "sha256": "3912586d53bed00c39aa70d4edf9ac0e338b48f3e21e30178663a1c81463dc57"
+          }
+        }
+      },
+      "checkpoint_equivalence": {
+        "path": ".local/geburah-aura-kernel-01/bench-deferred-coroutine-cleanup.checkpoints.json",
+        "bytes": 64183,
+        "sha256": "a1173642d32d37766c70b15d427396f42a050894205fdea936a2b46853326be1"
+      }
+    },
+    "cycles-deferred": {
+      "report": {
+        "path": ".local/geburah-aura-kernel-01/cycles-deferred-coroutine-cleanup.summary.json",
+        "bytes": 4429,
+        "sha256": "aa865d056c5ad7e57a47a1d995fe643f8d46f8877331a1d9564e970049f1ad53"
+      },
+      "result": {
+        "A": {
+          "ms": 1879.6869499929016,
+          "mib": 500.76953125,
+          "update_tsc": 4142280308.0,
+          "runs": [
+            {
+              "reused_data": false,
+              "ms": 1876.6341999871656,
+              "mib": 483.13671875,
+              "update_tsc": 4204494501,
+              "raw_report": {
+                "path": ".local/geburah-aura-kernel-01/cycles-deferred-coroutine-cleanup-A1/run-001/report.json",
+                "bytes": 71848,
+                "sha256": "1f2803cdb3fa24e6939013bb1dc9ab3d5b9008e21759f06ade623ed7a741105a"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1891.8201999913435,
+              "mib": 484.48828125,
+              "update_tsc": 4183368755,
+              "raw_report": {
+                "path": ".local/geburah-aura-kernel-01/cycles-deferred-coroutine-cleanup-A1/run-002/report.json",
+                "bytes": 71846,
+                "sha256": "293743a4bc10e27251225a4460169ae16ed73193ef44a5df36a2cd0a35e38b1f"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1892.9026999976486,
+              "mib": 500.76953125,
+              "update_tsc": 4161275685,
+              "raw_report": {
+                "path": ".local/geburah-aura-kernel-01/cycles-deferred-coroutine-cleanup-A1/run-003/report.json",
+                "bytes": 71847,
+                "sha256": "a7329e73d573b66e46dd128fb519c5bdfbe2c3668fa659d7f9ebd294b425c359"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1867.5536999944597,
+              "mib": 500.76953125,
+              "update_tsc": 4123284931,
+              "raw_report": {
+                "path": ".local/geburah-aura-kernel-01/cycles-deferred-coroutine-cleanup-A1/run-004/report.json",
+                "bytes": 71848,
+                "sha256": "d1b3e9706f0ab1cb8d0bae4d4470850aa75b055c40c5f37797d118cb3c96dc63"
+              }
+            },
+            {
+              "reused_data": false,
+              "ms": 1956.964800003334,
+              "mib": 483.2109375,
+              "update_tsc": 4421221680,
+              "raw_report": {
+                "path": ".local/geburah-aura-kernel-01/cycles-deferred-coroutine-cleanup-A2/run-001/report.json",
+                "bytes": 71848,
+                "sha256": "9b113f342700400d743f769550cb21ceae7328bd70663bf3c06cf8bc6d2517d7"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1758.6215999908745,
+              "mib": 484.56640625,
+              "update_tsc": 3859838955,
+              "raw_report": {
+                "path": ".local/geburah-aura-kernel-01/cycles-deferred-coroutine-cleanup-A2/run-002/report.json",
+                "bytes": 71848,
+                "sha256": "0800e914f57aa144b786caf100b37327025364f1263d67b4e510ce48e87eb0ee"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1817.3098999832291,
+              "mib": 500.84765625,
+              "update_tsc": 3963132982,
+              "raw_report": {
+                "path": ".local/geburah-aura-kernel-01/cycles-deferred-coroutine-cleanup-A2/run-003/report.json",
+                "bytes": 71849,
+                "sha256": "bc457b1bd3be3da1b994dac0c21dc96e200497ef3799108b590a805c56229466"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 2021.7140000022482,
+              "mib": 501.8984375,
+              "update_tsc": 4475457799,
+              "raw_report": {
+                "path": ".local/geburah-aura-kernel-01/cycles-deferred-coroutine-cleanup-A2/run-004/report.json",
+                "bytes": 71848,
+                "sha256": "e3732a61072998ee4f7b2dd654171f371d39a6ca2e37f9c6897fa10b9ae7d37c"
+              }
+            }
+          ]
+        },
+        "B": {
+          "ms": 1813.198049996572,
+          "mib": 500.7734375,
+          "update_tsc": 3971953143.5,
+          "runs": [
+            {
+              "reused_data": false,
+              "ms": 1872.1723000198836,
+              "mib": 483.29296875,
+              "update_tsc": 4221679205,
+              "raw_report": {
+                "path": ".local/geburah-aura-kernel-01/cycles-deferred-coroutine-cleanup-B1/run-001/report.json",
+                "bytes": 72108,
+                "sha256": "013f72fba18fd1aa7ce63ad82414399bb724d7e0156616a0ba914a5612284654"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1889.799900003709,
+              "mib": 484.64453125,
+              "update_tsc": 4200767102,
+              "raw_report": {
+                "path": ".local/geburah-aura-kernel-01/cycles-deferred-coroutine-cleanup-B1/run-002/report.json",
+                "bytes": 72108,
+                "sha256": "19822b9d5ade2b259573b8f1dda139e994ec69fb6c44df6790fc95b19e224fe8"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1830.8198999875458,
+              "mib": 500.67578125,
+              "update_tsc": 3992534139,
+              "raw_report": {
+                "path": ".local/geburah-aura-kernel-01/cycles-deferred-coroutine-cleanup-B1/run-003/report.json",
+                "bytes": 72103,
+                "sha256": "80d38a3d0ee87911a009f04b45fbb339bf5279814a503cb86b808e9a2f2feeb2"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1774.658599999384,
+              "mib": 501.48046875,
+              "update_tsc": 3887491615,
+              "raw_report": {
+                "path": ".local/geburah-aura-kernel-01/cycles-deferred-coroutine-cleanup-B1/run-004/report.json",
+                "bytes": 72105,
+                "sha256": "51944a94a68b92f203b2f1cf29cf1523f4f64bd85e09437761fbc07683f7c9dd"
+              }
+            },
+            {
+              "reused_data": false,
+              "ms": 1902.034900005674,
+              "mib": 483.48828125,
+              "update_tsc": 4233549108,
+              "raw_report": {
+                "path": ".local/geburah-aura-kernel-01/cycles-deferred-coroutine-cleanup-B2/run-001/report.json",
+                "bytes": 72109,
+                "sha256": "7ed62ff8420c7471e7bdb0e11622029ab9fe6b804b741278990d2587e41c083a"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1795.5762000055984,
+              "mib": 484.83984375,
+              "update_tsc": 3951372148,
+              "raw_report": {
+                "path": ".local/geburah-aura-kernel-01/cycles-deferred-coroutine-cleanup-B2/run-002/report.json",
+                "bytes": 72106,
+                "sha256": "482f2fcf43acd0d20af696fb9da401dd0231bcf4f98b4ff89252bfb794c080a3"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1935.5100000102539,
+              "mib": 500.87109375,
+              "update_tsc": 4217753504,
+              "raw_report": {
+                "path": ".local/geburah-aura-kernel-01/cycles-deferred-coroutine-cleanup-B2/run-003/report.json",
+                "bytes": 72107,
+                "sha256": "b6359f0b32b72c152f0dc8adea9a155e7051f17fb538b7d83a6aa2379ca32bf9"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1770.7813000015449,
+              "mib": 501.67578125,
+              "update_tsc": 3861989450,
+              "raw_report": {
+                "path": ".local/geburah-aura-kernel-01/cycles-deferred-coroutine-cleanup-B2/run-004/report.json",
+                "bytes": 72108,
+                "sha256": "1a4b58046370ba8703f6acf233bd341ea96303cff5364ea9d5e439b679b45d71"
+              }
+            }
+          ]
+        }
+      },
+      "logs": {
+        "A1": {
+          "command": {
+            "path": ".local/geburah-aura-kernel-01/cycles-deferred-coroutine-cleanup-A1.command.json",
+            "bytes": 1957,
+            "sha256": "ece4590f55a492db92614dfe746a398b533a036742f3ad92d48d0e18b426c343"
+          },
+          "stdout": {
+            "path": ".local/geburah-aura-kernel-01/cycles-deferred-coroutine-cleanup-A1/stdout.jsonl",
+            "bytes": 732938,
+            "sha256": "c42cf7731669a703af176c55c614b1c83ac4765b28c91800db7dd1e35146350a"
+          },
+          "process": {
+            "path": ".local/geburah-aura-kernel-01/cycles-deferred-coroutine-cleanup-A1/process.json",
+            "bytes": 37,
+            "sha256": "3912586d53bed00c39aa70d4edf9ac0e338b48f3e21e30178663a1c81463dc57"
+          }
+        },
+        "B1": {
+          "command": {
+            "path": ".local/geburah-aura-kernel-01/cycles-deferred-coroutine-cleanup-B1.command.json",
+            "bytes": 2096,
+            "sha256": "9b7488d9318f6108d4c7a82329b7e1755db3c401144ecfc6892137e6191e233d"
+          },
+          "stdout": {
+            "path": ".local/geburah-aura-kernel-01/cycles-deferred-coroutine-cleanup-B1/stdout.jsonl",
+            "bytes": 733517,
+            "sha256": "68aeae235160ec440c077055450d79cf3f3cc9941c4f2a10314e07abf5d68f1a"
+          },
+          "process": {
+            "path": ".local/geburah-aura-kernel-01/cycles-deferred-coroutine-cleanup-B1/process.json",
+            "bytes": 37,
+            "sha256": "3912586d53bed00c39aa70d4edf9ac0e338b48f3e21e30178663a1c81463dc57"
+          }
+        },
+        "B2": {
+          "command": {
+            "path": ".local/geburah-aura-kernel-01/cycles-deferred-coroutine-cleanup-B2.command.json",
+            "bytes": 2096,
+            "sha256": "2f8f211a7b3f6d993b4d390e0d29042cc945e29ca35b886442b8982b77e56465"
+          },
+          "stdout": {
+            "path": ".local/geburah-aura-kernel-01/cycles-deferred-coroutine-cleanup-B2/stdout.jsonl",
+            "bytes": 733523,
+            "sha256": "e02d728c183a0a8d7caa715dc7ba19159f4f282625dfc149cb95db1e8b386d73"
+          },
+          "process": {
+            "path": ".local/geburah-aura-kernel-01/cycles-deferred-coroutine-cleanup-B2/process.json",
+            "bytes": 37,
+            "sha256": "3912586d53bed00c39aa70d4edf9ac0e338b48f3e21e30178663a1c81463dc57"
+          }
+        },
+        "A2": {
+          "command": {
+            "path": ".local/geburah-aura-kernel-01/cycles-deferred-coroutine-cleanup-A2.command.json",
+            "bytes": 1957,
+            "sha256": "51fb4afe59b3ff0f0a54b57b9f8e1266ee9505f0800f0d99aa36cd0b279613a0"
+          },
+          "stdout": {
+            "path": ".local/geburah-aura-kernel-01/cycles-deferred-coroutine-cleanup-A2/stdout.jsonl",
+            "bytes": 732942,
+            "sha256": "d91ec8e32672dbeb95bb13a82c4f97c6a5308a9e0f95621841d8d7a6e842bd36"
+          },
+          "process": {
+            "path": ".local/geburah-aura-kernel-01/cycles-deferred-coroutine-cleanup-A2/process.json",
+            "bytes": 37,
+            "sha256": "3912586d53bed00c39aa70d4edf9ac0e338b48f3e21e30178663a1c81463dc57"
+          }
+        }
+      }
+    }
+  },
+  "benchmark_order": [
+    "A1",
+    "B1",
+    "B2",
+    "A2"
+  ],
+  "timing_observation_stride": 600,
+  "deferred_timing_includes_postbattle_gc": true,
+  "shape_probe": {
+    "command": {
+      "path": ".local/geburah-aura-kernel-01/aura-baseline.command.json",
+      "bytes": 1755,
+      "sha256": "ab9b53623e0001fe218c792593c7033a9b7b550e7686707de50fc0d7619af7e0"
+    },
+    "rows": {
+      "0x15ebaf4|0x15ecdd0": {
+        "calls": 7200,
+        "visits": 979287,
+        "removals": 0
+      },
+      "0x15ec18e|0x15ec320": {
+        "calls": 7200,
+        "visits": 979289,
+        "removals": 6851
+      },
+      "0x15ec5cc|0x15ecdf0": {
+        "calls": 7200,
+        "visits": 980164,
+        "removals": 558
+      },
+      "0x15ecb3e|0x15ec2c0": {
+        "calls": 7200,
+        "visits": 979606,
+        "removals": 168
+      }
+    },
+    "raw": {
+      "path": ".local/geburah-aura-kernel-01/aura-baseline/profile.json",
+      "bytes": 15158,
+      "sha256": "b0060a84f0189f0f76a7c41eb2c4aedc58b311f742e3ba172c977a4380ac8237"
+    }
+  },
+  "leaf_calls": {
+    "A": {
+      "raw": {
+        "path": ".local/geburah-aura-kernel-01/coroutine-proof-A-complete/profile.json",
+        "bytes": 876,
+        "sha256": "6da3a77a1bf7a405333bc44701a62f79279dd12ed16d75b4419811cd0d8cb66c"
+      },
+      "command": {
+        "path": ".local/geburah-aura-kernel-01/coroutine-proof-A-complete.command.json",
+        "bytes": 1775,
+        "sha256": "b5c64a283242c1f6e21bc785372765e5aa54bdafa02a75480159a1c203682535"
+      },
+      "source": {
+        "path": ".local/geburah-aura-kernel-01/profile_coroutine_calls.cjs",
+        "bytes": 8591,
+        "sha256": "93c2ad7ea379dde152f5299e2b033b63198575ac1c832999cd2a8b0b8524b461"
+      },
+      "process": {
+        "path": ".local/geburah-aura-kernel-01/coroutine-proof-A-complete/process.json",
+        "bytes": 34,
+        "sha256": "75df2bc5db085350b6f370e9ef0e67f9328f8f41ef5722bc67b451d230a35d8c"
+      },
+      "leaf_counts": {
+        "flagBeforeUpdate": {
+          "update": 979287,
+          "lateUpdate": 0
+        },
+        "flagBeforeLateUpdate": {
+          "update": 0,
+          "lateUpdate": 980164
+        },
+        "objectIndexOf": {
+          "update": 363106,
+          "lateUpdate": 16215
+        }
+      }
+    },
+    "B": {
+      "raw": {
+        "path": ".local/geburah-aura-kernel-01/coroutine-proof-B-complete/profile.json",
+        "bytes": 931,
+        "sha256": "367cafe5551f8c478c3932150f5bf6eca69dcaa994f50b688125a98b795b1ba0"
+      },
+      "command": {
+        "path": ".local/geburah-aura-kernel-01/coroutine-proof-B-complete.command.json",
+        "bytes": 1884,
+        "sha256": "63eedcc7e4868dd5dfcf7a40ee9c22856f04579e259b638b8bba69f1d707c7f5"
+      },
+      "source": {
+        "path": ".local/geburah-aura-kernel-01/profile_coroutine_calls.cjs",
+        "bytes": 8591,
+        "sha256": "93c2ad7ea379dde152f5299e2b033b63198575ac1c832999cd2a8b0b8524b461"
+      },
+      "process": {
+        "path": ".local/geburah-aura-kernel-01/coroutine-proof-B-complete/process.json",
+        "bytes": 34,
+        "sha256": "75df2bc5db085350b6f370e9ef0e67f9328f8f41ef5722bc67b451d230a35d8c"
+      },
+      "leaf_counts": {
+        "flagBeforeUpdate": {
+          "update": 0,
+          "lateUpdate": 0
+        },
+        "flagBeforeLateUpdate": {
+          "update": 0,
+          "lateUpdate": 0
+        },
+        "objectIndexOf": {
+          "update": 0,
+          "lateUpdate": 0
+        },
+        "directCleanup": {
+          "update": 14400,
+          "lateUpdate": 14400
+        }
+      }
+    }
+  },
+  "queue_comparison": {
+    "result": {
+      "matched": true,
+      "logic_frames_per_site": 7200,
+      "sites": 4,
+      "states_matched": 28800,
+      "stable_identities": 7730,
+      "digest": "860bd4891b14ab310b59cadd1dcef084a9f44de2c01cd9e79f2a62e7828e005d"
+    },
+    "probe": {
+      "path": ".local/geburah-aura-kernel-01/coroutine_queue_probe.c",
+      "bytes": 2330,
+      "sha256": "2aa28b6e660c627d39261c184581bb69c5b1b2b5a62e464ff7dd909b355a29f1"
+    },
+    "replays": {
+      "A": {
+        "raw": {
+          "path": ".local/geburah-aura-kernel-01/coroutine-verified-queues-A-complete/profile.json",
+          "bytes": 3193828,
+          "sha256": "0c888f2db468d8cb4563cea47d6cded7903ac227d0f1981e39186bda113843a7"
+        },
+        "command": {
+          "path": ".local/geburah-aura-kernel-01/coroutine-verified-queues-A-complete.command.json",
+          "bytes": 1786,
+          "sha256": "0a490a6ddd7538e00c97104c356533f6ee7e792570c318619dc14022c89b8c30"
+        },
+        "source": {
+          "path": ".local/geburah-aura-kernel-01/profile_coroutine_queues.cjs",
+          "bytes": 8025,
+          "sha256": "15d3305bc0e38db390dffff02a50c9b6eb98b37bc9234c04ea8c25e98d0b53c9"
+        },
+        "process": {
+          "path": ".local/geburah-aura-kernel-01/coroutine-verified-queues-A-complete/process.json",
+          "bytes": 34,
+          "sha256": "75df2bc5db085350b6f370e9ef0e67f9328f8f41ef5722bc67b451d230a35d8c"
+        }
+      },
+      "B": {
+        "raw": {
+          "path": ".local/geburah-aura-kernel-01/coroutine-verified-queues-B-complete/profile.json",
+          "bytes": 3193828,
+          "sha256": "0c888f2db468d8cb4563cea47d6cded7903ac227d0f1981e39186bda113843a7"
+        },
+        "command": {
+          "path": ".local/geburah-aura-kernel-01/coroutine-verified-queues-B-complete.command.json",
+          "bytes": 1895,
+          "sha256": "c49dde8cbd2dfba23886fad5e29f89e571b424da11f14d8d0a5b0fcbcd621c3a"
+        },
+        "source": {
+          "path": ".local/geburah-aura-kernel-01/profile_coroutine_queues.cjs",
+          "bytes": 8025,
+          "sha256": "15d3305bc0e38db390dffff02a50c9b6eb98b37bc9234c04ea8c25e98d0b53c9"
+        },
+        "process": {
+          "path": ".local/geburah-aura-kernel-01/coroutine-verified-queues-B-complete/process.json",
+          "bytes": 34,
+          "sha256": "75df2bc5db085350b6f370e9ef0e67f9328f8f41ef5722bc67b451d230a35d8c"
+        }
+      }
+    }
+  },
+  "identity_proof": {
+    "raw": {
+      "path": ".local/geburah-aura-kernel-01/coroutine-comparer/profile.json",
+      "bytes": 4983,
+      "sha256": "6d70a04eb272291b20902bf110a88f5b6ef73901e379d0963c1a5925edee3c04"
+    },
+    "command": {
+      "path": ".local/geburah-aura-kernel-01/coroutine-comparer.command.json",
+      "bytes": 1765,
+      "sha256": "b0f711fbf761ffaa45e23d47d0cc09f1d77e7d3c21602a41176fae708a0e8a6f"
+    },
+    "source": {
+      "path": ".local/geburah-aura-kernel-01/profile_coroutine_comparer.cjs",
+      "bytes": 12508,
+      "sha256": "2c2fd78dbd7145cb7097f069133a6292945f2262ecc25b4e686b8962544e70d6"
+    },
+    "process": {
+      "path": ".local/geburah-aura-kernel-01/coroutine-comparer/process.json",
+      "bytes": 34,
+      "sha256": "75df2bc5db085350b6f370e9ef0e67f9328f8f41ef5722bc67b451d230a35d8c"
+    }
+  },
+  "harnesses": [
+    {
+      "path": ".local/geburah-aura-kernel-01/verify_release.py",
+      "bytes": 3958,
+      "sha256": "a32fcedd7689b470cf25fb6029770373b6ec01c56c950dd92065060cd4f48d15"
+    },
+    {
+      "path": ".local/geburah-aura-kernel-01/bench_release.py",
+      "bytes": 3914,
+      "sha256": "47574ce5c3e292f2b9ade3c1d1f22a98081fd37b46aa471bf087525fb962f0da"
+    },
+    {
+      "path": ".local/geburah-aura-kernel-01/verify_coroutine_queues.py",
+      "bytes": 1584,
+      "sha256": "f9ddb95e42f3d9dd9e4ed38814a43fabfe602198a8540fef9f896a0e74873e7b"
+    }
+  ],
+  "full_replays": {
+    "default": {
+      "comparison": {
+        "original": "c5c6f464fb4ff5704c6a75f28978506964dc0288ed87689f4164e7cdc94cf0fc",
+        "candidate": "c5c6f464fb4ff5704c6a75f28978506964dc0288ed87689f4164e7cdc94cf0fc",
+        "records": 7201,
+        "matched": true,
+        "updates": 7200,
+        "accepted_ex": 52,
+        "boss": {
+          "CurrentBattlePlayerDamage": "32651415",
+          "RaidBossHPRate": "7563",
+          "RaidBossAIPhase": "0",
+          "TotalGroggyPoint": "28274773",
+          "GroggyProgressValue": "28274773",
+          "MaxGroggyPoint": "80400000",
+          "GroggyCount": "0"
+        }
+      },
+      "command": {
+        "path": ".local/geburah-aura-kernel-01/full-default.command.json",
+        "bytes": 2248,
+        "sha256": "0ca953b692d58ff019caa41d3855403cd875af0c9170209abe81350c55bf3fe9"
+      },
+      "configuration": {
+        "path": ".local/geburah-aura-kernel-01/full-default/configuration.json",
+        "bytes": 38914,
+        "sha256": "a009202a99f85d6e88dfbae7b0f09f81e45d586895a1d179a34d7624f0d5b12a"
+      },
+      "report": {
+        "path": ".local/geburah-aura-kernel-01/full-default/report.json",
+        "bytes": 273125,
+        "sha256": "3d340e14786782eceae02f216cadf049f0f8f38382e4be6cf4e013240475c689"
+      },
+      "checkpoints": {
+        "path": ".local/geburah-aura-kernel-01/full-default/checkpoints.jsonl.gz",
+        "bytes": 57747557,
+        "sha256": "0b5217093317539c54094763205956e2fbaf2f826e658f292ab755adb64a63fa"
+      },
+      "stdout": {
+        "path": ".local/geburah-aura-kernel-01/full-default/stdout.jsonl",
+        "bytes": 1090944,
+        "sha256": "1cd8f24d8bae8cdad156f22b36736dc242d1e77ceef084f847e346cfc08c0f7b"
+      },
+      "field_comparison": {
+        "path": ".local/geburah-aura-kernel-01/full-default-fields.json",
+        "bytes": 3080,
+        "sha256": "8dbe0c92d03f82173fd52845de101d1bcb9dec496a592b1d21e429ede5e72ca7"
+      }
+    },
+    "deferred": {
+      "comparison": {
+        "original": "c5c6f464fb4ff5704c6a75f28978506964dc0288ed87689f4164e7cdc94cf0fc",
+        "candidate": "c5c6f464fb4ff5704c6a75f28978506964dc0288ed87689f4164e7cdc94cf0fc",
+        "records": 7201,
+        "matched": true,
+        "updates": 7200,
+        "accepted_ex": 52,
+        "boss": {
+          "CurrentBattlePlayerDamage": "32651415",
+          "RaidBossHPRate": "7563",
+          "RaidBossAIPhase": "0",
+          "TotalGroggyPoint": "28274773",
+          "GroggyProgressValue": "28274773",
+          "MaxGroggyPoint": "80400000",
+          "GroggyCount": "0"
+        }
+      },
+      "command": {
+        "path": ".local/geburah-aura-kernel-01/full-deferred.command.json",
+        "bytes": 2273,
+        "sha256": "4dde549bae71ebe06b4e1a1bf210c0317b2089d74a51e074bf468935d531e0a2"
+      },
+      "configuration": {
+        "path": ".local/geburah-aura-kernel-01/full-deferred/configuration.json",
+        "bytes": 38914,
+        "sha256": "a009202a99f85d6e88dfbae7b0f09f81e45d586895a1d179a34d7624f0d5b12a"
+      },
+      "report": {
+        "path": ".local/geburah-aura-kernel-01/full-deferred/report.json",
+        "bytes": 273125,
+        "sha256": "3f1f92a95d7a40107dd716d0a5e6fc6473cb228ac9723eef3d58b5f31d7b092a"
+      },
+      "checkpoints": {
+        "path": ".local/geburah-aura-kernel-01/full-deferred/checkpoints.jsonl.gz",
+        "bytes": 57747557,
+        "sha256": "ee78aac29fc0c7f6c4a1258ddae6e174c89ba1fe21ab11b16f131caa09c43330"
+      },
+      "stdout": {
+        "path": ".local/geburah-aura-kernel-01/full-deferred/stdout.jsonl",
+        "bytes": 1090944,
+        "sha256": "29e00ae7119986f38ff07037054000227ef6c2f52d1a40fe41e58064967027ed"
+      },
+      "field_comparison": {
+        "path": ".local/geburah-aura-kernel-01/full-deferred-fields.json",
+        "bytes": 3080,
+        "sha256": "8dbe0c92d03f82173fd52845de101d1bcb9dec496a592b1d21e429ede5e72ca7"
+      }
+    }
+  },
+  "offline": {
+    "manifest": {
+      "path": ".local/geburah-aura-kernel-01/offline-release/pack.json",
+      "bytes": 298561,
+      "sha256": "7192aacb1bc92c5f2576aa3596ed970620da529bf5ede6942760ac5ad59bcfde"
+    },
+    "create": {
+      "path": ".local/geburah-aura-kernel-01/offline-create.command.json",
+      "bytes": 1774,
+      "sha256": "8f57c5bc89d7eb4e2a638c493358d5416440211a53decece7669f41958167c09"
+    },
+    "replays": {
+      "default": {
+        "comparison": {
+          "original": "1fd4fd095ffe037519671f5ddb58e110d60a09b03b5451a4ed113aab34b1d96d",
+          "candidate": "1fd4fd095ffe037519671f5ddb58e110d60a09b03b5451a4ed113aab34b1d96d",
+          "records": 241,
+          "matched": true,
+          "updates": 7200,
+          "accepted_ex": 52,
+          "boss": {
+            "CurrentBattlePlayerDamage": "32651415",
+            "RaidBossHPRate": "7563",
+            "RaidBossAIPhase": "0",
+            "TotalGroggyPoint": "28274773",
+            "GroggyProgressValue": "28274773",
+            "MaxGroggyPoint": "80400000",
+            "GroggyCount": "0"
+          }
+        },
+        "command": {
+          "path": ".local/geburah-aura-kernel-01/offline-default.command.json",
+          "bytes": 1185,
+          "sha256": "d38d426680ff891e0e924a7a4fe2f0faad593542d79b3aa156f177be6edc5fea"
+        },
+        "configuration": {
+          "path": ".local/geburah-aura-kernel-01/offline-default/configuration.json",
+          "bytes": 38915,
+          "sha256": "53a2f5480d8f9b2c587f84ecc29c4c716d540ebc9076a0928163bb08f035cf38"
+        },
+        "report": {
+          "path": ".local/geburah-aura-kernel-01/offline-default/report.json",
+          "bytes": 273238,
+          "sha256": "d78a4dfb29cb1ceaa1394b65c5f2651d6a2a8a99de5b023bf9d4cac4f7b4bd0b"
+        },
+        "checkpoints": {
+          "path": ".local/geburah-aura-kernel-01/offline-default/checkpoints.jsonl.gz",
+          "bytes": 1933092,
+          "sha256": "6bcc2bf3e3366d68df9d2b1de71bfc97b080a3b91a65474313bff8684ade000c"
+        },
+        "stdout": {
+          "path": ".local/geburah-aura-kernel-01/offline-default/stdout.jsonl",
+          "bytes": 647759,
+          "sha256": "36d0b213531a21439546e8079bf380fa14676bbbec77d96522ef447339ade186"
+        }
+      },
+      "deferred": {
+        "comparison": {
+          "original": "1fd4fd095ffe037519671f5ddb58e110d60a09b03b5451a4ed113aab34b1d96d",
+          "candidate": "1fd4fd095ffe037519671f5ddb58e110d60a09b03b5451a4ed113aab34b1d96d",
+          "records": 241,
+          "matched": true,
+          "updates": 7200,
+          "accepted_ex": 52,
+          "boss": {
+            "CurrentBattlePlayerDamage": "32651415",
+            "RaidBossHPRate": "7563",
+            "RaidBossAIPhase": "0",
+            "TotalGroggyPoint": "28274773",
+            "GroggyProgressValue": "28274773",
+            "MaxGroggyPoint": "80400000",
+            "GroggyCount": "0"
+          }
+        },
+        "command": {
+          "path": ".local/geburah-aura-kernel-01/offline-deferred.command.json",
+          "bytes": 1210,
+          "sha256": "fefba8411801fd539e14b4d6e9865c573f8e1c29375be2a468de2ce7fdbbf5ad"
+        },
+        "configuration": {
+          "path": ".local/geburah-aura-kernel-01/offline-deferred/configuration.json",
+          "bytes": 38915,
+          "sha256": "53a2f5480d8f9b2c587f84ecc29c4c716d540ebc9076a0928163bb08f035cf38"
+        },
+        "report": {
+          "path": ".local/geburah-aura-kernel-01/offline-deferred/report.json",
+          "bytes": 273238,
+          "sha256": "d714d59b54f68f848e7e3d6217d2b688657c0b80ee783efc6978cea92e65d03f"
+        },
+        "checkpoints": {
+          "path": ".local/geburah-aura-kernel-01/offline-deferred/checkpoints.jsonl.gz",
+          "bytes": 1933092,
+          "sha256": "66803454e99a9f575771508039d9749abe23844eefcf42cb2dc8d0bb056d0951"
+        },
+        "stdout": {
+          "path": ".local/geburah-aura-kernel-01/offline-deferred/stdout.jsonl",
+          "bytes": 647759,
+          "sha256": "a2c3152375446579c7d12416cb6ad42de1b59da9a6663221ab09814120a78b48"
+        }
+      }
+    }
+  }
+}
