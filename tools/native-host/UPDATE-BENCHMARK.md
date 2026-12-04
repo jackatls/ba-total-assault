@@ -1,0 +1,65 @@
+# 原生 Battle.Update 单局优化
+
+固定场景为盖布拉 TM，关卡 1122107。种子为 371，战斗含 7,200 个逻辑帧与 52 次原生 EX 输入。对照路径与优化路径使用相同的原生 `Update` 和 `PopSnapshot` 调用顺序。每次热跑都恢复完整初始配置并新建一场战斗，共用已载入的数据。
+
+## 状态查询快路径
+
+`StatusProcessor.HasStatus` 原版先分配捕获查询参数的对象。若快捷集合中无命中，还会构造查询委托并调用 `MatchesAny`。优化在两项查询的原生元数据初始化完成后读取当前集合。快捷集合与状态列表同时为空时，按两段原生查询的空集合行为返回 false。非空集合、空指针和首次元数据初始化均进入原版。参数为零时沿用原版的 false 返回值。
+
+优化依赖对应版本的对象布局，由 DLL 和元数据 SHA-256 与方法入口指令共同校验。入口改动只存在于选择启用的独立 worker 内存。省略参数即可运行完整原版路径。Windows x64 的 Zig 0.15.2 可离线构建辅助 DLL。
+
+## 等价范围
+
+全帧对照记录初始帧和随后 7,200 帧，保留卡池、出牌、双方 Buff、PRNG 完整状态、逻辑时钟、延迟效果及命令队列图、Boss 阶段与 Groggy 字段。等预算计时使用相同的 600 帧观测间隔与日志格式。原始 JSONL 以 gzip 无损保存，因此计时组和验证组都可以逐项回读。
+
+对照覆盖本场景实际走到的路径。盖布拉在这条轴内保持阶段 0，最终伤害为 32,651,415，Boss 剩余血量约 75.63%。其他阶段和未采集的客户端状态仍需单独验证。
+
+## 首轮实测
+
+| 同预算热跑中位数 | 原版 | 空状态查询快路径 |
+| --- | ---: | ---: |
+| 含观测的单局耗时 | 2,730.0 ms | 2,628.6 ms |
+| 计算及控制调用耗时 | 2,627.1 ms | 2,526.0 ms |
+| 终局进程私有内存 | 253.4 MiB | 261.1 MiB |
+
+每组 6 次热跑，另含各 2 次冷跑。优化组单局中位数减少 3.72%，仍高于 ≤50 ms 目标。分配探针记录到两处查询分配各减少 353,354 次，合计 706,708 次。全帧 7,201 个状态一致，离线包复跑的 241 个采样点也与客户端参考一致。 [测量数据与日志指纹](evidence/20261204-geburah-status-update.json)
+
+## 复现
+
+以下 PowerShell 命令在仓库根目录运行。变量指向本机已有的原生运行时、盖布拉数据和引擎配置。
+
+```powershell
+$py = 'C:/Program Files/Python313/python.exe'
+$zig = '.local/native-build-tools/ziglang/zig.exe'
+$run = '.local/geburah-status-reproduction'
+$runtime = '.local/all-raid-runtime-01'
+$data = '.local/geburah-tm-data-02'
+$fixture = '.local/geburah-tm-fixture-01.json'
+$axis = 'tools/native-host/examples/geburah-torment-best-axis.json'
+$helper = "$run/ba-status-query.dll"
+
+& $py tools/native-host/build-native-loop.py --zig $zig --output $helper --status-query
+$common = @('--game', $runtime, '--data-dir', $data, '--fixture', $fixture, '--plan', $axis,
+    '--seed', '371', '--engine', 'native-direct', '--ground-visual-directions',
+    '--release-observation-roots', '--release-battle-roots', '--compress-checkpoints')
+$full = @('--checkpoint-frames', '1', '--buffs', '--internals', '--support', '--queues',
+    '--boss-state', '--timeout-seconds', '1800')
+& $py tools/native-host/run-battle.py @common @full --output "$run/base-full"
+& $py tools/native-host/run-battle.py @common @full --output "$run/status-full" --experimental-status-query $helper
+& $py tools/native-host/compare-update.py "$run/base-full" "$run/status-full" --frames 7200 --casts 52 --output "$run/frame-comparison.json"
+
+foreach ($case in @('A1', 'B1', 'B2', 'A2')) {
+    $variant = @()
+    if ($case.StartsWith('B')) { $variant = @('--experimental-status-query', $helper) }
+    & $py tools/native-host/run-battle.py @common @variant --output "$run/bench-$case" --checkpoint-frames 600 --repeat 4
+    if ($LASTEXITCODE -ne 0) { throw "Benchmark $case failed" }
+}
+& $py tools/native-host/benchmark-report.py --reference "$run/bench-A1/run-001/checkpoints.jsonl.gz" --runs "$run/bench-A1" "$run/bench-B1" "$run/bench-B2" "$run/bench-A2" --output "$run/equal-budget.json"
+```
+
+若需要用独立离线包运行，用 `pack.py create` 的 `--status-query` 参数随包收入辅助 DLL 及其构建出处。随后在 `run.cmd` 上用 `--experimental-status-query` 显式启用。包可同时运行两条路径。
+
+```powershell
+& $py tools/native-host/pack.py create --runtime $runtime --data-dir $data --fixture $fixture --plan $axis --output "$run/pack" --bundle-python --link-local-inputs --status-query $helper
+& "$run/pack/run.cmd" --output "$run/offline-status" --seed 371 --ground-visual-directions --release-observation-roots --release-battle-roots --experimental-status-query --checkpoint-frames 30 --buffs --internals --support --queues --boss-state --compress-checkpoints
+```

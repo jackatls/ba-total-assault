@@ -1,10 +1,11 @@
 """Run the original battle in an isolated process; equivalence is not assumed.
 
 All data and observations stay in the explicitly selected local output folder.
-No gameplay methods, random numbers, time steps, or missing data are replaced.
+The default path calls the untouched native battle methods.
 """
 import argparse
 import ctypes as C
+import gzip
 import hashlib
 import importlib.util
 import json
@@ -92,7 +93,7 @@ class NativeBatch:
 
 
 class Observation:
-    def __init__(self, runtime, include_stats=False, include_buffs=False, include_internals=False, include_support=False, include_queues=False, include_world=False):
+    def __init__(self, runtime, include_stats=False, include_buffs=False, include_internals=False, include_support=False, include_queues=False, include_world=False, include_boss_state=False):
         self.r = runtime
         self.include_stats = include_stats
         self.include_buffs = include_buffs
@@ -100,6 +101,7 @@ class Observation:
         self.include_support = include_support
         self.effect_reader = EffectReader(self) if include_queues else None
         self.world_reader = EffectReader(self) if include_world else None
+        self.include_boss_state = include_boss_state
         self.world_fields = {}
 
     def call(self, obj, name, args=()):
@@ -178,9 +180,17 @@ class Observation:
                         row[name] = self.world_reader.graph(value, max_nodes=350, max_items=200, max_depth=14) if value else None
                 entities.append(row)
         return dict(frame=self.scalar(self.call(battle, 'get_CurrentFrame')), groups=groups, entities=entities,
-                    boss=properties(battle, ['CurrentBattlePlayerDamage', 'RaidBossHPRate', 'RaidBossAIPhase', 'TotalGroggyPoint', 'GroggyProgressValue', 'MaxGroggyPoint', 'GroggyCount']),
+                    boss=self.boss_state(battle),
                     completeWorldEquivalenceVerified=False,
                     scope='registered entities, transforms, boss phase/groggy, shield/temporaryHP/actionLock/knockback managed state')
+
+    def boss_state(self, battle):
+        names = ('CurrentBattlePlayerDamage', 'RaidBossHPRate', 'RaidBossAIPhase',
+                 'TotalGroggyPoint', 'GroggyProgressValue', 'MaxGroggyPoint', 'GroggyCount')
+        klass = self.r.object_class(battle)
+        return {name: self.scalar(self.call(battle, 'get_' + name))
+                if self.r.method(klass, ('get_' + name).encode(), 0) else {'applicable': False}
+                for name in names}
 
     def typename(self, obj):
         klass = self.r.object_class(obj)
@@ -377,7 +387,7 @@ class Observation:
         if getattr(self, 'ground_visual', None):
             self.ground_visual.check()
         summary = self.call(wrapper, 'get_Summary')
-        return {
+        state = {
             'battle': self.props(battle, ['CurrentFrame', 'CurrentGameTimeFrame', 'RemainGameTimeFrame', 'IsPlayerWin', 'StageId']),
             'logicState': self.scalar(self.call(battle, STATE)),
             'entities': [self.props(entity, ['EntityId', 'Name', 'Alive', 'HitPoint', 'MaxHitPoint',
@@ -394,6 +404,9 @@ class Observation:
                                  for pair in self.items(self.field(self.call(entity, 'get_CurrentStat'), 'valueTable'))}}
                       for entity in self.items(self.call(battle, 'get_AllActiveCharacters'))] if self.include_stats else None,
         }
+        if self.include_boss_state:
+            state['boss'] = self.boss_state(battle)
+        return state
 
 
 def data_files(args):
@@ -458,6 +471,10 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
     started = time.perf_counter()
     reuse_data = runtime is not None
     runtime = runtime or host.Runtime(args.game.resolve(), cache_api=args.api_cache)
+    status_query = getattr(args, 'experimental_status_query', None)
+    if status_query and not reuse_data:
+        from native_update import install_status_query
+        runtime.update_optimization = install_status_query(runtime, args.game, status_query)
     round_root_mark = len(runtime.handles)
     if args.trace:
         host.emit(check='trace_ready', pid=os.getpid())
@@ -475,7 +492,8 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
         # or native initialization behavior changes for this ownership option.
         round_root_mark = len(runtime.handles)
     loaded = time.perf_counter()
-    obs = Observation(runtime, args.stats, args.buffs, args.internals, args.support, args.queues, args.world)
+    obs = Observation(runtime, args.stats, args.buffs, args.internals, args.support, args.queues, args.world,
+                      getattr(args, 'boss_state', False))
     context = fixture.get('initialRuntimeContext')
     if context:
         card_base = runtime.resolve('MX.Logic.Battles.O77533641b82ba6e89f996bbc3b5e92529689bb22f4cb6de3fd954b660194fff1, BlueArchive')
@@ -514,7 +532,9 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
                          release_observation_roots=args.release_observation_roots,
                          release_battle_roots=args.release_battle_roots,
                          api_cache=args.api_cache,
-                         observations={name: getattr(args, name) for name in ('stats', 'buffs', 'internals', 'support', 'queues', 'world')},
+                         update_optimization=getattr(runtime, 'update_optimization', None),
+                         observations={name: getattr(args, name, False)
+                                       for name in ('stats', 'buffs', 'internals', 'support', 'queues', 'world', 'boss_state')},
                          search_genome=controller.genome if controller is not None else None,
                          inputs=[], equivalence_verified=False)
     (args.output / 'configuration.json').write_text(json.dumps(configuration, indent=2), encoding='utf-8')
@@ -545,12 +565,18 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
     if gc_window:
         gc_window.begin(runtime)
     updates, compute_seconds, step_index, inputs, casts, pending = 0, 0.0, 0, [], [], None
-    with (args.output / 'checkpoints.jsonl').open('x', encoding='utf-8') as log:
+    compress_checkpoints = getattr(args, 'compress_checkpoints', False)
+    if compress_checkpoints:
+        checkpoint_log = gzip.open(args.output / 'checkpoints.jsonl.gz', 'xt', compresslevel=6, encoding='utf-8')
+    else:
+        checkpoint_log = (args.output / 'checkpoints.jsonl').open('x', encoding='utf-8')
+    with checkpoint_log as log:
         state = obs.state(wrapper, battle)
         if args.release_observation_roots:
             released_roots += runtime.release_since(observation_mark)
         log.write(json.dumps(state) + '\n')
-        log.flush()
+        if not compress_checkpoints:
+            log.flush()
         while state['logicState']['value'] != 3 and updates < max_updates:
             batch_start = time.perf_counter()
             remaining = min(args.checkpoint_frames, max_updates - updates)
@@ -624,7 +650,8 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
             if args.release_observation_roots:
                 released_roots += runtime.release_since(observation_mark)
             log.write(json.dumps(state) + '\n')
-            log.flush()
+            if not compress_checkpoints:
+                log.flush()
             host.emit(check='native_checkpoint', frame=state['battle']['CurrentFrame'], updates=updates)
             if gc_window:
                 gc_window.check()
@@ -644,6 +671,7 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
     roots_before_release = len(runtime.handles)
     released_battle_roots = runtime.release_since(round_root_mark) if args.release_battle_roots else 0
     report = dict(engine='original GameAssembly in standalone Python process', loop=args.engine,
+                  update_optimization=getattr(runtime, 'update_optimization', None),
                   worker_pid=os.getpid(), execution_interval_ns=[execution_started_ns, time.perf_counter_ns()],
                   worker_cpu_seconds=time.process_time()-cpu_started, process_memory_bytes=process_memory(),
                   original_exe_loaded=bool(modules['BlueArchive.exe']), unity_player_loaded=bool(modules['UnityPlayer.dll']),
@@ -688,6 +716,9 @@ if __name__ == '__main__':
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--max-updates', type=int, help='Host safety budget; default is original duration plus 600 updates')
     parser.add_argument('--checkpoint-frames', type=int, default=300)
+    parser.add_argument('--compress-checkpoints', action='store_true', help='Store complete checkpoint JSONL in a gzip stream')
+    parser.add_argument('--experimental-status-query', type=Path, metavar='DLL',
+                        help='Opt in to the exact-build standalone status query fast path')
     parser.add_argument('--worker', action='store_true')
     parser.add_argument('--trace', action='store_true')
     parser.add_argument('--plan', type=Path)
@@ -698,6 +729,7 @@ if __name__ == '__main__':
     parser.add_argument('--support', action='store_true', help='Include player/enemy supporters in buff observations')
     parser.add_argument('--queues', action='store_true', help='Read queued effect graphs; requires --internals')
     parser.add_argument('--world', action='store_true', help='Observe registered entities, transforms, boss phase/groggy and special state')
+    parser.add_argument('--boss-state', action='store_true', help='Observe raid phase, damage and groggy without expanding world entities')
     parser.add_argument('--ground-visual-directions', action='store_true', help='Experimental native-timed ground visual direction side-effect adapter')
     parser.add_argument('--release-observation-roots', action='store_true', help='Release temporary managed roots after each complete observation')
     parser.add_argument('--release-battle-roots', action='store_true', help='Release per-round host GC roots after capturing the final native state')
@@ -727,7 +759,8 @@ if __name__ == '__main__':
             runtime = worker(args, runtime)
     else:
         args.output.mkdir(parents=True, exist_ok=False)
-        files = [args.fixture, *([args.plan] if args.plan else []), *data_files(args),
+        files = [args.fixture, *([args.plan] if args.plan else []),
+                 *([args.experimental_status_query] if args.experimental_status_query else []), *data_files(args),
                  *sorted(args.game.rglob('*')), *sorted(Path(__file__).parent.glob('*.py'))]
         manifest = [{'path': str(path.resolve()), 'bytes': path.stat().st_size,
                      'sha256': hashlib.sha256(path.read_bytes()).hexdigest()} for path in files if path.is_file()]

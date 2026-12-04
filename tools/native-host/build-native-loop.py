@@ -8,8 +8,9 @@ import subprocess
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--zig', type=Path, required=True)
 parser.add_argument('--output', type=Path, required=True)
+parser.add_argument('--status-query', action='store_true', help='Build the optional standalone status query helper')
 args = parser.parse_args()
-source = Path(__file__).with_name('native-loop.c').resolve()
+source = Path(__file__).with_name('native-update.c' if args.status_query else 'native-loop.c').resolve()
 args.output.parent.mkdir(parents=True, exist_ok=True)
 version = subprocess.check_output([str(args.zig.resolve()), 'version'], text=True).strip()
 command = [str(args.zig.resolve()), 'cc', '-O3', '-shared', '-target', 'x86_64-windows-gnu',

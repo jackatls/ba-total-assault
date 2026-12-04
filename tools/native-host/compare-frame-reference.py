@@ -5,6 +5,7 @@ existing comparable() function. Raw traces remain untouched. All candidate
 frames must exist in the reference; full-frame comparison is the default.
 """
 import argparse
+import gzip
 import importlib.util
 import itertools
 import json
@@ -53,7 +54,11 @@ def main():
     candidate_end = report['final']['battle']['CurrentFrame']
     count, difference = 0, None
     candidate_trace = 'frames.jsonl' if args.candidate_reference else 'checkpoints.jsonl'
-    with (args.reference / 'frames.jsonl').open(encoding='utf-8-sig') as left, (args.candidate / candidate_trace).open(encoding='utf-8-sig') as right:
+    candidate_path = args.candidate / candidate_trace
+    compressed = candidate_path.with_suffix('.jsonl.gz')
+    candidate = (candidate_path.open(encoding='utf-8-sig') if candidate_path.is_file()
+                 else gzip.open(compressed, 'rt', encoding='utf-8-sig'))
+    with (args.reference / 'frames.jsonl').open(encoding='utf-8-sig') as left, candidate as right:
         for a, b in itertools.zip_longest(left, right):
             if a is None or b is None:
                 difference = dict(reason='different trace lengths', pair=count)

@@ -1,0 +1,78 @@
+"""Install a guarded, process-local optimization in the standalone worker."""
+import ctypes as C
+import hashlib
+from pathlib import Path
+import struct
+
+P = C.c_void_p
+ASSEMBLY_SHA256 = 'acbf539cc78af4652dbc08af0ec7db081c4aa50635fb0c3ab9f6cc3016b4ded9'
+METADATA_SHA256 = 'dabc629e989728a8083ec9eac551e07aa41406d55facd535c071a4dd860ce3b0'
+HAS_STATUS_RVA = 0x1316FB0
+HAS_STATUS_INITIALIZED_RVA = 0xE19E2E2
+MATCHES_ANY_INITIALIZED_RVA = 0xE19E2D8
+# Complete instructions through "mov ebp,edx"; no RIP-relative instructions.
+HAS_STATUS_PROLOGUE = bytes.fromhex('4156565755534883ec204489c389d5')
+
+
+def sha256(path):
+    with path.open('rb') as stream:
+        return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+
+def jump(address):
+    # RIP-relative indirect jump with the destination at the next instruction.
+    return b'\xff\x25\0\0\0\0' + struct.pack('<Q', address)
+
+
+def install_status_query(runtime, game, library):
+    game = game.resolve()
+    if sha256(game / 'GameAssembly.dll') != ASSEMBLY_SHA256:
+        raise ValueError('Status query optimization requires the recorded GameAssembly build')
+    metadata = game / 'BlueArchive_Data/il2cpp_data/Metadata/global-metadata.dat'
+    if sha256(metadata) != METADATA_SHA256:
+        raise ValueError('Status query optimization requires the recorded metadata build')
+    if runtime.module_paths()['BlueArchive.exe']:
+        raise RuntimeError('Status query optimization is restricted to the standalone worker')
+
+    base = runtime.dll._handle
+    entry = base + HAS_STATUS_RVA
+    if C.string_at(entry, len(HAS_STATUS_PROLOGUE)) != HAS_STATUS_PROLOGUE:
+        raise RuntimeError('Unexpected StatusProcessor.HasStatus native prologue')
+
+    helper = C.CDLL(str(library.resolve(strict=True)))
+    bind = helper.ba_bind_status_query
+    bind.argtypes, bind.restype = [P, P, P], None
+    target = C.cast(helper.ba_has_status, P).value
+
+    kernel = C.WinDLL('kernel32', use_last_error=True)
+    allocate = kernel.VirtualAlloc
+    allocate.argtypes, allocate.restype = [P, C.c_size_t, C.c_uint32, C.c_uint32], P
+    protect = kernel.VirtualProtect
+    protect.argtypes, protect.restype = [P, C.c_size_t, C.c_uint32, C.POINTER(C.c_uint32)], C.c_int
+    flush = kernel.FlushInstructionCache
+    flush.argtypes, flush.restype = [P, P, C.c_size_t], C.c_int
+    code = HAS_STATUS_PROLOGUE + jump(entry + len(HAS_STATUS_PROLOGUE))
+    trampoline = allocate(None, len(code), 0x3000, 0x04)  # commit reserve, read/write
+    if not trampoline:
+        raise C.WinError(C.get_last_error())
+    C.memmove(trampoline, code, len(code))
+    protection = C.c_uint32()
+    if not protect(trampoline, len(code), 0x20, C.byref(protection)):  # execute/read
+        raise C.WinError(C.get_last_error())
+    if not flush(P(-1), trampoline, len(code)):
+        raise C.WinError(C.get_last_error())
+    bind(trampoline, base + HAS_STATUS_INITIALIZED_RVA, base + MATCHES_ANY_INITIALIZED_RVA)
+
+    replacement = jump(target).ljust(len(HAS_STATUS_PROLOGUE), b'\x90')
+    if not protect(entry, len(replacement), 0x40, C.byref(protection)):  # execute/read/write
+        raise C.WinError(C.get_last_error())
+    C.memmove(entry, replacement, len(replacement))
+    previous = protection.value
+    if not protect(entry, len(replacement), previous, C.byref(protection)):
+        raise C.WinError(C.get_last_error())
+    if not flush(P(-1), entry, len(replacement)):
+        raise C.WinError(C.get_last_error())
+
+    # The isolated worker and its loaded GameAssembly outlive each fresh round.
+    runtime.status_query = helper
+    return {'name': 'empty_status_query', 'helper_sha256': sha256(Path(library))}

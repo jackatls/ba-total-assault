@@ -1,5 +1,6 @@
 """Validate observed checkpoints before summarizing equal-budget loop benchmarks."""
 import argparse
+import gzip
 import importlib.util
 import json
 from pathlib import Path
@@ -13,7 +14,14 @@ parser.add_argument('--reference', type=Path, required=True)
 parser.add_argument('--runs', type=Path, nargs='+', required=True)
 parser.add_argument('--output', type=Path, required=True)
 args = parser.parse_args()
-reference = [json.loads(row) for row in args.reference.read_text(encoding='utf-8-sig').splitlines()]
+def open_trace(path):
+    if path.suffix == '.gz':
+        return gzip.open(path, 'rt', encoding='utf-8-sig')
+    return path.open(encoding='utf-8-sig')
+
+
+with open_trace(args.reference) as stream:
+    reference = [json.loads(row) for row in stream]
 by_frame = {row['battle']['CurrentFrame']: row for row in reference}
 if len(by_frame) != len(reference):
     raise ValueError('Duplicate reference frames')
@@ -29,7 +37,11 @@ for directory in args.runs:
         if report.get('timing_is_diagnostic'):
             raise ValueError('Instrumented profiling run cannot enter performance benchmark')
         config = json.loads((run / 'configuration.json').read_text())
-        rows = [json.loads(line) for line in (run / 'checkpoints.jsonl').read_text().splitlines()]
+        trace = run / 'checkpoints.jsonl'
+        if not trace.is_file():
+            trace = trace.with_suffix('.jsonl.gz')
+        with open_trace(trace) as stream:
+            rows = [json.loads(line) for line in stream]
         end = reference[-1]['battle']['CurrentFrame']
         expected_frames = list(range(0, end + 1, config['checkpoint_frames']))
         if expected_frames[-1] != end:
@@ -46,6 +58,8 @@ for directory in args.runs:
         timings = report['timings_ms']
         results.append(dict(run=run.name, reused_data=report['reused_data'], timings_ms=timings,
                             native_roots=report.get('native_roots'),
+                            process_memory_bytes=report['process_memory_bytes'],
+                            update_optimization=report.get('update_optimization'),
                             warm_total_ms=sum(timings[k] for k in ('load', 'initialize', 'battle_with_observation')),
                             same_observed_state=True, checkpoints=len(rows)))
     if not results:
