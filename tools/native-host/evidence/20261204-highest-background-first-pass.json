@@ -1,0 +1,697 @@
+{
+  "clientVersion": "1.96.480345",
+  "seed": 371,
+  "manualExInputs": 0,
+  "observationStride": 30,
+  "observedFields": [
+    "battle",
+    "logicState",
+    "entities",
+    "summary",
+    "cards",
+    "skillUses",
+    "buffs",
+    "internals"
+  ],
+  "totalAssault": {
+    "attempted": 22,
+    "completed": 9,
+    "matched": 8,
+    "matchedCheckpointPairs": 434,
+    "runs": [
+      {
+        "stageId": "8",
+        "group": "Binah",
+        "completed": true,
+        "observedEquivalent": true,
+        "wallSeconds": 17.16823250000016,
+        "process": {
+          "exit_hex": "0x0",
+          "timeout": false
+        },
+        "frame": 1025,
+        "timingsMs": {
+          "load": 14710.573800002749,
+          "initialize": 133.6751999988337,
+          "compute_with_host_calls": 274.0004999941448,
+          "battle_with_observation": 970.063000000664
+        },
+        "originalExeLoaded": false,
+        "unityPlayerLoaded": false,
+        "comparison": {
+          "same_observed_state": true,
+          "compared_frame_pairs": 36,
+          "compared_fields": [
+            "battle",
+            "logicState",
+            "entities",
+            "summary",
+            "cards",
+            "skillUses",
+            "buffs",
+            "internals"
+          ],
+          "comparison_kind": "native-reference-to-independent-host",
+          "observation_stride": 30,
+          "ignored_fields": [
+            "cards.hand[].card.SkillCardUniqueId",
+            "cards.deck[].SkillCardUniqueId"
+          ],
+          "first_difference": null,
+          "complete_world_equivalence_verified": false,
+          "ui_equivalence_verified": false
+        }
+      },
+      {
+        "stageId": "1007",
+        "group": "Binah_Street",
+        "completed": true,
+        "observedEquivalent": false,
+        "wallSeconds": 20.410364000003028,
+        "process": {
+          "exit_hex": "0x0",
+          "timeout": false
+        },
+        "frame": 4153,
+        "timingsMs": {
+          "load": 15467.805899999803,
+          "initialize": 111.26859999785665,
+          "compute_with_host_calls": 607.7940000177477,
+          "battle_with_observation": 3611.357499998121
+        },
+        "originalExeLoaded": false,
+        "unityPlayerLoaded": false,
+        "comparison": {
+          "same_observed_state": false,
+          "compared_frame_pairs": 2,
+          "compared_fields": [
+            "battle",
+            "logicState",
+            "entities",
+            "summary",
+            "cards",
+            "skillUses",
+            "buffs",
+            "internals"
+          ],
+          "comparison_kind": "native-reference-to-independent-host",
+          "observation_stride": 30,
+          "reference_end_frame": 1550,
+          "candidate_end_frame": 4153,
+          "ignored_fields": [
+            "cards.hand[].card.SkillCardUniqueId",
+            "cards.deck[].SkillCardUniqueId"
+          ],
+          "first_difference": {
+            "path": "$.internals.random.sequence",
+            "reason": "value",
+            "left": 7,
+            "right": 6,
+            "frame": 60
+          },
+          "complete_world_equivalence_verified": false,
+          "ui_equivalence_verified": false
+        }
+      },
+      {
+        "stageId": "17",
+        "group": "Chesed",
+        "completed": true,
+        "observedEquivalent": true,
+        "wallSeconds": 17.898163400001067,
+        "process": {
+          "exit_hex": "0x0",
+          "timeout": false
+        },
+        "frame": 1261,
+        "timingsMs": {
+          "load": 14354.602400002477,
+          "initialize": 123.42169999465114,
+          "compute_with_host_calls": 670.3304999900865,
+          "battle_with_observation": 2147.688199998811
+        },
+        "originalExeLoaded": false,
+        "unityPlayerLoaded": false,
+        "comparison": {
+          "same_observed_state": true,
+          "compared_frame_pairs": 44,
+          "compared_fields": [
+            "battle",
+            "logicState",
+            "entities",
+            "summary",
+            "cards",
+            "skillUses",
+            "buffs",
+            "internals"
+          ],
+          "comparison_kind": "native-reference-to-independent-host",
+          "observation_stride": 30,
+          "ignored_fields": [
+            "cards.hand[].card.SkillCardUniqueId",
+            "cards.deck[].SkillCardUniqueId"
+          ],
+          "first_difference": null,
+          "complete_world_equivalence_verified": false,
+          "ui_equivalence_verified": false
+        }
+      },
+      {
+        "stageId": "1017",
+        "group": "Chesed_Outdoor",
+        "completed": true,
+        "observedEquivalent": true,
+        "wallSeconds": 18.165461300006427,
+        "process": {
+          "exit_hex": "0x0",
+          "timeout": false
+        },
+        "frame": 1356,
+        "timingsMs": {
+          "load": 14506.99939999322,
+          "initialize": 111.99070000293432,
+          "compute_with_host_calls": 604.4539999929839,
+          "battle_with_observation": 2203.843000002962
+        },
+        "originalExeLoaded": false,
+        "unityPlayerLoaded": false,
+        "comparison": {
+          "same_observed_state": true,
+          "compared_frame_pairs": 47,
+          "compared_fields": [
+            "battle",
+            "logicState",
+            "entities",
+            "summary",
+            "cards",
+            "skillUses",
+            "buffs",
+            "internals"
+          ],
+          "comparison_kind": "native-reference-to-independent-host",
+          "observation_stride": 30,
+          "ignored_fields": [
+            "cards.hand[].card.SkillCardUniqueId",
+            "cards.deck[].SkillCardUniqueId"
+          ],
+          "first_difference": null,
+          "complete_world_equivalence_verified": false,
+          "ui_equivalence_verified": false
+        }
+      },
+      {
+        "stageId": "88",
+        "group": "EN0005",
+        "completed": false,
+        "observedEquivalent": false,
+        "wallSeconds": 15.54023430000234,
+        "process": {
+          "exit_hex": "0x1",
+          "timeout": false
+        },
+        "lastCheck": "native_data_exception",
+        "lastType": "KeyNotFoundException",
+        "lastMessage": "The given key '162117709' was not present in the dictionary.",
+        "error": "RuntimeError: Initialize: KeyNotFoundException"
+      },
+      {
+        "stageId": "1111408",
+        "group": "EN0006",
+        "completed": false,
+        "observedEquivalent": false,
+        "wallSeconds": 15.612658699996246,
+        "process": {
+          "exit_hex": "0xe06d7363",
+          "timeout": false
+        },
+        "lastCheck": "native_begin"
+      },
+      {
+        "stageId": "1122108",
+        "group": "EN0010",
+        "completed": true,
+        "observedEquivalent": true,
+        "wallSeconds": 19.981296099998872,
+        "process": {
+          "exit_hex": "0x0",
+          "timeout": false
+        },
+        "frame": 2730,
+        "timingsMs": {
+          "load": 14573.562800003856,
+          "initialize": 162.07989999384154,
+          "compute_with_host_calls": 952.2128000317025,
+          "battle_with_observation": 4036.69020000234
+        },
+        "originalExeLoaded": false,
+        "unityPlayerLoaded": false,
+        "comparison": {
+          "same_observed_state": true,
+          "compared_frame_pairs": 92,
+          "compared_fields": [
+            "battle",
+            "logicState",
+            "entities",
+            "summary",
+            "cards",
+            "skillUses",
+            "buffs",
+            "internals"
+          ],
+          "comparison_kind": "native-reference-to-independent-host",
+          "observation_stride": 30,
+          "ignored_fields": [
+            "cards.hand[].card.SkillCardUniqueId",
+            "cards.deck[].SkillCardUniqueId"
+          ],
+          "first_difference": null,
+          "complete_world_equivalence_verified": false,
+          "ui_equivalence_verified": false
+        }
+      },
+      {
+        "stageId": "1131408",
+        "group": "EN0013",
+        "completed": false,
+        "observedEquivalent": false,
+        "wallSeconds": 17.241035400002147,
+        "process": {
+          "exit_hex": "0xe06d7363",
+          "timeout": false
+        },
+        "lastCheck": "native_begin"
+      },
+      {
+        "stageId": "1141308",
+        "group": "EN0022",
+        "completed": false,
+        "observedEquivalent": false,
+        "wallSeconds": 16.153240499996173,
+        "process": {
+          "exit_hex": "0x1",
+          "timeout": false
+        },
+        "lastCheck": "native_data_exception",
+        "lastType": "KeyNotFoundException",
+        "lastMessage": "The given key '3970904221' was not present in the dictionary.",
+        "error": "RuntimeError: Initialize: KeyNotFoundException"
+      },
+      {
+        "stageId": "78",
+        "group": "Goz",
+        "completed": false,
+        "observedEquivalent": false,
+        "wallSeconds": 17.64925260000018,
+        "process": {
+          "exit_hex": "0xe06d7363",
+          "timeout": false
+        },
+        "lastCheck": "native_checkpoint",
+        "lastFrame": 540
+      },
+      {
+        "stageId": "1078",
+        "group": "Goz_Outdoor",
+        "completed": false,
+        "observedEquivalent": false,
+        "wallSeconds": 18.64290820000315,
+        "process": {
+          "exit_hex": "0xe06d7363",
+          "timeout": false
+        },
+        "lastCheck": "native_checkpoint",
+        "lastFrame": 540
+      },
+      {
+        "stageId": "68",
+        "group": "HOD",
+        "completed": false,
+        "observedEquivalent": false,
+        "wallSeconds": 14.759667699996498,
+        "process": {
+          "exit_hex": "0x1",
+          "timeout": false
+        },
+        "lastCheck": "native_data_exception",
+        "lastType": "KeyNotFoundException",
+        "lastMessage": "The given key '3300804689' was not present in the dictionary.",
+        "error": "RuntimeError: Initialize: KeyNotFoundException"
+      },
+      {
+        "stageId": "1067",
+        "group": "HOD_Indoor",
+        "completed": false,
+        "observedEquivalent": false,
+        "wallSeconds": 16.02513490000274,
+        "process": {
+          "exit_hex": "0x1",
+          "timeout": false
+        },
+        "lastCheck": "native_data_exception",
+        "lastType": "KeyNotFoundException",
+        "lastMessage": "The given key '2800658641' was not present in the dictionary.",
+        "error": "RuntimeError: Initialize: KeyNotFoundException"
+      },
+      {
+        "stageId": "37",
+        "group": "Hieronymus",
+        "completed": false,
+        "observedEquivalent": false,
+        "wallSeconds": 15.290336500002013,
+        "process": {
+          "exit_hex": "0xc0000409",
+          "timeout": false
+        },
+        "lastCheck": "native_begin"
+      },
+      {
+        "stageId": "1038",
+        "group": "Hieronymus_Street",
+        "completed": false,
+        "observedEquivalent": false,
+        "wallSeconds": 15.483862500004761,
+        "process": {
+          "exit_hex": "0xc0000409",
+          "timeout": false
+        },
+        "lastCheck": "native_begin"
+      },
+      {
+        "stageId": "1102208",
+        "group": "HoverCraft",
+        "completed": false,
+        "observedEquivalent": false,
+        "wallSeconds": 15.516234700000496,
+        "process": {
+          "exit_hex": "0x1",
+          "timeout": false
+        },
+        "lastCheck": "native_data_exception",
+        "lastType": "KeyNotFoundException",
+        "lastMessage": "The given key '2999733223' was not present in the dictionary.",
+        "error": "RuntimeError: Initialize: KeyNotFoundException"
+      },
+      {
+        "stageId": "47",
+        "group": "Kaitenger",
+        "completed": true,
+        "observedEquivalent": true,
+        "wallSeconds": 17.788506799995957,
+        "process": {
+          "exit_hex": "0x0",
+          "timeout": false
+        },
+        "frame": 1416,
+        "timingsMs": {
+          "load": 14735.347400004684,
+          "initialize": 158.96149999753106,
+          "compute_with_host_calls": 391.1126999882981,
+          "battle_with_observation": 1537.052899999253
+        },
+        "originalExeLoaded": false,
+        "unityPlayerLoaded": false,
+        "comparison": {
+          "same_observed_state": true,
+          "compared_frame_pairs": 49,
+          "compared_fields": [
+            "battle",
+            "logicState",
+            "entities",
+            "summary",
+            "cards",
+            "skillUses",
+            "buffs",
+            "internals"
+          ],
+          "comparison_kind": "native-reference-to-independent-host",
+          "observation_stride": 30,
+          "reference_end_frame": 1416,
+          "candidate_end_frame": 1416,
+          "ignored_fields": [
+            "cards.hand[].card.SkillCardUniqueId",
+            "cards.deck[].SkillCardUniqueId"
+          ],
+          "first_difference": null,
+          "complete_world_equivalence_verified": false,
+          "ui_equivalence_verified": false
+        }
+      },
+      {
+        "stageId": "1048",
+        "group": "Kaitenger_Street",
+        "completed": true,
+        "observedEquivalent": true,
+        "wallSeconds": 18.490182400004414,
+        "process": {
+          "exit_hex": "0x0",
+          "timeout": false
+        },
+        "frame": 1407,
+        "timingsMs": {
+          "load": 15431.865200000175,
+          "initialize": 166.0587000005762,
+          "compute_with_host_calls": 386.33490002393955,
+          "battle_with_observation": 1510.1043000031495
+        },
+        "originalExeLoaded": false,
+        "unityPlayerLoaded": false,
+        "comparison": {
+          "same_observed_state": true,
+          "compared_frame_pairs": 48,
+          "compared_fields": [
+            "battle",
+            "logicState",
+            "entities",
+            "summary",
+            "cards",
+            "skillUses",
+            "buffs",
+            "internals"
+          ],
+          "comparison_kind": "native-reference-to-independent-host",
+          "observation_stride": 30,
+          "reference_end_frame": 1407,
+          "candidate_end_frame": 1407,
+          "ignored_fields": [
+            "cards.hand[].card.SkillCardUniqueId",
+            "cards.deck[].SkillCardUniqueId"
+          ],
+          "first_difference": null,
+          "complete_world_equivalence_verified": false,
+          "ui_equivalence_verified": false
+        }
+      },
+      {
+        "stageId": "57",
+        "group": "Perorozilla",
+        "completed": false,
+        "observedEquivalent": false,
+        "wallSeconds": 16.4502238999994,
+        "process": {
+          "exit_hex": "0x1",
+          "timeout": false
+        },
+        "lastCheck": "native_data_exception",
+        "lastType": "KeyNotFoundException",
+        "lastMessage": "The given key '158678900' was not present in the dictionary.",
+        "error": "RuntimeError: Initialize: KeyNotFoundException"
+      },
+      {
+        "stageId": "1058",
+        "group": "Perorozilla_Outdoor",
+        "completed": false,
+        "observedEquivalent": false,
+        "wallSeconds": 17.28068219999841,
+        "process": {
+          "exit_hex": "0x1",
+          "timeout": false
+        },
+        "lastCheck": "native_data_exception",
+        "lastType": "KeyNotFoundException",
+        "lastMessage": "The given key '608445279' was not present in the dictionary.",
+        "error": "RuntimeError: Initialize: KeyNotFoundException"
+      },
+      {
+        "stageId": "27",
+        "group": "ShiroKuro",
+        "completed": true,
+        "observedEquivalent": true,
+        "wallSeconds": 18.42073320000054,
+        "process": {
+          "exit_hex": "0x0",
+          "timeout": false
+        },
+        "frame": 1725,
+        "timingsMs": {
+          "load": 14959.072599995125,
+          "initialize": 128.0488000047626,
+          "compute_with_host_calls": 352.9036999680102,
+          "battle_with_observation": 1912.011899999925
+        },
+        "originalExeLoaded": false,
+        "unityPlayerLoaded": false,
+        "comparison": {
+          "same_observed_state": true,
+          "compared_frame_pairs": 59,
+          "compared_fields": [
+            "battle",
+            "logicState",
+            "entities",
+            "summary",
+            "cards",
+            "skillUses",
+            "buffs",
+            "internals"
+          ],
+          "comparison_kind": "native-reference-to-independent-host",
+          "observation_stride": 30,
+          "reference_end_frame": 1725,
+          "candidate_end_frame": 1725,
+          "ignored_fields": [
+            "cards.hand[].card.SkillCardUniqueId",
+            "cards.deck[].SkillCardUniqueId"
+          ],
+          "first_difference": null,
+          "complete_world_equivalence_verified": false,
+          "ui_equivalence_verified": false
+        }
+      },
+      {
+        "stageId": "1027",
+        "group": "ShiroKuro_Indoor",
+        "completed": true,
+        "observedEquivalent": true,
+        "wallSeconds": 17.286804800001846,
+        "process": {
+          "exit_hex": "0x0",
+          "timeout": false
+        },
+        "frame": 1725,
+        "timingsMs": {
+          "load": 14045.063100005791,
+          "initialize": 117.16919999889797,
+          "compute_with_host_calls": 343.2789000144112,
+          "battle_with_observation": 1820.0622000003932
+        },
+        "originalExeLoaded": false,
+        "unityPlayerLoaded": false,
+        "comparison": {
+          "same_observed_state": true,
+          "compared_frame_pairs": 59,
+          "compared_fields": [
+            "battle",
+            "logicState",
+            "entities",
+            "summary",
+            "cards",
+            "skillUses",
+            "buffs",
+            "internals"
+          ],
+          "comparison_kind": "native-reference-to-independent-host",
+          "observation_stride": 30,
+          "reference_end_frame": 1725,
+          "candidate_end_frame": 1725,
+          "ignored_fields": [
+            "cards.hand[].card.SkillCardUniqueId",
+            "cards.deck[].SkillCardUniqueId"
+          ],
+          "first_difference": null,
+          "complete_world_equivalence_verified": false,
+          "ui_equivalence_verified": false
+        }
+      }
+    ]
+  },
+  "multiFloor": {
+    "attempted": 6,
+    "completed": 0,
+    "matched": 0,
+    "runs": [
+      {
+        "stageId": "124",
+        "group": "EN0008",
+        "completed": false,
+        "observedEquivalent": false,
+        "wallSeconds": 16.214413200003037,
+        "process": {
+          "exit_hex": "0x1",
+          "timeout": false
+        },
+        "lastCheck": "initial_card_identity_context",
+        "error": "RuntimeError: Initialize: NullReferenceException"
+      },
+      {
+        "stageId": "248",
+        "group": "EN0008_LightArmor",
+        "completed": false,
+        "observedEquivalent": false,
+        "wallSeconds": 16.931601399999636,
+        "process": {
+          "exit_hex": "0x1",
+          "timeout": false
+        },
+        "lastCheck": "initial_card_identity_context",
+        "error": "RuntimeError: Initialize: NullReferenceException"
+      },
+      {
+        "stageId": "10124",
+        "group": "EN0009",
+        "completed": false,
+        "observedEquivalent": false,
+        "wallSeconds": 15.663573900004849,
+        "process": {
+          "exit_hex": "0x1",
+          "timeout": false
+        },
+        "lastCheck": "initial_card_identity_context",
+        "error": "RuntimeError: Initialize: NullReferenceException"
+      },
+      {
+        "stageId": "11124",
+        "group": "EN0009_HeavyArmor",
+        "completed": false,
+        "observedEquivalent": false,
+        "wallSeconds": 16.247871199993824,
+        "process": {
+          "exit_hex": "0x1",
+          "timeout": false
+        },
+        "lastCheck": "initial_card_identity_context",
+        "error": "RuntimeError: Initialize: NullReferenceException"
+      },
+      {
+        "stageId": "30124",
+        "group": "EN0011",
+        "completed": false,
+        "observedEquivalent": false,
+        "wallSeconds": 16.914159899999504,
+        "process": {
+          "exit_hex": "0x1",
+          "timeout": false
+        },
+        "lastCheck": "native_data_exception",
+        "lastType": "KeyNotFoundException",
+        "lastMessage": "The given key '4004948594' was not present in the dictionary.",
+        "error": "RuntimeError: Initialize: KeyNotFoundException"
+      },
+      {
+        "stageId": "31124",
+        "group": "EN0011_HeavyArmor",
+        "completed": false,
+        "observedEquivalent": false,
+        "wallSeconds": 17.170693600004597,
+        "process": {
+          "exit_hex": "0x1",
+          "timeout": false
+        },
+        "lastCheck": "native_data_exception",
+        "lastType": "KeyNotFoundException",
+        "lastMessage": "The given key '2416480875' was not present in the dictionary.",
+        "error": "RuntimeError: Initialize: KeyNotFoundException"
+      }
+    ]
+  },
+  "completeWorldEquivalent": false,
+  "uiEquivalent": false
+}

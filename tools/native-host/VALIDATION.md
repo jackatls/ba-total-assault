@@ -9,14 +9,13 @@ Boss／地形／装甲组合的最高难度；存在 Lunatic 时测试 Lunatic�
 | 模式 | 原生关卡数 | 最高难度组合 | 本轮已完成的原生参考 |
 | --- | ---: | ---: | --- |
 | 总力战 | 167 | 22 | 22 组无手动 EX，均到达队伍倒下结局；重演已对照 |
-| 大决战 | 504 | 72 | 原生创建入口仍报错，尚未完成战斗 |
+| 大决战 | 504 | 72 | 已接通有原生赛季资料的场景，逐组结果另记 |
 | 制约解除决战 | 744 | 6 | 6 组均为 124 层，十人编队，无手动 EX，均到达队伍倒下结局 |
 
 本轮固定种子为 371。所有原生逻辑帧均执行，每 30 帧及终局观察一次，
 对照字段为 battle、logicState、entities、summary、cards、skillUses、buffs、internals。
 总力战重演仅排除跨战斗自增的 SkillCardUniqueId。
-**这些是客户端内隔离原引擎参考；尚未完成这 28 组的独立后台对照。**
-队伍倒下不代表通关，也不证明多阶段、全部召唤物或 EX 机制已经覆盖。
+无手动 EX 的参考队伍以倒下结束。多阶段、全部召唤物及 EX 机制需要额外用例。
 之前盖布拉 TM 的独立后台验证继续保留，见 [RAID-IMPORT.md](RAID-IMPORT.md)
 与 [SEARCH.md](SEARCH.md)，不能用它代替这批最高难度验证。
 
@@ -39,7 +38,22 @@ Boss／地形／装甲组合的最高难度；存在 Lunatic 时测试 Lunatic�
 
 制约解除决战全部 744 条对应 114 个 Ground；其共享场景和 RootMotion
 实际导出 101 项、5,583,853 字节，无缺项。资源导出不等于依赖闭包或战斗等价。
-大决战可用场景的资产导出与原生创建错误仍需独立核对。
+大决战原厂创建还会读取赛季和装甲目标。适配器使用原生 `RaidData.GetRaidSeasonInfo`
+和 `EliminateRaidObject.GetEchelonType`，只在同步创建期间使用临时赛季及编队对象。
+缺少原生赛季映射的组保留错误，缺少 Ground 的组继续标记 `missing_native_ground`。
+
+## 独立后台首轮
+
+总力战最高难度 22 组全部尝试。8 组达到原生终局并通过 434 对检查点，
+市街比纳达到终局但在第 60 帧的随机序列出现首个差异，13 组执行失败。
+制约解除决战 6 组的首次后台运行均失败，124 层样本追到开局被动效果读取缺项。
+各组进程退出状态、终局帧、对照字段和实际耗时见
+[后台首轮记录](evidence/20261204-highest-background-first-pass.json)。
+
+部分场景会在开局预加载尚未登场的召唤物。导入时需要查原始场地使用的
+出生模板，实际出现在战斗观察中的单位只覆盖其中一部分。
+原生效果数据库还会淘汰缓存记录。批次可在每个参考场景完成后立即保存所选
+依赖，再用该场景的数据覆盖共享目录中的同名缓存文件。
 
 ## 可复现流程
 
@@ -54,11 +68,13 @@ python tools/native-host/plan-raid-validation.py .local/raid.json .local/raid-pl
 python tools/native-host/plan-raid-validation.py .local/floors.json .local/floor-plan.json
 node tools/native-host/capture-raid-suite.cjs .local/raid-plan.json .local/raid-reference raid
 node tools/native-host/capture-raid-suite.cjs .local/floor-plan.json .local/floor-reference multifloor tools/native-host/examples/validation-multifloor-formation.json
+python tools/native-host/run-raid-validation.py --references .local/raid-reference --runtime .local/runtime --data-dir .local/data --output .local/raid-background
 ```
 
 有缺失 Ground 的清单仍会保存，但导出命令返回非零。资产规划默认拒绝缺项；
 只有显式 `--allow-missing-grounds` 才导出可用部分，同时报告所有缺失 ID。
 原生参考批次逐项记录失败，不会因为前一项出错跳过后面 Boss，也不会自动标记后台通过。
+可在编队文件后传入 `capture-dependencies.cjs` 使用的选择文件，按关保存缓存。
+后台批次复用参考的输入轴和采样间隔，保存每组的进程日志与首个观察差异。
 
-后续仍需：大决战原生创建、独立后台依赖和逐项对照、第二阶段及 EX 输入覆盖、
-留出种子、同预算搜索与批量加速评估。缺少这些证据时目标保持未完成。
+剩余工作包括补齐独立后台依赖和逐组对照，验证第二阶段及 EX 输入，以及留出种子上的同预算搜索。

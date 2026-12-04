@@ -396,6 +396,17 @@ class Observation:
         }
 
 
+def data_files(args):
+    files = {path.name: path for path in args.data_dir.glob('*.json')}
+    overlay = getattr(args, 'data_overlay', None)
+    if overlay is not None:
+        overrides = {path.name: path for path in overlay.glob('*.json')}
+        if not overrides or not overrides.keys() <= files.keys():
+            raise ValueError('Data overlay must replace existing data files by name')
+        files.update(overrides)
+    return [files[name] for name in sorted(files)]
+
+
 def worker(args, runtime=None, controller=None):
     C.windll.kernel32.SetErrorMode(0x0001 | 0x0002 | 0x8000)
     execution_started_ns, cpu_started = time.perf_counter_ns(), time.process_time()
@@ -410,7 +421,7 @@ def worker(args, runtime=None, controller=None):
     fixture = json.loads(args.fixture.read_text(encoding='utf-8'))
     setting = runtime.restore(fixture)
     if not reuse_data:
-        for path in sorted(args.data_dir.glob('*.json')):
+        for path in data_files(args):
             runtime.register_data_row(json.loads(path.read_text(encoding='utf-8')))
     runtime.bootstrap_repository()
     if not reuse_data:
@@ -624,6 +635,7 @@ if __name__ == '__main__':
     parser.add_argument('--game', type=Path, required=True)
     parser.add_argument('--fixture', type=Path, required=True)
     parser.add_argument('--data-dir', type=Path, required=True)
+    parser.add_argument('--data-overlay', type=Path, help='Replace named base data files for this scenario')
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--max-updates', type=int, help='Host safety budget; default is original duration plus 600 updates')
     parser.add_argument('--checkpoint-frames', type=int, default=300)
@@ -665,7 +677,7 @@ if __name__ == '__main__':
             runtime = worker(args, runtime)
     else:
         args.output.mkdir(parents=True, exist_ok=False)
-        files = [args.fixture, *sorted(args.data_dir.glob('*.json')),
+        files = [args.fixture, *([args.plan] if args.plan else []), *data_files(args),
                  *sorted(args.game.rglob('*')), *sorted(Path(__file__).parent.glob('*.py'))]
         manifest = [{'path': str(path.resolve()), 'bytes': path.stat().st_size,
                      'sha256': hashlib.sha256(path.read_bytes()).hexdigest()} for path in files if path.is_file()]

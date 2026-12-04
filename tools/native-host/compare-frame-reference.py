@@ -38,6 +38,8 @@ def main():
     if not 1 <= args.stride <= 300:
         parser.error('Observation stride must be 1..300')
     reference_result = json.loads((args.reference / 'result.json').read_bytes())
+    if not reference_result['complete'] or reference_result['final']['logicState']['value'] != 3:
+        raise RuntimeError('Reference battle must have reached a terminal state')
     if args.candidate_reference:
         report = json.loads((args.candidate / 'result.json').read_bytes())
         if report['final']['logicState']['value'] != 3:
@@ -47,8 +49,8 @@ def main():
         report = json.loads((args.candidate / 'report.json').read_bytes())
         if process['exit_hex'] != '0x0' or process['timeout'] or not report['completed']:
             raise RuntimeError('Standalone battle must have completed successfully')
-    if reference_result['final']['battle']['CurrentFrame'] != report['final']['battle']['CurrentFrame']:
-        raise RuntimeError('Different final frames')
+    reference_end = reference_result['final']['battle']['CurrentFrame']
+    candidate_end = report['final']['battle']['CurrentFrame']
     count, difference = 0, None
     candidate_trace = 'frames.jsonl' if args.candidate_reference else 'checkpoints.jsonl'
     with (args.reference / 'frames.jsonl').open(encoding='utf-8-sig') as left, (args.candidate / candidate_trace).open(encoding='utf-8-sig') as right:
@@ -57,20 +59,25 @@ def main():
                 difference = dict(reason='different trace lengths', pair=count)
                 break
             aa, bb = json.loads(a), json.loads(b)
-            expected = min(count * args.stride, report['final']['battle']['CurrentFrame'])
-            if aa['battle']['CurrentFrame'] != expected or bb['battle']['CurrentFrame'] != expected:
+            reference_frame = min(count * args.stride, reference_end)
+            candidate_frame = min(count * args.stride, candidate_end)
+            if aa['battle']['CurrentFrame'] != reference_frame or bb['battle']['CurrentFrame'] != candidate_frame:
                 difference = dict(reason='missing or duplicated logic frame', pair=count)
+                break
+            if reference_frame != candidate_frame:
+                difference = dict(reason='different terminal frames', reference_frame=reference_frame,
+                                  candidate_frame=candidate_frame)
                 break
             difference = diff.first_difference(comparable(aa, args.fields), comparable(bb, args.fields))
             if difference:
-                difference['frame'] = count
+                difference['frame'] = reference_frame
                 break
             count += 1
-    if count != (report['final']['battle']['CurrentFrame'] + args.stride - 1) // args.stride + 1 and not difference:
-        difference = dict(reason='trace does not cover completed battle')
+    if not difference and (reference_end != candidate_end or count != (candidate_end + args.stride - 1) // args.stride + 1):
+        difference = dict(reason='trace does not cover the same terminal state')
     result = dict(same_observed_state=not difference, compared_frame_pairs=count, compared_fields=args.fields,
                   comparison_kind='native-reference-repeat' if args.candidate_reference else 'native-reference-to-independent-host',
-                  observation_stride=args.stride,
+                  observation_stride=args.stride, reference_end_frame=reference_end, candidate_end_frame=candidate_end,
                   ignored_fields=['cards.hand[].card.SkillCardUniqueId', 'cards.deck[].SkillCardUniqueId'],
                   first_difference=difference, complete_world_equivalence_verified=False, ui_equivalence_verified=False)
     with args.output.open('x', encoding='utf-8') as output:

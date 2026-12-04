@@ -3,8 +3,8 @@
 // or complete mechanism coverage, and does not yet verify the independent host.
 const fs=require('node:fs'),path=require('node:path'),{spawn}=require('node:child_process');
 async function main(){
-  const [planFile,output,mode='raid',formationFile]=process.argv.slice(2);
-  if(!planFile||!output||!['raid','eliminate','multifloor'].includes(mode))throw Error('Usage: capture-raid-suite.cjs validation-plan.json new-directory [mode]');
+  const [planFile,output,mode='raid',formationFile,dependencySelections]=process.argv.slice(2);
+  if(!planFile||!output||!['raid','eliminate','multifloor'].includes(mode))throw Error('Usage: capture-raid-suite.cjs validation-plan.json new-directory [mode] [formation.json] [dependency-selections.json]');
   const plan=JSON.parse(fs.readFileSync(planFile,'utf8').replace(/^\uFEFF/,''));
   if(plan.format!=='ba-native-validation-plan-v1'||plan.mode!==mode)throw Error('Validation plan/mode mismatch');
   const formation=formationFile?JSON.parse(fs.readFileSync(formationFile,'utf8').replace(/^\uFEFF/,'')):undefined;
@@ -29,6 +29,17 @@ async function main(){
     row.status=row.exitCode===0?'native_reference_completed':'native_reference_failed';
     if(fs.existsSync(path.join(prefix,'failure.json')))row.failure=JSON.parse(fs.readFileSync(path.join(prefix,'failure.json'),'utf8'));
     if(fs.existsSync(path.join(prefix,'result.json'))){const result=JSON.parse(fs.readFileSync(path.join(prefix,'result.json'),'utf8'));row.summary=result.final.summary;row.frame=result.final.battle.CurrentFrame;}
+    // LRU effects may be evicted by the next boss. Capture while this scene's
+    // original data is still resident; dependency capture is a separate result.
+    if(row.exitCode===0&&dependencySelections){
+      const dependencyDirectory=prefix+'-dependencies';
+      const captureLog=fs.openSync(prefix+'.dependencies.stdout.log','wx'),captureErr=fs.openSync(prefix+'.dependencies.stderr.log','wx');
+      try{row.dependencyExitCode=await new Promise((resolve,reject)=>{
+        const child=spawn(process.execPath,[path.join(__dirname,'capture-dependencies.cjs'),dependencySelections,dependencyDirectory],{stdio:['ignore',captureLog,captureErr],windowsHide:true});
+        child.on('error',reject);child.on('exit',resolve);
+      });}finally{fs.closeSync(captureLog);fs.closeSync(captureErr);}
+      row.dependencyDirectory=dependencyDirectory;
+    }
     record();
   }
 }

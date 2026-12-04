@@ -312,10 +312,16 @@ function buildRaidSettingFromStage(options){
   try{
     const manager=cls('MX.Data','DataManager'),services=collectionEntries(a.fieldObject(field(manager,'dataDic'),ptr(0))).entries.map(e=>e.value);
     const formation=factoryFormation(options,mode,keep);
-    function createSetting(factory,args){
-      if(formation)a.fieldSetObject(formation.account,formation.slot,formation.temporary);
-      try{return keep(invokeMethod(factory,ptr(0),args));}
-      finally{if(formation){a.fieldSetObject(formation.account,formation.slot,formation.original);if(!a.fieldObject(formation.slot,formation.account).equals(formation.original))throw Error('FACTORY_FORMATION_RESTORE_FAILED');}}
+    function createSetting(factory,args,seasonContext){
+      const overrides=[formation,seasonContext].filter(Boolean);
+      try{
+        for(const context of overrides)a.fieldSetObject(context.account,context.slot,context.temporary);
+        return keep(invokeMethod(factory,ptr(0),args));
+      }
+      finally{
+        for(const context of overrides)a.fieldSetObject(context.account,context.slot,context.original);
+        if(overrides.some(c=>!a.fieldObject(c.slot,c.account).equals(c.original)))throw Error('FACTORY_ACCOUNT_CONTEXT_RESTORE_FAILED');
+      }
     }
     if(mode==='multifloor'){
       const data=services.find(o=>typeName(a.objectClass(o))==='MX.Data.MultiFloorRaidData');if(!data)throw Error('MULTIFLOOR_DATA_NOT_LOADED');
@@ -333,7 +339,7 @@ function buildRaidSettingFromStage(options){
     const bossIds=collection(invoke(stage,'get_BossCharacterIds')).map(scalar);if(!bossIds.length||bossIndex>=bossIds.length)throw Error('RAID_STAGE_BOSS_INDEX');
     const raid=make('MX.GameLogic.DBModel','RaidDB'),battle=make('MX.GameLogic.DBModel','RaidBattleDB');
     for(const object of [raid,battle])invoke(object,'set_ContentType',[val('i32',contentType)]);
-    let seasonId=null;
+    let seasonId=null,seasonContext=null,seasonTargetIndex=null,seasonEchelonType=null;
     if(mode==='eliminate'){
       const group=text(invoke(stage,'get_RaidBossGroup'));
       const seasons=collectionEntries(ref(raidData,'eliminateSeasonDic')).entries.filter(entry=>
@@ -341,6 +347,18 @@ function buildRaidSettingFromStage(options){
       if(!seasons.length)throw Error('ELIMINATE_NATIVE_SEASON_MISSING '+group);
       seasons.sort((left,right)=>Number(scalar(left.key))-Number(scalar(right.key)));
       seasonId=String(scalar(seasons[0].key));invoke(raid,'set_SeasonId',[i64(seasonId)]);
+      const season=keep(invokeMethod(typedMethod(a.objectClass(raidData),'GetRaidSeasonInfo',['FlatData.ContentType','System.Int64']),raidData,[val('i32',contentType),i64(seasonId)]));
+      if(season.isNull())throw Error('ELIMINATE_SEASON_CONTEXT_MISSING '+seasonId);
+      const groups=collection(invoke(season,'get_OpenRaidBossGroup')).map(text),targetIndex=groups.indexOf(group);
+      if(targetIndex<0)throw Error('ELIMINATE_SEASON_TARGET_MISSING '+group);
+      const temporary=make('','EliminateRaidObject');
+      invoke(temporary,'set_RaidSeasonInfo',[season]);invoke(temporary,'set_SelectTargetIndex',[val('i32',targetIndex)]);
+      const echelonType=scalar(invoke(temporary,'GetEchelonType'));
+      if(![20,21,22].includes(echelonType?.value))throw Error('ELIMINATE_SEASON_ECHELON_TYPE '+JSON.stringify(echelonType));
+      seasonTargetIndex=targetIndex;seasonEchelonType=echelonType;
+      const account=call(cls('','MXAccount'),'get_Instance',null,[]),slot=field(a.objectClass(account),'EliminateRaidObject');
+      const original=keep(a.fieldObject(slot,account));
+      seasonContext={account,slot,original,temporary};
     }
     invoke(raid,'set_UniqueId',[i64(options.stageId)]);invoke(raid,'set_IsPractice',[val('bool',true)]);
     invoke(raid,'set_SecretCode',[keep(a.stringNew(Memory.allocUtf8String('0')))]);
@@ -359,9 +377,9 @@ function buildRaidSettingFromStage(options){
     invoke(raid,'set_RaidBossDBs',[bosses]);
     const factoryName=mode==='raid'?'CreateSingleRaid':'CreateEliminateRaid';
     const factory=typedMethod(cls('','BattleSettingFactory'),factoryName,['MX.GameLogic.DBModel.RaidDB','MX.GameLogic.DBModel.RaidBattleDB','System.Int32','MX.GameLogic.DBModel.AssistCharacterDB']);
-    const setting=createSetting(factory,[raid,battle,val('i32',options.echelonNumber),ptr(0)]);
+    const setting=createSetting(factory,[raid,battle,val('i32',options.echelonNumber),ptr(0)],seasonContext);
     if(setting.isNull())throw Error('RAID_FACTORY_SETTING_MISSING');invoke(setting,'set_RandomSeed',[val('i32',seed)]);
-    return {value:setting,handles,provenance:{mode,contentType,seasonId,formation:formation?.provenance??null,factory:'original BattleSettingFactory.'+factoryName+'(RaidDB,RaidBattleDB,echelonNumber,assist)',
+    return {value:setting,handles,provenance:{mode,contentType,seasonId,seasonTargetIndex,seasonEchelonType,formation:formation?.provenance??null,factory:'original BattleSettingFactory.'+factoryName+'(RaidDB,RaidBattleDB,echelonNumber,assist)',
       stageId:options.stageId,bossIndex,bossIds,initialBossHPs:hitPoints,seed,source:'RaidData stage getters and original CharacterStatExcel.MaxHP100; mirrors private server initial boss HP source',
       stage:readProps(stage,['GroundId','BattleDuration','RaidBossGroup','Difficulty','EchelonExtensionType'])}};
   }catch(error){handles.forEach(h=>a.gcFree(h));throw error;}

@@ -56,6 +56,25 @@ class Runtime:
         self.environment_callbacks = [C.CFUNCTYPE(P)(lambda: data_path)]
         self.api('add_internal_call', None, C.c_char_p, P)(
             b'UnityEngine.Application::get_dataPath()', C.cast(self.environment_callbacks[0], P))
+        # Preserve original native diagnostic messages in the host log. This is
+        # a logging sink, not an empty replacement for missing combat behavior.
+        string_length = self.api('string_length', C.c_int, P)
+        string_chars = self.api('string_chars', P, P)
+        def native_log(log_type, log_option, message, context):
+            try:
+                length = string_length(message) if message else 0
+                if not 0 <= length <= 262144:
+                    raise ValueError('Native log string length out of bounds')
+                text = C.string_at(string_chars(message), length * 2).decode('utf-16-le') if message else None
+                emit(check='native_log', log_type=log_type, log_option=log_option,
+                     message=text, context_present=bool(context))
+            except Exception as error:
+                emit(check='native_log_capture_failed', error=type(error).__name__)
+        log_callback = C.CFUNCTYPE(None, C.c_int, C.c_int, P, P)(native_log)
+        self.environment_callbacks.append(log_callback)
+        self.api('add_internal_call', None, C.c_char_p, P)(
+            b'UnityEngine.DebugLogHandler::Internal_Log(UnityEngine.LogType,UnityEngine.LogOption,System.String,UnityEngine.Object)',
+            C.cast(log_callback, P))
 
     def api(self, name, result, *args):
         key = (name, result, args)
