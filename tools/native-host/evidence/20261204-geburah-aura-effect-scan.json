@@ -1,0 +1,1145 @@
+{
+  "scenario": {
+    "stage": 1122107,
+    "seed": 371,
+    "logic_frames": 7200,
+    "accepted_ex": 52,
+    "damage": 32651415,
+    "axis": {
+      "path": "tools/native-host/examples/geburah-torment-best-axis.json",
+      "bytes": 32402,
+      "sha256": "58fb7b0a42d74ee85ba530336f0698b728d2e675abbf4a15611e697b034cd47c"
+    }
+  },
+  "measurement": {
+    "checkpoint_stride": 600,
+    "engine": "native-direct",
+    "order": [
+      "A1",
+      "B1",
+      "B2",
+      "A2"
+    ],
+    "rounds_per_process": 4,
+    "include_postbattle_gc_in_deferred_ms": true,
+    "diagnostics_enter_benchmark": false
+  },
+  "collision_filter": {
+    "adopted": false,
+    "source": {
+      "path": ".local/geburah-aura-layout-01/aura-filter.c",
+      "bytes": 3696,
+      "sha256": "acb59b8492647ded9b47b21c70a2f9c3ecf7aa909a8b02e1beae27e1bc0cbb7d"
+    },
+    "default": {
+      "benchmark_report": {
+        "path": ".local/geburah-aura-layout-01/bench-default.json",
+        "bytes": 50185,
+        "sha256": "c47a33d47492d483beaee8f0b06465d5a7135ddcfc3c038b6ae3ec8f82e5b2f3"
+      },
+      "cases": {
+        "A1": {
+          "rounds": [
+            {
+              "reused_data": false,
+              "ms_with_observation": 1979.764100004104,
+              "final_private_mib": 266.20703125,
+              "same_observed_state": true,
+              "ms": 1979.764100004104
+            },
+            {
+              "reused_data": true,
+              "ms_with_observation": 1901.2158999976236,
+              "final_private_mib": 284.58984375,
+              "same_observed_state": true,
+              "ms": 1901.2158999976236
+            },
+            {
+              "reused_data": true,
+              "ms_with_observation": 1905.3233999875374,
+              "final_private_mib": 300.87109375,
+              "same_observed_state": true,
+              "ms": 1905.3233999875374
+            },
+            {
+              "reused_data": true,
+              "ms_with_observation": 2022.6761999947485,
+              "final_private_mib": 271.59765625,
+              "same_observed_state": true,
+              "ms": 2022.6761999947485
+            }
+          ],
+          "command": {
+            "path": ".local/geburah-aura-layout-01/bench-default-A1/command.json",
+            "bytes": 1450,
+            "sha256": "2c7b5798c34fd53ffbf9b448eb71ee8511ee298c3fe4349ca59246edf2c75c6f"
+          }
+        },
+        "B1": {
+          "rounds": [
+            {
+              "reused_data": false,
+              "ms_with_observation": 2007.0700999931432,
+              "final_private_mib": 255.35546875,
+              "same_observed_state": true,
+              "ms": 2007.0700999931432
+            },
+            {
+              "reused_data": true,
+              "ms_with_observation": 2031.127900001593,
+              "final_private_mib": 284.73828125,
+              "same_observed_state": true,
+              "ms": 2031.127900001593
+            },
+            {
+              "reused_data": true,
+              "ms_with_observation": 2000.9790000040084,
+              "final_private_mib": 271.73828125,
+              "same_observed_state": true,
+              "ms": 2000.9790000040084
+            },
+            {
+              "reused_data": true,
+              "ms_with_observation": 2167.5496000098065,
+              "final_private_mib": 270.859375,
+              "same_observed_state": true,
+              "ms": 2167.5496000098065
+            }
+          ],
+          "command": {
+            "path": ".local/geburah-aura-layout-01/bench-default-B1/command.json",
+            "bytes": 1565,
+            "sha256": "35f53f9e080f9c8723386880e02855d4a1d36c8639f6be8c01c542ce41bddab2"
+          }
+        },
+        "B2": {
+          "rounds": [
+            {
+              "reused_data": false,
+              "ms_with_observation": 2143.65889999317,
+              "final_private_mib": 254.83984375,
+              "same_observed_state": true,
+              "ms": 2143.65889999317
+            },
+            {
+              "reused_data": true,
+              "ms_with_observation": 2022.5617999967653,
+              "final_private_mib": 273.28125,
+              "same_observed_state": true,
+              "ms": 2022.5617999967653
+            },
+            {
+              "reused_data": true,
+              "ms_with_observation": 2059.242400006042,
+              "final_private_mib": 284.80859375,
+              "same_observed_state": true,
+              "ms": 2059.242400006042
+            },
+            {
+              "reused_data": true,
+              "ms_with_observation": 2059.6367999969516,
+              "final_private_mib": 271.7890625,
+              "same_observed_state": true,
+              "ms": 2059.6367999969516
+            }
+          ],
+          "command": {
+            "path": ".local/geburah-aura-layout-01/bench-default-B2/command.json",
+            "bytes": 1565,
+            "sha256": "fedcad8208a2474a267c8f236531cf6b08b9887fd929fc833b4602c057ab7c77"
+          }
+        },
+        "A2": {
+          "rounds": [
+            {
+              "reused_data": false,
+              "ms_with_observation": 1953.2651000045007,
+              "final_private_mib": 254.4921875,
+              "same_observed_state": true,
+              "ms": 1953.2651000045007
+            },
+            {
+              "reused_data": true,
+              "ms_with_observation": 2024.7817999916151,
+              "final_private_mib": 285.16015625,
+              "same_observed_state": true,
+              "ms": 2024.7817999916151
+            },
+            {
+              "reused_data": true,
+              "ms_with_observation": 2012.201699995785,
+              "final_private_mib": 256.3359375,
+              "same_observed_state": true,
+              "ms": 2012.201699995785
+            },
+            {
+              "reused_data": true,
+              "ms_with_observation": 2022.1250999893527,
+              "final_private_mib": 272.5546875,
+              "same_observed_state": true,
+              "ms": 2022.1250999893527
+            }
+          ],
+          "command": {
+            "path": ".local/geburah-aura-layout-01/bench-default-A2/command.json",
+            "bytes": 1450,
+            "sha256": "612e37ac0d86901b53fe255d8e41e32f64f6c65b5f7bb4000877d162e3daf763"
+          }
+        }
+      },
+      "base": {
+        "warm_rounds": 6,
+        "median_ms": 2017.1633999925689,
+        "median_final_private_mib": 278.572265625
+      },
+      "candidate": {
+        "warm_rounds": 6,
+        "median_ms": 2045.1851500038174,
+        "median_final_private_mib": 272.53515625
+      }
+    },
+    "deferred": {
+      "benchmark_report": {
+        "path": ".local/geburah-aura-layout-01/bench-deferred.json",
+        "bytes": 50211,
+        "sha256": "bf7cb78d008c24b39aa15259e9d16adc26f1d05ce8c90eb6f6f62a5c64d2609e"
+      },
+      "cases": {
+        "A1": {
+          "rounds": [
+            {
+              "reused_data": false,
+              "ms_with_observation": 1892.2545000095852,
+              "final_private_mib": 495.9765625,
+              "same_observed_state": true,
+              "postbattle_collection_ms": 36.09550000692252,
+              "sampled_peak_private_mib": 495.9765625,
+              "ms": 1928.3500000165077
+            },
+            {
+              "reused_data": true,
+              "ms_with_observation": 1683.1586000043899,
+              "final_private_mib": 513.609375,
+              "same_observed_state": true,
+              "postbattle_collection_ms": 17.329399997834116,
+              "sampled_peak_private_mib": 513.609375,
+              "ms": 1700.488000002224
+            },
+            {
+              "reused_data": true,
+              "ms_with_observation": 1746.8458999937866,
+              "final_private_mib": 513.87890625,
+              "same_observed_state": true,
+              "postbattle_collection_ms": 27.008500008378178,
+              "sampled_peak_private_mib": 513.87890625,
+              "ms": 1773.8544000021648
+            },
+            {
+              "reused_data": true,
+              "ms_with_observation": 1769.8413000034634,
+              "final_private_mib": 514.12890625,
+              "same_observed_state": true,
+              "postbattle_collection_ms": 26.601000005030073,
+              "sampled_peak_private_mib": 514.12890625,
+              "ms": 1796.4423000084935
+            }
+          ],
+          "command": {
+            "path": ".local/geburah-aura-layout-01/bench-deferred-A1/command.json",
+            "bytes": 1475,
+            "sha256": "9a60fe96617265037f831fbd441115c9d645e46c576787dedd18efd6bf1b4507"
+          }
+        },
+        "B1": {
+          "rounds": [
+            {
+              "reused_data": false,
+              "ms_with_observation": 1821.5423000074225,
+              "final_private_mib": 495.9765625,
+              "same_observed_state": true,
+              "postbattle_collection_ms": 37.63240000989754,
+              "sampled_peak_private_mib": 495.9765625,
+              "ms": 1859.17470001732
+            },
+            {
+              "reused_data": true,
+              "ms_with_observation": 1800.5713000020478,
+              "final_private_mib": 513.609375,
+              "same_observed_state": true,
+              "postbattle_collection_ms": 25.756400005775504,
+              "sampled_peak_private_mib": 513.609375,
+              "ms": 1826.3277000078233
+            },
+            {
+              "reused_data": true,
+              "ms_with_observation": 1729.4453000067733,
+              "final_private_mib": 514.4140625,
+              "same_observed_state": true,
+              "postbattle_collection_ms": 36.62810000241734,
+              "sampled_peak_private_mib": 514.4140625,
+              "ms": 1766.0734000091907
+            },
+            {
+              "reused_data": true,
+              "ms_with_observation": 1746.7764000030002,
+              "final_private_mib": 514.6640625,
+              "same_observed_state": true,
+              "postbattle_collection_ms": 43.34020000533201,
+              "sampled_peak_private_mib": 514.6640625,
+              "ms": 1790.1166000083322
+            }
+          ],
+          "command": {
+            "path": ".local/geburah-aura-layout-01/bench-deferred-B1/command.json",
+            "bytes": 1590,
+            "sha256": "90b0b8973a9806f62028810dd35d5ad3b19a47e167115cb092280987037ae795"
+          }
+        },
+        "B2": {
+          "rounds": [
+            {
+              "reused_data": false,
+              "ms_with_observation": 1840.5877000041073,
+              "final_private_mib": 496.4921875,
+              "same_observed_state": true,
+              "postbattle_collection_ms": 35.014600012800656,
+              "sampled_peak_private_mib": 496.4921875,
+              "ms": 1875.602300016908
+            },
+            {
+              "reused_data": true,
+              "ms_with_observation": 1688.2313000096474,
+              "final_private_mib": 514.125,
+              "same_observed_state": true,
+              "postbattle_collection_ms": 28.126099990913644,
+              "sampled_peak_private_mib": 514.125,
+              "ms": 1716.357400000561
+            },
+            {
+              "reused_data": true,
+              "ms_with_observation": 1864.9671000021044,
+              "final_private_mib": 514.375,
+              "same_observed_state": true,
+              "postbattle_collection_ms": 26.823200008948334,
+              "sampled_peak_private_mib": 514.375,
+              "ms": 1891.7903000110528
+            },
+            {
+              "reused_data": true,
+              "ms_with_observation": 1696.352900005877,
+              "final_private_mib": 514.625,
+              "same_observed_state": true,
+              "postbattle_collection_ms": 22.3765000118874,
+              "sampled_peak_private_mib": 514.625,
+              "ms": 1718.7294000177644
+            }
+          ],
+          "command": {
+            "path": ".local/geburah-aura-layout-01/bench-deferred-B2/command.json",
+            "bytes": 1590,
+            "sha256": "a0a6dbd5e195950adfcdd323d43b6acce6d719160b1cc8abd105d617e251cf25"
+          }
+        },
+        "A2": {
+          "rounds": [
+            {
+              "reused_data": false,
+              "ms_with_observation": 1882.9465999879176,
+              "final_private_mib": 496.1953125,
+              "same_observed_state": true,
+              "postbattle_collection_ms": 27.488200008519925,
+              "sampled_peak_private_mib": 496.1953125,
+              "ms": 1910.4347999964375
+            },
+            {
+              "reused_data": true,
+              "ms_with_observation": 1810.3492999944137,
+              "final_private_mib": 513.58203125,
+              "same_observed_state": true,
+              "postbattle_collection_ms": 24.05910000379663,
+              "sampled_peak_private_mib": 513.58203125,
+              "ms": 1834.4083999982104
+            },
+            {
+              "reused_data": true,
+              "ms_with_observation": 1700.2771999977995,
+              "final_private_mib": 513.83203125,
+              "same_observed_state": true,
+              "postbattle_collection_ms": 51.524299997254275,
+              "sampled_peak_private_mib": 513.83203125,
+              "ms": 1751.8014999950537
+            },
+            {
+              "reused_data": true,
+              "ms_with_observation": 1728.1414000026416,
+              "final_private_mib": 514.0859375,
+              "same_observed_state": true,
+              "postbattle_collection_ms": 25.360999992699362,
+              "sampled_peak_private_mib": 514.0859375,
+              "ms": 1753.502399995341
+            }
+          ],
+          "command": {
+            "path": ".local/geburah-aura-layout-01/bench-deferred-A2/command.json",
+            "bytes": 1475,
+            "sha256": "807702990bde0c96e7d93f0e91490885cd50d631570c5afac8101c090d640c2b"
+          }
+        }
+      },
+      "base": {
+        "warm_rounds": 6,
+        "median_ms": 1763.6783999987529,
+        "median_final_private_mib": 513.85546875,
+        "median_sampled_peak_private_mib": 513.85546875
+      },
+      "candidate": {
+        "warm_rounds": 6,
+        "median_ms": 1778.0950000087614,
+        "median_final_private_mib": 514.39453125,
+        "median_sampled_peak_private_mib": 514.39453125
+      }
+    }
+  },
+  "aura_effect_scan": {
+    "default": {
+      "benchmark_report": {
+        "path": ".local/geburah-aura-layout-01/bench-default-effect.json",
+        "bytes": 50243,
+        "sha256": "f1cf4e70b9f2c68e300a21a9b3a7da8c7bd43239b7067989c384042c8bd82de1"
+      },
+      "cases": {
+        "A1": {
+          "rounds": [
+            {
+              "reused_data": false,
+              "ms_with_observation": 2109.653300009086,
+              "final_private_mib": 266.40625,
+              "same_observed_state": true,
+              "ms": 2109.653300009086
+            },
+            {
+              "reused_data": true,
+              "ms_with_observation": 1925.012699997751,
+              "final_private_mib": 284.79296875,
+              "same_observed_state": true,
+              "ms": 1925.012699997751
+            },
+            {
+              "reused_data": true,
+              "ms_with_observation": 2083.220500004245,
+              "final_private_mib": 301.07421875,
+              "same_observed_state": true,
+              "ms": 2083.220500004245
+            },
+            {
+              "reused_data": true,
+              "ms_with_observation": 2016.9634000048973,
+              "final_private_mib": 283.484375,
+              "same_observed_state": true,
+              "ms": 2016.9634000048973
+            }
+          ],
+          "command": {
+            "path": ".local/geburah-aura-layout-01/bench-default-effect-A1/command.json",
+            "bytes": 1457,
+            "sha256": "ebd566916770c4437dd0a5eb0648a458bd33af33de2067cdf7c052f06cffd1e7"
+          }
+        },
+        "B1": {
+          "rounds": [
+            {
+              "reused_data": false,
+              "ms_with_observation": 2012.0917999884114,
+              "final_private_mib": 255.17578125,
+              "same_observed_state": true,
+              "ms": 2012.0917999884114
+            },
+            {
+              "reused_data": true,
+              "ms_with_observation": 2004.5379999937722,
+              "final_private_mib": 284.7421875,
+              "same_observed_state": true,
+              "ms": 2004.5379999937722
+            },
+            {
+              "reused_data": true,
+              "ms_with_observation": 2019.57279999624,
+              "final_private_mib": 272.51171875,
+              "same_observed_state": true,
+              "ms": 2019.57279999624
+            },
+            {
+              "reused_data": true,
+              "ms_with_observation": 2025.0668999942718,
+              "final_private_mib": 272.8515625,
+              "same_observed_state": true,
+              "ms": 2025.0668999942718
+            }
+          ],
+          "command": {
+            "path": ".local/geburah-aura-layout-01/bench-default-effect-B1/command.json",
+            "bytes": 1577,
+            "sha256": "4f4c2d3f0a680bfdba7654bf098e9e3f4f3ff7d6d2f742cf720c7eb518799b79"
+          }
+        },
+        "B2": {
+          "rounds": [
+            {
+              "reused_data": false,
+              "ms_with_observation": 1956.1780000076396,
+              "final_private_mib": 255.45703125,
+              "same_observed_state": true,
+              "ms": 1956.1780000076396
+            },
+            {
+              "reused_data": true,
+              "ms_with_observation": 1911.0668999928748,
+              "final_private_mib": 285.26953125,
+              "same_observed_state": true,
+              "ms": 1911.0668999928748
+            },
+            {
+              "reused_data": true,
+              "ms_with_observation": 2006.3301999907708,
+              "final_private_mib": 272.7578125,
+              "same_observed_state": true,
+              "ms": 2006.3301999907708
+            },
+            {
+              "reused_data": true,
+              "ms_with_observation": 2022.2544999996899,
+              "final_private_mib": 272.48046875,
+              "same_observed_state": true,
+              "ms": 2022.2544999996899
+            }
+          ],
+          "command": {
+            "path": ".local/geburah-aura-layout-01/bench-default-effect-B2/command.json",
+            "bytes": 1577,
+            "sha256": "16b73fe7037876bf122676cabb10aabea63ced9050ab3b1bb003e3d6c21234d0"
+          }
+        },
+        "A2": {
+          "rounds": [
+            {
+              "reused_data": false,
+              "ms_with_observation": 1919.356999991578,
+              "final_private_mib": 255.04296875,
+              "same_observed_state": true,
+              "ms": 1919.356999991578
+            },
+            {
+              "reused_data": true,
+              "ms_with_observation": 2112.3521999979857,
+              "final_private_mib": 284.7734375,
+              "same_observed_state": true,
+              "ms": 2112.3521999979857
+            },
+            {
+              "reused_data": true,
+              "ms_with_observation": 1994.6180999977514,
+              "final_private_mib": 278.47265625,
+              "same_observed_state": true,
+              "ms": 1994.6180999977514
+            },
+            {
+              "reused_data": true,
+              "ms_with_observation": 2002.8098999900976,
+              "final_private_mib": 273.24609375,
+              "same_observed_state": true,
+              "ms": 2002.8098999900976
+            }
+          ],
+          "command": {
+            "path": ".local/geburah-aura-layout-01/bench-default-effect-A2/command.json",
+            "bytes": 1457,
+            "sha256": "bcbb17e35eaed745def9b8dbc343fa00355f09d7d97b68bcf08c7bb9f112bd33"
+          }
+        }
+      },
+      "base": {
+        "warm_rounds": 6,
+        "median_ms": 2009.8866499974974,
+        "median_final_private_mib": 284.12890625
+      },
+      "candidate": {
+        "warm_rounds": 6,
+        "median_ms": 2012.9514999935054,
+        "median_final_private_mib": 272.8046875
+      }
+    },
+    "deferred": {
+      "benchmark_report": {
+        "path": ".local/geburah-aura-layout-01/bench-deferred-effect.json",
+        "bytes": 50259,
+        "sha256": "9d453fc48a326d2f1e07905c78650d090c09d95a5a4c13a0c61fe68761cc214b"
+      },
+      "cases": {
+        "A1": {
+          "rounds": [
+            {
+              "reused_data": false,
+              "ms_with_observation": 1920.543500003987,
+              "final_private_mib": 496.078125,
+              "same_observed_state": true,
+              "postbattle_collection_ms": 17.187099991133437,
+              "sampled_peak_private_mib": 496.078125,
+              "ms": 1937.7305999951204
+            },
+            {
+              "reused_data": true,
+              "ms_with_observation": 1772.4486999941291,
+              "final_private_mib": 513.48046875,
+              "same_observed_state": true,
+              "postbattle_collection_ms": 20.106800002395175,
+              "sampled_peak_private_mib": 513.48046875,
+              "ms": 1792.5554999965243
+            },
+            {
+              "reused_data": true,
+              "ms_with_observation": 1771.7218000034336,
+              "final_private_mib": 513.73046875,
+              "same_observed_state": true,
+              "postbattle_collection_ms": 26.74450000631623,
+              "sampled_peak_private_mib": 513.73046875,
+              "ms": 1798.4663000097498
+            },
+            {
+              "reused_data": true,
+              "ms_with_observation": 1791.2382000067737,
+              "final_private_mib": 513.73046875,
+              "same_observed_state": true,
+              "postbattle_collection_ms": 34.24160000577103,
+              "sampled_peak_private_mib": 513.73046875,
+              "ms": 1825.4798000125447
+            }
+          ],
+          "command": {
+            "path": ".local/geburah-aura-layout-01/bench-deferred-effect-A1/command.json",
+            "bytes": 1482,
+            "sha256": "6374b740a121d4ca715202550a487b10e165a6fcfe84492be53428ad74eca5db"
+          }
+        },
+        "B1": {
+          "rounds": [
+            {
+              "reused_data": false,
+              "ms_with_observation": 1779.5826000074157,
+              "final_private_mib": 479.98828125,
+              "same_observed_state": true,
+              "postbattle_collection_ms": 26.340199998230673,
+              "sampled_peak_private_mib": 479.98828125,
+              "ms": 1805.9228000056464
+            },
+            {
+              "reused_data": true,
+              "ms_with_observation": 1728.3331000071485,
+              "final_private_mib": 497.37109375,
+              "same_observed_state": true,
+              "postbattle_collection_ms": 19.9923000036506,
+              "sampled_peak_private_mib": 497.37109375,
+              "ms": 1748.325400010799
+            },
+            {
+              "reused_data": true,
+              "ms_with_observation": 1739.348199989763,
+              "final_private_mib": 498.17578125,
+              "same_observed_state": true,
+              "postbattle_collection_ms": 25.827399993431754,
+              "sampled_peak_private_mib": 498.17578125,
+              "ms": 1765.1755999831948
+            },
+            {
+              "reused_data": true,
+              "ms_with_observation": 1750.0446000049124,
+              "final_private_mib": 498.42578125,
+              "same_observed_state": true,
+              "postbattle_collection_ms": 37.372799997683614,
+              "sampled_peak_private_mib": 498.42578125,
+              "ms": 1787.417400002596
+            }
+          ],
+          "command": {
+            "path": ".local/geburah-aura-layout-01/bench-deferred-effect-B1/command.json",
+            "bytes": 1602,
+            "sha256": "a582442ac4121945b8dc619ab9119cb035899bd06473f9118244b919bc20a56f"
+          }
+        },
+        "B2": {
+          "rounds": [
+            {
+              "reused_data": false,
+              "ms_with_observation": 1822.0596000028308,
+              "final_private_mib": 480.19921875,
+              "same_observed_state": true,
+              "postbattle_collection_ms": 16.57189999241382,
+              "sampled_peak_private_mib": 480.19921875,
+              "ms": 1838.6314999952447
+            },
+            {
+              "reused_data": true,
+              "ms_with_observation": 1702.4173999961931,
+              "final_private_mib": 497.58203125,
+              "same_observed_state": true,
+              "postbattle_collection_ms": 31.962799999746494,
+              "sampled_peak_private_mib": 497.58203125,
+              "ms": 1734.3801999959396
+            },
+            {
+              "reused_data": true,
+              "ms_with_observation": 1781.6974000015762,
+              "final_private_mib": 497.83203125,
+              "same_observed_state": true,
+              "postbattle_collection_ms": 30.116499998257495,
+              "sampled_peak_private_mib": 497.83203125,
+              "ms": 1811.8138999998337
+            },
+            {
+              "reused_data": true,
+              "ms_with_observation": 1759.4202000036603,
+              "final_private_mib": 498.08203125,
+              "same_observed_state": true,
+              "postbattle_collection_ms": 39.32240001449827,
+              "sampled_peak_private_mib": 498.08203125,
+              "ms": 1798.7426000181586
+            }
+          ],
+          "command": {
+            "path": ".local/geburah-aura-layout-01/bench-deferred-effect-B2/command.json",
+            "bytes": 1602,
+            "sha256": "4bafc3f3e20380fe258a99b091c15d5c67aeaf60b10a603850b84340ea5468cf"
+          }
+        },
+        "A2": {
+          "rounds": [
+            {
+              "reused_data": false,
+              "ms_with_observation": 1877.2947999968892,
+              "final_private_mib": 496.9296875,
+              "same_observed_state": true,
+              "postbattle_collection_ms": 12.349800002994016,
+              "sampled_peak_private_mib": 496.9296875,
+              "ms": 1889.6445999998832
+            },
+            {
+              "reused_data": true,
+              "ms_with_observation": 1707.8708000044571,
+              "final_private_mib": 514.3125,
+              "same_observed_state": true,
+              "postbattle_collection_ms": 22.70630000566598,
+              "sampled_peak_private_mib": 514.3125,
+              "ms": 1730.577100010123
+            },
+            {
+              "reused_data": true,
+              "ms_with_observation": 1923.656699989806,
+              "final_private_mib": 514.56640625,
+              "same_observed_state": true,
+              "postbattle_collection_ms": 41.20160000456963,
+              "sampled_peak_private_mib": 514.56640625,
+              "ms": 1964.8582999943756
+            },
+            {
+              "reused_data": true,
+              "ms_with_observation": 1741.2631000042893,
+              "final_private_mib": 514.828125,
+              "same_observed_state": true,
+              "postbattle_collection_ms": 35.49399999610614,
+              "sampled_peak_private_mib": 514.828125,
+              "ms": 1776.7571000003954
+            }
+          ],
+          "command": {
+            "path": ".local/geburah-aura-layout-01/bench-deferred-effect-A2/command.json",
+            "bytes": 1482,
+            "sha256": "f85fd2f86e796bcb507305e47a40a407f413096dae467fd554788603d3d26ac4"
+          }
+        }
+      },
+      "base": {
+        "warm_rounds": 6,
+        "median_ms": 1795.510900003137,
+        "median_final_private_mib": 514.021484375,
+        "median_sampled_peak_private_mib": 514.021484375
+      },
+      "candidate": {
+        "warm_rounds": 6,
+        "median_ms": 1776.2964999928954,
+        "median_final_private_mib": 497.95703125,
+        "median_sampled_peak_private_mib": 497.95703125
+      }
+    }
+  },
+  "allocation_diagnostics": {
+    "alloc-original": {
+      "raw": {
+        "path": ".local/geburah-aura-layout-01/alloc-original/profile.json",
+        "bytes": 518423,
+        "sha256": "e3da8299d429b1ea418955fa21cd9daf66db46ce98905750ad38f0aaaf1e1bf4"
+      },
+      "balanced": true,
+      "dropped": 0,
+      "managed_object_allocations": 2720051,
+      "aura_methods": [
+        {
+          "name": "Aura.Update",
+          "rva": "0x1334a70",
+          "calls": 20520,
+          "inclusive": 5924945,
+          "exclusive": 146527,
+          "maximum": 34927
+        },
+        {
+          "name": "Aura.ProcessHit",
+          "rva": "0x1335460",
+          "calls": 9914,
+          "inclusive": 5778418,
+          "exclusive": 606478,
+          "maximum": 34911
+        },
+        {
+          "name": "Aura.FindCollideTargets",
+          "rva": "0x13362c0",
+          "calls": 9914,
+          "inclusive": 2501519,
+          "exclusive": 578082,
+          "maximum": 31723
+        },
+        {
+          "name": "Aura.ApplyAbility",
+          "rva": "0x1336570",
+          "calls": 32434,
+          "inclusive": 2670421,
+          "exclusive": 2670421,
+          "maximum": 33890
+        },
+        {
+          "name": "Aura.RemoveAll",
+          "rva": "0x6dca6d0",
+          "calls": 217419,
+          "inclusive": 1103827,
+          "exclusive": 1017141,
+          "maximum": 1258
+        },
+        {
+          "name": "Aura.Collision",
+          "rva": "0x11ccb20",
+          "calls": 87360,
+          "inclusive": 270124,
+          "exclusive": 270124,
+          "maximum": 960
+        }
+      ],
+      "clock_hz": 10000000
+    },
+    "alloc-fused": {
+      "raw": {
+        "path": ".local/geburah-aura-layout-01/alloc-fused/profile.json",
+        "bytes": 518246,
+        "sha256": "4ff8911aa3b0924fb9e09eaa440509f6f0846664e24dfd7f4dc531e1a3d8c32a"
+      },
+      "balanced": true,
+      "dropped": 0,
+      "managed_object_allocations": 2710137,
+      "aura_methods": [
+        {
+          "name": "Aura.Update",
+          "rva": "0x1334a70",
+          "calls": 20520,
+          "inclusive": 5845754,
+          "exclusive": 158672,
+          "maximum": 38781
+        },
+        {
+          "name": "Aura.ProcessHit",
+          "rva": "0x1335460",
+          "calls": 9914,
+          "inclusive": 5687082,
+          "exclusive": 567632,
+          "maximum": 38748
+        },
+        {
+          "name": "Aura.FindCollideTargets",
+          "rva": "0x13362c0",
+          "calls": 9914,
+          "inclusive": 2350293,
+          "exclusive": 572185,
+          "maximum": 30482
+        },
+        {
+          "name": "Aura.ApplyAbility",
+          "rva": "0x1336570",
+          "calls": 32434,
+          "inclusive": 2769157,
+          "exclusive": 2769157,
+          "maximum": 36335
+        },
+        {
+          "name": "Aura.RemoveAll",
+          "rva": "0x6dca6d0",
+          "calls": 207505,
+          "inclusive": 856028,
+          "exclusive": 854121,
+          "maximum": 1382
+        },
+        {
+          "name": "Aura.Collision",
+          "rva": "0x11ccb20",
+          "calls": 87360,
+          "inclusive": 269627,
+          "exclusive": 269627,
+          "maximum": 1462
+        }
+      ],
+      "clock_hz": 10000000
+    },
+    "alloc-effect": {
+      "raw": {
+        "path": ".local/geburah-aura-layout-01/alloc-effect/profile.json",
+        "bytes": 516966,
+        "sha256": "010b70f350c477f4b36d354039f7295ba256c4ea5af90bd04e64ccd6196df289"
+      },
+      "balanced": true,
+      "dropped": 0,
+      "managed_object_allocations": 2549023,
+      "aura_methods": [
+        {
+          "name": "Aura.Update",
+          "rva": "0x1334a70",
+          "calls": 20520,
+          "inclusive": 4741206,
+          "exclusive": 149730,
+          "maximum": 34853
+        },
+        {
+          "name": "Aura.ProcessHit",
+          "rva": "0x1335460",
+          "calls": 9914,
+          "inclusive": 4591476,
+          "exclusive": 621730,
+          "maximum": 34830
+        },
+        {
+          "name": "Aura.FindCollideTargets",
+          "rva": "0x13362c0",
+          "calls": 9914,
+          "inclusive": 2450504,
+          "exclusive": 545872,
+          "maximum": 24974
+        },
+        {
+          "name": "Aura.ApplyAbility",
+          "rva": "0x1336570",
+          "calls": 32434,
+          "inclusive": 1519242,
+          "exclusive": 1519242,
+          "maximum": 34479
+        },
+        {
+          "name": "Aura.RemoveAll",
+          "rva": "0x6dca6d0",
+          "calls": 217419,
+          "inclusive": 1095680,
+          "exclusive": 1011297,
+          "maximum": 1180
+        },
+        {
+          "name": "Aura.Collision",
+          "rva": "0x11ccb20",
+          "calls": 87360,
+          "inclusive": 265122,
+          "exclusive": 265122,
+          "maximum": 530
+        }
+      ],
+      "clock_hz": 10000000
+    }
+  },
+  "effect_type_diagnostic": {
+    "path": ".local/geburah-aura-layout-01/effect-shape/profile.json",
+    "bytes": 518653,
+    "sha256": "6dff8397796081628a5fb2f064cc84e70b4ff1306702f61bd2dc30653149da65"
+  },
+  "build": {
+    "release": {
+      "path": ".local/geburah-aura-layout-01/official-build/ba-aura-effect-scan.build.json",
+      "bytes": 707,
+      "sha256": "c5536230b7943507ed86d1557e8cb2283dad799a95715710114f981380575fe8"
+    },
+    "prototype": {
+      "path": ".local/geburah-aura-layout-01/ba-aura-effect-scan.dll",
+      "bytes": 166912,
+      "sha256": "77dba78d434e64acc13f151a6a7c533a10f660a29b1490b133a8fb9f3589972d"
+    },
+    "nonmatching_sections": [
+      ".buildid"
+    ],
+    "sections": {
+      ".text": {
+        "rva": 4096,
+        "size": 134656,
+        "sha256": "2ce85cf64259e49995cf8c713c9532f20e8b2706a13d554e02fabbed740b7413"
+      },
+      ".rdata": {
+        "rva": 139264,
+        "size": 23040,
+        "sha256": "4689e4488947e276da99021f8e24eb22f7c4b70f755921f48a168cf0ac3b591f"
+      },
+      ".buildid": {
+        "rva": 163840,
+        "size": 512,
+        "sha256": "d6ab7ef3ce73b291445a297b35782acd1d61476256bd037bf06d7ebc0588bdfb"
+      },
+      ".data": {
+        "rva": 167936,
+        "size": 512,
+        "sha256": "86e3bd430ef890db5eebeab856e2bc973a5eac1988ca9d25dc327dd2ddaa0862"
+      },
+      ".pdata": {
+        "rva": 176128,
+        "size": 6144,
+        "sha256": "406a4f0cc184e5720d31bc52b39eeb0fe155025dc2594839873d8a5ecc001258"
+      },
+      ".tls": {
+        "rva": 184320,
+        "size": 512,
+        "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+      },
+      ".reloc": {
+        "rva": 188416,
+        "size": 512,
+        "sha256": "bb403a19835705a91f82ce49c7d5b494391c7c4ade6802bda168ba0e114b515d"
+      }
+    }
+  },
+  "original_frame_trace": {
+    "path": ".local/geburah-update-validation-01/baseline-full/checkpoints.jsonl.gz",
+    "bytes": 57747557,
+    "sha256": "ce0afa00d92a53952dda6aab55446156caba631b5cb2c55e4f3020e61038efed"
+  },
+  "full_replay": {
+    "default": {
+      "logic_frames": 7200,
+      "accepted_ex": 52,
+      "records": 7201,
+      "stride": 1,
+      "raw_matches_original": true,
+      "decoded_sha256": "c5c6f464fb4ff5704c6a75f28978506964dc0288ed87689f4164e7cdc94cf0fc",
+      "configuration": {
+        "path": ".local/geburah-aura-layout-01/release-full-default/configuration.json",
+        "bytes": 37863,
+        "sha256": "4008668f2983902a3fcd8c59b9203d63c357c8d9ee8b95e80e84745975f24758"
+      },
+      "report": {
+        "path": ".local/geburah-aura-layout-01/release-full-default/report.json",
+        "bytes": 272064,
+        "sha256": "0a37c424555e1c95aabf391b45eb9ab6f15fd21719e9d7bfee4d37bbf250abc3"
+      },
+      "checkpoints": {
+        "path": ".local/geburah-aura-layout-01/release-full-default/checkpoints.jsonl.gz",
+        "bytes": 57747557,
+        "sha256": "daac5b15726db6cb8cf1b0a66c035dc3152b8e345598ce12d4ac90f7609e4e7c"
+      }
+    },
+    "deferred": {
+      "logic_frames": 7200,
+      "accepted_ex": 52,
+      "records": 7201,
+      "stride": 1,
+      "raw_matches_original": true,
+      "decoded_sha256": "c5c6f464fb4ff5704c6a75f28978506964dc0288ed87689f4164e7cdc94cf0fc",
+      "configuration": {
+        "path": ".local/geburah-aura-layout-01/release-full-deferred/configuration.json",
+        "bytes": 37863,
+        "sha256": "4008668f2983902a3fcd8c59b9203d63c357c8d9ee8b95e80e84745975f24758"
+      },
+      "report": {
+        "path": ".local/geburah-aura-layout-01/release-full-deferred/report.json",
+        "bytes": 272077,
+        "sha256": "96acdcffefbd198006e6777bc30f3ea02389f624510bce86264d1369c525e3fb"
+      },
+      "checkpoints": {
+        "path": ".local/geburah-aura-layout-01/release-full-deferred/checkpoints.jsonl.gz",
+        "bytes": 57747557,
+        "sha256": "daac5b15726db6cb8cf1b0a66c035dc3152b8e345598ce12d4ac90f7609e4e7c"
+      }
+    }
+  },
+  "additional_seed": {
+    "no_ex_comparison": {
+      "path": ".local/geburah-aura-layout-01/holdout-609-no-ex.json",
+      "bytes": 522,
+      "sha256": "fb89fa453a7bc8a08550d236f9d17fdbf7d1411698f3cabeeaef8e0bfc6d4a70"
+    },
+    "no_ex_axis": {
+      "path": ".local/geburah-aura-layout-01/holdout-609-no-ex-axis.json",
+      "bytes": 115,
+      "sha256": "d98fa08fe81b28bce6d5d18d1dcb2b6d8d3cd4a68167b268631951a5aa09aeb0"
+    },
+    "fixed_axis_reference_error": {
+      "path": ".local/geburah-aura-layout-01/holdout-609-reference/stderr.log",
+      "bytes": 659,
+      "sha256": "ad3b7f70dedc7adab75887b4d8cd91b2eb680bacdeabdef9358bd6e234753534"
+    }
+  },
+  "offline_pack": {
+    "manifest": {
+      "path": ".local/geburah-aura-layout-01/offline-release/pack.json",
+      "bytes": 295458,
+      "sha256": "4f25c6a11d633c0638561b75ea1535e5f27a5015ff10c64f087c4b5c50a7f216"
+    },
+    "create_command": {
+      "path": ".local/geburah-aura-layout-01/offline-create-command.json",
+      "bytes": 1284,
+      "sha256": "965cbd30646f1e419d333dcca0ebbce867b36bc55a2668a662eca4bf966e3016"
+    },
+    "replays": {
+      "default": {
+        "logic_frames": 7200,
+        "accepted_ex": 52,
+        "records": 241,
+        "stride": 30,
+        "raw_matches_original": true,
+        "decoded_sha256": "1fd4fd095ffe037519671f5ddb58e110d60a09b03b5451a4ed113aab34b1d96d",
+        "configuration": {
+          "path": ".local/geburah-aura-layout-01/offline-default/configuration.json",
+          "bytes": 37864,
+          "sha256": "3a559b58cee84ca18a37adce5667637045bcf3adc9d9f7848e65361834c4043a"
+        },
+        "report": {
+          "path": ".local/geburah-aura-layout-01/offline-default/report.json",
+          "bytes": 272189,
+          "sha256": "962a1e67f66fd1c5f3fa821a43e12e6152d2d776458a1805b8f6fcb802b03b10"
+        },
+        "checkpoints": {
+          "path": ".local/geburah-aura-layout-01/offline-default/checkpoints.jsonl.gz",
+          "bytes": 1933092,
+          "sha256": "aa9243872d229ef4e5c9c90282759e0ecfaae388c11aa94a1f3a3e53ce4fb55f"
+        }
+      },
+      "deferred": {
+        "logic_frames": 7200,
+        "accepted_ex": 52,
+        "records": 241,
+        "stride": 30,
+        "raw_matches_original": true,
+        "decoded_sha256": "1fd4fd095ffe037519671f5ddb58e110d60a09b03b5451a4ed113aab34b1d96d",
+        "configuration": {
+          "path": ".local/geburah-aura-layout-01/offline-deferred/configuration.json",
+          "bytes": 37864,
+          "sha256": "3a559b58cee84ca18a37adce5667637045bcf3adc9d9f7848e65361834c4043a"
+        },
+        "report": {
+          "path": ".local/geburah-aura-layout-01/offline-deferred/report.json",
+          "bytes": 272188,
+          "sha256": "3302363979e3245b4900c4bf02a3a322002473039b60de355d323d2b788a53ad"
+        },
+        "checkpoints": {
+          "path": ".local/geburah-aura-layout-01/offline-deferred/checkpoints.jsonl.gz",
+          "bytes": 1933092,
+          "sha256": "3ae93397beadedcdcb85d8ec0f3224c7256ec33a8d041a46159086c25dd1c9a0"
+        }
+      }
+    }
+  }
+}

@@ -35,6 +35,8 @@ NATIVE_HELPERS = (
      'native-entity-traversal.c', 'ba-entity-traversal.dll'),
     ('passive_scan', ('native_passive_scan.py', 'native_entity_traversal.py', 'native_position_center.py'),
      'native-passive-scan.c', 'ba-passive-scan.dll'),
+    ('aura_effect_scan', ('native_aura_effect_scan.py', 'native_position_center.py'),
+     'native-aura-effect-scan.c', 'ba-aura-effect-scan.dll'),
 )
 COROUTINE_UPDATE_FILES = ('host/native_update.py', 'host/native_coroutines.py')
 RUN_FLAGS = ('buffs', 'internals', 'support', 'queues', 'world', 'boss_state', 'compress_checkpoints',

@@ -252,3 +252,29 @@ $passiveScan = "$run/ba-passive-scan.dll"
 ```
 
 向工作进程传入 `--experimental-passive-scan $passiveScan` 启用。打包时添加 `--passive-scan $passiveScan`，包内用不带路径的 `--experimental-passive-scan`。
+
+## 光环命中的角色现有效果查询
+
+`Aura.ApplyAbility` 的指定调用点查询角色的四组现有效果。辅助库在原生类型和方法布局符合预期时，按原组别和列表顺序读取当前数组。它保留原生匹配委托、首次命中的短路，以及每次前进前的列表版本检查。匹配结果继续由 `Aura.ApplyAbility` 用于决定是否应用效果。其他类型和原生初始化阶段沿用原调用。
+
+| 同批等预算热跑中位数 | 对照版本 | 直接扫描效果列表 |
+| --- | ---: | ---: |
+| 默认 GC 单局耗时 | 2,009.887 ms | 2,012.951 ms |
+| 默认 GC 终局进程私有内存 | 284.13 MiB | 272.80 MiB |
+| 延迟 GC 单局耗时，含赛后回收 | 1,795.511 ms | 1,776.296 ms |
+| 延迟 GC 采样峰值私有内存 | 514.02 MiB | 497.96 MiB |
+
+各配置使用 ABBA 顺序运行 6 次热跑和 2 次冷跑，计时观测间隔均为 600 帧。延迟 GC 的热跑中位数缩短 1.07%，默认 GC 的耗时在这批样本中基本持平。另行插桩记录了 32,434 次原生光环效果应用和 171,028 次减少的托管对象分配。[计时样本、逐帧记录与指纹](evidence/20261204-geburah-aura-effect-scan.json)
+
+正式构建的两种 GC 配置各推进 7,200 逻辑帧，52 次 EX 均接受，解压后的 7,201 条状态记录与原版逐字节一致。使用包内 Python 从临时目录复跑，两种配置各通过 241 点对照。种子 609 下固定轴在对照路径遇到卡牌未就绪，另用该种子执行无 EX 回合，105 个状态采样点与关闭辅助库时一致。
+
+碰撞过滤原型复用原生列表的数组，按顺序调用相同的碰撞判断。原型少分配 9,914 个托管对象，默认 GC 和延迟 GC 两组整局中位数分别增加了约 28 ms 和 14 ms。保留该试验的数据供后续比较。
+
+```powershell
+$auraEffectScan = "$run/ba-aura-effect-scan.dll"
+& $py tools/native-host/build-native-loop.py --zig $zig --output $auraEffectScan --aura-effect-scan
+```
+
+向工作进程传入 `--experimental-aura-effect-scan $auraEffectScan` 启用。打包时添加 `--aura-effect-scan $auraEffectScan`，包内用 `--experimental-aura-effect-scan`。
+
+复用现有辅助库及其构建清单时，打包会校验源码字节的 SHA-256。换行格式发生变化后，可用当前源码重新编译对应的辅助库。

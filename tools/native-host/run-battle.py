@@ -523,6 +523,13 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
         if previous_update := getattr(runtime, 'update_optimization', None):
             scan_report['other_optimizations'] = previous_update
         runtime.update_optimization = scan_report
+    aura_effect_scan = getattr(args, 'experimental_aura_effect_scan', None)
+    if aura_effect_scan and not reuse_data:
+        from native_aura_effect_scan import install_aura_effect_scan
+        aura_report = install_aura_effect_scan(runtime, args.game, aura_effect_scan)
+        if previous_update := getattr(runtime, 'update_optimization', None):
+            aura_report['other_optimizations'] = previous_update
+        runtime.update_optimization = aura_report
     round_root_mark = len(runtime.handles)
     if args.trace:
         host.emit(check='trace_ready', pid=os.getpid())
@@ -781,6 +788,8 @@ if __name__ == '__main__':
                         help='Optimize traversal of native sorted entity collections')
     parser.add_argument('--experimental-passive-scan', type=Path, metavar='DLL',
                         help='Traverse passive skill entries and native handlers directly')
+    parser.add_argument('--experimental-aura-effect-scan', type=Path, metavar='DLL',
+                        help='Read the native Aura.ApplyAbility effect lists directly')
     parser.add_argument('--worker', action='store_true')
     parser.add_argument('--trace', action='store_true')
     parser.add_argument('--plan', type=Path)
@@ -825,7 +834,7 @@ if __name__ == '__main__':
                  *(path for path in (args.experimental_status_query, args.experimental_position_center,
                                      args.experimental_passive_schedule, args.experimental_expiry,
                                      args.experimental_binary_expression, args.experimental_entity_traversal,
-                                     args.experimental_passive_scan) if path),
+                                     args.experimental_passive_scan, args.experimental_aura_effect_scan) if path),
                  *data_files(args),
                  *sorted(args.game.rglob('*')), *sorted(Path(__file__).parent.glob('*.py'))]
         manifest = [{'path': str(path.resolve()), 'bytes': path.stat().st_size,
