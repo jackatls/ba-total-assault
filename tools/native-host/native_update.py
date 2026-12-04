@@ -53,6 +53,39 @@ def write_code(address, code):
         raise C.WinError(C.get_last_error())
 
 
+def entry_trampoline(entry, prologue, unwind):
+    """Copy an entry without relative instructions and register its Win64 unwind codes."""
+    if unwind[0] != 1:
+        raise ValueError('Trampoline unwind data must have version 1 and no handler')
+    code = prologue + jump(entry + len(prologue))
+    unwind_offset = (len(code) + 3) & ~3
+    table_offset = (unwind_offset + len(unwind) + 3) & ~3
+    function_table = struct.pack('<III', 0, len(code), unwind_offset)
+    contents = (code.ljust(unwind_offset, b'\0') + unwind).ljust(table_offset, b'\0') + function_table
+
+    kernel = C.WinDLL('kernel32', use_last_error=True)
+    allocate = kernel.VirtualAlloc
+    allocate.argtypes, allocate.restype = [P, C.c_size_t, C.c_uint32, C.c_uint32], P
+    protect = kernel.VirtualProtect
+    protect.argtypes, protect.restype = [P, C.c_size_t, C.c_uint32, C.POINTER(C.c_uint32)], C.c_int
+    flush = kernel.FlushInstructionCache
+    flush.argtypes, flush.restype = [P, P, C.c_size_t], C.c_int
+    page = allocate(None, len(contents), 0x3000, 0x04)
+    if not page:
+        raise C.WinError(C.get_last_error())
+    C.memmove(page, contents, len(contents))
+    previous = C.c_uint32()
+    if not protect(page, len(contents), 0x20, C.byref(previous)):
+        raise C.WinError(C.get_last_error())
+    if not flush(P(-1), page, len(contents)):
+        raise C.WinError(C.get_last_error())
+    register = C.WinDLL('ntdll').RtlAddFunctionTable
+    register.argtypes, register.restype = [P, C.c_uint32, C.c_uint64], C.c_ubyte
+    if not register(page + table_offset, 1, page):
+        raise RuntimeError('Unable to register trampoline unwind information')
+    return page
+
+
 def install_status_query(runtime, game, library):
     base = verify_native_image(runtime, game)
     entry = base + HAS_STATUS_RVA

@@ -28,6 +28,7 @@ HOST_FILES = (*CONTROL_HOST_FILES, 'search-native.py', 'search_controller.py', '
 NATIVE_HELPERS = (
     ('status_query', (), 'native-update.c', 'ba-status-query.dll'),
     ('position_center', ('native_position_center.py',), 'native-position-center.c', 'ba-position-center.dll'),
+    ('passive_schedule', ('native_passive_schedule.py',), 'native-passive-schedule.c', 'ba-passive-schedule.dll'),
 )
 COROUTINE_UPDATE_FILES = ('host/native_update.py', 'host/native_coroutines.py')
 RUN_FLAGS = ('buffs', 'internals', 'support', 'queues', 'world', 'boss_state', 'compress_checkpoints',

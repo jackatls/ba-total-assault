@@ -105,3 +105,25 @@ foreach ($case in @('A1', 'B1', 'B2', 'A2')) {
 $center = "$run/ba-position-center.dll"
 & $py tools/native-host/build-native-loop.py --zig $zig --output $center --position-center
 ```
+
+## 被动技能的生成计划
+
+`PassiveSkillSpawner.Update` 每帧推进生成器自己的计数，按当前数据检查是否有技能实体应生成，再处理过期。启用 `--experimental-passive-schedule` 后，扫描读取当轮原生列表中的触发帧。只在全部条目都与当前计数不匹配时结束该次生成查询。匹配、尚未初始化和异常布局继续走原版。计数、原版生成顺序、重复触发帧和过期处理仍由原生代码执行。
+
+两份探针都记录了 149,134 次生成查询和 5,307 次实际生成调用。原生 `List.get_Item` 调用从 265,751 次降到 15,016 次。另对缺少数据、缺少计划、空计划和缺少底层数组的输入做了诊断，原版和优化版的返回值、异常类型以及异常后的空计划查询一致。
+
+| 同批等预算热跑中位数 | 原版 | 前三项合用 | 被动生成单项 | 四项合用 |
+| --- | ---: | ---: | ---: | ---: |
+| 含观测的单局耗时 | 2,650.69 ms | 2,482.81 ms | 2,679.35 ms | 2,296.47 ms |
+| 终局进程私有内存 | 253.92 MiB | 259.45 MiB | 256.26 MiB | 259.12 MiB |
+
+每种配置运行 6 次热跑和 2 次冷跑。四项合用比本批原版缩短 13.36%，较前三项合用缩短 7.51%。被动生成单项在这批测量中增加了约 29 ms 的单局耗时。 [采样、每局耗时与原始日志指纹](evidence/20261204-geburah-passive-schedule.json)
+
+两条优化路径的 7,201 条逐帧日志均与原版逐字节一致。保持默认 GC 时，原生计时探针测得四项合用的 `Battle.Update` 内部计数器中位数比前三项合用低 5.86%。另测延迟 GC 并计入赛后回收，前三项和四项合用的中位数分别为 2,059 ms 和 2,085 ms，四项合用的采样峰值私有内存中位数约 624 MiB。离线包的默认和延迟 GC 路径均通过 241 个完整字段采样点对照。
+
+在既有复现命令中添加 `--experimental-passive-schedule $schedule` 即可开启。打包时添加 `--passive-schedule $schedule`，打包后的 `run.cmd` 用不带路径的 `--experimental-passive-schedule` 启用。
+
+```powershell
+$schedule = "$run/ba-passive-schedule.dll"
+& $py tools/native-host/build-native-loop.py --zig $zig --output $schedule --passive-schedule
+```
