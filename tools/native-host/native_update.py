@@ -24,17 +24,37 @@ def jump(address):
     return b'\xff\x25\0\0\0\0' + struct.pack('<Q', address)
 
 
-def install_status_query(runtime, game, library):
+def verify_native_image(runtime, game):
     game = game.resolve()
     if sha256(game / 'GameAssembly.dll') != ASSEMBLY_SHA256:
-        raise ValueError('Status query optimization requires the recorded GameAssembly build')
+        raise ValueError('Update optimization requires the recorded GameAssembly build')
     metadata = game / 'BlueArchive_Data/il2cpp_data/Metadata/global-metadata.dat'
     if sha256(metadata) != METADATA_SHA256:
-        raise ValueError('Status query optimization requires the recorded metadata build')
+        raise ValueError('Update optimization requires the recorded metadata build')
     if runtime.module_paths()['BlueArchive.exe']:
-        raise RuntimeError('Status query optimization is restricted to the standalone worker')
+        raise RuntimeError('Update optimization is restricted to the standalone worker')
+    return runtime.dll._handle
 
-    base = runtime.dll._handle
+
+def write_code(address, code):
+    kernel = C.WinDLL('kernel32', use_last_error=True)
+    protect = kernel.VirtualProtect
+    protect.argtypes, protect.restype = [P, C.c_size_t, C.c_uint32, C.POINTER(C.c_uint32)], C.c_int
+    flush = kernel.FlushInstructionCache
+    flush.argtypes, flush.restype = [P, P, C.c_size_t], C.c_int
+    protection = C.c_uint32()
+    if not protect(address, len(code), 0x40, C.byref(protection)):
+        raise C.WinError(C.get_last_error())
+    C.memmove(address, code, len(code))
+    previous = protection.value
+    if not protect(address, len(code), previous, C.byref(protection)):
+        raise C.WinError(C.get_last_error())
+    if not flush(P(-1), address, len(code)):
+        raise C.WinError(C.get_last_error())
+
+
+def install_status_query(runtime, game, library):
+    base = verify_native_image(runtime, game)
     entry = base + HAS_STATUS_RVA
     if C.string_at(entry, len(HAS_STATUS_PROLOGUE)) != HAS_STATUS_PROLOGUE:
         raise RuntimeError('Unexpected StatusProcessor.HasStatus native prologue')
@@ -63,15 +83,7 @@ def install_status_query(runtime, game, library):
         raise C.WinError(C.get_last_error())
     bind(trampoline, base + HAS_STATUS_INITIALIZED_RVA, base + MATCHES_ANY_INITIALIZED_RVA)
 
-    replacement = jump(target).ljust(len(HAS_STATUS_PROLOGUE), b'\x90')
-    if not protect(entry, len(replacement), 0x40, C.byref(protection)):  # execute/read/write
-        raise C.WinError(C.get_last_error())
-    C.memmove(entry, replacement, len(replacement))
-    previous = protection.value
-    if not protect(entry, len(replacement), previous, C.byref(protection)):
-        raise C.WinError(C.get_last_error())
-    if not flush(P(-1), entry, len(replacement)):
-        raise C.WinError(C.get_last_error())
+    write_code(entry, jump(target).ljust(len(HAS_STATUS_PROLOGUE), b'\x90'))
 
     # The isolated worker and its loaded GameAssembly outlive each fresh round.
     runtime.status_query = helper

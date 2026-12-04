@@ -26,6 +26,7 @@ GROUND_VISUAL_HOST_FILES = (*RAW_INPUT_HOST_FILES, 'ground_visual.py')
 CONTROL_HOST_FILES = (*GROUND_VISUAL_HOST_FILES, 'native_controls.py')
 HOST_FILES = (*CONTROL_HOST_FILES, 'search-native.py', 'search_controller.py', 'search_algorithm.py', 'search_objective.py')
 STATUS_QUERY_FILES = ('host/native_update.py', 'host/native-update.c', 'runtime/ba-status-query.dll')
+COROUTINE_UPDATE_FILES = ('host/native_update.py', 'host/native_coroutines.py')
 RUN_FLAGS = ('buffs', 'internals', 'support', 'queues', 'world', 'boss_state', 'compress_checkpoints',
              'release_observation_roots', 'release_battle_roots', 'ground_visual_directions', 'defer_native_gc')
 DATA_FORMATS = {'ba-managed-data-row-v1', 'ba-managed-data-field-v1', 'ba-native-excel-cache-v1'}
@@ -98,6 +99,8 @@ def verify(directory):
                 or status_build['source_sha256'] != digest(directory / STATUS_QUERY_FILES[1])
                 or status_build['library_sha256'] != digest(directory / STATUS_QUERY_FILES[2])):
             raise ValueError('Status query source or library does not match its recorded build')
+    if manifest.get('coroutine_optimization') and not set(COROUTINE_UPDATE_FILES).issubset(names):
+        raise ValueError('Coroutine optimization sources missing')
     allowed = names | {'pack.json', '.gitignore', 'LOCAL-ONLY.txt'}
     for path in directory.rglob('*'):
         if path.is_symlink() or path.is_junction():
@@ -128,15 +131,15 @@ def create(args):
     pairs = [(args.fixture, 'scenario/fixture.json'), (args.plan, 'scenario/plan.json'),
              (Path(__file__), 'pack.py')]
     pairs += [(Path(__file__).with_name(name), 'host/' + name) for name in HOST_FILES]
+    pairs += [(Path(__file__).with_name(Path(name).name), name) for name in COROUTINE_UPDATE_FILES]
     status_build = None
     if args.status_query:
         status_build = read(args.status_query.with_suffix('.build.json'))
-        status_sources = [Path(__file__).with_name('native_update.py'),
-                          Path(__file__).with_name('native-update.c'), args.status_query]
-        if (status_build['source_sha256'] != digest(status_sources[1])
+        status_source = Path(__file__).with_name('native-update.c')
+        if (status_build['source_sha256'] != digest(status_source)
                 or status_build['library_sha256'] != digest(args.status_query)):
             raise ValueError('Status query library build does not match current source')
-        pairs += zip(status_sources, STATUS_QUERY_FILES)
+        pairs += zip((status_source, args.status_query), STATUS_QUERY_FILES[1:])
     for name in ('GameAssembly.dll', 'baselib.dll', 'ba-loop.dll', 'BlueArchive_Data/il2cpp_data/Metadata/global-metadata.dat'):
         pairs.append((args.runtime / name, 'runtime/' + name))
     assets = args.runtime / 'BlueArchive_Data/_MX/AddressableAsset'
@@ -192,6 +195,7 @@ def create(args):
             add_entry(target, name)
     manifest = dict(format=FORMAT, files=entries, platform='Windows x64', python='3.13 (tested 3.13.17)',
                     bundled_python=args.bundle_python, local_input_links=args.link_local_inputs,
+                    coroutine_optimization=True,
                     native_loop_build={key: build[key] for key in ('compiler', 'version', 'source_sha256', 'library_sha256')},
                     provenance='Already captured local scenario closure; file content hashes identify exact inputs and host code',
                     external_runtime_dependencies=([] if args.bundle_python else ['Python x64']) + ['Windows system libraries'],
@@ -232,6 +236,10 @@ def run(args):
         if not manifest.get('status_query_build'):
             raise ValueError('The verified pack does not include a status query helper')
         command += ['--experimental-status-query', str(directory / STATUS_QUERY_FILES[2])]
+    if args.experimental_coroutine_closures:
+        if not manifest.get('coroutine_optimization'):
+            raise ValueError('The verified pack does not include coroutine optimization')
+        command.append('--experimental-coroutine-closures')
     for name in RUN_FLAGS:
         if getattr(args, name):
             command.append('--' + name.replace('_', '-'))
@@ -268,6 +276,8 @@ def main():
     execute.add_argument('--max-updates', type=int)
     execute.add_argument('--api-cache', action=argparse.BooleanOptionalAction, default=True)
     execute.add_argument('--experimental-status-query', action='store_true', help='Enable the packaged status query helper')
+    execute.add_argument('--experimental-coroutine-closures', action='store_true',
+                         help='Enable the packaged native coroutine optimization')
     for name in RUN_FLAGS:
         execute.add_argument('--' + name.replace('_', '-'), action='store_true')
     args = parser.parse_args()

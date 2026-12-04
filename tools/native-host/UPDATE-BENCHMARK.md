@@ -63,3 +63,21 @@ foreach ($case in @('A1', 'B1', 'B2', 'A2')) {
 & $py tools/native-host/pack.py create --runtime $runtime --data-dir $data --fixture $fixture --plan $axis --output "$run/pack" --bundle-python --link-local-inputs --status-query $helper
 & "$run/pack/run.cmd" --output "$run/offline-status" --seed 371 --ground-visual-directions --release-observation-roots --release-battle-roots --experimental-status-query --checkpoint-frames 30 --buffs --internals --support --queues --boss-state --compress-checkpoints
 ```
+
+## 延迟创建协程闭包
+
+原生协程更新的三个调用点会在读取迭代器的当前值之前先创建等待闭包。当结果为 null 或类型不匹配时，闭包随即丢弃。启用 `--experimental-coroutine-closures` 后，原生迭代器照常运行。非空且类型匹配时，原版分配器、写屏障、委托与等待查询仍运行。原版类型检查中重复计算的祖先比较合为一次。入口校验原生库、metadata 和六段指令，改动仅作用于独立 worker 的内存。
+
+在盖布拉固定轴中，三个调用点合计去掉 1,951,872 次闭包分配。另一次诊断在完整 EX 轴的最后一次出牌被接受后，为三个调用点各提供一次真实托管 `WaitForCoroutine` 对象。两条路径均走到三次原生委托分配，25 个状态采样点和 52 次出牌记录一致。该诊断与固定轴耗时测试独立。
+
+| 同批等预算热跑中位数 | 原版 | 状态查询 | 协程闭包 | 两项合用 |
+| --- | ---: | ---: | ---: | ---: |
+| 含观测的单局耗时 | 2,704.9 ms | 2,716.4 ms | 2,616.2 ms | 2,505.3 ms |
+| 计算及控制调用耗时 | 2,605.0 ms | 2,614.0 ms | 2,510.4 ms | 2,405.5 ms |
+| 终局进程私有内存 | 253.2 MiB | 261.3 MiB | 261.8 MiB | 259.8 MiB |
+
+按原版、状态查询、协程、组合、组合、协程、状态查询、原版顺序运行。每种配置记录 2 次冷跑和 6 次热跑，沿用同一观察配置。协程单独缩短 3.28%，组合缩短 7.38%。状态查询单独在这批测量中与原版相差约 11.5 ms，显示其独立收益随测量批次波动。 [原始测量值、逐帧验证与文件指纹](evidence/20261204-geburah-coroutine-allocation.json)
+
+原版、协程单项、两项合用的逐帧日志解压后逐字节一致。另用原生计时探针对每个配置做 4 次热跑，组合组在 `Battle.Update` 内的计数器中位数减少 6.16%。
+
+复现时给协程组加 `--experimental-coroutine-closures`，组合组再加 `--experimental-status-query $helper`。新创建的离线包可直接启用协程优化，部署时沿用自带的 Python。

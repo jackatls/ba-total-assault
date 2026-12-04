@@ -475,6 +475,12 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
     if status_query and not reuse_data:
         from native_update import install_status_query
         runtime.update_optimization = install_status_query(runtime, args.game, status_query)
+    if getattr(args, 'experimental_coroutine_closures', False) and not reuse_data:
+        from native_coroutines import install_coroutine_closures
+        coroutine_report = install_coroutine_closures(runtime, args.game)
+        if status_query:
+            coroutine_report['status_query'] = runtime.update_optimization
+        runtime.update_optimization = coroutine_report
     round_root_mark = len(runtime.handles)
     if args.trace:
         host.emit(check='trace_ready', pid=os.getpid())
@@ -719,6 +725,8 @@ if __name__ == '__main__':
     parser.add_argument('--compress-checkpoints', action='store_true', help='Store complete checkpoint JSONL in a gzip stream')
     parser.add_argument('--experimental-status-query', type=Path, metavar='DLL',
                         help='Opt in to the exact-build standalone status query fast path')
+    parser.add_argument('--experimental-coroutine-closures', action='store_true',
+                        help='Create native coroutine wait closures only when consumed')
     parser.add_argument('--worker', action='store_true')
     parser.add_argument('--trace', action='store_true')
     parser.add_argument('--plan', type=Path)
