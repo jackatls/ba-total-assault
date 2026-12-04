@@ -2,15 +2,24 @@
 // Sequential reference runs share one client. A terminal no-EX run is not a clear
 // or complete mechanism coverage, and does not yet verify the independent host.
 const fs=require('node:fs'),path=require('node:path'),{spawn}=require('node:child_process');
+const {parseArgs}=require('node:util');
 async function main(){
-  const [planFile,output,mode='raid',formationFile,dependencySelections]=process.argv.slice(2);
-  if(!planFile||!output||!['raid','eliminate','multifloor'].includes(mode))throw Error('Usage: capture-raid-suite.cjs validation-plan.json new-directory [mode] [formation.json] [dependency-selections.json]');
+  const {positionals,values}=parseArgs({allowPositionals:true,options:{
+    'all-difficulties':{type:'boolean'},stage:{type:'string',multiple:true}}});
+  const [planFile,output,mode='raid',formationFile,dependencySelections]=positionals;
+  if(!planFile||!output||positionals.length>5||!['raid','eliminate','multifloor'].includes(mode))throw Error('Usage: capture-raid-suite.cjs validation-plan.json new-directory [mode] [formation.json] [dependency-selections.json] [--all-difficulties | --stage ID ...]');
   const plan=JSON.parse(fs.readFileSync(planFile,'utf8').replace(/^\uFEFF/,''));
   if(plan.format!=='ba-native-validation-plan-v1'||plan.mode!==mode)throw Error('Validation plan/mode mismatch');
+  const planned=new Set(plan.entries.map(row=>row.stageId)),requested=new Set(values.stage??[]);
+  if(planned.size!==plan.entries.length||[...planned].some(id=>typeof id!=='string'||!/^\d+$/.test(id)))throw Error('Expected unique numeric stage IDs');
+  if(values['all-difficulties']&&requested.size)throw Error('Choose either all difficulties or individual stages');
+  if([...requested].some(id=>!planned.has(id)))throw Error('Requested stage missing from the validation plan');
+  const entries=plan.entries.filter(row=>requested.size?requested.has(row.stageId):values['all-difficulties']||row.highestDifficulty);
+  if(!entries.length)throw Error('No stages selected');
   const formation=formationFile?JSON.parse(fs.readFileSync(formationFile,'utf8').replace(/^\uFEFF/,'')):undefined;
   if(mode!=='raid'&&!formation)throw Error('Explicit owned-account formation required for added modes');
   fs.mkdirSync(output,{recursive:false});fs.copyFileSync(planFile,path.join(output,'validation-plan.json'));
-  for(const entry of plan.entries.filter(row=>row.highestDifficulty)){
+  for(const entry of entries){
     const row={...entry,seed:371,observationStride:30,control:'no manual EX',equivalenceVerified:false,allMechanismsCovered:false};
     const record=()=>{fs.appendFileSync(path.join(output,'results.jsonl'),JSON.stringify(row)+'\n');console.log(JSON.stringify(row));};
     if(entry.status!=='pending'){record();continue;}

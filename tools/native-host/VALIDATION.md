@@ -96,6 +96,19 @@ node tools/native-host/capture-raid-suite.cjs .local/floor-plan.json .local/floo
 python tools/native-host/run-raid-validation.py --references .local/raid-reference --runtime .local/runtime --data-dir .local/data --output .local/raid-background
 ```
 
+参考批次默认选择每组最高难度。可追加 `--stage 关卡ID` 指定一个关卡，包括较低难度，
+或追加 `--all-difficulties` 按清单逐项录制。每次使用新的输出目录。
+
+在仓库根目录运行下面的命令，可将三张原生关卡清单和实际后台记录对齐。
+对每个已通过的关卡，工具检查本地的种子、关卡 ID、终局帧、观察范围和进程报告。
+
+```powershell
+python tools/native-host/audit-raid-coverage.py --plans .local/all-raid-validation-plan-01.json .local/all-eliminate-validation-plan-01.json .local/all-multifloor-validation-plan-01.json --evidence tools/native-host/evidence/20261204-highest-background-after-dependencies.json --output .local/all-native-stage-coverage-20261204.json
+```
+
+本次审计覆盖全部 1,415 个计划项，确认 84 项已有后台对照。还有 1,309 项待运行，
+15 项最高难度缺原生参考，6 个较低难度场景缺场地，1 项已有参考但后台失败。
+
 有缺失 Ground 的清单仍会保存，但导出命令返回非零。资产规划默认拒绝缺项；
 只有显式 `--allow-missing-grounds` 才导出可用部分，同时报告所有缺失 ID。
 原生参考批次逐项记录失败，不会因为前一项出错跳过后面 Boss，也不会自动标记后台通过。
