@@ -29,6 +29,8 @@ NATIVE_HELPERS = (
     ('status_query', (), 'native-update.c', 'ba-status-query.dll'),
     ('position_center', ('native_position_center.py',), 'native-position-center.c', 'ba-position-center.dll'),
     ('passive_schedule', ('native_passive_schedule.py',), 'native-passive-schedule.c', 'ba-passive-schedule.dll'),
+    ('expiry', ('native_expiry.py', 'native_position_center.py'), 'native-expiry.c', 'ba-expiry.dll'),
+    ('binary_expression', ('native_binary_expression.py',), 'native-binary-expression.c', 'ba-binary-expression.dll'),
 )
 COROUTINE_UPDATE_FILES = ('host/native_update.py', 'host/native_coroutines.py')
 RUN_FLAGS = ('buffs', 'internals', 'support', 'queues', 'world', 'boss_state', 'compress_checkpoints',
@@ -165,6 +167,7 @@ def create(args):
         pairs.append((path, 'data/' + path.name))
     if args.bundle_python:
         pairs += python_bundle()
+    pairs = list(dict.fromkeys(pairs))
     for source, _ in pairs:
         if not source.is_file() or source.is_symlink():
             raise ValueError('Missing regular source file: ' + str(source))

@@ -495,6 +495,20 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
         if previous_update := getattr(runtime, 'update_optimization', None):
             schedule_report['other_optimizations'] = previous_update
         runtime.update_optimization = schedule_report
+    expiry = getattr(args, 'experimental_expiry', None)
+    if expiry and not reuse_data:
+        from native_expiry import install_expiry
+        expiry_report = install_expiry(runtime, args.game, expiry)
+        if previous_update := getattr(runtime, 'update_optimization', None):
+            expiry_report['other_optimizations'] = previous_update
+        runtime.update_optimization = expiry_report
+    binary_expression = getattr(args, 'experimental_binary_expression', None)
+    if binary_expression and not reuse_data:
+        from native_binary_expression import install_binary_expression
+        expression_report = install_binary_expression(runtime, args.game, binary_expression)
+        if previous_update := getattr(runtime, 'update_optimization', None):
+            expression_report['other_optimizations'] = previous_update
+        runtime.update_optimization = expression_report
     round_root_mark = len(runtime.handles)
     if args.trace:
         host.emit(check='trace_ready', pid=os.getpid())
@@ -745,6 +759,10 @@ if __name__ == '__main__':
                         help='Use native List enumerators on the stack in CalcPositionCenter')
     parser.add_argument('--experimental-passive-schedule', type=Path, metavar='DLL',
                         help='Skip native schedule entry copies when the live schedule has no matching frame')
+    parser.add_argument('--experimental-expiry', type=Path, metavar='DLL',
+                        help='Elide temporary removal collections at verified native call sites')
+    parser.add_argument('--experimental-binary-expression', type=Path, metavar='DLL',
+                        help='Evaluate native logical and relational expression operands without closures')
     parser.add_argument('--worker', action='store_true')
     parser.add_argument('--trace', action='store_true')
     parser.add_argument('--plan', type=Path)
@@ -787,7 +805,8 @@ if __name__ == '__main__':
         args.output.mkdir(parents=True, exist_ok=False)
         files = [args.fixture, *([args.plan] if args.plan else []),
                  *(path for path in (args.experimental_status_query, args.experimental_position_center,
-                                     args.experimental_passive_schedule) if path),
+                                     args.experimental_passive_schedule, args.experimental_expiry,
+                                     args.experimental_binary_expression) if path),
                  *data_files(args),
                  *sorted(args.game.rglob('*')), *sorted(Path(__file__).parent.glob('*.py'))]
         manifest = [{'path': str(path.resolve()), 'bytes': path.stat().st_size,

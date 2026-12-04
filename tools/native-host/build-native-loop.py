@@ -12,6 +12,8 @@ helpers = parser.add_mutually_exclusive_group()
 helpers.add_argument('--status-query', action='store_true', help='Build the optional standalone status query helper')
 helpers.add_argument('--position-center', action='store_true', help='Build the optional standalone position-center helper')
 helpers.add_argument('--passive-schedule', action='store_true', help='Build the optional standalone passive schedule helper')
+helpers.add_argument('--expiry', action='store_true', help='Build the optional standalone native expiry helper')
+helpers.add_argument('--binary-expression', action='store_true', help='Build the optional standalone binary expression helper')
 args = parser.parse_args()
 source_name = 'native-loop.c'
 if args.status_query:
@@ -20,6 +22,10 @@ elif args.position_center:
     source_name = 'native-position-center.c'
 elif args.passive_schedule:
     source_name = 'native-passive-schedule.c'
+elif args.expiry:
+    source_name = 'native-expiry.c'
+elif args.binary_expression:
+    source_name = 'native-binary-expression.c'
 source = Path(__file__).with_name(source_name).resolve()
 args.output.parent.mkdir(parents=True, exist_ok=True)
 version = subprocess.check_output([str(args.zig.resolve()), 'version'], text=True).strip()
