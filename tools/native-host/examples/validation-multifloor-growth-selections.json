@@ -1,0 +1,22 @@
+[
+  {
+    "name": "multifloor-extra-weapons.json",
+    "action": "exportField",
+    "options": {"service": "MX.Data.WeaponData", "field": "weaponDic", "keys": ["10000", "10001", "20000", "20001"]}
+  },
+  {
+    "name": "multifloor-gear.json",
+    "action": "exportField",
+    "options": {"service": "MX.Data.GearData", "field": "gearDic", "keys": ["200001", "201301", "203801"]}
+  },
+  {
+    "name": "multifloor-gear-options.json",
+    "action": "exportField",
+    "options": {"service": "MX.Data.GearData", "field": "gearOptionDataInfoDic", "keys": ["10000", "10001", "10007", "10105", "10106", "16016", "20000", "20001", "20027", "20040"]}
+  },
+  {
+    "name": "multifloor-gear-level-table.json",
+    "action": "exportValue",
+    "options": {"service": "MX.Data.GearData", "field": "gearLevelTable"}
+  }
+]

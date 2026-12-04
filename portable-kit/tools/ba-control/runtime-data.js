@@ -16,20 +16,70 @@ function runtimeData(action,options={}) {
     const reader=collectionEntries(ref(group,'_dictionary')).entries.map(e=>e.value).find(o=>typeName(a.objectClass(o))===name);
     if(!reader)throw Error('REPOSITORY_READER_NOT_FOUND');return reader;
   }
+  if(action==='probeSkillLogic'||action==='exportSkillLogic'){
+    if(typeof options.key!=='string'||!/^[A-Za-z0-9_]{1,128}$/.test(options.key))throw Error('SKILL_LOGIC_KEY_SELECTION');
+    const reader=repositoryReader('MX.GameData.Repository.SkillLogicDAORepository');
+    const lookup=typedMethod(a.objectClass(reader),'TryGetValue',['System.String','MX.GameData.DAO.Battle.SkillLogicDAO&']);
+    const key=a.stringNew(Memory.allocUtf8String(options.key)),value=Memory.alloc(Process.pointerSize);
+    value.writePointer(ptr(0));
+    const found=bool(invokeMethod(lookup,reader,[key,value])),row=value.readPointer();
+    if(found!==!row.isNull())throw Error('SKILL_LOGIC_LOOKUP_INCONSISTENT');
+    const source='original SkillLogicDAORepository.TryGetValue';
+    if(action==='probeSkillLogic')return {key:options.key,found,type:found?typeName(a.objectClass(row)):null,source};
+    if(!found)return {format:'ba-managed-data-field-v1',rows:[],missingKeys:[options.key],source};
+    const fields={NewSkillActionDAO:'skillActionDataDic',PassiveSkillDAO:'passiveSkillDataDic',
+      ManualSkillDAO:'manualSkillDataDic',SelectExSkillActionDAO:'selectExSkillDataDic'};
+    let target;
+    for(let klass=a.objectClass(row);!klass.isNull()&&!target;klass=a.parent(klass))target=fields[a.className(klass).readUtf8String()];
+    if(!target)throw Error('SKILL_LOGIC_UNSUPPORTED_VALUE_TYPE '+typeName(a.objectClass(row)));
+    const handles=[a.gcHandle(key,0),a.gcHandle(row,0)];
+    try{return {format:'ba-managed-data-field-v1',source,rows:[{...exportInitialSetting(row,{dataRow:true}),selection:{
+      repository:'MX.GameData.Repository.SkillLogicDAORepository',field:target,key:exportInitialSetting(key,{dataRow:true})}}],missingKeys:[]};}
+    finally{handles.forEach(handle=>a.gcFree(handle));}
+  }
   if(action==='exportRepositoryField'||action==='exportRepositoryLRU'){
     if(action==='exportRepositoryLRU')options={...options,field:'lruCache'};
     if(!/^[A-Za-z0-9_]+$/.test(options.field)||/secret|password|token|credential|ticket/i.test(options.field))throw Error('REPOSITORY_FIELD_SELECTION');
     const reader=repositoryReader(options.reader),source=fieldObject(reader,options.field);
     let entries=collectionEntries(action==='exportRepositoryLRU'?ref(source,'cache'):source).entries;
     const sourceRows=entries.length,offset=options.offset??0,limit=options.limit??256;
+    let missingKeys;
+    if(options.keys!==undefined){
+      if(action!=='exportRepositoryField'||options.reader!=='MX.GameData.Repository.SkillLogicDAORepository'||
+        !['skillActionDataDic','passiveSkillDataDic','manualSkillDataDic','selectExSkillDataDic'].includes(options.field)||
+        !Array.isArray(options.keys)||options.keys.length>256||options.keys.some(key=>typeof key!=='string'||key.length>256))throw Error('REPOSITORY_KEY_SELECTION');
+      const wanted=new Set(options.keys),found=new Set();
+      entries=entries.filter(entry=>{const key=text(entry.key);if(!wanted.has(key))return false;found.add(key);return true;});
+      missingKeys=[...wanted].filter(key=>!found.has(key));
+    }
     if(!Number.isSafeInteger(offset)||offset<0||!Number.isSafeInteger(limit)||limit<1||limit>256)throw Error('REPOSITORY_FIELD_PAGE');
     if(options.offset===undefined&&entries.length>256)throw Error('REPOSITORY_FIELD_TOO_LARGE');
     entries=entries.slice(offset,offset+limit);
     return {format:'ba-managed-data-field-v1',rows:entries.map(entry=>({...exportInitialSetting(action==='exportRepositoryLRU'?fieldObject(entry.value,'Item2'):entry.value,{dataRow:true}),
-      selection:{repository:options.reader,field:options.field,...(action==='exportRepositoryLRU'?{kind:'lru',capacity:scalar(fieldObject(source,'capacity'))}:{}),key:exportInitialSetting(entry.key,{dataRow:true})}})),sourceRows,offset,exportedRows:entries.length,minimalityVerified:false};
+      selection:{repository:options.reader,field:options.field,...(action==='exportRepositoryLRU'?{kind:'lru',capacity:scalar(fieldObject(source,'capacity'))}:{}),key:exportInitialSetting(entry.key,{dataRow:true})}})),sourceRows,offset,exportedRows:entries.length,
+      ...(missingKeys?{queriedKeys:options.keys,missingKeys}:{}),minimalityVerified:false};
   }
   const registry=a.fieldObject(field(manager,'dataDic'),ptr(0));
   let services=collectionEntries(registry).entries.map(e=>e.value);
+  if(action==='bossExternalBehaviors'){
+    if(!Array.isArray(options.keys)||options.keys.length<1||options.keys.length>64||options.keys.some(id=>typeof id!=='string'||!/^\d+$/.test(id)))throw Error('EXTERNAL_BT_SELECTION');
+    const wanted=new Set(options.keys);
+    const characterData=services.find(object=>typeName(a.objectClass(object))==='MX.Data.CharacterData');
+    if(!characterData)throw Error('DATA_SERVICE_NOT_LOADED');
+    const groups=collectionEntries(ref(characterData,'characterExternalBTDic')).entries.filter(entry=>wanted.has(String(scalar(entry.key))));
+    const properties=['AIPhase','ExternalBTTrigger','TriggerArgument','ExternalBehavior','BehaviorArgument'];
+    const found=new Set(),rows=[];
+    for(const entry of groups){
+      const externalBTId=String(scalar(entry.key));
+      found.add(externalBTId);
+      for(const row of collection(entry.value)){
+        if(rows.length>=4096)throw Error('EXTERNAL_BT_RESULT_TOO_LARGE');
+        const klass=a.objectClass(row), receiver=a.unbox(row);
+        rows.push({externalBTId,...Object.fromEntries(properties.map(name=>[name,simple(invokeMethod(method(klass,'get_'+name,0),receiver,[]))]))});
+      }
+    }
+    return {rows,missingIds:[...wanted].filter(id=>!found.has(id)),source:'original BossExternalBTExcel getters'};
+  }
   if(action==='rows'){
     if(!/^MX\.Data\.[A-Za-z0-9]+Data$/.test(options.service)||!/^[A-Za-z0-9_]+$/.test(options.field)||/secret|password|token|credential|ticket/i.test(options.field))throw Error('DATA_ROW_SELECTION');
     const service=services.find(o=>typeName(a.objectClass(o))===options.service);if(!service)throw Error('DATA_SERVICE_NOT_LOADED');

@@ -50,13 +50,25 @@ Boss／地形／装甲组合的最高难度；存在 Lunatic 时测试 Lunatic�
 各组进程退出状态、终局帧、对照字段和实际耗时见
 [后台首轮记录](evidence/20261204-highest-background-first-pass.json)。
 
+补齐原生依赖后的最新对照有总力战 **21/22**、大决战 **34/72**、制约解除决战 **6/6**
+组通过，共 4,170 对检查点一致。剩余大决战组中，23 组后台失败，15 组缺原生参考。
+制约解除六组均为 124 层，使用示例十人队和账号原有面板。详见
+[最高难度当前记录](evidence/20261204-highest-background-after-dependencies.json)。
+
 大决战后台批次覆盖这 72 个计划项。15 组的 815 对检查点一致，8 组完成但有差异，
 34 组执行失败，其余 15 组缺原生参考。制约解除补上各场景的效果缓存和原生等级表后，
 6 组中 4 组达到终局但存在差异。逐组结果见
 [大决战与制约解除批次记录](evidence/20261204-grand-and-floor-first-pass.json)。
 
 市街比纳的细追踪在第 32 帧找到第一次不同的随机调用。客户端的角色周期检查消耗一次
-随机数，后台在相同帧没有该调用。前 6 次随机调用的帧和调用栈一致。
+随机数，后台在相同帧没有该调用。行为表按 `CharacterExcel.ExternalBTId` 导入后，
+该用例和制约解除的相关用例达到相同的随机序列及终局。
+
+`simulation groundSkillDependencies` 从原生场地事件读取场地技能和施放者。
+读取角色服装时使用 `CostumeGroupId`，读取技能列表时使用 `CharacterSkillListGroupId`。
+十人队额外的专武和爱用品选择见 [124 层成长补充](examples/validation-multifloor-growth-selections.json)。
+`exportSkillLogic` 按已观察的键从原生仓库获取实际记录，原生返回无记录时保留缺项。
+总力战 EN0013 的 `EN0013BlueCorePassive03` 正常返回无记录，后台仍会在 SQLite 查询回退处失败。
 
 部分场景会在开局预加载尚未登场的召唤物。导入时需要查原始场地使用的
 出生模板，实际出现在战斗观察中的单位只覆盖其中一部分。

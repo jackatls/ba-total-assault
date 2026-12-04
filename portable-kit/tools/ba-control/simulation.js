@@ -90,6 +90,20 @@ function simulationState(s) {
     inputs:s.inputs, summary:readProps(summary,['EndType','EndFrame','Winner']),skillUses,
     events:s.events.slice(-20), eventCount:s.eventCount};
 }
+function groundSkillDependencies(s){
+  const ground=invoke(s.battle,'get_Ground'),stage=invoke(ground,'get_Stage');
+  const global=ref(stage,'Global');
+  const events=global.isNull()?[]:collection(ref(global,'GroundEvents'));
+  for(const section of collection(ref(stage,'Sections')))events.push(...collection(ref(section,'EventList')));
+  const rows=[];
+  for(const event of events){
+    for(const command of collection(ref(event,'Commands'))){
+      if(typeName(a.objectClass(command))!=='MX.Logic.Battles.GroundCommandUseSkill')continue;
+      rows.push(fieldsPlain(command,['CharacterId','CharacterLevel','CreateCharacterStat','SkillGroupId','SkillLevel']));
+    }
+  }
+  return {stageId:scalar(invoke(s.battle,'get_StageId')),rows,source:'original GroundCommandUseSkill in global and section events'};
+}
 function patchSetting(root, patches) {
   if(!Array.isArray(patches)||patches.length>100)throw Error('INVALID_SETTING_PATCHES');
   const changes=[];
@@ -432,6 +446,7 @@ rpc.exports.simulation = (action, options={}) => main(() => {
   if(action==='drop')return dropSimulation(options.id);
   const s=simulations.get(options.id); if(!s)throw Error('SIMULATION_NOT_FOUND');
   if(action==='state')return simulationState(s);
+  if(action==='groundSkillDependencies')return groundSkillDependencies(s);
   if(action==='world')return simulationWorld(s);
     if(action==='internals')return simulationInternals(s,options.includeQueues===true);
     if(action==='stats')return {frame:num(invoke(s.battle,'get_CurrentFrame')),
