@@ -187,3 +187,29 @@ $binary = "$run/ba-binary-expression.dll"
 ```
 
 给工作进程添加 `--experimental-expiry $expiry --experimental-binary-expression $binary` 即可启用两项改写，两项可以单独验证。打包时添加 `--expiry $expiry --binary-expression $binary`，包内 `run.cmd` 使用不带路径的 `--experimental-expiry --experimental-binary-expression`。
+
+## 有符号整数比较与实体遍历
+
+新版二元表达式辅助库在取得两个原生操作数后检查它们的运行时类。同宽的装箱 `Int32` 和 `Int64` 直接按原值比较。混合宽度要求两个值都能用 `Int32` 表示，使原生选择任一宽度的比较结果相同。其他类型、可能溢出的值和初始化阶段使用原生比较。AST 操作数求值、回调和结果写入沿用原顺序。
+
+`Battle.ProcessEntityUpdate` 的九处排序字典遍历检查当前树根和元素数。已初始化的值集合在树根为空且元素数为零时直接进入原生遍历结束分支。待处理实体列表的两处标志写入仍经过原生指令。非空字典沿用原生枚举器。
+
+| 同批等预算热跑中位数 | 上一版组合 | 整数比较 | 再加实体遍历 |
+| --- | ---: | ---: | ---: |
+| 默认 GC 单局耗时 | 2,236.273 ms | 2,196.157 ms | 2,136.424 ms |
+| 默认 GC 终局进程私有内存 | 281.020 MiB | 274.877 MiB | 276.213 MiB |
+| 延迟 GC 单局耗时，含赛后回收 | 2,001.037 ms | 1,970.428 ms | 1,917.969 ms |
+| 延迟 GC 采样峰值私有内存 | 533.94 MiB | 532.79 MiB | 532.16 MiB |
+
+每组 6 次热跑和 2 次冷跑，计时采用相同的 600 帧观测间隔。两项合用把默认 GC 的单局中位数缩短 4.46%，延迟 GC 缩短 4.15%，原生 `Battle.Update` 的计数器中位数减少 4.89%。整数比较单项在另一批默认 GC 测量中由 2,194.119 ms 增至 2,215.054 ms。
+
+探针记录的原生通用比较由 48,559 次降至 1 次，排序字典枚举器由 64,925 次降至 25,185 次。两项合用减少 176,596 次托管分配。 [基准样本和原始日志指纹](evidence/20261204-geburah-integral-entity.json)
+
+整数比较单项、两项合用和两项合用加延迟 GC 各通过 7,201 条逐帧对照，52 次 EX 全部接受。延迟 GC 全帧验证的采样峰值私有内存约 1,346 MiB。离线包的默认与延迟 GC 两次复跑各通过 241 点对照。另用原生比较器核对了 12 组有符号整数输入，覆盖负数、两种位宽的极值和混合位宽回退。
+
+使用当前源码重新构建 `--binary-expression` 辅助库。用以下命令离线构建实体遍历辅助库，然后向工作进程传入 `--experimental-entity-traversal $traversal`。打包时添加 `--entity-traversal $traversal`，包内用不带路径的 `--experimental-entity-traversal` 启用。
+
+```powershell
+$traversal = "$run/ba-entity-traversal.dll"
+& $py tools/native-host/build-native-loop.py --zig $zig --output $traversal --entity-traversal
+```

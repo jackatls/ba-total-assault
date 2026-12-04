@@ -31,6 +31,8 @@ NATIVE_HELPERS = (
     ('passive_schedule', ('native_passive_schedule.py',), 'native-passive-schedule.c', 'ba-passive-schedule.dll'),
     ('expiry', ('native_expiry.py', 'native_position_center.py'), 'native-expiry.c', 'ba-expiry.dll'),
     ('binary_expression', ('native_binary_expression.py',), 'native-binary-expression.c', 'ba-binary-expression.dll'),
+    ('entity_traversal', ('native_entity_traversal.py', 'native_position_center.py'),
+     'native-entity-traversal.c', 'ba-entity-traversal.dll'),
 )
 COROUTINE_UPDATE_FILES = ('host/native_update.py', 'host/native_coroutines.py')
 RUN_FLAGS = ('buffs', 'internals', 'support', 'queues', 'world', 'boss_state', 'compress_checkpoints',

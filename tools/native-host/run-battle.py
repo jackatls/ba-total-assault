@@ -509,6 +509,13 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
         if previous_update := getattr(runtime, 'update_optimization', None):
             expression_report['other_optimizations'] = previous_update
         runtime.update_optimization = expression_report
+    entity_traversal = getattr(args, 'experimental_entity_traversal', None)
+    if entity_traversal and not reuse_data:
+        from native_entity_traversal import install_entity_traversal
+        traversal_report = install_entity_traversal(runtime, args.game, entity_traversal)
+        if previous_update := getattr(runtime, 'update_optimization', None):
+            traversal_report['other_optimizations'] = previous_update
+        runtime.update_optimization = traversal_report
     round_root_mark = len(runtime.handles)
     if args.trace:
         host.emit(check='trace_ready', pid=os.getpid())
@@ -763,6 +770,8 @@ if __name__ == '__main__':
                         help='Elide temporary removal collections at verified native call sites')
     parser.add_argument('--experimental-binary-expression', type=Path, metavar='DLL',
                         help='Evaluate native logical and relational expression operands without closures')
+    parser.add_argument('--experimental-entity-traversal', type=Path, metavar='DLL',
+                        help='Elide enumeration of empty sorted native entity collections')
     parser.add_argument('--worker', action='store_true')
     parser.add_argument('--trace', action='store_true')
     parser.add_argument('--plan', type=Path)
@@ -806,7 +815,7 @@ if __name__ == '__main__':
         files = [args.fixture, *([args.plan] if args.plan else []),
                  *(path for path in (args.experimental_status_query, args.experimental_position_center,
                                      args.experimental_passive_schedule, args.experimental_expiry,
-                                     args.experimental_binary_expression) if path),
+                                     args.experimental_binary_expression, args.experimental_entity_traversal) if path),
                  *data_files(args),
                  *sorted(args.game.rglob('*')), *sorted(Path(__file__).parent.glob('*.py'))]
         manifest = [{'path': str(path.resolve()), 'bytes': path.stat().st_size,
