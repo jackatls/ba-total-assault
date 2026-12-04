@@ -25,7 +25,10 @@ RAW_INPUT_HOST_FILES = (*LEGACY_HOST_FILES, 'native_input.py')
 GROUND_VISUAL_HOST_FILES = (*RAW_INPUT_HOST_FILES, 'ground_visual.py')
 CONTROL_HOST_FILES = (*GROUND_VISUAL_HOST_FILES, 'native_controls.py')
 HOST_FILES = (*CONTROL_HOST_FILES, 'search-native.py', 'search_controller.py', 'search_algorithm.py', 'search_objective.py')
-STATUS_QUERY_FILES = ('host/native_update.py', 'host/native-update.c', 'runtime/ba-status-query.dll')
+NATIVE_HELPERS = (
+    ('status_query', (), 'native-update.c', 'ba-status-query.dll'),
+    ('position_center', ('native_position_center.py',), 'native-position-center.c', 'ba-position-center.dll'),
+)
 COROUTINE_UPDATE_FILES = ('host/native_update.py', 'host/native_coroutines.py')
 RUN_FLAGS = ('buffs', 'internals', 'support', 'queues', 'world', 'boss_state', 'compress_checkpoints',
              'release_observation_roots', 'release_battle_roots', 'ground_visual_directions', 'defer_native_gc')
@@ -94,11 +97,15 @@ def verify(directory):
             required.add('search.cmd')
     if not required.issubset(names) or not any(name.startswith('data/') for name in names):
         raise ValueError('Required pack dependencies missing')
-    if status_build := manifest.get('status_query_build'):
-        if (not set(STATUS_QUERY_FILES).issubset(names)
-                or status_build['source_sha256'] != digest(directory / STATUS_QUERY_FILES[1])
-                or status_build['library_sha256'] != digest(directory / STATUS_QUERY_FILES[2])):
-            raise ValueError('Status query source or library does not match its recorded build')
+    for option, host_sources, c_source, binary in NATIVE_HELPERS:
+        if helper_build := manifest.get(option + '_build'):
+            source_path = 'host/' + c_source
+            runtime_path = 'runtime/' + binary
+            required = {'host/native_update.py', source_path, runtime_path, *('host/' + name for name in host_sources)}
+            if (not required.issubset(names)
+                    or helper_build['source_sha256'] != digest(directory / source_path)
+                    or helper_build['library_sha256'] != digest(directory / runtime_path)):
+                raise ValueError(f'{option} source or library does not match its recorded build')
     if manifest.get('coroutine_optimization') and not set(COROUTINE_UPDATE_FILES).issubset(names):
         raise ValueError('Coroutine optimization sources missing')
     allowed = names | {'pack.json', '.gitignore', 'LOCAL-ONLY.txt'}
@@ -132,14 +139,17 @@ def create(args):
              (Path(__file__), 'pack.py')]
     pairs += [(Path(__file__).with_name(name), 'host/' + name) for name in HOST_FILES]
     pairs += [(Path(__file__).with_name(Path(name).name), name) for name in COROUTINE_UPDATE_FILES]
-    status_build = None
-    if args.status_query:
-        status_build = read(args.status_query.with_suffix('.build.json'))
-        status_source = Path(__file__).with_name('native-update.c')
-        if (status_build['source_sha256'] != digest(status_source)
-                or status_build['library_sha256'] != digest(args.status_query)):
-            raise ValueError('Status query library build does not match current source')
-        pairs += zip((status_source, args.status_query), STATUS_QUERY_FILES[1:])
+    helper_builds = {}
+    for option, host_sources, c_source, binary in NATIVE_HELPERS:
+        if library := getattr(args, option):
+            helper_build = read(library.with_suffix('.build.json'))
+            source = Path(__file__).with_name(c_source)
+            if helper_build['source_sha256'] != digest(source) or helper_build['library_sha256'] != digest(library):
+                raise ValueError(f'{option} library build does not match current source')
+            pairs += [(Path(__file__).with_name(name), 'host/' + name) for name in (*host_sources, c_source)]
+            pairs.append((library, 'runtime/' + binary))
+            helper_builds[option + '_build'] = {key: helper_build[key] for key in
+                                                ('compiler', 'version', 'source_sha256', 'library_sha256')}
     for name in ('GameAssembly.dll', 'baselib.dll', 'ba-loop.dll', 'BlueArchive_Data/il2cpp_data/Metadata/global-metadata.dat'):
         pairs.append((args.runtime / name, 'runtime/' + name))
     assets = args.runtime / 'BlueArchive_Data/_MX/AddressableAsset'
@@ -202,9 +212,7 @@ def create(args):
                     game_application_required=False, unity_player_required=False, server_required=False,
                     minimality_verified=False, complete_world_equivalence_verified=False,
                     scenario_or_seed_changes_require_validation=True)
-    if status_build:
-        manifest['status_query_build'] = {key: status_build[key] for key in
-                                          ('compiler', 'version', 'source_sha256', 'library_sha256')}
+    manifest.update(helper_builds)
     (directory / 'pack.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
     verify(directory)
     print(json.dumps(dict(pack=str(directory), files=len(entries), bytes=sum(row['bytes'] for row in entries), verified=True)))
@@ -232,10 +240,11 @@ def run(args):
         command += ['--max-updates', str(args.max_updates)]
     if not args.api_cache:
         command.append('--no-api-cache')
-    if args.experimental_status_query:
-        if not manifest.get('status_query_build'):
-            raise ValueError('The verified pack does not include a status query helper')
-        command += ['--experimental-status-query', str(directory / STATUS_QUERY_FILES[2])]
+    for option, _, _, binary in NATIVE_HELPERS:
+        if getattr(args, 'experimental_' + option):
+            if not manifest.get(option + '_build'):
+                raise ValueError(f'The verified pack does not include the {option} helper')
+            command += ['--experimental-' + option.replace('_', '-'), str(directory / 'runtime' / binary)]
     if args.experimental_coroutine_closures:
         if not manifest.get('coroutine_optimization'):
             raise ValueError('The verified pack does not include coroutine optimization')
@@ -262,7 +271,8 @@ def main():
         build.add_argument('--' + name, type=Path, required=True)
     build.add_argument('--bundle-python', action='store_true', help='Copy the local CPython 3.13 runtime and standard library')
     build.add_argument('--link-local-inputs', action='store_true', help='Hard-link game inputs on the same local volume')
-    build.add_argument('--status-query', type=Path, help='Include an optional helper and its adjacent build manifest')
+    for option, _, _, _ in NATIVE_HELPERS:
+        build.add_argument('--' + option.replace('_', '-'), type=Path, help='Include the helper and its adjacent build manifest')
     check = commands.add_parser('verify')
     check.add_argument('--pack', type=Path, default=Path(__file__).parent)
     execute = commands.add_parser('run')
@@ -275,7 +285,9 @@ def main():
     execute.add_argument('--seed', type=int)
     execute.add_argument('--max-updates', type=int)
     execute.add_argument('--api-cache', action=argparse.BooleanOptionalAction, default=True)
-    execute.add_argument('--experimental-status-query', action='store_true', help='Enable the packaged status query helper')
+    for option, _, _, _ in NATIVE_HELPERS:
+        execute.add_argument('--experimental-' + option.replace('_', '-'), action='store_true',
+                             help=f'Enable the packaged {option.replace("_", " ")} helper')
     execute.add_argument('--experimental-coroutine-closures', action='store_true',
                          help='Enable the packaged native coroutine optimization')
     for name in RUN_FLAGS:

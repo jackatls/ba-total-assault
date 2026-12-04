@@ -1,0 +1,1387 @@
+{
+  "scenario": {
+    "stage": 1122107,
+    "seed": 371,
+    "logic_frames": 7200,
+    "accepted_casts": 52,
+    "boss_phase": 0,
+    "axis": {
+      "sha256": "58fb7b0a42d74ee85ba530336f0698b728d2e675abbf4a15611e697b034cd47c",
+      "bytes": 32402
+    }
+  },
+  "benchmark": {
+    "summary": {
+      "original": {
+        "rounds": 6,
+        "battle_with_observation_ms": 2733.951549998892,
+        "compute_with_host_calls_ms": 2632.7227000147104,
+        "including_warm_initialization_ms": 2832.649100004346,
+        "wall_with_gc_maintenance_ms": 2733.951549998892,
+        "private_bytes": 265428992.0,
+        "peak_working_set_bytes": 344221696.0
+      },
+      "status_and_coroutines": {
+        "rounds": 6,
+        "battle_with_observation_ms": 2506.465449994721,
+        "compute_with_host_calls_ms": 2402.4998000022606,
+        "including_warm_initialization_ms": 2593.718299998727,
+        "wall_with_gc_maintenance_ms": 2506.465449994721,
+        "private_bytes": 271980544.0,
+        "peak_working_set_bytes": 351002624.0
+      },
+      "position_center": {
+        "rounds": 6,
+        "battle_with_observation_ms": 2658.768550005334,
+        "compute_with_host_calls_ms": 2557.4014499943587,
+        "including_warm_initialization_ms": 2755.469350006024,
+        "wall_with_gc_maintenance_ms": 2658.768550005334,
+        "private_bytes": 273639424.0,
+        "peak_working_set_bytes": 347238400.0
+      },
+      "all_three": {
+        "rounds": 6,
+        "battle_with_observation_ms": 2439.608649998263,
+        "compute_with_host_calls_ms": 2340.6207500156597,
+        "including_warm_initialization_ms": 2526.1038500029827,
+        "wall_with_gc_maintenance_ms": 2439.608649998263,
+        "private_bytes": 272160768.0,
+        "peak_working_set_bytes": 350310400.0
+      }
+    },
+    "groups": [
+      {
+        "case": "A1",
+        "variant": "original",
+        "rounds": [
+          {
+            "run": "run-001",
+            "reused_data": false,
+            "timings_ms": {
+              "load": 3188.979200000176,
+              "initialize": 177.65030000009574,
+              "compute_with_host_calls": 2574.3111000192584,
+              "battle_with_observation": 2673.84889999812
+            },
+            "process_memory_bytes": {
+              "working_set": 327507968,
+              "peak_working_set": 329129984,
+              "private_bytes": 269320192
+            },
+            "warm_total_ms": 6040.478399998392,
+            "checkpoints": 13,
+            "same_observed_state": true,
+            "wall_with_gc_maintenance_ms": 2673.84889999812
+          },
+          {
+            "run": "run-002",
+            "reused_data": true,
+            "timings_ms": {
+              "load": 28.771400000550784,
+              "initialize": 64.49459999566898,
+              "compute_with_host_calls": 2586.6502999997465,
+              "battle_with_observation": 2688.0158999993
+            },
+            "process_memory_bytes": {
+              "working_set": 324968448,
+              "peak_working_set": 342671360,
+              "private_bytes": 264896512
+            },
+            "warm_total_ms": 2781.28189999552,
+            "checkpoints": 13,
+            "same_observed_state": true,
+            "wall_with_gc_maintenance_ms": 2688.0158999993
+          },
+          {
+            "run": "run-003",
+            "reused_data": true,
+            "timings_ms": {
+              "load": 22.334400011459365,
+              "initialize": 80.47279999300372,
+              "compute_with_host_calls": 2613.8122000120347,
+              "battle_with_observation": 2713.9090999990003
+            },
+            "process_memory_bytes": {
+              "working_set": 324861952,
+              "peak_working_set": 342970368,
+              "private_bytes": 265486336
+            },
+            "warm_total_ms": 2816.7163000034634,
+            "checkpoints": 13,
+            "same_observed_state": true,
+            "wall_with_gc_maintenance_ms": 2713.9090999990003
+          },
+          {
+            "run": "run-004",
+            "reused_data": true,
+            "timings_ms": {
+              "load": 25.531599996611476,
+              "initialize": 65.17940000048839,
+              "compute_with_host_calls": 2726.791499997489,
+              "battle_with_observation": 2829.312799993204
+            },
+            "process_memory_bytes": {
+              "working_set": 324947968,
+              "peak_working_set": 342970368,
+              "private_bytes": 265371648
+            },
+            "warm_total_ms": 2920.023799990304,
+            "checkpoints": 13,
+            "same_observed_state": true,
+            "wall_with_gc_maintenance_ms": 2829.312799993204
+          }
+        ]
+      },
+      {
+        "case": "C1",
+        "variant": "status_and_coroutines",
+        "rounds": [
+          {
+            "run": "run-001",
+            "reused_data": false,
+            "timings_ms": {
+              "load": 3791.5446999977576,
+              "initialize": 178.60519999521784,
+              "compute_with_host_calls": 2349.5773000176996,
+              "battle_with_observation": 2450.248500012094
+            },
+            "process_memory_bytes": {
+              "working_set": 329695232,
+              "peak_working_set": 333082624,
+              "private_bytes": 268775424
+            },
+            "warm_total_ms": 6420.39840000507,
+            "checkpoints": 13,
+            "same_observed_state": true,
+            "wall_with_gc_maintenance_ms": 2450.248500012094
+          },
+          {
+            "run": "run-002",
+            "reused_data": true,
+            "timings_ms": {
+              "load": 25.89530000113882,
+              "initialize": 63.45060000603553,
+              "compute_with_host_calls": 2397.4552000145195,
+              "battle_with_observation": 2504.2834999912884
+            },
+            "process_memory_bytes": {
+              "working_set": 332566528,
+              "peak_working_set": 351002624,
+              "private_bytes": 271630336
+            },
+            "warm_total_ms": 2593.6293999984628,
+            "checkpoints": 13,
+            "same_observed_state": true,
+            "wall_with_gc_maintenance_ms": 2504.2834999912884
+          },
+          {
+            "run": "run-003",
+            "reused_data": true,
+            "timings_ms": {
+              "load": 23.87010000529699,
+              "initialize": 73.99689999874681,
+              "compute_with_host_calls": 2436.8675000296207,
+              "battle_with_observation": 2536.061699996935
+            },
+            "process_memory_bytes": {
+              "working_set": 332636160,
+              "peak_working_set": 351002624,
+              "private_bytes": 271699968
+            },
+            "warm_total_ms": 2633.928700000979,
+            "checkpoints": 13,
+            "same_observed_state": true,
+            "wall_with_gc_maintenance_ms": 2536.061699996935
+          },
+          {
+            "run": "run-004",
+            "reused_data": true,
+            "timings_ms": {
+              "load": 27.93930000916589,
+              "initialize": 71.1414999968838,
+              "compute_with_host_calls": 2442.120399995474,
+              "battle_with_observation": 2544.297300002654
+            },
+            "process_memory_bytes": {
+              "working_set": 333062144,
+              "peak_working_set": 351002624,
+              "private_bytes": 272080896
+            },
+            "warm_total_ms": 2643.3781000087038,
+            "checkpoints": 13,
+            "same_observed_state": true,
+            "wall_with_gc_maintenance_ms": 2544.297300002654
+          }
+        ]
+      },
+      {
+        "case": "P1",
+        "variant": "position_center",
+        "rounds": [
+          {
+            "run": "run-001",
+            "reused_data": false,
+            "timings_ms": {
+              "load": 3296.6989999986254,
+              "initialize": 164.43390000495128,
+              "compute_with_host_calls": 2478.583699965384,
+              "battle_with_observation": 2578.2631000038236
+            },
+            "process_memory_bytes": {
+              "working_set": 329048064,
+              "peak_working_set": 330977280,
+              "private_bytes": 267710464
+            },
+            "warm_total_ms": 6039.3960000074,
+            "checkpoints": 13,
+            "same_observed_state": true,
+            "wall_with_gc_maintenance_ms": 2578.2631000038236
+          },
+          {
+            "run": "run-002",
+            "reused_data": true,
+            "timings_ms": {
+              "load": 23.823499999707565,
+              "initialize": 72.99760000023525,
+              "compute_with_host_calls": 2533.1600999925286,
+              "battle_with_observation": 2635.421500002849
+            },
+            "process_memory_bytes": {
+              "working_set": 333832192,
+              "peak_working_set": 346095616,
+              "private_bytes": 272613376
+            },
+            "warm_total_ms": 2732.2426000027917,
+            "checkpoints": 13,
+            "same_observed_state": true,
+            "wall_with_gc_maintenance_ms": 2635.421500002849
+          },
+          {
+            "run": "run-003",
+            "reused_data": true,
+            "timings_ms": {
+              "load": 25.05149999342393,
+              "initialize": 65.58490000315942,
+              "compute_with_host_calls": 2605.1746000011917,
+              "battle_with_observation": 2707.4041000014404
+            },
+            "process_memory_bytes": {
+              "working_set": 334233600,
+              "peak_working_set": 347426816,
+              "private_bytes": 273526784
+            },
+            "warm_total_ms": 2798.0404999980237,
+            "checkpoints": 13,
+            "same_observed_state": true,
+            "wall_with_gc_maintenance_ms": 2707.4041000014404
+          },
+          {
+            "run": "run-004",
+            "reused_data": true,
+            "timings_ms": {
+              "load": 23.80559999437537,
+              "initialize": 70.3304000053322,
+              "compute_with_host_calls": 2609.7498999588424,
+              "battle_with_observation": 2710.147699996014
+            },
+            "process_memory_bytes": {
+              "working_set": 334962688,
+              "peak_working_set": 347426816,
+              "private_bytes": 274092032
+            },
+            "warm_total_ms": 2804.2836999957217,
+            "checkpoints": 13,
+            "same_observed_state": true,
+            "wall_with_gc_maintenance_ms": 2710.147699996014
+          }
+        ]
+      },
+      {
+        "case": "D1",
+        "variant": "all_three",
+        "rounds": [
+          {
+            "run": "run-001",
+            "reused_data": false,
+            "timings_ms": {
+              "load": 3720.7741999882273,
+              "initialize": 178.6170000123093,
+              "compute_with_host_calls": 2319.7793000144884,
+              "battle_with_observation": 2419.6398999920348
+            },
+            "process_memory_bytes": {
+              "working_set": 328642560,
+              "peak_working_set": 333258752,
+              "private_bytes": 267837440
+            },
+            "warm_total_ms": 6319.031099992571,
+            "checkpoints": 13,
+            "same_observed_state": true,
+            "wall_with_gc_maintenance_ms": 2419.6398999920348
+          },
+          {
+            "run": "run-002",
+            "reused_data": true,
+            "timings_ms": {
+              "load": 26.586299994960427,
+              "initialize": 61.22470000991598,
+              "compute_with_host_calls": 2342.5072000245564,
+              "battle_with_observation": 2441.0654999956023
+            },
+            "process_memory_bytes": {
+              "working_set": 332189696,
+              "peak_working_set": 349532160,
+              "private_bytes": 271937536
+            },
+            "warm_total_ms": 2528.8765000004787,
+            "checkpoints": 13,
+            "same_observed_state": true,
+            "wall_with_gc_maintenance_ms": 2441.0654999956023
+          },
+          {
+            "run": "run-003",
+            "reused_data": true,
+            "timings_ms": {
+              "load": 23.93169999413658,
+              "initialize": 61.97650000103749,
+              "compute_with_host_calls": 2434.9097000376787,
+              "battle_with_observation": 2539.1413000033936
+            },
+            "process_memory_bytes": {
+              "working_set": 332324864,
+              "peak_working_set": 350310400,
+              "private_bytes": 271904768
+            },
+            "warm_total_ms": 2625.0494999985676,
+            "checkpoints": 13,
+            "same_observed_state": true,
+            "wall_with_gc_maintenance_ms": 2539.1413000033936
+          },
+          {
+            "run": "run-004",
+            "reused_data": true,
+            "timings_ms": {
+              "load": 31.49019999545999,
+              "initialize": 69.32419999793638,
+              "compute_with_host_calls": 2402.0108000113396,
+              "battle_with_observation": 2506.273599996348
+            },
+            "process_memory_bytes": {
+              "working_set": 332615680,
+              "peak_working_set": 350310400,
+              "private_bytes": 272191488
+            },
+            "warm_total_ms": 2607.0879999897443,
+            "checkpoints": 13,
+            "same_observed_state": true,
+            "wall_with_gc_maintenance_ms": 2506.273599996348
+          }
+        ]
+      },
+      {
+        "case": "D2",
+        "variant": "all_three",
+        "rounds": [
+          {
+            "run": "run-001",
+            "reused_data": false,
+            "timings_ms": {
+              "load": 4074.432399997022,
+              "initialize": 148.49799999501556,
+              "compute_with_host_calls": 2306.0255000018515,
+              "battle_with_observation": 2409.3894000106957
+            },
+            "process_memory_bytes": {
+              "working_set": 332783616,
+              "peak_working_set": 332820480,
+              "private_bytes": 272097280
+            },
+            "warm_total_ms": 6632.319800002733,
+            "checkpoints": 13,
+            "same_observed_state": true,
+            "wall_with_gc_maintenance_ms": 2409.3894000106957
+          },
+          {
+            "run": "run-002",
+            "reused_data": true,
+            "timings_ms": {
+              "load": 24.061900010565296,
+              "initialize": 60.05429998913314,
+              "compute_with_host_calls": 2282.2651000024052,
+              "battle_with_observation": 2383.6054999992484
+            },
+            "process_memory_bytes": {
+              "working_set": 344014848,
+              "peak_working_set": 349732864,
+              "private_bytes": 283119616
+            },
+            "warm_total_ms": 2467.721699998947,
+            "checkpoints": 13,
+            "same_observed_state": true,
+            "wall_with_gc_maintenance_ms": 2383.6054999992484
+          },
+          {
+            "run": "run-003",
+            "reused_data": true,
+            "timings_ms": {
+              "load": 22.096200002124533,
+              "initialize": 63.8500000059139,
+              "compute_with_host_calls": 2266.091400044388,
+              "battle_with_observation": 2364.0670999884605
+            },
+            "process_memory_bytes": {
+              "working_set": 332496896,
+              "peak_working_set": 359596032,
+              "private_bytes": 272154624
+            },
+            "warm_total_ms": 2450.013299996499,
+            "checkpoints": 13,
+            "same_observed_state": true,
+            "wall_with_gc_maintenance_ms": 2364.0670999884605
+          },
+          {
+            "run": "run-004",
+            "reused_data": true,
+            "timings_ms": {
+              "load": 22.740000000339933,
+              "initialize": 62.43940000422299,
+              "compute_with_host_calls": 2338.734300006763,
+              "battle_with_observation": 2438.1518000009237
+            },
+            "process_memory_bytes": {
+              "working_set": 332509184,
+              "peak_working_set": 359596032,
+              "private_bytes": 272166912
+            },
+            "warm_total_ms": 2523.3312000054866,
+            "checkpoints": 13,
+            "same_observed_state": true,
+            "wall_with_gc_maintenance_ms": 2438.1518000009237
+          }
+        ]
+      },
+      {
+        "case": "P2",
+        "variant": "position_center",
+        "rounds": [
+          {
+            "run": "run-001",
+            "reused_data": false,
+            "timings_ms": {
+              "load": 3376.18740000471,
+              "initialize": 175.30709999846295,
+              "compute_with_host_calls": 2505.374899978051,
+              "battle_with_observation": 2610.084400002961
+            },
+            "process_memory_bytes": {
+              "working_set": 331796480,
+              "peak_working_set": 331796480,
+              "private_bytes": 280772608
+            },
+            "warm_total_ms": 6161.578900006134,
+            "checkpoints": 13,
+            "same_observed_state": true,
+            "wall_with_gc_maintenance_ms": 2610.084400002961
+          },
+          {
+            "run": "run-002",
+            "reused_data": true,
+            "timings_ms": {
+              "load": 24.87670000118669,
+              "initialize": 58.17350000143051,
+              "compute_with_host_calls": 2510.059399981401,
+              "battle_with_observation": 2609.9985000037123
+            },
+            "process_memory_bytes": {
+              "working_set": 335011840,
+              "peak_working_set": 346927104,
+              "private_bytes": 273752064
+            },
+            "warm_total_ms": 2693.0487000063295,
+            "checkpoints": 13,
+            "same_observed_state": true,
+            "wall_with_gc_maintenance_ms": 2609.9985000037123
+          },
+          {
+            "run": "run-003",
+            "reused_data": true,
+            "timings_ms": {
+              "load": 22.102200004155748,
+              "initialize": 62.03220000315923,
+              "compute_with_host_calls": 2518.9402000105474,
+              "battle_with_observation": 2621.1104999965755
+            },
+            "process_memory_bytes": {
+              "working_set": 344866816,
+              "peak_working_set": 347049984,
+              "private_bytes": 284082176
+            },
+            "warm_total_ms": 2705.2449000038905,
+            "checkpoints": 13,
+            "same_observed_state": true,
+            "wall_with_gc_maintenance_ms": 2621.1104999965755
+          },
+          {
+            "run": "run-004",
+            "reused_data": true,
+            "timings_ms": {
+              "load": 27.621100001852028,
+              "initialize": 68.959399999585,
+              "compute_with_host_calls": 2581.642799996189,
+              "battle_with_observation": 2682.115600007819
+            },
+            "process_memory_bytes": {
+              "working_set": 329687040,
+              "peak_working_set": 355819520,
+              "private_bytes": 268668928
+            },
+            "warm_total_ms": 2778.696100009256,
+            "checkpoints": 13,
+            "same_observed_state": true,
+            "wall_with_gc_maintenance_ms": 2682.115600007819
+          }
+        ]
+      },
+      {
+        "case": "C2",
+        "variant": "status_and_coroutines",
+        "rounds": [
+          {
+            "run": "run-001",
+            "reused_data": false,
+            "timings_ms": {
+              "load": 3852.77810000116,
+              "initialize": 155.85669998836238,
+              "compute_with_host_calls": 2343.4209000115516,
+              "battle_with_observation": 2445.07450000674
+            },
+            "process_memory_bytes": {
+              "working_set": 329822208,
+              "peak_working_set": 332410880,
+              "private_bytes": 268570624
+            },
+            "warm_total_ms": 6453.709299996262,
+            "checkpoints": 13,
+            "same_observed_state": true,
+            "wall_with_gc_maintenance_ms": 2445.07450000674
+          },
+          {
+            "run": "run-002",
+            "reused_data": true,
+            "timings_ms": {
+              "load": 22.313800000119954,
+              "initialize": 66.27310000476427,
+              "compute_with_host_calls": 2347.194500005571,
+              "battle_with_observation": 2461.8799000018043
+            },
+            "process_memory_bytes": {
+              "working_set": 332759040,
+              "peak_working_set": 350101504,
+              "private_bytes": 271990784
+            },
+            "warm_total_ms": 2550.4668000066886,
+            "checkpoints": 13,
+            "same_observed_state": true,
+            "wall_with_gc_maintenance_ms": 2461.8799000018043
+          },
+          {
+            "run": "run-003",
+            "reused_data": true,
+            "timings_ms": {
+              "load": 22.91519999562297,
+              "initialize": 62.244600005215034,
+              "compute_with_host_calls": 2407.5443999900017,
+              "battle_with_observation": 2508.6473999981536
+            },
+            "process_memory_bytes": {
+              "working_set": 332984320,
+              "peak_working_set": 351391744,
+              "private_bytes": 271970304
+            },
+            "warm_total_ms": 2593.8071999989916,
+            "checkpoints": 13,
+            "same_observed_state": true,
+            "wall_with_gc_maintenance_ms": 2508.6473999981536
+          },
+          {
+            "run": "run-004",
+            "reused_data": true,
+            "timings_ms": {
+              "load": 26.81789999769535,
+              "initialize": 66.36799999978393,
+              "compute_with_host_calls": 2345.2823999832617,
+              "battle_with_observation": 2445.52079999994
+            },
+            "process_memory_bytes": {
+              "working_set": 333328384,
+              "peak_working_set": 351391744,
+              "private_bytes": 272306176
+            },
+            "warm_total_ms": 2538.7066999974195,
+            "checkpoints": 13,
+            "same_observed_state": true,
+            "wall_with_gc_maintenance_ms": 2445.52079999994
+          }
+        ]
+      },
+      {
+        "case": "A2",
+        "variant": "original",
+        "rounds": [
+          {
+            "run": "run-001",
+            "reused_data": false,
+            "timings_ms": {
+              "load": 3158.3009000023594,
+              "initialize": 177.86359999445267,
+              "compute_with_host_calls": 2564.826700006961,
+              "battle_with_observation": 2667.828500008909
+            },
+            "process_memory_bytes": {
+              "working_set": 323223552,
+              "peak_working_set": 327086080,
+              "private_bytes": 263409664
+            },
+            "warm_total_ms": 6003.993000005721,
+            "checkpoints": 13,
+            "same_observed_state": true,
+            "wall_with_gc_maintenance_ms": 2667.828500008909
+          },
+          {
+            "run": "run-002",
+            "reused_data": true,
+            "timings_ms": {
+              "load": 23.05519999936223,
+              "initialize": 63.093300006585196,
+              "compute_with_host_calls": 2530.4272000066703,
+              "battle_with_observation": 2631.4552999974694
+            },
+            "process_memory_bytes": {
+              "working_set": 342421504,
+              "peak_working_set": 345473024,
+              "private_bytes": 282992640
+            },
+            "warm_total_ms": 2717.603800003417,
+            "checkpoints": 13,
+            "same_observed_state": true,
+            "wall_with_gc_maintenance_ms": 2631.4552999974694
+          },
+          {
+            "run": "run-003",
+            "reused_data": true,
+            "timings_ms": {
+              "load": 24.972700004582293,
+              "initialize": 69.61520000186283,
+              "compute_with_host_calls": 2651.633200017386,
+              "battle_with_observation": 2753.9939999987837
+            },
+            "process_memory_bytes": {
+              "working_set": 324784128,
+              "peak_working_set": 345473024,
+              "private_bytes": 265146368
+            },
+            "warm_total_ms": 2848.581900005229,
+            "checkpoints": 13,
+            "same_observed_state": true,
+            "wall_with_gc_maintenance_ms": 2753.9939999987837
+          },
+          {
+            "run": "run-004",
+            "reused_data": true,
+            "timings_ms": {
+              "load": 32.404900004621595,
+              "initialize": 72.82649999251589,
+              "compute_with_host_calls": 2686.0510999977123,
+              "battle_with_observation": 2790.19060000428
+            },
+            "process_memory_bytes": {
+              "working_set": 325160960,
+              "peak_working_set": 345473024,
+              "private_bytes": 265519104
+            },
+            "warm_total_ms": 2895.4220000014175,
+            "checkpoints": 13,
+            "same_observed_state": true,
+            "wall_with_gc_maintenance_ms": 2790.19060000428
+          }
+        ]
+      }
+    ]
+  },
+  "allocations": {
+    "base": {
+      "raw_profile": {
+        "sha256": "d9c08e39b45a5a413ac546eb696e0d5bebd76f652e54c5550c02d22a49523aff",
+        "bytes": 3698
+      },
+      "methods": [
+        {
+          "name": "Battle.Update",
+          "rva": "0x1400270",
+          "calls": 7200,
+          "inclusiveMs": 2669.0872,
+          "maximumMs": 25.9373
+        },
+        {
+          "name": "HeroService.CalcPositionCenter",
+          "rva": "0x126fbd0",
+          "calls": 246652,
+          "inclusiveMs": 288.55150000000003,
+          "maximumMs": 3.0248
+        }
+      ],
+      "get_enumerator_calls_from_position_center": 246652,
+      "get_enumerator_calls_total": 514372
+    },
+    "center": {
+      "raw_profile": {
+        "sha256": "5aceb933a4a0a3b78a5a907782d9ef614d1b519983341be19ffa545c1c7f4488",
+        "bytes": 3634
+      },
+      "methods": [
+        {
+          "name": "Battle.Update",
+          "rva": "0x1400270",
+          "calls": 7200,
+          "inclusiveMs": 2505.5552,
+          "maximumMs": 28.5884
+        },
+        {
+          "name": "HeroService.CalcPositionCenter",
+          "rva": "0x126fbd0",
+          "calls": 246652,
+          "inclusiveMs": 150.5213,
+          "maximumMs": 0.13990000000000002
+        }
+      ],
+      "get_enumerator_calls_from_position_center": 0,
+      "get_enumerator_calls_total": 267720
+    }
+  },
+  "frame_traces": {
+    "original": {
+      "sha256": "ce0afa00d92a53952dda6aab55446156caba631b5cb2c55e4f3020e61038efed",
+      "bytes": 57747557,
+      "uncompressed_sha256": "c5c6f464fb4ff5704c6a75f28978506964dc0288ed87689f4164e7cdc94cf0fc"
+    },
+    "position-center": {
+      "sha256": "87d17423e497b0ba07a6ed4d6b0e0a9ab82fc13f2ea3e29905d6b6592e6f0ba3",
+      "bytes": 57747557,
+      "uncompressed_sha256": "c5c6f464fb4ff5704c6a75f28978506964dc0288ed87689f4164e7cdc94cf0fc"
+    },
+    "combined": {
+      "sha256": "9d6b48284ce4c60fe2114135521f803601f8f50e566d8750eb5a24994d1a05aa",
+      "bytes": 57747557,
+      "uncompressed_sha256": "c5c6f464fb4ff5704c6a75f28978506964dc0288ed87689f4164e7cdc94cf0fc"
+    }
+  },
+  "build": {
+    "compiler": "zig cc",
+    "version": "0.15.2",
+    "source_sha256": "1d595534e6cede3437eb1193be078b8125c14fca6e315757346ab0220dbc3c1f",
+    "library_sha256": "b52b4e7172d1bdc6fafdf84f4f805d3a1c9ec1efe45d815676f498381fe9423c"
+  },
+  "all_frames": {
+    "position-center": {
+      "matched": true,
+      "matched_pairs": 7201,
+      "stride": 1,
+      "updates": 7200,
+      "accepted_casts": 52,
+      "difference": null,
+      "baseline_update": null,
+      "candidate_update": {
+        "name": "position_center_list_enumerator",
+        "helper_sha256": "b52b4e7172d1bdc6fafdf84f4f805d3a1c9ec1efe45d815676f498381fe9423c"
+      }
+    },
+    "combined": {
+      "matched": true,
+      "matched_pairs": 7201,
+      "stride": 1,
+      "updates": 7200,
+      "accepted_casts": 52,
+      "difference": null,
+      "baseline_update": null,
+      "candidate_update": {
+        "name": "position_center_list_enumerator",
+        "helper_sha256": "b52b4e7172d1bdc6fafdf84f4f805d3a1c9ec1efe45d815676f498381fe9423c",
+        "other_optimizations": {
+          "name": "deferred_coroutine_closures",
+          "sites": [
+            "0x15ebb2d",
+            "0x15ebe09",
+            "0x15ec7b9"
+          ],
+          "status_query": {
+            "name": "empty_status_query",
+            "helper_sha256": "03a25bf08cf0d0aaac54d8fbc3e865e8f416e0597acff757d5ba96c2b9cb1e67"
+          }
+        }
+      }
+    }
+  },
+  "path_diagnostic": {
+    "cases": {
+      "base": {
+        "argument": "System.Collections.Generic.IEnumerable<MX.Logic.BattleEntities.BattleEntity>",
+        "list_type": "System.Collections.Generic.List`1",
+        "list": {
+          "x": -1.4044281244277954,
+          "y": 58.71443176269531
+        },
+        "array": {
+          "x": -1.4044281244277954,
+          "y": 58.71443176269531
+        },
+        "null": {
+          "x": "-Infinity",
+          "y": "-Infinity"
+        },
+        "list_with_null": {
+          "exception": "System.NullReferenceException"
+        },
+        "array_after_unwind": {
+          "x": -1.4044281244277954,
+          "y": 58.71443176269531
+        }
+      },
+      "center": {
+        "argument": "System.Collections.Generic.IEnumerable<MX.Logic.BattleEntities.BattleEntity>",
+        "list_type": "System.Collections.Generic.List`1",
+        "list": {
+          "x": -1.4044281244277954,
+          "y": 58.71443176269531
+        },
+        "array": {
+          "x": -1.4044281244277954,
+          "y": 58.71443176269531
+        },
+        "null": {
+          "x": "-Infinity",
+          "y": "-Infinity"
+        },
+        "list_with_null": {
+          "exception": "System.NullReferenceException"
+        },
+        "array_after_unwind": {
+          "x": -1.4044281244277954,
+          "y": 58.71443176269531
+        }
+      }
+    },
+    "frames": {
+      "matched": true,
+      "matched_pairs": 25,
+      "stride": 300,
+      "updates": 7200,
+      "accepted_casts": 52,
+      "difference": null,
+      "baseline_update": null,
+      "candidate_update": {
+        "name": "position_center_list_enumerator",
+        "helper_sha256": "b52b4e7172d1bdc6fafdf84f4f805d3a1c9ec1efe45d815676f498381fe9423c"
+      }
+    }
+  },
+  "tsc_diagnostic": {
+    "A1": [
+      {
+        "reused_data": false,
+        "profile_tsc_buckets": {
+          "state_ticks": 590324,
+          "update_ticks": 6444254053,
+          "pop_ticks": 30511683
+        }
+      },
+      {
+        "reused_data": true,
+        "profile_tsc_buckets": {
+          "state_ticks": 876351,
+          "update_ticks": 6399464394,
+          "pop_ticks": 28341004
+        }
+      },
+      {
+        "reused_data": true,
+        "profile_tsc_buckets": {
+          "state_ticks": 602417,
+          "update_ticks": 6370165752,
+          "pop_ticks": 27799487
+        }
+      }
+    ],
+    "D1": [
+      {
+        "reused_data": false,
+        "profile_tsc_buckets": {
+          "state_ticks": 735933,
+          "update_ticks": 5987519800,
+          "pop_ticks": 29444164
+        }
+      },
+      {
+        "reused_data": true,
+        "profile_tsc_buckets": {
+          "state_ticks": 665666,
+          "update_ticks": 5870123015,
+          "pop_ticks": 27057174
+        }
+      },
+      {
+        "reused_data": true,
+        "profile_tsc_buckets": {
+          "state_ticks": 822353,
+          "update_ticks": 5922642276,
+          "pop_ticks": 27711733
+        }
+      }
+    ],
+    "D2": [
+      {
+        "reused_data": false,
+        "profile_tsc_buckets": {
+          "state_ticks": 699074,
+          "update_ticks": 5807320528,
+          "pop_ticks": 27422835
+        }
+      },
+      {
+        "reused_data": true,
+        "profile_tsc_buckets": {
+          "state_ticks": 693651,
+          "update_ticks": 5839943991,
+          "pop_ticks": 27371476
+        }
+      },
+      {
+        "reused_data": true,
+        "profile_tsc_buckets": {
+          "state_ticks": 746634,
+          "update_ticks": 6207829929,
+          "pop_ticks": 29187688
+        }
+      }
+    ],
+    "A2": [
+      {
+        "reused_data": false,
+        "profile_tsc_buckets": {
+          "state_ticks": 716967,
+          "update_ticks": 6514229110,
+          "pop_ticks": 28602178
+        }
+      },
+      {
+        "reused_data": true,
+        "profile_tsc_buckets": {
+          "state_ticks": 685270,
+          "update_ticks": 6495581617,
+          "pop_ticks": 28583096
+        }
+      },
+      {
+        "reused_data": true,
+        "profile_tsc_buckets": {
+          "state_ticks": 685299,
+          "update_ticks": 6694500070,
+          "pop_ticks": 28411967
+        }
+      }
+    ]
+  },
+  "optional_gc_benchmark": {
+    "summary": {
+      "usual_gc": {
+        "rounds": 4,
+        "battle_with_observation_ms": 2484.4593500019982,
+        "compute_with_host_calls_ms": 2381.3791500069783,
+        "including_warm_initialization_ms": 2579.4836999994004,
+        "wall_with_gc_maintenance_ms": 2484.4593500019982,
+        "private_bytes": 271607808.0,
+        "peak_working_set_bytes": 350806016.0
+      },
+      "deferred_gc": {
+        "rounds": 4,
+        "battle_with_observation_ms": 2052.5299000000814,
+        "compute_with_host_calls_ms": 1946.5526999920257,
+        "including_warm_initialization_ms": 2135.2117499991436,
+        "wall_with_gc_maintenance_ms": 2086.7445500043686,
+        "private_bytes": 654422016.0,
+        "peak_working_set_bytes": 708308992.0,
+        "sampled_peak_private_bytes": 654422016.0
+      }
+    },
+    "groups": [
+      {
+        "case": "A1",
+        "variant": "usual_gc",
+        "rounds": [
+          {
+            "run": "run-001",
+            "reused_data": false,
+            "timings_ms": {
+              "load": 4077.248999994481,
+              "initialize": 166.20249999687076,
+              "compute_with_host_calls": 2312.9797000146937,
+              "battle_with_observation": 2413.9890000078594
+            },
+            "process_memory_bytes": {
+              "working_set": 328736768,
+              "peak_working_set": 332619776,
+              "private_bytes": 267436032
+            },
+            "warm_total_ms": 6657.440499999211,
+            "checkpoints": 13,
+            "same_observed_state": true,
+            "wall_with_gc_maintenance_ms": 2413.9890000078594
+          },
+          {
+            "run": "run-002",
+            "reused_data": true,
+            "timings_ms": {
+              "load": 25.8482999925036,
+              "initialize": 77.59110000915825,
+              "compute_with_host_calls": 2376.444800014724,
+              "battle_with_observation": 2481.131699998514
+            },
+            "process_memory_bytes": {
+              "working_set": 332034048,
+              "peak_working_set": 349581312,
+              "private_bytes": 270761984
+            },
+            "warm_total_ms": 2584.5711000001756,
+            "checkpoints": 13,
+            "same_observed_state": true,
+            "wall_with_gc_maintenance_ms": 2481.131699998514
+          },
+          {
+            "run": "run-003",
+            "reused_data": true,
+            "timings_ms": {
+              "load": 30.793199999607168,
+              "initialize": 75.52650000434369,
+              "compute_with_host_calls": 2527.621099972748,
+              "battle_with_observation": 2635.937600003672
+            },
+            "process_memory_bytes": {
+              "working_set": 333250560,
+              "peak_working_set": 351162368,
+              "private_bytes": 272379904
+            },
+            "warm_total_ms": 2742.2573000076227,
+            "checkpoints": 13,
+            "same_observed_state": true,
+            "wall_with_gc_maintenance_ms": 2635.937600003672
+          }
+        ]
+      },
+      {
+        "case": "B1",
+        "variant": "deferred_gc",
+        "rounds": [
+          {
+            "run": "run-001",
+            "reused_data": false,
+            "timings_ms": {
+              "load": 3970.9503000049153,
+              "initialize": 154.22149999358226,
+              "compute_with_host_calls": 2086.2512000021525,
+              "battle_with_observation": 2186.872200007201
+            },
+            "process_memory_bytes": {
+              "working_set": 692224000,
+              "peak_working_set": 692224000,
+              "private_bytes": 644481024
+            },
+            "warm_total_ms": 6312.044000005699,
+            "checkpoints": 13,
+            "same_observed_state": true,
+            "wall_with_gc_maintenance_ms": 2211.1313000059454,
+            "gc": {
+              "maintenance_ms": 24.259099998744205,
+              "sampled_peak_private_bytes": 644481024,
+              "private_memory_limit_bytes": 1610612736,
+              "private_bytes_after_collection": 644481024
+            }
+          },
+          {
+            "run": "run-002",
+            "reused_data": true,
+            "timings_ms": {
+              "load": 25.66379999916535,
+              "initialize": 60.43060000229161,
+              "compute_with_host_calls": 1933.993200014811,
+              "battle_with_observation": 2039.3509999994421
+            },
+            "process_memory_bytes": {
+              "working_set": 703463424,
+              "peak_working_set": 703463424,
+              "private_bytes": 645902336
+            },
+            "warm_total_ms": 2125.445400000899,
+            "checkpoints": 13,
+            "same_observed_state": true,
+            "wall_with_gc_maintenance_ms": 2070.8618000062415,
+            "gc": {
+              "maintenance_ms": 31.5108000067994,
+              "sampled_peak_private_bytes": 645902336,
+              "private_memory_limit_bytes": 1610612736,
+              "private_bytes_after_collection": 645902336
+            }
+          },
+          {
+            "run": "run-003",
+            "reused_data": true,
+            "timings_ms": {
+              "load": 25.559099987731315,
+              "initialize": 62.392000007093884,
+              "compute_with_host_calls": 1974.8290000134148,
+              "battle_with_observation": 2076.5189999947324
+            },
+            "process_memory_bytes": {
+              "working_set": 714125312,
+              "peak_working_set": 714125312,
+              "private_bytes": 663552000
+            },
+            "warm_total_ms": 2164.4700999895576,
+            "checkpoints": 13,
+            "same_observed_state": true,
+            "wall_with_gc_maintenance_ms": 2106.186599994544,
+            "gc": {
+              "maintenance_ms": 29.6675999998115,
+              "sampled_peak_private_bytes": 663552000,
+              "private_memory_limit_bytes": 1610612736,
+              "private_bytes_after_collection": 663814144
+            }
+          }
+        ]
+      },
+      {
+        "case": "B2",
+        "variant": "deferred_gc",
+        "rounds": [
+          {
+            "run": "run-001",
+            "reused_data": false,
+            "timings_ms": {
+              "load": 3860.927799993078,
+              "initialize": 162.0415000070352,
+              "compute_with_host_calls": 2081.032900008722,
+              "battle_with_observation": 2183.6538999923505
+            },
+            "process_memory_bytes": {
+              "working_set": 691269632,
+              "peak_working_set": 691269632,
+              "private_bytes": 644448256
+            },
+            "warm_total_ms": 6206.623199992464,
+            "checkpoints": 13,
+            "same_observed_state": true,
+            "wall_with_gc_maintenance_ms": 2205.0039999885485,
+            "gc": {
+              "maintenance_ms": 21.35009999619797,
+              "sampled_peak_private_bytes": 644448256,
+              "private_memory_limit_bytes": 1610612736,
+              "private_bytes_after_collection": 644448256
+            }
+          },
+          {
+            "run": "run-002",
+            "reused_data": true,
+            "timings_ms": {
+              "load": 23.42029999999795,
+              "initialize": 55.84899999666959,
+              "compute_with_host_calls": 1959.1121999692405,
+              "battle_with_observation": 2065.7088000007207
+            },
+            "process_memory_bytes": {
+              "working_set": 703057920,
+              "peak_working_set": 703057920,
+              "private_bytes": 645865472
+            },
+            "warm_total_ms": 2144.978099997388,
+            "checkpoints": 13,
+            "same_observed_state": true,
+            "wall_with_gc_maintenance_ms": 2102.6273000024958,
+            "gc": {
+              "maintenance_ms": 36.9185000017751,
+              "sampled_peak_private_bytes": 645865472,
+              "private_memory_limit_bytes": 1610612736,
+              "private_bytes_after_collection": 645865472
+            }
+          },
+          {
+            "run": "run-003",
+            "reused_data": true,
+            "timings_ms": {
+              "load": 25.983899991842918,
+              "initialize": 65.78590000572149,
+              "compute_with_host_calls": 1869.0785000071628,
+              "battle_with_observation": 1968.5263999999734
+            },
+            "process_memory_bytes": {
+              "working_set": 713154560,
+              "peak_working_set": 713154560,
+              "private_bytes": 662941696
+            },
+            "warm_total_ms": 2060.2961999975378,
+            "checkpoints": 13,
+            "same_observed_state": true,
+            "wall_with_gc_maintenance_ms": 2003.8575000071432,
+            "gc": {
+              "maintenance_ms": 35.33110000716988,
+              "sampled_peak_private_bytes": 662941696,
+              "private_memory_limit_bytes": 1610612736,
+              "private_bytes_after_collection": 662941696
+            }
+          }
+        ]
+      },
+      {
+        "case": "A2",
+        "variant": "usual_gc",
+        "rounds": [
+          {
+            "run": "run-001",
+            "reused_data": false,
+            "timings_ms": {
+              "load": 4054.939399997238,
+              "initialize": 171.39689999748953,
+              "compute_with_host_calls": 2338.8307999412064,
+              "battle_with_observation": 2439.7118000051705
+            },
+            "process_memory_bytes": {
+              "working_set": 328564736,
+              "peak_working_set": 333713408,
+              "private_bytes": 267653120
+            },
+            "warm_total_ms": 6666.048099999898,
+            "checkpoints": 13,
+            "same_observed_state": true,
+            "wall_with_gc_maintenance_ms": 2439.7118000051705
+          },
+          {
+            "run": "run-002",
+            "reused_data": true,
+            "timings_ms": {
+              "load": 29.622100002598017,
+              "initialize": 71.3157999998657,
+              "compute_with_host_calls": 2363.195599988103,
+              "battle_with_observation": 2468.414599992684
+            },
+            "process_memory_bytes": {
+              "working_set": 332042240,
+              "peak_working_set": 350806016,
+              "private_bytes": 271548416
+            },
+            "warm_total_ms": 2569.352499995148,
+            "checkpoints": 13,
+            "same_observed_state": true,
+            "wall_with_gc_maintenance_ms": 2468.414599992684
+          },
+          {
+            "run": "run-003",
+            "reused_data": true,
+            "timings_ms": {
+              "load": 22.502699997858144,
+              "initialize": 64.10659999528434,
+              "compute_with_host_calls": 2386.3134999992326,
+              "battle_with_observation": 2487.7870000054827
+            },
+            "process_memory_bytes": {
+              "working_set": 332152832,
+              "peak_working_set": 350806016,
+              "private_bytes": 271667200
+            },
+            "warm_total_ms": 2574.396299998625,
+            "checkpoints": 13,
+            "same_observed_state": true,
+            "wall_with_gc_maintenance_ms": 2487.7870000054827
+          }
+        ]
+      }
+    ]
+  },
+  "offline": {
+    "manifest": {
+      "sha256": "c90de71b6453a4c347797063c0d4e7622796bba5f9c589319bc03e7b6551414c",
+      "bytes": 290806
+    },
+    "standalone_comparison": {
+      "matched": true,
+      "matched_pairs": 241,
+      "stride": 30,
+      "updates": 7200,
+      "accepted_casts": 52,
+      "difference": null,
+      "baseline_update": null,
+      "candidate_update": {
+        "name": "position_center_list_enumerator",
+        "helper_sha256": "b52b4e7172d1bdc6fafdf84f4f805d3a1c9ec1efe45d815676f498381fe9423c",
+        "other_optimizations": {
+          "name": "deferred_coroutine_closures",
+          "sites": [
+            "0x15ebb2d",
+            "0x15ebe09",
+            "0x15ec7b9"
+          ],
+          "status_query": {
+            "name": "empty_status_query",
+            "helper_sha256": "03a25bf08cf0d0aaac54d8fbc3e865e8f416e0597acff757d5ba96c2b9cb1e67"
+          }
+        }
+      }
+    },
+    "deferred_gc_comparison": {
+      "matched": true,
+      "matched_pairs": 241,
+      "stride": 30,
+      "updates": 7200,
+      "accepted_casts": 52,
+      "difference": null,
+      "baseline_update": null,
+      "candidate_update": {
+        "name": "position_center_list_enumerator",
+        "helper_sha256": "b52b4e7172d1bdc6fafdf84f4f805d3a1c9ec1efe45d815676f498381fe9423c",
+        "other_optimizations": {
+          "name": "deferred_coroutine_closures",
+          "sites": [
+            "0x15ebb2d",
+            "0x15ebe09",
+            "0x15ec7b9"
+          ],
+          "status_query": {
+            "name": "empty_status_query",
+            "helper_sha256": "03a25bf08cf0d0aaac54d8fbc3e865e8f416e0597acff757d5ba96c2b9cb1e67"
+          }
+        }
+      }
+    },
+    "native_client_reference": {
+      "same_observed_state": true,
+      "compared_frame_pairs": 241,
+      "compared_fields": [
+        "battle",
+        "logicState",
+        "entities",
+        "summary",
+        "cards",
+        "skillUses",
+        "buffs",
+        "internals"
+      ],
+      "comparison_kind": "native-reference-to-independent-host",
+      "observation_stride": 30,
+      "reference_end_frame": 7200,
+      "candidate_end_frame": 7200,
+      "ignored_fields": [
+        "cards.hand[].card.SkillCardUniqueId",
+        "cards.deck[].SkillCardUniqueId"
+      ],
+      "first_difference": null,
+      "complete_world_equivalence_verified": false,
+      "ui_equivalence_verified": false
+    }
+  }
+}

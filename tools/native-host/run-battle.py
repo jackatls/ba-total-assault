@@ -481,6 +481,13 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
         if status_query:
             coroutine_report['status_query'] = runtime.update_optimization
         runtime.update_optimization = coroutine_report
+    position_center = getattr(args, 'experimental_position_center', None)
+    if position_center and not reuse_data:
+        from native_position_center import install_position_center
+        position_report = install_position_center(runtime, args.game, position_center)
+        if previous_update := getattr(runtime, 'update_optimization', None):
+            position_report['other_optimizations'] = previous_update
+        runtime.update_optimization = position_report
     round_root_mark = len(runtime.handles)
     if args.trace:
         host.emit(check='trace_ready', pid=os.getpid())
@@ -727,6 +734,8 @@ if __name__ == '__main__':
                         help='Opt in to the exact-build standalone status query fast path')
     parser.add_argument('--experimental-coroutine-closures', action='store_true',
                         help='Create native coroutine wait closures only when consumed')
+    parser.add_argument('--experimental-position-center', type=Path, metavar='DLL',
+                        help='Use native List enumerators on the stack in CalcPositionCenter')
     parser.add_argument('--worker', action='store_true')
     parser.add_argument('--trace', action='store_true')
     parser.add_argument('--plan', type=Path)
@@ -768,7 +777,8 @@ if __name__ == '__main__':
     else:
         args.output.mkdir(parents=True, exist_ok=False)
         files = [args.fixture, *([args.plan] if args.plan else []),
-                 *([args.experimental_status_query] if args.experimental_status_query else []), *data_files(args),
+                 *(path for path in (args.experimental_status_query, args.experimental_position_center) if path),
+                 *data_files(args),
                  *sorted(args.game.rglob('*')), *sorted(Path(__file__).parent.glob('*.py'))]
         manifest = [{'path': str(path.resolve()), 'bytes': path.stat().st_size,
                      'sha256': hashlib.sha256(path.read_bytes()).hexdigest()} for path in files if path.is_file()]

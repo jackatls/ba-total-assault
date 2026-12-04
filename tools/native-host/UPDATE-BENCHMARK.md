@@ -81,3 +81,27 @@ foreach ($case in @('A1', 'B1', 'B2', 'A2')) {
 原版、协程单项、两项合用的逐帧日志解压后逐字节一致。另用原生计时探针对每个配置做 4 次热跑，组合组在 `Battle.Update` 内的计数器中位数减少 6.16%。
 
 复现时给协程组加 `--experimental-coroutine-closures`，组合组再加 `--experimental-status-query $helper`。新创建的离线包可直接启用协程优化，部署时沿用自带的 Python。
+
+## 位置中心的列表枚举
+
+`HeroService.CalcPositionCenter` 的第一段枚举在函数内完成。通用接口返回的列表枚举器原本需要装箱。启用后，仅对已初始化且布局吻合的原生 `List<T>.Enumerator` 使用一次调用内的栈空间。原生初始化、前进、取值、释放、列表版本检查、位置过滤及浮点计算保持原顺序。其余虚方法仍按原版分派。新增的 Win64 调用帧登记了异常展开信息。
+
+固定轴上的 246,652 次这类装箱全部消除。诊断还向原生方法分别传入正常列表、数组、空引用和含空元素的列表。原版与优化版返回相同的坐标、相同的空引用结果和相同的托管异常，异常后的数组计算和本场余下回放也一致。
+
+| 同批等预算热跑中位数 | 原版 | 状态与协程 | 位置中心 | 三项合用 |
+| --- | ---: | ---: | ---: | ---: |
+| 含观测的单局耗时 | 2,733.95 ms | 2,506.47 ms | 2,658.77 ms | 2,439.61 ms |
+| 终局进程私有内存 | 253.13 MiB | 259.38 MiB | 260.96 MiB | 259.55 MiB |
+
+每种配置各有 6 次热跑和 2 次冷跑。位置中心单项减少 2.75%，加入之前的两项优化后再减少 2.67%。三项合用较本批原版减少 10.77%。原版、位置中心单项和三项合用的 7,201 条逐帧日志解压后逐字节一致。 [完整测量数据和日志指纹](evidence/20261204-geburah-position-center.json)
+
+独立的原生计时探针测了原版和三项合用各 4 次热跑。组合版在 `Battle.Update` 内的计数器中位数减少 8.55%。
+
+另对组合版测试已有的 `--defer-native-gc`。每种配置还各有 4 次热跑，计入战斗结束后的强制回收，单局中位数从 2,484.46 ms 降到 2,086.74 ms，终局私有内存中位数从约 259 MiB 升到 624 MiB。离线包的 241 个完整字段采样点通过对照。上表三项原生更新优化的测量沿用默认 GC。
+
+使用现有 Zig 构建位置中心辅助库，给原有复现命令加 `--experimental-position-center $center`。打包时加入 `--position-center $center`，打包后的 `run.cmd` 可用不带路径的 `--experimental-position-center` 启用。
+
+```powershell
+$center = "$run/ba-position-center.dll"
+& $py tools/native-host/build-native-loop.py --zig $zig --output $center --position-center
+```
