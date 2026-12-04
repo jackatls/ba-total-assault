@@ -2,10 +2,50 @@
 import ctypes as C
 import math
 import struct
+from copy import deepcopy
 
 VECTORS = ('InputPosition', 'GuidePosition', 'GuideDirection')
 FLAGS = ('AutoTargeting', 'IsAutoUse', 'IsIgnoreCoolTime', 'IsEmpty')
 FIELDS = {*VECTORS, *FLAGS, 'SelectTargets'}
+
+
+def set_starting_hand(fixture, character_ids):
+    if (not isinstance(character_ids, list) or not 1 <= len(character_ids) <= 3
+            or any(not isinstance(s, str) or not s.isascii() or not s.isdecimal()
+                   or not 0 < int(s) < 2**63 for s in character_ids)
+            or len({int(s) for s in character_ids}) != len(character_ids)):
+        raise ValueError('Starting hand needs one to three distinct native character ID strings')
+    nodes = fixture['nodes']
+
+    def field(node, name):
+        return next(f for f in node['fields'] if f['name'] == name)
+
+    try:
+        root = nodes[fixture['root']['$ref']]
+        left = nodes[field(root, '<LeftTeam>k__BackingField')['value']['$ref']]
+        hand = field(left, '<SkillCardMulliganCharacterIds>k__BackingField')
+        values = deepcopy(nodes[hand['value']['$ref']])
+        items_ref = field(values, '_items')['value']
+        size = field(values, '_size')['value']
+        items = nodes[items_ref['$ref']]
+        if (left['type'].split(',')[0] != 'MX.Logic.Data.TeamSetting'
+                or not values['type'].startswith('System.Collections.Generic.List`1[[System.Int64,')
+                or size['type'].split(',')[0] != 'System.Int32'
+                or size['kind'] != 'value' or len(size['hex']) != 8
+                or items['type'].split(',')[0] != 'System.Int64[]' or items['kind'] != 'array'):
+            raise ValueError('Unsupported starting-hand fixture layout')
+    except (KeyError, IndexError, StopIteration, TypeError) as exc:
+        raise ValueError('Starting-hand list unavailable in this fixture') from exc
+    scalar_type = items['type'].replace('System.Int64[]', 'System.Int64', 1)
+    # The captured empty arrays may be shared by unrelated native lists.
+    item_id, list_id = len(nodes), len(nodes) + 1
+    items_ref['$ref'] = item_id
+    size['hex'] = len(character_ids).to_bytes(4, 'little').hex()
+    values['id'] = list_id
+    nodes.extend([{**items, 'id': item_id,
+                   'items': [{'kind': 'value', 'type': scalar_type, 'hex': int(s).to_bytes(8, 'little').hex()}
+                             for s in character_ids]}, values])
+    hand['value'] = {'$ref': list_id}
 
 
 def wire_float(value):

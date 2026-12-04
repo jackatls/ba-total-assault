@@ -14,8 +14,11 @@ from pathlib import Path
 import subprocess
 import sys
 import time
+
+# The bundled embedded Python omits the script directory from its search path.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from managed_effects import EffectReader
-from native_input import validate_native_input, read_native_input, restore_native_input
+from native_input import validate_native_input, read_native_input, restore_native_input, set_starting_hand
 
 spec = importlib.util.spec_from_file_location('restore_setting', Path(__file__).with_name('restore-setting.py'))
 host = importlib.util.module_from_spec(spec)
@@ -334,6 +337,8 @@ class Observation:
             info = restore_native_input(self, battle, step['nativeInput'])
         else:
             info, entity, world = self.legacy_input(battle, card, owner, target)
+            if not info:
+                return None
         native_input = read_native_input(self, info)
         definition = r.field(r.object_class(card), b'<InputInfos>k__BackingField')
         list_class = r.api('class_from_type', P, P)(r.api('field_get_type', P, P)(definition))
@@ -350,6 +355,25 @@ class Observation:
         entity = None
         if target.get('self') is True:
             entity = owner
+        elif target.get('characterId') is not None:
+            manager = self.manager(battle)
+            cards = self.items(self.call(manager, 'get_Deck'))
+            cards.extend(self.field(slot, 'SkillCard') for slot in self.items(self.call(manager, 'get_Hand')))
+            matches = {self.call(item, 'get_OwnerEntity') for item in cards
+                       if item and self.scalar(self.call(item, 'get_CharacterId')) == str(target['characterId'])}
+            matches.discard(None)
+            if len(matches) != 1:
+                return None, None, None
+            entity = matches.pop()
+            if not self.scalar(self.call(entity, 'get_Alive')):
+                return None, None, None
+        elif target.get('entityName') is not None:
+            entities = self.items(self.call(battle, 'get_AllActiveCharacters'))
+            entities.extend(self.items(self.call(battle, 'get_BattleItems')))
+            matches = {e for e in entities if e and self.scalar(self.call(e, 'get_Name')) == target['entityName']}
+            if len(matches) != 1:
+                return None, None, None
+            entity = matches.pop()
         elif target.get('boss') is True:
             bosses = [e for e in self.items(self.call(battle, 'get_AllActiveCharacters'))
                       if self.typename(e).endswith('.RaidBossCharacter') and self.scalar(self.call(e, 'get_Alive'))]
@@ -387,12 +411,14 @@ class Observation:
         if getattr(self, 'ground_visual', None):
             self.ground_visual.check()
         summary = self.call(wrapper, 'get_Summary')
+        active = self.items(self.call(battle, 'get_AllActiveCharacters'))
+        entities = [self.props(entity, ['EntityId', 'Name', 'Alive', 'HitPoint', 'MaxHitPoint',
+                                        'Position2D', 'Direction', 'CurrentBehavior', 'CurrentActionState'])
+                    for entity in active]
         state = {
             'battle': self.props(battle, ['CurrentFrame', 'CurrentGameTimeFrame', 'RemainGameTimeFrame', 'IsPlayerWin', 'StageId']),
             'logicState': self.scalar(self.call(battle, STATE)),
-            'entities': [self.props(entity, ['EntityId', 'Name', 'Alive', 'HitPoint', 'MaxHitPoint',
-                                           'Position2D', 'Direction', 'CurrentBehavior', 'CurrentActionState'])
-                         for entity in self.items(self.call(battle, 'get_AllActiveCharacters'))],
+            'entities': entities,
             'summary': self.props(summary, ['EndType', 'EndFrame', 'Winner']),
             'cards': self.cards(battle), 'skillUses': self.skill_uses(wrapper),
             'buffs': self.buffs(battle) if self.include_buffs else None,
@@ -406,6 +432,9 @@ class Observation:
         }
         if self.include_boss_state:
             state['boss'] = self.boss_state(battle)
+            state['boss']['entities'] = [{k: row[k] for k in ('EntityId', 'Name', 'Alive', 'HitPoint', 'MaxHitPoint')}
+                                         for entity, row in zip(active, entities)
+                                         if self.typename(entity).endswith('.RaidBossCharacter')]
         return state
 
 
@@ -536,6 +565,13 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
         if sys.stdin.readline().strip() != 'continue':
             raise RuntimeError('Trace handshake missing')
     fixture = json.loads(args.fixture.read_text(encoding='utf-8'))
+    plan = json.loads(args.plan.read_text(encoding='utf-8-sig')) if args.plan else {'steps': []}
+    if 'startingHand' in plan:
+        set_starting_hand(fixture, plan['startingHand'])
+    continuation = None
+    if getattr(args, 'raid_carry', None):
+        from native_raid import RaidContinuation
+        continuation = RaidContinuation(fixture, json.loads(args.raid_carry.read_text(encoding='utf-8')))
     setting = runtime.restore(fixture)
     if not reuse_data:
         for path in data_files(args):
@@ -549,6 +585,8 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
     loaded = time.perf_counter()
     obs = Observation(runtime, args.stats, args.buffs, args.internals, args.support, args.queues, args.world,
                       getattr(args, 'boss_state', False))
+    if continuation:
+        continuation.bind(obs, setting)
     context = fixture.get('initialRuntimeContext')
     if context:
         card_base = runtime.resolve('MX.Logic.Battles.O77533641b82ba6e89f996bbc3b5e92529689bb22f4cb6de3fd954b660194fff1, BlueArchive')
@@ -563,13 +601,19 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
     if args.seed is not None:
         seed = C.c_int32(args.seed)
         obs.call(setting, 'set_RandomSeed', [C.addressof(seed)])
-    plan = json.loads(args.plan.read_text(encoding='utf-8-sig')) if args.plan else {'steps': []}
     steps = plan['steps']
     if controller is not None and (steps or plan.get('controls')):
         raise ValueError('Search controller cannot be combined with a replay plan')
     if any(s['atFrame'] < 0 or s.get('latestFrame', s['atFrame']) < s['atFrame'] for s in steps):
         raise ValueError('Invalid plan frame window')
+    if continuation and any(s['atFrame'] <= continuation.event_frame for s in steps):
+        raise ValueError('Second-team inputs must start after native carry confirmation')
     for step in steps:
+        timing = step.get('inputTiming', 'recorded')
+        if timing not in ('recorded', 'window'):
+            raise ValueError('Invalid native input timing mode')
+        if timing == 'window' and 'nativeInput' in step and not step['nativeInput'].get('AutoTargeting'):
+            raise ValueError('Native input timing windows require an automatic-targeting input')
         if 'nativeInput' in step:
             if 'target' in step:
                 raise ValueError('Raw native input and convenience target are mutually exclusive')
@@ -615,6 +659,8 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
         if sys.stdin.readline().strip() != 'continue':
             raise RuntimeError('Profile handshake missing')
     ready = time.perf_counter()
+    stop_at = getattr(args, 'stop_at_frame', None)
+    stopped = False
     observation_mark, released_roots = len(runtime.handles), 0
     batch = NativeBatch(runtime, battle, args.game / 'ba-loop.dll', args.engine == 'native-direct', args.engine == 'native-profile') if args.engine != 'python' else None
     if gc_window:
@@ -632,7 +678,7 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
         log.write(json.dumps(state) + '\n')
         if not compress_checkpoints:
             log.flush()
-        while state['logicState']['value'] != 3 and updates < max_updates:
+        while not stopped and state['logicState']['value'] != 3 and updates < max_updates:
             batch_start = time.perf_counter()
             remaining = min(args.checkpoint_frames, max_updates - updates)
             while remaining:
@@ -640,6 +686,10 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
                     break
                 advance_count = remaining if batch else 1
                 frame = obs.scalar(obs.call(battle, 'get_CurrentFrame'))
+                if continuation:
+                    advance_count = continuation.advance_limit(obs, battle, frame, advance_count)
+                if stop_at is not None and frame < stop_at:
+                    advance_count = min(advance_count, stop_at-frame)
                 if controller is not None:
                     controller.tick(frame)
                     if controller.next_frame is not None:
@@ -656,7 +706,11 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
                                 raise RuntimeError('Unexpected native skill acceptance')
                             if int(uses[-1]['frame']) > step['latestFrame']:
                                 raise RuntimeError('Native skill accepted after deadline')
-                            casts.append(dict(step=step_index, plannedFrame=step['atFrame'], inputFrame=pending['inputFrame'], actual=uses[-1]))
+                            cast = dict(step=step_index, plannedFrame=step['atFrame'], inputFrame=pending['inputFrame'], actual=uses[-1])
+                            casts.append(cast)
+                            if plan.get('axisCli') == 1:
+                                with (args.output / 'accepted.jsonl').open('a', encoding='utf-8') as accepted_log:
+                                    accepted_log.write(json.dumps(cast) + '\n')
                             step_index += 1
                             pending = None
                             # Next step may target this same frame, as in the
@@ -665,15 +719,20 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
                                 step = steps[step_index]
                         elif frame >= step['latestFrame']:
                             raise RuntimeError('Native skill acceptance timed out')
+                    if frame == stop_at and not pending:
+                        stopped = True
+                        break
                     if step_index < len(steps) and not pending and frame >= step['latestFrame']:
                         raise RuntimeError('Native card missed legal input window')
                     if step_index < len(steps) and not pending and frame >= step['atFrame']:
-                        if 'nativeInput' in step and frame != step['atFrame']:
+                        exact = step.get('inputTiming') == 'recorded' or (
+                            'nativeInput' in step and 'inputTiming' not in step)
+                        if exact and frame != step['atFrame']:
                             raise RuntimeError('Native replay input frame missed; refusing to move recorded input')
                         controls.apply(frame, step.get('sequence'))
                         before = len(obs.skill_uses(wrapper))
                         submitted = obs.submit_when_ready(battle, step)
-                        if 'nativeInput' in step and not submitted:
+                        if exact and not submitted:
                             raise RuntimeError('Native replay card not ready at recorded input frame')
                         if submitted:
                             inputs.append(submitted)
@@ -684,6 +743,11 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
                         advance_count = 1
                     elif step_index < len(steps):
                         advance_count = min(advance_count, max(1, steps[step_index]['atFrame'] - frame))
+                if frame == stop_at:
+                    if pending:
+                        raise RuntimeError('Native input is pending at the requested replay boundary')
+                    stopped = True
+                    break
                 controls.apply(frame)
                 if controls.next_frame is not None:
                     advance_count = min(advance_count, max(1, controls.next_frame - frame))
@@ -721,6 +785,10 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
         ground_visual_report = obs.ground_visual.report()
     if Path(modules['GameAssembly.dll']).resolve() != (args.game / 'GameAssembly.dll').resolve():
         raise RuntimeError('Native assembly loaded outside requested runtime')
+    raid_end = None
+    if getattr(args, 'raid_settlement', False) and state['logicState']['value'] == 3:
+        from native_raid import settlement
+        raid_end = settlement(obs, wrapper, battle)
     # Every observation/input/report value is now plain Python data. The old
     # wrapper, Battle, and batch-context pointers must never be invoked again.
     roots_before_release = len(runtime.handles)
@@ -749,7 +817,17 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
                   timings_ms=dict(load=(loaded-started)*1000, initialize=(ready-loaded)*1000,
                                   compute_with_host_calls=compute_seconds*1000,
                                   battle_with_observation=(time.perf_counter()-ready)*1000))
+    if continuation:
+        report['raidCarry'] = continuation.entered
+    if raid_end is not None:
+        report['raidSettlement'] = raid_end
+    if stopped:
+        report['stopped_at_frame'] = stop_at
     (args.output / 'report.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
+    if stopped:
+        if step_index != len(steps):
+            raise RuntimeError('Native input is pending at the requested replay boundary')
+        return runtime
     host.emit(check='native_battle_result', **{k:v for k,v in report.items() if k != 'final'})
     if not report['completed']:
         raise RuntimeError('Battle did not finish within update budget')
@@ -770,6 +848,9 @@ if __name__ == '__main__':
     parser.add_argument('--data-overlay', type=Path, help='Replace named base data files for this scenario')
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--max-updates', type=int, help='Host safety budget; default is original duration plus 600 updates')
+    parser.add_argument('--stop-at-frame', type=int, help='Return after observing this replay frame before submitting its input')
+    parser.add_argument('--raid-carry', type=Path, help='Apply a supported previous native raid settlement')
+    parser.add_argument('--raid-settlement', action='store_true', help='Read the native single-boss raid settlement')
     parser.add_argument('--checkpoint-frames', type=int, default=300)
     parser.add_argument('--compress-checkpoints', action='store_true', help='Store complete checkpoint JSONL in a gzip stream')
     parser.add_argument('--experimental-status-query', type=Path, metavar='DLL',
@@ -813,6 +894,10 @@ if __name__ == '__main__':
     args = parser.parse_args()
     if args.queues and not args.internals:
         parser.error('--queues requires --internals')
+    if args.stop_at_frame is not None and (args.stop_at_frame < 0 or args.repeat != 1):
+        parser.error('A replay boundary requires a nonnegative frame and a single round')
+    if args.raid_carry is not None and (args.stop_at_frame is not None or args.repeat != 1):
+        parser.error('A raid continuation requires a single full round')
     if (args.max_updates is not None and args.max_updates < 1) or args.checkpoint_frames < 1:
         parser.error('Positive update/checkpoint budgets required')
     if args.seed is not None and not -(2**31) <= args.seed < 2**31:
@@ -830,7 +915,7 @@ if __name__ == '__main__':
             runtime = worker(args, runtime)
     else:
         args.output.mkdir(parents=True, exist_ok=False)
-        files = [args.fixture, *([args.plan] if args.plan else []),
+        files = [args.fixture, *([args.plan] if args.plan else []), *([args.raid_carry] if args.raid_carry else []),
                  *(path for path in (args.experimental_status_query, args.experimental_position_center,
                                      args.experimental_passive_schedule, args.experimental_expiry,
                                      args.experimental_binary_expression, args.experimental_entity_traversal,
