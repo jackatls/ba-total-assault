@@ -386,3 +386,28 @@ $coroutineCleanup = "$run/ba-coroutine-cleanup.dll"
 ```
 
 工作进程使用 `--experimental-coroutine-cleanup $coroutineCleanup`。打包时加 `--coroutine-cleanup $coroutineCleanup`，包内的 `run.cmd` 使用不带路径的 `--experimental-coroutine-cleanup`。
+
+## 效果列表压缩与支援效果副本
+
+效果处理器和支援效果在原有清理位置直接读取当前列表。已确认的原生谓词依次判断过期标记、支援技能到期帧或群组状态。辅助库保留元素的相对顺序，调用原生写屏障和数组清空，并仅在实际移除时更新列表长度与版本。布局或谓词不符合识别条件，以及原生谓词会抛异常的输入，继续走原生清理。
+
+支援效果有一轮需要按清理前的列表顺序发出回调。该轮把同样的引用复制到本次调用的栈上，沿用原生条件、到期记录构造与事件加入顺序。探针在 41,582 次支援更新中记录到 41,580 次栈上复制和 2 次原生构造。三组的清理前后列表与 904 个通知的顺序一致。四处清理点的原生谓词调用由 708,290 次降至 3 次。
+
+| 等预算热跑中位数 | 先前组合 | 效果压缩 | 加支援效果副本 |
+| --- | ---: | ---: | ---: |
+| 默认 GC 单局耗时 | 2,119.969 ms | 2,079.608 ms | 2,043.978 ms |
+| 默认 GC 终局进程私有内存 | 275.584 MiB | 277.002 MiB | 276.289 MiB |
+| 延迟 GC 单局耗时，含赛后回收 | 1,831.733 ms | 1,852.804 ms | 1,856.367 ms |
+| 延迟 GC 采样峰值私有内存 | 500.563 MiB | 501.871 MiB | 486.521 MiB |
+| 延迟 GC 原生 `Battle.Update` TSC 计数 | 4,086,958,893 | 4,062,817,785 | 4,197,179,280 |
+
+每种配置 6 次热跑和 2 次冷跑，按 A1、B1、C1、C2、B2、A2 顺序运行，观察间隔保持 600 帧。默认 GC 两项合用降低 3.58%。延迟 GC 两项合用的采样峰值私有内存降低 14.04 MiB，单局耗时增加 1.34%，原生 TSC 计数增加 2.70%。
+
+效果压缩及两项合用分别在默认和延迟 GC 配置中复验。四组各通过 7,201 条逐帧对照，解压后的原始记录与原版逐字节一致。52 次 EX 全部接受，终局伤害均为 32,651,415，固定轴的 Boss 处于阶段 0。离线包中两种 GC 配置各复验 241 个完整字段采样点。[原始日志指纹、支援顺序和计时样本](evidence/20261204-geburah-effect-compaction.json)
+
+```powershell
+$effectCompaction = "$run/ba-effect-compaction.dll"
+& $py tools/native-host/build-native-loop.py --zig $zig --output $effectCompaction --effect-compaction
+```
+
+工作进程用 `--experimental-effect-compaction $effectCompaction`。加 `--experimental-support-effect-snapshot` 启用临时副本。打包时传入 `--effect-compaction $effectCompaction`，包内 `run.cmd` 使用不带路径的 `--experimental-effect-compaction`。

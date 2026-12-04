@@ -1,0 +1,1679 @@
+{
+  "scenario": {
+    "stage": 1122107,
+    "seed": 371,
+    "frames": 7200,
+    "axis": {
+      "path": "tools/native-host/examples/geburah-torment-best-axis.json",
+      "bytes": 32402,
+      "sha256": "58fb7b0a42d74ee85ba530336f0698b728d2e675abbf4a15611e697b034cd47c"
+    }
+  },
+  "build": {
+    "command": {
+      "path": ".local/geburah-effect-compaction-01/build/ba-effect-compaction.build.json",
+      "bytes": 712,
+      "sha256": "5cfd46c40ffd4b688d2d01dc71092894ea4adbd9b30aa71e4a40c88ce10956fa"
+    },
+    "helper": {
+      "path": ".local/geburah-effect-compaction-01/build/ba-effect-compaction.dll",
+      "bytes": 167936,
+      "sha256": "8146a20e0795c8e0062ac5672f8302e446378f9d657aad25d954e829ff7bb4fc"
+    }
+  },
+  "benchmarks": {
+    "bench-default": {
+      "report": {
+        "path": ".local/geburah-effect-compaction-01/bench-default-effect-compaction.summary.json",
+        "bytes": 6479,
+        "sha256": "910b863c28cb5a046356f64c0149493f382d344a5eaa8bf2cd29d5da91224922"
+      },
+      "result": {
+        "A": {
+          "ms": 2119.969300001685,
+          "mib": 275.583984375,
+          "runs": [
+            {
+              "reused_data": false,
+              "ms": 2067.3985999892466,
+              "mib": 258.203125,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/bench-default-effect-compaction-A1/run-001/report.json",
+                "bytes": 71759,
+                "sha256": "08d2861b0f9c345d90241d22b14b1606a0bb320fd9333aa70622fe9d3f122154"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 2079.8509000014747,
+              "mib": 288.09765625,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/bench-default-effect-compaction-A1/run-002/report.json",
+                "bytes": 71758,
+                "sha256": "a36e694ad98a2dece396cfad42a3985d8612f34f51ebf4c864b797b9f3884e20"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 2231.3356999948155,
+              "mib": 275.36328125,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/bench-default-effect-compaction-A1/run-003/report.json",
+                "bytes": 71758,
+                "sha256": "bb1dae5712f1e4a199d853476ca47ececa677342376c96014bcb6f7301504a89"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 2160.0877000018954,
+              "mib": 274.37890625,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/bench-default-effect-compaction-A1/run-004/report.json",
+                "bytes": 71757,
+                "sha256": "c2679e365730be2773bb3295ea83d168a61e31f4246ddd99f16d02d6baa159f7"
+              }
+            },
+            {
+              "reused_data": false,
+              "ms": 2007.545400003437,
+              "mib": 271.046875,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/bench-default-effect-compaction-A2/run-001/report.json",
+                "bytes": 71759,
+                "sha256": "3eb1684771bfc1a10053a335c5e2b69afd6e52a8ed620950f63c5f0cfd1dd86a"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 2161.7970999941463,
+              "mib": 275.8046875,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/bench-default-effect-compaction-A2/run-002/report.json",
+                "bytes": 71759,
+                "sha256": "2c0fb216094e84861d1f18d6e7e02b6a173a6046e636c233b9ba932bb2ed8e11"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 2070.4709999990882,
+              "mib": 274.828125,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/bench-default-effect-compaction-A2/run-003/report.json",
+                "bytes": 71758,
+                "sha256": "9c7d1663f9a3fa4c3614213cc49f5c64b83d025006ea1d5ca72f27f4e992945b"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 2056.3761000084924,
+              "mib": 275.91015625,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/bench-default-effect-compaction-A2/run-004/report.json",
+                "bytes": 71756,
+                "sha256": "3ca153508ea65ae722207bb9b1c6e22c448203693b4b33d9a8a18db2dfd4e76e"
+              }
+            }
+          ]
+        },
+        "B": {
+          "ms": 2079.6083500026725,
+          "mib": 277.001953125,
+          "runs": [
+            {
+              "reused_data": false,
+              "ms": 2089.8673000046983,
+              "mib": 271.265625,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/bench-default-effect-compaction-B1/run-001/report.json",
+                "bytes": 72050,
+                "sha256": "e45daec5cef780002b5290492d759faecda185c5d898b44bf6c8e9cdf05fbc4b"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 2029.4766000006348,
+              "mib": 276.953125,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/bench-default-effect-compaction-B1/run-002/report.json",
+                "bytes": 72049,
+                "sha256": "d573a5bc92c46c7f033668d60ef72d0b18ad5f71395627734cd3125c3fa83f4c"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 2048.2222999999067,
+              "mib": 276.03125,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/bench-default-effect-compaction-B1/run-003/report.json",
+                "bytes": 72051,
+                "sha256": "e00184e124834b88bab7fe18d81921a0a8ae9fc09c6a475ef8338d9635c85f4d"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 2169.553799991263,
+              "mib": 277.171875,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/bench-default-effect-compaction-B1/run-004/report.json",
+                "bytes": 72050,
+                "sha256": "a569a41beee7766c9d3df3db5de57d9cc083bfabda6f1023f2f6c685a369f7f9"
+              }
+            },
+            {
+              "reused_data": false,
+              "ms": 2118.8308999990113,
+              "mib": 271.3984375,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/bench-default-effect-compaction-B2/run-001/report.json",
+                "bytes": 72051,
+                "sha256": "5e6a428515396fc102db00f6913055cc54c057ce1fcfd16e19c2fac48f983e78"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 2097.8960000065854,
+              "mib": 277.05078125,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/bench-default-effect-compaction-B2/run-002/report.json",
+                "bytes": 72048,
+                "sha256": "c7b430227b6db4afec3474358d6d6a05c0ba4b6ec6e2989b6bdbeaf774039bff"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 2061.3206999987597,
+              "mib": 276.87890625,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/bench-default-effect-compaction-B2/run-003/report.json",
+                "bytes": 72050,
+                "sha256": "f4ac4d004d03a09dc5f09b29b1d43abbffec9646386dc05350a6a5b9ca63f07e"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 2128.3513000089442,
+              "mib": 288.67578125,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/bench-default-effect-compaction-B2/run-004/report.json",
+                "bytes": 72049,
+                "sha256": "73a6c3946e91d7c920ea4d178bc6f48b5175e263fdc2854df1ead72c35321eb1"
+              }
+            }
+          ]
+        },
+        "C": {
+          "ms": 2043.9783500041813,
+          "mib": 276.2890625,
+          "runs": [
+            {
+              "reused_data": false,
+              "ms": 2109.1193000029307,
+              "mib": 258.9765625,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/bench-default-effect-compaction-C1/run-001/report.json",
+                "bytes": 72048,
+                "sha256": "34efa816e131a343390f76fa47e4bacdb3479bb89cf3c15e44e6fa430a62f1b7"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 2046.461999998428,
+              "mib": 289.63671875,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/bench-default-effect-compaction-C1/run-002/report.json",
+                "bytes": 72044,
+                "sha256": "75ed43307c7e9cda5630c554f8a6f34bdcd8a64b34671e7d27f340e02c09f1f3"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 2022.802799998317,
+              "mib": 275.8828125,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/bench-default-effect-compaction-C1/run-003/report.json",
+                "bytes": 72046,
+                "sha256": "e7ea021de59955c86427f1eb2eeeda7521b3d1fe13ceb36af53701e504541472"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 2041.4947000099346,
+              "mib": 276.2890625,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/bench-default-effect-compaction-C1/run-004/report.json",
+                "bytes": 72048,
+                "sha256": "4555990bee45e65e6d12c1f2a6f4e07f03494209c715bfe0b8a94548eb824a6a"
+              }
+            },
+            {
+              "reused_data": false,
+              "ms": 2032.9091000021435,
+              "mib": 259.4296875,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/bench-default-effect-compaction-C2/run-001/report.json",
+                "bytes": 72045,
+                "sha256": "13b87c22325dba00963573a1d639658d6311f9237f6e47321e4c9685470b4fff"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 2051.9072999886703,
+              "mib": 289.5234375,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/bench-default-effect-compaction-C2/run-002/report.json",
+                "bytes": 72049,
+                "sha256": "ad66fa5afe3336b1918cc25ff50b6d5f87b2f4beb1a5c6db6cbe2273a500c718"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 2173.813400004292,
+              "mib": 275.87109375,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/bench-default-effect-compaction-C2/run-003/report.json",
+                "bytes": 72047,
+                "sha256": "b88216c1be9bcf2700c8decab1c2d0e1b83d08171a4a10a5c198c8bb2684f4ef"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 2036.9729999947594,
+              "mib": 276.2890625,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/bench-default-effect-compaction-C2/run-004/report.json",
+                "bytes": 72046,
+                "sha256": "d658f8e750f4f59d2a713693f8d9a9f39f9a7eab5d1f20523c1e27abfeaa991a"
+              }
+            }
+          ]
+        }
+      },
+      "logs": {
+        "A1": {
+          "command": {
+            "path": ".local/geburah-effect-compaction-01/bench-default-effect-compaction-A1.command.json",
+            "bytes": 1942,
+            "sha256": "48b3bc1c2df432d989e2c7be621f98592946ebdfd2c5be64c45cb9e609491491"
+          },
+          "stdout": {
+            "path": ".local/geburah-effect-compaction-01/bench-default-effect-compaction-A1/stdout.jsonl",
+            "bytes": 732661,
+            "sha256": "da778dc618d522db5a9ccffdde5f3e6db10ff4f7627ed2003f835f226563f97f"
+          },
+          "process": {
+            "path": ".local/geburah-effect-compaction-01/bench-default-effect-compaction-A1/process.json",
+            "bytes": 37,
+            "sha256": "3912586d53bed00c39aa70d4edf9ac0e338b48f3e21e30178663a1c81463dc57"
+          }
+        },
+        "B1": {
+          "command": {
+            "path": ".local/geburah-effect-compaction-01/bench-default-effect-compaction-B1.command.json",
+            "bytes": 2087,
+            "sha256": "ac96787e8fa0147cd9ec8c66e171b7bd275f8b149436fa8ba3a422b8b4ab9fb7"
+          },
+          "stdout": {
+            "path": ".local/geburah-effect-compaction-01/bench-default-effect-compaction-B1/stdout.jsonl",
+            "bytes": 733353,
+            "sha256": "5d5c126f309387f6a2fe0206d98e2e67ca857f57c300f697ad4cea8bb39c93d0"
+          },
+          "process": {
+            "path": ".local/geburah-effect-compaction-01/bench-default-effect-compaction-B1/process.json",
+            "bytes": 37,
+            "sha256": "3912586d53bed00c39aa70d4edf9ac0e338b48f3e21e30178663a1c81463dc57"
+          }
+        },
+        "C1": {
+          "command": {
+            "path": ".local/geburah-effect-compaction-01/bench-default-effect-compaction-C1.command.json",
+            "bytes": 2132,
+            "sha256": "be5dcc7d541d7ac87429830411cbf8140c8c5ee6ab4980943f3d431f5b29d6d6"
+          },
+          "stdout": {
+            "path": ".local/geburah-effect-compaction-01/bench-default-effect-compaction-C1/stdout.jsonl",
+            "bytes": 733339,
+            "sha256": "3a3b446c51889bbebd69462d6866ea8ec6306b062fc31e035969abb8d3530c7b"
+          },
+          "process": {
+            "path": ".local/geburah-effect-compaction-01/bench-default-effect-compaction-C1/process.json",
+            "bytes": 37,
+            "sha256": "3912586d53bed00c39aa70d4edf9ac0e338b48f3e21e30178663a1c81463dc57"
+          }
+        },
+        "C2": {
+          "command": {
+            "path": ".local/geburah-effect-compaction-01/bench-default-effect-compaction-C2.command.json",
+            "bytes": 2132,
+            "sha256": "71535514129d75f352e27675ac423bf81448d7ba450513bf18ad58e9b217e6ff"
+          },
+          "stdout": {
+            "path": ".local/geburah-effect-compaction-01/bench-default-effect-compaction-C2/stdout.jsonl",
+            "bytes": 733340,
+            "sha256": "078f3146263d53ddca4b7b923ff29e3f4a4e533fb849d593bdfca9626b271ed5"
+          },
+          "process": {
+            "path": ".local/geburah-effect-compaction-01/bench-default-effect-compaction-C2/process.json",
+            "bytes": 37,
+            "sha256": "3912586d53bed00c39aa70d4edf9ac0e338b48f3e21e30178663a1c81463dc57"
+          }
+        },
+        "B2": {
+          "command": {
+            "path": ".local/geburah-effect-compaction-01/bench-default-effect-compaction-B2.command.json",
+            "bytes": 2087,
+            "sha256": "88af3ba1b343d374f61c053ab7bc7a3d939fd642646edfcd0ee7c09420ef4a1c"
+          },
+          "stdout": {
+            "path": ".local/geburah-effect-compaction-01/bench-default-effect-compaction-B2/stdout.jsonl",
+            "bytes": 733351,
+            "sha256": "4ed180fee3a3d8254887ffbd7b257e8efeef2f4c8bbbbe3a0a3ce7a0b1e03824"
+          },
+          "process": {
+            "path": ".local/geburah-effect-compaction-01/bench-default-effect-compaction-B2/process.json",
+            "bytes": 37,
+            "sha256": "3912586d53bed00c39aa70d4edf9ac0e338b48f3e21e30178663a1c81463dc57"
+          }
+        },
+        "A2": {
+          "command": {
+            "path": ".local/geburah-effect-compaction-01/bench-default-effect-compaction-A2.command.json",
+            "bytes": 1942,
+            "sha256": "f5c73ba79e6b8174d9190a8e4e1e6127c769ebdd021ce6e100f9985a9ce9cc4f"
+          },
+          "stdout": {
+            "path": ".local/geburah-effect-compaction-01/bench-default-effect-compaction-A2/stdout.jsonl",
+            "bytes": 732661,
+            "sha256": "5673782dd87d0f7f2ccd382524add4dfbaf10f859cc4610a9e816f0bc7d165b8"
+          },
+          "process": {
+            "path": ".local/geburah-effect-compaction-01/bench-default-effect-compaction-A2/process.json",
+            "bytes": 37,
+            "sha256": "3912586d53bed00c39aa70d4edf9ac0e338b48f3e21e30178663a1c81463dc57"
+          }
+        }
+      },
+      "checkpoint_equivalence": {
+        "path": ".local/geburah-effect-compaction-01/bench-default-effect-compaction.checkpoints.json",
+        "bytes": 97869,
+        "sha256": "87f673ce5976dd156322bc3cc55a88f6f84aff7313fa737b99022c5610fe33e3"
+      }
+    },
+    "bench-deferred": {
+      "report": {
+        "path": ".local/geburah-effect-compaction-01/bench-deferred-effect-compaction.summary.json",
+        "bytes": 6485,
+        "sha256": "e85ae7026c7f13dfa09f1de95f4d3f04d10d67bc0d5db380eef6980fb7097506"
+      },
+      "result": {
+        "A": {
+          "ms": 1831.7330500067328,
+          "mib": 500.5625,
+          "runs": [
+            {
+              "reused_data": false,
+              "ms": 1876.2167999957455,
+              "mib": 483.125,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/bench-deferred-effect-compaction-A1/run-001/report.json",
+                "bytes": 71756,
+                "sha256": "604daa4bd92dab52c06627edea492c6564ce2ab5a7fafed81d753bde51022583"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1901.60100000503,
+              "mib": 484.4765625,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/bench-deferred-effect-compaction-A1/run-002/report.json",
+                "bytes": 71758,
+                "sha256": "b18c73f0f4b95e660122cbf417acaf447d66cf8c73528a2f2e0f08ebea3779a4"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1800.1628999918466,
+              "mib": 501.30859375,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/bench-deferred-effect-compaction-A1/run-003/report.json",
+                "bytes": 71758,
+                "sha256": "91813c19fd0bd8e26cac8fe5acd8a269dd3ef90f3de34bb93b87e7b3cb3c6c52"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1813.23960001464,
+              "mib": 501.30859375,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/bench-deferred-effect-compaction-A1/run-004/report.json",
+                "bytes": 71755,
+                "sha256": "87805d5ad438f61fc716a9a40dda8ee7c066610b01a1eaefa94da2f8c53b99d3"
+              }
+            },
+            {
+              "reused_data": false,
+              "ms": 2126.741000000038,
+              "mib": 483.0546875,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/bench-deferred-effect-compaction-A2/run-001/report.json",
+                "bytes": 71756,
+                "sha256": "1cb9722d04a0faba7f598c1b947c5e0347cad3d7033137c2f14179d0963ac764"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1948.8716000050772,
+              "mib": 484.40625,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/bench-deferred-effect-compaction-A2/run-002/report.json",
+                "bytes": 71759,
+                "sha256": "9cbaf5099146971bfc31f43c4f0a72b4f36e2543339d24c8d7b1626440a896c6"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1773.0074999999488,
+              "mib": 500.4375,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/bench-deferred-effect-compaction-A2/run-003/report.json",
+                "bytes": 71757,
+                "sha256": "175d9ec171d3670158ae9aa33764228d8aa6ae5b8c28c0df522b30bf3eb41095"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1850.2264999988256,
+              "mib": 500.6875,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/bench-deferred-effect-compaction-A2/run-004/report.json",
+                "bytes": 71758,
+                "sha256": "593258b28681d2a9ab55dd205278b582537dc3d01f0b9448573d04fed1a00d10"
+              }
+            }
+          ]
+        },
+        "B": {
+          "ms": 1852.8041500030668,
+          "mib": 501.87109375,
+          "runs": [
+            {
+              "reused_data": false,
+              "ms": 1898.929400005727,
+              "mib": 484.2890625,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/bench-deferred-effect-compaction-B1/run-001/report.json",
+                "bytes": 72048,
+                "sha256": "6aaca9b4334e7d4a1278d27a1b5d67122eb3acc115143def097510e8ceb027e8"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1825.1380000001518,
+              "mib": 485.64453125,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/bench-deferred-effect-compaction-B1/run-002/report.json",
+                "bytes": 72047,
+                "sha256": "07ac1620bc4b13262b7ff87275ea00eea46745a2f09978132b032053a695140e"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1896.5451000112807,
+              "mib": 501.67578125,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/bench-deferred-effect-compaction-B1/run-003/report.json",
+                "bytes": 72049,
+                "sha256": "fecc4aceda9c89e34b33b16d5dbe28eb8c7d96fed1f572296ef71eceefabf8ad"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1857.4488000012934,
+              "mib": 502.4765625,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/bench-deferred-effect-compaction-B1/run-004/report.json",
+                "bytes": 72050,
+                "sha256": "2e9fda5a6258eee56ba73d713fa5c9418c60d3432362ccab6c905f0ad9c93654"
+              }
+            },
+            {
+              "reused_data": false,
+              "ms": 1831.7059999972116,
+              "mib": 484.68359375,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/bench-deferred-effect-compaction-B2/run-001/report.json",
+                "bytes": 72050,
+                "sha256": "ab48acccd47a42cda7ff53a1a94c2c71a743d02dcca4d270150f23038c022afa"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1848.15950000484,
+              "mib": 486.03515625,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/bench-deferred-effect-compaction-B2/run-002/report.json",
+                "bytes": 72050,
+                "sha256": "10a0bda769217e451304109a713874ccb55389c7c5058309091afc9a1e5110c2"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1916.312299988931,
+              "mib": 502.06640625,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/bench-deferred-effect-compaction-B2/run-003/report.json",
+                "bytes": 72051,
+                "sha256": "484c7a0fbe6109b12894efd97ab20d429c4d7929a6ab86beab01a3b0217adcb4"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1819.7566000017105,
+              "mib": 502.87109375,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/bench-deferred-effect-compaction-B2/run-004/report.json",
+                "bytes": 72047,
+                "sha256": "8763a4244a18600421e9a678bb3561aed39f04091e938e7f7e86585980f9d57d"
+              }
+            }
+          ]
+        },
+        "C": {
+          "ms": 1856.3670499934233,
+          "mib": 486.521484375,
+          "runs": [
+            {
+              "reused_data": false,
+              "ms": 2213.5661999927834,
+              "mib": 468.2890625,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/bench-deferred-effect-compaction-C1/run-001/report.json",
+                "bytes": 72043,
+                "sha256": "6200e0a8ba20c23e1b63e67b957e390fc2c4318f236adc368775a2b2281a1498"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1751.5425000019604,
+              "mib": 485.671875,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/bench-deferred-effect-compaction-C1/run-002/report.json",
+                "bytes": 72046,
+                "sha256": "95c3fc670aa5a62267b7172949cb1e3822880c8471b6fd4400168fdf9615730f"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1876.02889999107,
+              "mib": 502.5078125,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/bench-deferred-effect-compaction-C1/run-003/report.json",
+                "bytes": 72047,
+                "sha256": "adfdd435caf8fbc5511ff083cfb778dffef359a31096206242f5350b30eda6b4"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1923.3515999949304,
+              "mib": 503.0625,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/bench-deferred-effect-compaction-C1/run-004/report.json",
+                "bytes": 72047,
+                "sha256": "d94ead8325df0c9880e2b3cfdc2c2da41257b54fe7302ae3a5922b78b934f17e"
+              }
+            },
+            {
+              "reused_data": false,
+              "ms": 1969.0936999977566,
+              "mib": 468.359375,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/bench-deferred-effect-compaction-C2/run-001/report.json",
+                "bytes": 72049,
+                "sha256": "6bed9d953b54b1d46cff6d815385404906b1b07cca42791727a6d50610e5d278"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1836.7051999957766,
+              "mib": 485.74609375,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/bench-deferred-effect-compaction-C2/run-002/report.json",
+                "bytes": 72045,
+                "sha256": "faba50ec2116269a2ffd57d66abd873642f79a61c668d854cd693d1d39a65173"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1793.5013999958755,
+              "mib": 486.24609375,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/bench-deferred-effect-compaction-C2/run-003/report.json",
+                "bytes": 72048,
+                "sha256": "48277dafd02b3dcf6739056ba0ec208e7d7fbf4db04c2300590dbb352af4999c"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1986.9244000001345,
+              "mib": 486.796875,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/bench-deferred-effect-compaction-C2/run-004/report.json",
+                "bytes": 72044,
+                "sha256": "458834f1fe52671f2e0709d5c0cc99eba8645714bbc7260f84240d156a6f6100"
+              }
+            }
+          ]
+        }
+      },
+      "logs": {
+        "A1": {
+          "command": {
+            "path": ".local/geburah-effect-compaction-01/bench-deferred-effect-compaction-A1.command.json",
+            "bytes": 1967,
+            "sha256": "2afc8185baef11fcd52943990839dc7c1e69895e2702a6157a59817172f14593"
+          },
+          "stdout": {
+            "path": ".local/geburah-effect-compaction-01/bench-deferred-effect-compaction-A1/stdout.jsonl",
+            "bytes": 732656,
+            "sha256": "6002ade7bf4a3c9c406691206c849d6be0de5acf1dddfd92b503fb8745c56b49"
+          },
+          "process": {
+            "path": ".local/geburah-effect-compaction-01/bench-deferred-effect-compaction-A1/process.json",
+            "bytes": 37,
+            "sha256": "3912586d53bed00c39aa70d4edf9ac0e338b48f3e21e30178663a1c81463dc57"
+          }
+        },
+        "B1": {
+          "command": {
+            "path": ".local/geburah-effect-compaction-01/bench-deferred-effect-compaction-B1.command.json",
+            "bytes": 2112,
+            "sha256": "a4c5a0ca233e5dde666f9d956fe501e41e436302bf02cefe67902d3d6032ac2c"
+          },
+          "stdout": {
+            "path": ".local/geburah-effect-compaction-01/bench-deferred-effect-compaction-B1/stdout.jsonl",
+            "bytes": 733347,
+            "sha256": "083c9aa6ff1b613d92d3037288f8a157dfb717beae8fb4b23069494bfe8e6a45"
+          },
+          "process": {
+            "path": ".local/geburah-effect-compaction-01/bench-deferred-effect-compaction-B1/process.json",
+            "bytes": 37,
+            "sha256": "3912586d53bed00c39aa70d4edf9ac0e338b48f3e21e30178663a1c81463dc57"
+          }
+        },
+        "C1": {
+          "command": {
+            "path": ".local/geburah-effect-compaction-01/bench-deferred-effect-compaction-C1.command.json",
+            "bytes": 2157,
+            "sha256": "7ae57569941eb0fc0546dfdef7627bb9551e91ee4239f74df350244374644ae4"
+          },
+          "stdout": {
+            "path": ".local/geburah-effect-compaction-01/bench-deferred-effect-compaction-C1/stdout.jsonl",
+            "bytes": 733336,
+            "sha256": "8cd90512857824744c625beeec65b9a7b3edcf681a933b0613981bf117bc1c90"
+          },
+          "process": {
+            "path": ".local/geburah-effect-compaction-01/bench-deferred-effect-compaction-C1/process.json",
+            "bytes": 37,
+            "sha256": "3912586d53bed00c39aa70d4edf9ac0e338b48f3e21e30178663a1c81463dc57"
+          }
+        },
+        "C2": {
+          "command": {
+            "path": ".local/geburah-effect-compaction-01/bench-deferred-effect-compaction-C2.command.json",
+            "bytes": 2157,
+            "sha256": "3aebd07c030c5e85e71992e18a9ae3c4ad2d706b37ce087a22a999d46e9146c8"
+          },
+          "stdout": {
+            "path": ".local/geburah-effect-compaction-01/bench-deferred-effect-compaction-C2/stdout.jsonl",
+            "bytes": 733339,
+            "sha256": "b0d175abe63f63e0ac1b90251ee2dd8330bb399511ceab5d57280ce9dff7f680"
+          },
+          "process": {
+            "path": ".local/geburah-effect-compaction-01/bench-deferred-effect-compaction-C2/process.json",
+            "bytes": 37,
+            "sha256": "3912586d53bed00c39aa70d4edf9ac0e338b48f3e21e30178663a1c81463dc57"
+          }
+        },
+        "B2": {
+          "command": {
+            "path": ".local/geburah-effect-compaction-01/bench-deferred-effect-compaction-B2.command.json",
+            "bytes": 2112,
+            "sha256": "e13d3a3de02ea08b824a5b8e72441878ec55a96b81ac6db171570c56901cd85c"
+          },
+          "stdout": {
+            "path": ".local/geburah-effect-compaction-01/bench-deferred-effect-compaction-B2/stdout.jsonl",
+            "bytes": 733351,
+            "sha256": "500ac49b4446c30ef86a9be1401967c8ef7b135e94883119cdb2b6f5e5f0c551"
+          },
+          "process": {
+            "path": ".local/geburah-effect-compaction-01/bench-deferred-effect-compaction-B2/process.json",
+            "bytes": 37,
+            "sha256": "3912586d53bed00c39aa70d4edf9ac0e338b48f3e21e30178663a1c81463dc57"
+          }
+        },
+        "A2": {
+          "command": {
+            "path": ".local/geburah-effect-compaction-01/bench-deferred-effect-compaction-A2.command.json",
+            "bytes": 1967,
+            "sha256": "d0900f09a241906130d0a58a193eaee29f3105519da4cdda04b5a3032f44cb51"
+          },
+          "stdout": {
+            "path": ".local/geburah-effect-compaction-01/bench-deferred-effect-compaction-A2/stdout.jsonl",
+            "bytes": 732659,
+            "sha256": "d5eb930a470583eedf1544cb400fca90bcb909531072fb6251ba350c330541e9"
+          },
+          "process": {
+            "path": ".local/geburah-effect-compaction-01/bench-deferred-effect-compaction-A2/process.json",
+            "bytes": 37,
+            "sha256": "3912586d53bed00c39aa70d4edf9ac0e338b48f3e21e30178663a1c81463dc57"
+          }
+        }
+      },
+      "checkpoint_equivalence": {
+        "path": ".local/geburah-effect-compaction-01/bench-deferred-effect-compaction.checkpoints.json",
+        "bytes": 97878,
+        "sha256": "eaabf38c4eda33bb655303bba675d1dbd7d8fefe398d1014e3683fb163733154"
+      }
+    },
+    "cycles-deferred": {
+      "report": {
+        "path": ".local/geburah-effect-compaction-01/cycles-deferred-effect-compaction.summary.json",
+        "bytes": 6781,
+        "sha256": "f3142bdc8fed2826e7fce7d8a82646264a02eb8855436cdea687ce6b7ee717f9"
+      },
+      "result": {
+        "A": {
+          "ms": 1873.578449994966,
+          "mib": 500.599609375,
+          "update_tsc": 4086958893.0,
+          "runs": [
+            {
+              "reused_data": false,
+              "ms": 1874.473300005775,
+              "mib": 482.78515625,
+              "update_tsc": 4212207486,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/cycles-deferred-effect-compaction-A1/run-001/report.json",
+                "bytes": 71843,
+                "sha256": "dbc5f29f3d3fa2cfa356110e6dced0531454fd72541def695f3c105cafa19583"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1826.5142000018386,
+              "mib": 484.140625,
+              "update_tsc": 4056750695,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/cycles-deferred-effect-compaction-A1/run-002/report.json",
+                "bytes": 71849,
+                "sha256": "c6f697733c2f4a64b1bfd4049edfabe54b298b94d548884f7417d2170f3ee7d9"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1893.119199987268,
+              "mib": 500.421875,
+              "update_tsc": 4198869487,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/cycles-deferred-effect-compaction-A1/run-003/report.json",
+                "bytes": 71849,
+                "sha256": "441c37400c8f5e5fdaf89673a521feba834946798ff36302cd1cfaa16afc5165"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1879.6020000008866,
+              "mib": 500.97265625,
+              "update_tsc": 4034645213,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/cycles-deferred-effect-compaction-A1/run-004/report.json",
+                "bytes": 71848,
+                "sha256": "681e085272dee5483e0034e0f32f763f4a703b130f4cc438b07f88d99ce09ac3"
+              }
+            },
+            {
+              "reused_data": false,
+              "ms": 1875.7497999904444,
+              "mib": 483.140625,
+              "update_tsc": 4192704290,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/cycles-deferred-effect-compaction-A2/run-001/report.json",
+                "bytes": 71847,
+                "sha256": "d40e0239c89ecfcf190b2859791469a2e4ed8fcf6dfc2b96b2c63f28dbf746d1"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1923.0778999917675,
+              "mib": 484.49609375,
+              "update_tsc": 4245273924,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/cycles-deferred-effect-compaction-A2/run-002/report.json",
+                "bytes": 71847,
+                "sha256": "f9bbe4ef3681cec8cf22798f5fa339d0618fb75a35ab69b34c2227212e2d2eae"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1867.5548999890452,
+              "mib": 500.77734375,
+              "update_tsc": 4117167091,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/cycles-deferred-effect-compaction-A2/run-003/report.json",
+                "bytes": 71846,
+                "sha256": "7af7760100efdd5734152a43a3423d5252fdb401f9740b734cee45b9d61883c2"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1841.9963000051212,
+              "mib": 501.328125,
+              "update_tsc": 4030878316,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/cycles-deferred-effect-compaction-A2/run-004/report.json",
+                "bytes": 71845,
+                "sha256": "4992506c2d12b36a29dbc2372df119f55208af59813e84b3a940b1fe9d7931cf"
+              }
+            }
+          ]
+        },
+        "B": {
+          "ms": 1842.3584000047413,
+          "mib": 502.126953125,
+          "update_tsc": 4062817785.0,
+          "runs": [
+            {
+              "reused_data": false,
+              "ms": 1887.2643999930006,
+              "mib": 484.1015625,
+              "update_tsc": 4240653383,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/cycles-deferred-effect-compaction-B1/run-001/report.json",
+                "bytes": 72137,
+                "sha256": "415d143d6b6517e320a9f611c9c54a856331eefa3e593bb2bf34a42bec00b749"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1744.8749000031967,
+              "mib": 485.45703125,
+              "update_tsc": 3859623369,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/cycles-deferred-effect-compaction-B1/run-002/report.json",
+                "bytes": 72139,
+                "sha256": "11bbbbe84b3ad694b9e75537ebfa4314a159548a0124231056aa3de32664c5df"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1835.853099997621,
+              "mib": 502.29296875,
+              "update_tsc": 4033990190,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/cycles-deferred-effect-compaction-B1/run-003/report.json",
+                "bytes": 72138,
+                "sha256": "08486905d5448e6ecb716493008f6b8d45c273c6becde7b7b3d11cef66ecd22c"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1689.4247999880463,
+              "mib": 503.09765625,
+              "update_tsc": 3729821602,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/cycles-deferred-effect-compaction-B1/run-004/report.json",
+                "bytes": 72135,
+                "sha256": "161797fb0f1f8afdd5ced55bd1bb6b9d3cfc1c6717f2f6af0ed60e857a2289c6"
+              }
+            },
+            {
+              "reused_data": false,
+              "ms": 1983.6603000148898,
+              "mib": 484.32421875,
+              "update_tsc": 4492366626,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/cycles-deferred-effect-compaction-B2/run-001/report.json",
+                "bytes": 72140,
+                "sha256": "038df1c1fe7d098b2fb586ca493cae2c3d7095dcee7777884a18cbbb7549e0d4"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1895.9472999995342,
+              "mib": 485.6796875,
+              "update_tsc": 4198108324,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/cycles-deferred-effect-compaction-B2/run-002/report.json",
+                "bytes": 72141,
+                "sha256": "3d321a43c9f3c9664a4c098581e3ab70cb00c759f3f0d8bd9bf4d0388d6cee63"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1880.5938000004971,
+              "mib": 501.9609375,
+              "update_tsc": 4091645380,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/cycles-deferred-effect-compaction-B2/run-003/report.json",
+                "bytes": 72136,
+                "sha256": "23ee55b951f7aa79f7b410b83d52a43739a027be8af8cdda9d87c89f2afce136"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1848.8637000118615,
+              "mib": 502.76171875,
+              "update_tsc": 4103936102,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/cycles-deferred-effect-compaction-B2/run-004/report.json",
+                "bytes": 72141,
+                "sha256": "c0e027c08c7daf4f088e405f864f467b618ccc783aba727f47fa56c21205f4ed"
+              }
+            }
+          ]
+        },
+        "C": {
+          "ms": 1903.0363999918336,
+          "mib": 486.498046875,
+          "update_tsc": 4197179280.0,
+          "runs": [
+            {
+              "reused_data": false,
+              "ms": 1883.0393999814987,
+              "mib": 468.08984375,
+              "update_tsc": 4235429120,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/cycles-deferred-effect-compaction-C1/run-001/report.json",
+                "bytes": 72136,
+                "sha256": "fe135742454fce118581e0a2e75f4bc8e96beb00b021c05bb4a317b988869d61"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1941.6429000120843,
+              "mib": 485.47265625,
+              "update_tsc": 4333144127,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/cycles-deferred-effect-compaction-C1/run-002/report.json",
+                "bytes": 72137,
+                "sha256": "890775a51ef62e649ec3fa7eef42bf398eeb47c8e664c7c87f83f0ab2b3e6c02"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1782.5942000054056,
+              "mib": 501.75390625,
+              "update_tsc": 3921600342,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/cycles-deferred-effect-compaction-C1/run-003/report.json",
+                "bytes": 72140,
+                "sha256": "eae773547dd8abc485b65ce447664f12535a6b2eee81ffd9e4c86c569f7c7994"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1923.9577999978792,
+              "mib": 502.00390625,
+              "update_tsc": 4243132419,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/cycles-deferred-effect-compaction-C1/run-004/report.json",
+                "bytes": 72140,
+                "sha256": "fefd7e77217ffa934236255296df293e1540af9ce47f9f17a81766c15374013b"
+              }
+            },
+            {
+              "reused_data": false,
+              "ms": 1862.5778000132414,
+              "mib": 468.45703125,
+              "update_tsc": 4177046552,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/cycles-deferred-effect-compaction-C2/run-001/report.json",
+                "bytes": 72138,
+                "sha256": "83717fcb765c86d3e69e557213e1c1c0ebaabb20049b79ac79e9a1141d97048b"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1882.114999985788,
+              "mib": 485.84375,
+              "update_tsc": 4151226141,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/cycles-deferred-effect-compaction-C2/run-002/report.json",
+                "bytes": 72139,
+                "sha256": "1f947578c265cfe9fb6c657c5c58f1376c2b5483929b2752ca4e71a31ed5e3d2"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1945.6383999931859,
+              "mib": 486.09765625,
+              "update_tsc": 4314774396,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/cycles-deferred-effect-compaction-C2/run-003/report.json",
+                "bytes": 72139,
+                "sha256": "a19b693cd90b43e1d17daec98d3e9dae738469f444e9723053eb695b80a89013"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1791.1546999966959,
+              "mib": 486.8984375,
+              "update_tsc": 3937145444,
+              "raw_report": {
+                "path": ".local/geburah-effect-compaction-01/cycles-deferred-effect-compaction-C2/run-004/report.json",
+                "bytes": 72138,
+                "sha256": "b8cfce93f77accd984d54441455b880446516b22189f5901d6837f1dd431d892"
+              }
+            }
+          ]
+        }
+      },
+      "logs": {
+        "A1": {
+          "command": {
+            "path": ".local/geburah-effect-compaction-01/cycles-deferred-effect-compaction-A1.command.json",
+            "bytes": 1969,
+            "sha256": "68fd1307c8d055fb09aa73ac68023b8b99b6a3bb136cd611c4032af3c73c32be"
+          },
+          "stdout": {
+            "path": ".local/geburah-effect-compaction-01/cycles-deferred-effect-compaction-A1/stdout.jsonl",
+            "bytes": 732938,
+            "sha256": "6b3b01dced472890c74c3e110568ef9cfc6619aa1df5ca18cc713aec15d2e1ec"
+          },
+          "process": {
+            "path": ".local/geburah-effect-compaction-01/cycles-deferred-effect-compaction-A1/process.json",
+            "bytes": 37,
+            "sha256": "3912586d53bed00c39aa70d4edf9ac0e338b48f3e21e30178663a1c81463dc57"
+          }
+        },
+        "B1": {
+          "command": {
+            "path": ".local/geburah-effect-compaction-01/cycles-deferred-effect-compaction-B1.command.json",
+            "bytes": 2114,
+            "sha256": "0b507e9f7c9f6f449e55b99d56122daaf6c07b7cf310784f68367ed4b63ebdde"
+          },
+          "stdout": {
+            "path": ".local/geburah-effect-compaction-01/cycles-deferred-effect-compaction-B1/stdout.jsonl",
+            "bytes": 733622,
+            "sha256": "370a223d4f39d13ae19de7b984c85f846d7888518b6f54eb8eb3d76a284f2590"
+          },
+          "process": {
+            "path": ".local/geburah-effect-compaction-01/cycles-deferred-effect-compaction-B1/process.json",
+            "bytes": 37,
+            "sha256": "3912586d53bed00c39aa70d4edf9ac0e338b48f3e21e30178663a1c81463dc57"
+          }
+        },
+        "C1": {
+          "command": {
+            "path": ".local/geburah-effect-compaction-01/cycles-deferred-effect-compaction-C1.command.json",
+            "bytes": 2159,
+            "sha256": "0940a96d206323a41f0a7a0889b50ea31b86162fd76e61cba54686f8b89b1407"
+          },
+          "stdout": {
+            "path": ".local/geburah-effect-compaction-01/cycles-deferred-effect-compaction-C1/stdout.jsonl",
+            "bytes": 733626,
+            "sha256": "4cf448c18cfb08dc23b5fa31217f0c80a56827995c3982b58455edb389175f50"
+          },
+          "process": {
+            "path": ".local/geburah-effect-compaction-01/cycles-deferred-effect-compaction-C1/process.json",
+            "bytes": 37,
+            "sha256": "3912586d53bed00c39aa70d4edf9ac0e338b48f3e21e30178663a1c81463dc57"
+          }
+        },
+        "C2": {
+          "command": {
+            "path": ".local/geburah-effect-compaction-01/cycles-deferred-effect-compaction-C2.command.json",
+            "bytes": 2159,
+            "sha256": "4dcd951f3feda8c5bcdd2e9cdd95a91ce15dabdc7a6aed8672fb0479f994ceaa"
+          },
+          "stdout": {
+            "path": ".local/geburah-effect-compaction-01/cycles-deferred-effect-compaction-C2/stdout.jsonl",
+            "bytes": 733627,
+            "sha256": "7eb60801f0a3e64f38627595377a18d53328c8656950267b5a1293cb91cbc622"
+          },
+          "process": {
+            "path": ".local/geburah-effect-compaction-01/cycles-deferred-effect-compaction-C2/process.json",
+            "bytes": 37,
+            "sha256": "3912586d53bed00c39aa70d4edf9ac0e338b48f3e21e30178663a1c81463dc57"
+          }
+        },
+        "B2": {
+          "command": {
+            "path": ".local/geburah-effect-compaction-01/cycles-deferred-effect-compaction-B2.command.json",
+            "bytes": 2114,
+            "sha256": "5f2fda8374c3e4cc8a9e7e9a00bb60614d844e27b576e69c1ee2f30c9951d535"
+          },
+          "stdout": {
+            "path": ".local/geburah-effect-compaction-01/cycles-deferred-effect-compaction-B2/stdout.jsonl",
+            "bytes": 733631,
+            "sha256": "10cd4751ed673ee51ee808ab26daa8622c5f4d69b6444269f7ed13714177e07a"
+          },
+          "process": {
+            "path": ".local/geburah-effect-compaction-01/cycles-deferred-effect-compaction-B2/process.json",
+            "bytes": 37,
+            "sha256": "3912586d53bed00c39aa70d4edf9ac0e338b48f3e21e30178663a1c81463dc57"
+          }
+        },
+        "A2": {
+          "command": {
+            "path": ".local/geburah-effect-compaction-01/cycles-deferred-effect-compaction-A2.command.json",
+            "bytes": 1969,
+            "sha256": "47afb9d4289a578676a31a632080d6ad7a6f0e3a31f9dbd231e01b12991eea83"
+          },
+          "stdout": {
+            "path": ".local/geburah-effect-compaction-01/cycles-deferred-effect-compaction-A2/stdout.jsonl",
+            "bytes": 732934,
+            "sha256": "d8794c1e8766aae65872f8d90e63ea88b5039ac50040b6257ad7b514aa4343e9"
+          },
+          "process": {
+            "path": ".local/geburah-effect-compaction-01/cycles-deferred-effect-compaction-A2/process.json",
+            "bytes": 37,
+            "sha256": "3912586d53bed00c39aa70d4edf9ac0e338b48f3e21e30178663a1c81463dc57"
+          }
+        }
+      }
+    }
+  },
+  "benchmark_order": [
+    "A1",
+    "B1",
+    "C1",
+    "C2",
+    "B2",
+    "A2"
+  ],
+  "timing_observation_stride": 600,
+  "deferred_timing_includes_postbattle_gc": true,
+  "support_source": {
+    "path": ".local/geburah-effect-compaction-01/cleanup-shapes/profile.json",
+    "bytes": 1102,
+    "sha256": "31d5c33febd53590de888c23589e153378809838077e136067b909a967f28e78"
+  },
+  "support_order": {
+    "comparison": {
+      "visits": 41582,
+      "notifications": 904,
+      "matched": true,
+      "sha256": "838a07532bf317eb5c8fa767b756f002c9e3855cea26a00804204dbd84006a25"
+    },
+    "runs": {
+      "A": {
+        "counts": {
+          "diagnostic": true,
+          "balanced": true,
+          "boxedCopies": 41582,
+          "snapshots": 0,
+          "fallbackSnapshots": 0,
+          "typedCompactions": 0,
+          "predicateCalls": [
+            425994,
+            266347,
+            0,
+            15949
+          ]
+        },
+        "raw": {
+          "path": ".local/geburah-effect-compaction-01/support-order-A/profile.json",
+          "bytes": 51717660,
+          "sha256": "fda95cc669d18ed1a00c87d378160c5e983c68a09c8e667c250728e3b77b8bf7"
+        },
+        "command": {
+          "path": ".local/geburah-effect-compaction-01/support-order-A.command.json",
+          "bytes": 1894,
+          "sha256": "3e90beed3ab70f32186a94c0ee6069d97371b2830fd066693b20492def9bc524"
+        },
+        "process": {
+          "path": ".local/geburah-effect-compaction-01/support-order-A/process.json",
+          "bytes": 34,
+          "sha256": "75df2bc5db085350b6f370e9ef0e67f9328f8f41ef5722bc67b451d230a35d8c"
+        },
+        "report": {
+          "path": ".local/geburah-effect-compaction-01/support-order-A/report.json",
+          "bytes": 72285,
+          "sha256": "53d67347ca4d3ecccf37601d95560e713ffa80d4edb2e62a97d523b970edbbc0"
+        }
+      },
+      "B": {
+        "counts": {
+          "diagnostic": true,
+          "balanced": true,
+          "boxedCopies": 41582,
+          "snapshots": 0,
+          "fallbackSnapshots": 0,
+          "typedCompactions": 170527,
+          "predicateCalls": [
+            2,
+            1,
+            0,
+            0
+          ]
+        },
+        "raw": {
+          "path": ".local/geburah-effect-compaction-01/support-order-B/profile.json",
+          "bytes": 51717651,
+          "sha256": "8d25d76e859c2f8063d9192943e746a78086710e5f81e553a57d393b4ed0044a"
+        },
+        "command": {
+          "path": ".local/geburah-effect-compaction-01/support-order-B.command.json",
+          "bytes": 2009,
+          "sha256": "d9747bee50d736c0862cf0dde84a5f205ac74327b7c004b585e3d509e2558d3c"
+        },
+        "process": {
+          "path": ".local/geburah-effect-compaction-01/support-order-B/process.json",
+          "bytes": 34,
+          "sha256": "75df2bc5db085350b6f370e9ef0e67f9328f8f41ef5722bc67b451d230a35d8c"
+        },
+        "report": {
+          "path": ".local/geburah-effect-compaction-01/support-order-B/report.json",
+          "bytes": 72592,
+          "sha256": "5349a6b144e44791ece4db6a0178ccd50c78e6966ffb2a6167b92192df17df5d"
+        }
+      },
+      "C": {
+        "counts": {
+          "diagnostic": true,
+          "balanced": true,
+          "boxedCopies": 2,
+          "snapshots": 41580,
+          "fallbackSnapshots": 2,
+          "typedCompactions": 128947,
+          "predicateCalls": [
+            2,
+            1,
+            0,
+            0
+          ]
+        },
+        "raw": {
+          "path": ".local/geburah-effect-compaction-01/support-order-C/profile.json",
+          "bytes": 51717651,
+          "sha256": "d4cfe862a83906577b085d98161e2febf9c74a360e7056f42e494d8aeb953538"
+        },
+        "command": {
+          "path": ".local/geburah-effect-compaction-01/support-order-C.command.json",
+          "bytes": 2054,
+          "sha256": "cb7ad7062f8a02ea0ad36d1783193c635aef3b1bdf91a0afc68939dd778b9a2e"
+        },
+        "process": {
+          "path": ".local/geburah-effect-compaction-01/support-order-C/process.json",
+          "bytes": 34,
+          "sha256": "75df2bc5db085350b6f370e9ef0e67f9328f8f41ef5722bc67b451d230a35d8c"
+        },
+        "report": {
+          "path": ".local/geburah-effect-compaction-01/support-order-C/report.json",
+          "bytes": 72593,
+          "sha256": "2ce0b4bc44c50596e09e9d237709d3fe00fa7abd991b899b6e10ac35804e2026"
+        }
+      }
+    },
+    "instrumentation": {
+      "path": ".local/geburah-effect-compaction-01/profile_support_order.cjs",
+      "bytes": 8337,
+      "sha256": "fe836bad40169cb626cc4478cca740cde6284c505a8e4a7d30979457b5bcbd13"
+    }
+  },
+  "harnesses": [
+    {
+      "path": ".local/geburah-effect-compaction-01/verify_release.py",
+      "bytes": 4151,
+      "sha256": "ea72499ed77f28d181ec60f42fa8cf9ec9d12ce8b14be1ca64e26b94b3d72b82"
+    },
+    {
+      "path": ".local/geburah-effect-compaction-01/bench_release.py",
+      "bytes": 4034,
+      "sha256": "eb034319f881b93bbb378e7778ea4d6ae9cee001229eb873f03ba83714ff4fa1"
+    },
+    {
+      "path": ".local/geburah-effect-compaction-01/summarize_release.py",
+      "bytes": 5077,
+      "sha256": "fcaf528017607d1a07fe683da2060a54daed76572fff94e424e91e5685a5d519"
+    }
+  ],
+  "full_replays": {
+    "compact-default": {
+      "comparison": {
+        "original": "c5c6f464fb4ff5704c6a75f28978506964dc0288ed87689f4164e7cdc94cf0fc",
+        "candidate": "c5c6f464fb4ff5704c6a75f28978506964dc0288ed87689f4164e7cdc94cf0fc",
+        "records": 7201,
+        "matched": true,
+        "updates": 7200,
+        "accepted_ex": 52,
+        "boss": {
+          "CurrentBattlePlayerDamage": "32651415",
+          "RaidBossHPRate": "7563",
+          "RaidBossAIPhase": "0",
+          "TotalGroggyPoint": "28274773",
+          "GroggyProgressValue": "28274773",
+          "MaxGroggyPoint": "80400000",
+          "GroggyCount": "0"
+        }
+      },
+      "command": {
+        "path": ".local/geburah-effect-compaction-01/compact-default.command.json",
+        "bytes": 2408,
+        "sha256": "7e76b3ef020a4fd0c1e9b94245da80b5d0ba9c57f96a7a7479f9b5561786b99b"
+      },
+      "configuration": {
+        "path": ".local/geburah-effect-compaction-01/compact-default/configuration.json",
+        "bytes": 39222,
+        "sha256": "679e417907a8c2943e5982af7c11aff1b2b7c646014f29969fc7019efb2055b9"
+      },
+      "report": {
+        "path": ".local/geburah-effect-compaction-01/compact-default/report.json",
+        "bytes": 273432,
+        "sha256": "b260486820f73dcf7599484f424f5745f2c9665404587dd19a4cc6bd9e824f3a"
+      },
+      "checkpoints": {
+        "path": ".local/geburah-effect-compaction-01/compact-default/checkpoints.jsonl.gz",
+        "bytes": 57747557,
+        "sha256": "53c00cc7701b3cc6dc23ed7d17b5f53bff3ef0c0497787fc6b40229041c09d70"
+      },
+      "stdout": {
+        "path": ".local/geburah-effect-compaction-01/compact-default/stdout.jsonl",
+        "bytes": 1091116,
+        "sha256": "219dab9f8099a51bb7c58ba5e87c1e5b627c0008be9a619de51001b34765e9e4"
+      },
+      "field_comparison": {
+        "path": ".local/geburah-effect-compaction-01/compact-default-fields.json",
+        "bytes": 3388,
+        "sha256": "1e6cb4b1412bedd22e440b6cf87d4ade38a62c7b34eacf6869b2fcd4ea81f8db"
+      }
+    },
+    "compact-deferred": {
+      "comparison": {
+        "original": "c5c6f464fb4ff5704c6a75f28978506964dc0288ed87689f4164e7cdc94cf0fc",
+        "candidate": "c5c6f464fb4ff5704c6a75f28978506964dc0288ed87689f4164e7cdc94cf0fc",
+        "records": 7201,
+        "matched": true,
+        "updates": 7200,
+        "accepted_ex": 52,
+        "boss": {
+          "CurrentBattlePlayerDamage": "32651415",
+          "RaidBossHPRate": "7563",
+          "RaidBossAIPhase": "0",
+          "TotalGroggyPoint": "28274773",
+          "GroggyProgressValue": "28274773",
+          "MaxGroggyPoint": "80400000",
+          "GroggyCount": "0"
+        }
+      },
+      "command": {
+        "path": ".local/geburah-effect-compaction-01/compact-deferred.command.json",
+        "bytes": 2433,
+        "sha256": "8c88c00b5f07323d72a319e9d0156c3c9702340df9c397058261180564367a26"
+      },
+      "configuration": {
+        "path": ".local/geburah-effect-compaction-01/compact-deferred/configuration.json",
+        "bytes": 39222,
+        "sha256": "679e417907a8c2943e5982af7c11aff1b2b7c646014f29969fc7019efb2055b9"
+      },
+      "report": {
+        "path": ".local/geburah-effect-compaction-01/compact-deferred/report.json",
+        "bytes": 273435,
+        "sha256": "261815470b22c78497ab4b3dc7bb3c25ec81c652d1cd2ce9f9c801e580bb9028"
+      },
+      "checkpoints": {
+        "path": ".local/geburah-effect-compaction-01/compact-deferred/checkpoints.jsonl.gz",
+        "bytes": 57747557,
+        "sha256": "53c00cc7701b3cc6dc23ed7d17b5f53bff3ef0c0497787fc6b40229041c09d70"
+      },
+      "stdout": {
+        "path": ".local/geburah-effect-compaction-01/compact-deferred/stdout.jsonl",
+        "bytes": 1091119,
+        "sha256": "4c72272d03dd9de292f83392dd7ae45b46c3c5d6f2304a53a4f76ffc83cde3d5"
+      },
+      "field_comparison": {
+        "path": ".local/geburah-effect-compaction-01/compact-deferred-fields.json",
+        "bytes": 3388,
+        "sha256": "1e6cb4b1412bedd22e440b6cf87d4ade38a62c7b34eacf6869b2fcd4ea81f8db"
+      }
+    },
+    "full-default": {
+      "comparison": {
+        "original": "c5c6f464fb4ff5704c6a75f28978506964dc0288ed87689f4164e7cdc94cf0fc",
+        "candidate": "c5c6f464fb4ff5704c6a75f28978506964dc0288ed87689f4164e7cdc94cf0fc",
+        "records": 7201,
+        "matched": true,
+        "updates": 7200,
+        "accepted_ex": 52,
+        "boss": {
+          "CurrentBattlePlayerDamage": "32651415",
+          "RaidBossHPRate": "7563",
+          "RaidBossAIPhase": "0",
+          "TotalGroggyPoint": "28274773",
+          "GroggyProgressValue": "28274773",
+          "MaxGroggyPoint": "80400000",
+          "GroggyCount": "0"
+        }
+      },
+      "command": {
+        "path": ".local/geburah-effect-compaction-01/full-default.command.json",
+        "bytes": 2450,
+        "sha256": "6b5b88b60a5a15b988a6b2ac8007e7d2d08c2fdbc399791324b67eb620907930"
+      },
+      "configuration": {
+        "path": ".local/geburah-effect-compaction-01/full-default/configuration.json",
+        "bytes": 39221,
+        "sha256": "2652f7d0acadeaa7aa59a0bdae1e6e01aae08a719ac190407ac67ca92bb015c1"
+      },
+      "report": {
+        "path": ".local/geburah-effect-compaction-01/full-default/report.json",
+        "bytes": 273433,
+        "sha256": "85efa49f903554d84d1e182e19e14e05b0c40afcff06b1a9d2168e4c69cb7204"
+      },
+      "checkpoints": {
+        "path": ".local/geburah-effect-compaction-01/full-default/checkpoints.jsonl.gz",
+        "bytes": 57747557,
+        "sha256": "0594643ace2a397a9b3bc4d93d8e34ea11b8374d2e49ae42a33b136c0fd21ba5"
+      },
+      "stdout": {
+        "path": ".local/geburah-effect-compaction-01/full-default/stdout.jsonl",
+        "bytes": 1091117,
+        "sha256": "c572a803ff67f49f53641b8bdf47331fff494ecc7f7badd8eee4a791797d5353"
+      },
+      "field_comparison": {
+        "path": ".local/geburah-effect-compaction-01/full-default-fields.json",
+        "bytes": 3387,
+        "sha256": "7fa89c781393d1581837935e84ce550f9d1df4a0db714eba970d993640fbdbad"
+      }
+    },
+    "full-deferred": {
+      "comparison": {
+        "original": "c5c6f464fb4ff5704c6a75f28978506964dc0288ed87689f4164e7cdc94cf0fc",
+        "candidate": "c5c6f464fb4ff5704c6a75f28978506964dc0288ed87689f4164e7cdc94cf0fc",
+        "records": 7201,
+        "matched": true,
+        "updates": 7200,
+        "accepted_ex": 52,
+        "boss": {
+          "CurrentBattlePlayerDamage": "32651415",
+          "RaidBossHPRate": "7563",
+          "RaidBossAIPhase": "0",
+          "TotalGroggyPoint": "28274773",
+          "GroggyProgressValue": "28274773",
+          "MaxGroggyPoint": "80400000",
+          "GroggyCount": "0"
+        }
+      },
+      "command": {
+        "path": ".local/geburah-effect-compaction-01/full-deferred.command.json",
+        "bytes": 2475,
+        "sha256": "b0e33384be1dcf179daa3b88670507b1946f37fbd8d411dc2c724911a5f3c232"
+      },
+      "configuration": {
+        "path": ".local/geburah-effect-compaction-01/full-deferred/configuration.json",
+        "bytes": 39221,
+        "sha256": "2652f7d0acadeaa7aa59a0bdae1e6e01aae08a719ac190407ac67ca92bb015c1"
+      },
+      "report": {
+        "path": ".local/geburah-effect-compaction-01/full-deferred/report.json",
+        "bytes": 273437,
+        "sha256": "8985e1acde1b054cc91a1f073ecd17084217e6f05496b6e25060a2aad674e6b8"
+      },
+      "checkpoints": {
+        "path": ".local/geburah-effect-compaction-01/full-deferred/checkpoints.jsonl.gz",
+        "bytes": 57747557,
+        "sha256": "53c00cc7701b3cc6dc23ed7d17b5f53bff3ef0c0497787fc6b40229041c09d70"
+      },
+      "stdout": {
+        "path": ".local/geburah-effect-compaction-01/full-deferred/stdout.jsonl",
+        "bytes": 1091121,
+        "sha256": "2918f7a77cef86c17c459b0cc981e36ebef9c4e54aa914a5774fd76889d0eadc"
+      },
+      "field_comparison": {
+        "path": ".local/geburah-effect-compaction-01/full-deferred-fields.json",
+        "bytes": 3387,
+        "sha256": "7fa89c781393d1581837935e84ce550f9d1df4a0db714eba970d993640fbdbad"
+      }
+    }
+  },
+  "offline": {
+    "manifest": {
+      "path": ".local/geburah-effect-compaction-01/offline-release/pack.json",
+      "bytes": 299349,
+      "sha256": "895d59f4d122109f57a2e8ecff48f1038cad4c559506ccdbec0ce6ad0a4c0ea8"
+    },
+    "create": {
+      "path": ".local/geburah-effect-compaction-01/offline-create.command.json",
+      "bytes": 1918,
+      "sha256": "5270cc83c59122678f75b43e0425783aa839ed619e162159d964578ee9a2b463"
+    },
+    "replays": {
+      "default": {
+        "comparison": {
+          "original": "1fd4fd095ffe037519671f5ddb58e110d60a09b03b5451a4ed113aab34b1d96d",
+          "candidate": "1fd4fd095ffe037519671f5ddb58e110d60a09b03b5451a4ed113aab34b1d96d",
+          "records": 241,
+          "matched": true,
+          "updates": 7200,
+          "accepted_ex": 52,
+          "boss": {
+            "CurrentBattlePlayerDamage": "32651415",
+            "RaidBossHPRate": "7563",
+            "RaidBossAIPhase": "0",
+            "TotalGroggyPoint": "28274773",
+            "GroggyProgressValue": "28274773",
+            "MaxGroggyPoint": "80400000",
+            "GroggyCount": "0"
+          }
+        },
+        "command": {
+          "path": ".local/geburah-effect-compaction-01/offline-default.command.json",
+          "bytes": 1293,
+          "sha256": "2c21b903cf3bb6163d3f455ffa5d16b6e35ce45c4f8f4d0a07a95d0b41985629"
+        },
+        "configuration": {
+          "path": ".local/geburah-effect-compaction-01/offline-default/configuration.json",
+          "bytes": 39222,
+          "sha256": "c4754861ba83a109134c1092b25b190002f2a921088090b6361220dcbfdff8a6"
+        },
+        "report": {
+          "path": ".local/geburah-effect-compaction-01/offline-default/report.json",
+          "bytes": 273561,
+          "sha256": "d4d621cf007d5aef42f6e2a9f067405a2146ad852f539189e466e5953accd5a6"
+        },
+        "checkpoints": {
+          "path": ".local/geburah-effect-compaction-01/offline-default/checkpoints.jsonl.gz",
+          "bytes": 1933092,
+          "sha256": "9617bb30c2cd4a41f10fa452f531ba1fcdd24019b45f6f73d6366ac048e90153"
+        },
+        "stdout": {
+          "path": ".local/geburah-effect-compaction-01/offline-default/stdout.jsonl",
+          "bytes": 647947,
+          "sha256": "ab94dcc547422f2c655b539b7e8f60e89e88f6a397c4c94d2834a25f9c69d7f5"
+        }
+      },
+      "deferred": {
+        "comparison": {
+          "original": "1fd4fd095ffe037519671f5ddb58e110d60a09b03b5451a4ed113aab34b1d96d",
+          "candidate": "1fd4fd095ffe037519671f5ddb58e110d60a09b03b5451a4ed113aab34b1d96d",
+          "records": 241,
+          "matched": true,
+          "updates": 7200,
+          "accepted_ex": 52,
+          "boss": {
+            "CurrentBattlePlayerDamage": "32651415",
+            "RaidBossHPRate": "7563",
+            "RaidBossAIPhase": "0",
+            "TotalGroggyPoint": "28274773",
+            "GroggyProgressValue": "28274773",
+            "MaxGroggyPoint": "80400000",
+            "GroggyCount": "0"
+          }
+        },
+        "command": {
+          "path": ".local/geburah-effect-compaction-01/offline-deferred.command.json",
+          "bytes": 1318,
+          "sha256": "c9da1587b9954612711e4433eacd4551d4e5b159315e5a2d48b09210c1e3187b"
+        },
+        "configuration": {
+          "path": ".local/geburah-effect-compaction-01/offline-deferred/configuration.json",
+          "bytes": 39222,
+          "sha256": "c4754861ba83a109134c1092b25b190002f2a921088090b6361220dcbfdff8a6"
+        },
+        "report": {
+          "path": ".local/geburah-effect-compaction-01/offline-deferred/report.json",
+          "bytes": 273563,
+          "sha256": "06b4f33e62222f271cb07805fe8c7ccca8bf553cb4070c1b245cd278ecb4b00f"
+        },
+        "checkpoints": {
+          "path": ".local/geburah-effect-compaction-01/offline-deferred/checkpoints.jsonl.gz",
+          "bytes": 1933092,
+          "sha256": "593b2ce540a7df96fa0a3eadac7c7a130a9ca6df4641e05bd1bba825091fd558"
+        },
+        "stdout": {
+          "path": ".local/geburah-effect-compaction-01/offline-deferred/stdout.jsonl",
+          "bytes": 647949,
+          "sha256": "1b75ddd9f14c8ab2270498d5b8697ec179c72d83ec3751992bf3e20ff240abf0"
+        }
+      }
+    }
+  }
+}

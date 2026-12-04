@@ -558,6 +558,15 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
         if previous_update := getattr(runtime, 'update_optimization', None):
             cleanup_report['other_optimizations'] = previous_update
         runtime.update_optimization = cleanup_report
+    effect_compaction = getattr(args, 'experimental_effect_compaction', None)
+    if effect_compaction and not reuse_data:
+        from native_effect_compaction import install_effect_compaction
+        compaction_report = install_effect_compaction(
+            runtime, args.game, effect_compaction, args.experimental_support_effect_snapshot
+        )
+        if previous_update := getattr(runtime, 'update_optimization', None):
+            compaction_report['other_optimizations'] = previous_update
+        runtime.update_optimization = compaction_report
     round_root_mark = len(runtime.handles)
     if args.trace:
         host.emit(check='trace_ready', pid=os.getpid())
@@ -826,6 +835,10 @@ if __name__ == '__main__':
                         help='Reject absent skill slots before allocating managed lookup keys')
     parser.add_argument('--experimental-coroutine-cleanup', type=Path, metavar='DLL',
                         help='Use a typed scan for the four native coroutine cleanup sites')
+    parser.add_argument('--experimental-effect-compaction', type=Path, metavar='DLL',
+                        help='Use typed native effect list compaction')
+    parser.add_argument('--experimental-support-effect-snapshot', action='store_true',
+                        help='Use a stack snapshot with the native effect compaction helper')
     parser.add_argument('--worker', action='store_true')
     parser.add_argument('--trace', action='store_true')
     parser.add_argument('--plan', type=Path)
@@ -847,6 +860,8 @@ if __name__ == '__main__':
     parser.add_argument('--timeout-seconds', type=int, default=60, help='Worker wall-time limit per requested round')
     parser.add_argument('--profile-wait', action='store_true', help=argparse.SUPPRESS)
     args = parser.parse_args()
+    if args.experimental_support_effect_snapshot and not args.experimental_effect_compaction:
+        parser.error('The support effect snapshot requires --experimental-effect-compaction')
     if args.queues and not args.internals:
         parser.error('--queues requires --internals')
     if (args.max_updates is not None and args.max_updates < 1) or args.checkpoint_frames < 1:
@@ -872,7 +887,8 @@ if __name__ == '__main__':
                                      args.experimental_binary_expression, args.experimental_entity_traversal,
                                      args.experimental_passive_scan, args.experimental_aura_effect_scan,
                                      args.experimental_effect_constraints, args.experimental_late_expiry,
-                                     args.experimental_skill_miss, args.experimental_coroutine_cleanup) if path),
+                                     args.experimental_skill_miss, args.experimental_coroutine_cleanup,
+                                     args.experimental_effect_compaction) if path),
                  *data_files(args),
                  *sorted(args.game.rglob('*')), *sorted(Path(__file__).parent.glob('*.py'))]
         manifest = [{'path': str(path.resolve()), 'bytes': path.stat().st_size,

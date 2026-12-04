@@ -45,10 +45,13 @@ NATIVE_HELPERS = (
      'native-skill-miss.c', 'ba-skill-miss.dll'),
     ('coroutine_cleanup', ('native_coroutine_cleanup.py', 'native_position_center.py'),
      'native-coroutine-cleanup.c', 'ba-coroutine-cleanup.dll'),
+    ('effect_compaction', ('native_effect_compaction.py', 'native_entity_traversal.py', 'native_position_center.py'),
+     'native-effect-compaction.c', 'ba-effect-compaction.dll'),
 )
 COROUTINE_UPDATE_FILES = ('host/native_update.py', 'host/native_coroutines.py')
 RUN_FLAGS = ('buffs', 'internals', 'support', 'queues', 'world', 'boss_state', 'compress_checkpoints',
-             'release_observation_roots', 'release_battle_roots', 'ground_visual_directions', 'defer_native_gc')
+             'release_observation_roots', 'release_battle_roots', 'ground_visual_directions', 'defer_native_gc',
+             'experimental_support_effect_snapshot')
 DATA_FORMATS = {'ba-managed-data-row-v1', 'ba-managed-data-field-v1', 'ba-native-excel-cache-v1'}
 BUNDLED_PYTHON_FILES = ('python.exe', 'python313.dll', 'python3.dll', 'vcruntime140.dll', 'vcruntime140_1.dll', 'LICENSE.txt')
 
