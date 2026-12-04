@@ -1,4 +1,4 @@
-"""Fuse empty entity traversal branches in the exact-build standalone worker."""
+"""Dispatch verified native entity traversal sites through the offline helper."""
 import ctypes as C
 import struct
 
@@ -7,6 +7,7 @@ from native_update import P, jump, sha256, verify_native_image, write_code
 
 GET_VALUES = 0x806F120
 RAISE_NULL = 0x14048FA
+VERSION_CHECK = 0x8090210
 RESTORE_RDI = bytes.fromhex('488b7d20')
 RESTORE_RBX = bytes.fromhex('488b5d20')
 # The original continuation after foreach disposal, including both pending
@@ -44,6 +45,19 @@ def install_entity_traversal(runtime, game, library):
     page = allocate_near_image(kernel, base)
     dispatch = jump(C.cast(helper.ba_entity_values, P).value)
     C.memmove(page, dispatch, len(dispatch))
+    dispatches = [page] * len(SITES)
+    name = 'empty_sorted_native_entity_traversals'
+    if live_values := getattr(helper, 'ba_live_entity_values', None):
+        if C.string_at(base + VERSION_CHECK, 1) != b'\xc3':
+            raise RuntimeError('Unexpected TreeSet version-check body')
+        target = C.cast(live_values, P).value
+        for index in range(len(SITES)):
+            address = page + 0x100 + index * 0x20
+            # Pass the caller's battle pointer and native update phase.
+            code = bytes.fromhex('4c8b4520 41b9') + struct.pack('<I', index) + jump(target)
+            C.memmove(address, code, len(code))
+            dispatches[index] = address
+        name = 'live_sorted_native_entity_traversals'
 
     for index, (_, resume, restore) in enumerate(SITES, 1):
         address = page + index * 16
@@ -61,6 +75,6 @@ def install_entity_traversal(runtime, game, library):
     for index, (rva, _, _) in enumerate(SITES, 1):
         address = base + rva
         branch = relative_branch(b'\x0f\x84', address + 8, page + index * 16)
-        write_code(address, relative_call(address, page) + b'\x48\x85\xc0' + branch)
+        write_code(address, relative_call(address, dispatches[index - 1]) + b'\x48\x85\xc0' + branch)
     runtime.entity_traversal = helper
-    return {'name': 'empty_sorted_native_entity_traversals', 'helper_sha256': sha256(library)}
+    return {'name': name, 'helper_sha256': sha256(library)}

@@ -771,7 +771,7 @@ if __name__ == '__main__':
     parser.add_argument('--experimental-binary-expression', type=Path, metavar='DLL',
                         help='Evaluate native logical and relational expression operands without closures')
     parser.add_argument('--experimental-entity-traversal', type=Path, metavar='DLL',
-                        help='Elide enumeration of empty sorted native entity collections')
+                        help='Optimize traversal of native sorted entity collections')
     parser.add_argument('--worker', action='store_true')
     parser.add_argument('--trace', action='store_true')
     parser.add_argument('--plan', type=Path)
