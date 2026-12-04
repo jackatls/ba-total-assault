@@ -18,6 +18,7 @@ from types import SimpleNamespace
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from search_controller import SearchController
 from search_algorithm import optimize, random_program
+from search_objective import score_native_result
 
 RUNTIME = None
 RUNNER = None
@@ -51,7 +52,7 @@ def evaluate(job):
     start = time.perf_counter()
     with (output / 'worker.log').open('w', encoding='utf-8') as log, contextlib.redirect_stdout(log), contextlib.redirect_stderr(log):
         try:
-            RUNTIME = RUNNER.worker(args, RUNTIME, SearchController(job['genome'], output))
+            RUNTIME = RUNNER.worker(args, RUNTIME, SearchController(job['genome'], output, job.get('objective', 'win-frames')))
         except Exception:
             traceback.print_exc()
             save(output / 'failed.json', dict(error=traceback.format_exc(), worker_pid=os.getpid()))
@@ -59,15 +60,13 @@ def evaluate(job):
     report = json.loads((output / 'report.json').read_text(encoding='utf-8'))
     final = report['final']
     valid = report['completed'] and report['search_program']['valid']
-    win = final['battle']['IsPlayerWin']
-    # A deliberately narrow objective: native victory and remaining game frames.
-    # This is NOT an official raid score; losing candidates get no damage bonus.
-    fitness = final['battle']['RemainGameTimeFrame'] if valid and win else (-1 if valid else -2)
+    fitness, win, raid_progress = score_native_result(final, valid, job.get('objective', 'win-frames'),
+                                                     report['search_program'].get('nativeRaidMetrics'))
     result = dict(id=job['id'], seed=job['seed'], fitness=fitness, valid=valid, win=win,
         frame=final['battle']['CurrentFrame'], casts=len(report['casts']),
         wall_seconds=time.perf_counter()-start, pid=os.getpid(), reused=report['reused_data'],
         interval_ns=report['execution_interval_ns'], output=str(output),
-        genome=job['genome'], expandedAxis=report['search_program']['expandedAxis'])
+        genome=job['genome'], expandedAxis=report['search_program']['expandedAxis'], raidProgress=raid_progress)
     save(output / 'result.json', result)
     return result
 
@@ -89,6 +88,7 @@ def main():
     parser.add_argument('--checkpoint', type=int, default=300)
     parser.add_argument('--engine', choices=('python', 'native-direct'), default='native-direct')
     parser.add_argument('--method', choices=('batch', 'random', 'alns_uniform'), default='batch')
+    parser.add_argument('--objective', choices=('win-frames', 'raid-progress'), default='win-frames')
     parser.add_argument('--refine-budget', type=int, default=128)
     args = parser.parse_args()
     if not 1 <= args.workers <= 16 or args.count < 1 or args.checkpoint < 1:
@@ -109,11 +109,13 @@ def main():
               for p in [args.fixture, *sorted(args.data.glob('*.json')),
                         *sorted(p for p in args.game.rglob('*') if p.is_file())]}
     save(args.output / 'manifest.json', dict(arguments={k:str(v) if isinstance(v, Path) else v for k,v in vars(args).items()},
-         source_sha256=source, input_sha256=inputs, objective='native win: remaining game frames; loss -1; invalid -2; NOT official raid score'))
+         source_sha256=source, input_sha256=inputs,
+         objective=('native win: remaining game frames; loss -1; invalid -2' if args.objective == 'win-frames' else
+                    'native win: duration + remaining game frames; loss: duration * (10000 - RaidBossHPRate) / 10000; invalid -1') + '; NOT official raid score'))
     def job(i, genome):
         return dict(id=i, game=str(args.game.resolve()), data=str(args.data.resolve()), fixture=str(args.fixture.resolve()),
             output=str((args.output / f'candidate-{i:06d}').resolve()), seed=args.seed, genome=genome,
-            full=args.full, checkpoint=args.checkpoint, engine=args.engine)
+            full=args.full, checkpoint=args.checkpoint, engine=args.engine, objective=args.objective)
     started = time.perf_counter()
     results = []
     with ProcessPoolExecutor(args.workers, mp_context=multiprocessing.get_context('spawn')) as pool:

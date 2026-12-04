@@ -1,21 +1,24 @@
 'use strict';
-// Full observed frame trace from the original isolated in-client engine.
+// Original isolated in-client engine trace; default every frame, optional observation stride.
 const fs=require('node:fs'),path=require('node:path');
 const {run}=require('../../portable-kit/tools/ba-control/simulation.cjs');
 async function main(){
-  const [output,planFile,seedText,observation,createOptionsFile]=process.argv.slice(2);
+  const [output,planFile,seedText,observation,createOptionsFile,strideText]=process.argv.slice(2);
+  const observationStride=strideText===undefined?1:Number(strideText);
+  if(!Number.isSafeInteger(observationStride)||observationStride<1||observationStride>300)throw Error('Observation stride must be 1..300');
   const modes=new Set((observation||'').split(','));
-  if(!output)throw Error('Usage: capture-frame-reference.cjs output [plan.json] [seed] [observation modes] [create-options.json]');
+  if(!output)throw Error('Usage: capture-frame-reference.cjs output [plan.json] [seed] [observation modes] [create-options.json] [observation-stride]');
   if(modes.has('queues')&&!modes.has('internals'))throw Error('queues observation requires internals');
   fs.mkdirSync(output,{recursive:false});
   const plan=planFile?JSON.parse(fs.readFileSync(planFile,'utf8').replace(/^\uFEFF/,'')):{schemaVersion:1,stageId:'4',requireWin:false,timeoutMs:120000,steps:[]};
   const createOptions=createOptionsFile?JSON.parse(fs.readFileSync(createOptionsFile,'utf8').replace(/^\uFEFF/,'')):{};
-  plan.timeoutMs=modes.has('buffs')||modes.has('queues')||modes.has('world')?600000:120000;
+  plan.timeoutMs=Math.max(plan.timeoutMs??0,modes.has('buffs')||modes.has('queues')||modes.has('world')?600000:120000);
   const session=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../../portable-kit/.local/ba-control/session.json'),'utf8'));
   const trace=fs.openSync(path.join(output,'frames.jsonl'),'wx');
   const write=(name,data)=>fs.writeFileSync(path.join(output,name),JSON.stringify(data,null,2),{flag:'wx'});
+  write('trace-config.json',{observationStride,observationModes:[...modes],timeoutMs:plan.timeoutMs,allNativeUpdatesExecuted:true});
   async function io(action,options={}){
-    if(action==='step')options={...options,observeEveryFrame:true,observeBuffs:modes.has('buffs'),observeInternals:modes.has('internals'),includeSupport:modes.has('support'),includeQueues:modes.has('queues'),observeWorld:modes.has('world')};
+    if(action==='step')options={...options,observeEveryFrame:true,observationStride,observeBuffs:modes.has('buffs'),observeInternals:modes.has('internals'),includeSupport:modes.has('support'),includeQueues:modes.has('queues'),observeWorld:modes.has('world')};
     const response=await fetch(session.url+'/rpc',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.token},body:JSON.stringify({method:'simulation',args:[action,options]}),signal:AbortSignal.timeout(20000)});
     const reply=await response.json();if(!reply.ok)throw Error(JSON.stringify(reply.error));
     const result=reply.result;

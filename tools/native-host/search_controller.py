@@ -9,8 +9,9 @@ import json
 
 
 class SearchController:
-    def __init__(self, genome, output):
+    def __init__(self, genome, output, objective='win-frames'):
         self.genome, self.output = genome, output
+        self.objective = objective
         if genome.get('kind') not in ('program', 'axis'):
             raise ValueError('Unknown native search genome')
         self.slots = genome.get('slots', [])
@@ -96,6 +97,14 @@ class SearchController:
             # Read exactly the versioned native current-cost field; no cost model.
             available = o.scalar(o.field(self.manager, 'O564e3e72161a96b7bbc42e1d3f8d920ec89f8651b990a195c955ab9ea625ee62'))
             ready = ready and available >= cost
+            if ready and o.typename(card) == 'MX.Logic.Battles.CharacterSkillCard':
+                # Original CharacterSkillCard.UseAsSelf calls this owner gate
+                # before consuming the input (pinned native RVA 0x12a0840).
+                # Reuse it; do not duplicate CC/behavior/animation rules.
+                behavior = C.c_int32(o.scalar(o.call(card, 'get_CastSkillBehavior'))['value'])
+                ready = bool(o.scalar(o.call(owner,
+                    'O4b13896f317e72e56e983254567f06cfeb8911b37d1fa215b72ab02a73e18353',
+                    [C.addressof(behavior)])))
         if not ready:
             if self.genome['kind'] == 'axis':
                 self.reject(frame, 'card_not_ready_at_exact_frame')
@@ -106,9 +115,23 @@ class SearchController:
         before = len(o.skill_uses(self.wrapper))
         native_input = {name: dict(x=0.0, y=0.0, z=0.0) for name in ('InputPosition', 'GuidePosition', 'GuideDirection')}
         native_input.update(AutoTargeting=True, IsAutoUse=False, IsIgnoreCoolTime=False, IsEmpty=False, SelectTargets=None)
+        previous_inputs = o.call(card, 'get_InputInfos')
         event = o.submit_when_ready(self.battle, dict(card=dict(characterId=character), nativeInput=native_input))
         if not event:
             raise RuntimeError('Native readiness changed without an update')
+        # CharacterSkillCard.ReceiveInput can return without taking the input
+        # while the owner is action-locked/controlled. Let that original method
+        # decide readiness, instead of reproducing its combat conditions here.
+        # A consumed input changes State to 5 and installs its InputInfos list.
+        if o.scalar(o.call(card, 'get_State'))['value'] != 5:
+            if o.call(card, 'get_InputInfos') != previous_inputs:
+                raise RuntimeError('Unrecognized native input transition')
+            self.log('ignored_by_native', dict(frame=frame, slot=self.slot_index, characterId=character))
+            if self.genome['kind'] == 'axis':
+                self.reject(frame, 'native_input_ignored_at_exact_frame')
+            else:
+                self.next_frame = frame + 1
+            return
         event.update(programSlot=self.slot_index, availableCostBefore=available, baseCostBefore=cost)
         self.inputs.append(event)
         self.log('input', event)
@@ -120,8 +143,14 @@ class SearchController:
             self.tick(final['battle']['CurrentFrame'], submit=False)
         if self.pending:
             self.reject(final['battle']['CurrentFrame'], 'battle_ended_before_acceptance')
-        if len(final['skillUses']) != len(self.casts):
+        if len(final['skillUses']) != len(self.casts) and self.valid:
             raise RuntimeError('Native skill uses do not match search acceptance log')
         return dict(genome=self.genome, valid=self.valid, rejections=self.rejections,
+                    # A rejected candidate may finish a previously queued cast
+                    # after the host acceptance deadline. Preserve it as invalid
+                    # evidence; never promote it to a successful search axis.
+                    unmatchedNativeSkillUses=final['skillUses'][len(self.casts):],
+                    nativeRaidMetrics=self.obs.props(self.battle, ['CurrentBattlePlayerDamage', 'RaidBossHPRate'])
+                        if self.objective == 'raid-progress' else None,
                     inputMode='ReceiveInput with native automatic targeting; manual UI reproduction unverified',
                     expandedAxis={'kind': 'axis', 'slots': [dict(characterId=x['characterId'], atFrame=x['atFrame']) for x in self.inputs]})

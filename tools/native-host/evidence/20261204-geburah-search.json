@@ -1,0 +1,209 @@
+{
+  "date": "2026-12-04",
+  "stageId": "1122107",
+  "groundId": "212200007",
+  "team": [
+    10105,
+    10007,
+    10106,
+    16016,
+    20027,
+    20040
+  ],
+  "combatSeed": 371,
+  "searchSeed": 20261204,
+  "workers": 8,
+  "gpuUsed": false,
+  "objective": "Clear/Group01: duration + remaining game frames; otherwise duration * (10000 - native RaidBossHPRate) / 10000; invalid -1. NOT official raid score.",
+  "inputSpace": "native automatic targeting, hand slots and waiting, followed by exact full-axis mutations; native behavior gate reused",
+  "results": [
+    {
+      "method": "alns_uniform",
+      "evaluations": 512,
+      "initialRandomPrograms": 256,
+      "axisRefinementEvaluations": 128,
+      "wallSeconds": 192.5657382999998,
+      "candidatesPerSecond": 2.658832274733893,
+      "valid": 376,
+      "bestDamage": 27408523,
+      "bestFitness": 1473.12,
+      "clear": false,
+      "bestCandidateId": 480
+    },
+    {
+      "method": "random",
+      "evaluations": 512,
+      "initialRandomPrograms": 256,
+      "axisRefinementEvaluations": 128,
+      "wallSeconds": 177.58681629999774,
+      "candidatesPerSecond": 2.883096902503604,
+      "valid": 381,
+      "bestDamage": 32651415,
+      "bestFitness": 1754.64,
+      "clear": false,
+      "bestCandidateId": 504
+    }
+  ],
+  "sharedInitializationCheck": {
+    "exact": true,
+    "battles": 256,
+    "checkpointPairs": 4919
+  },
+  "bestClientReferenceComparison": {
+    "same_observed_state": true,
+    "compared_frame_pairs": 241,
+    "compared_fields": [
+      "battle",
+      "logicState",
+      "entities",
+      "summary",
+      "cards",
+      "skillUses",
+      "buffs",
+      "internals"
+    ],
+    "observation_stride": 30,
+    "ignored_fields": [
+      "cards.hand[].card.SkillCardUniqueId",
+      "cards.deck[].SkillCardUniqueId"
+    ],
+    "first_difference": null,
+    "complete_world_equivalence_verified": false,
+    "ui_equivalence_verified": false
+  },
+  "referenceDisplay": {
+    "width": 640,
+    "height": 360,
+    "fullScreen": false,
+    "targetFrameRate": 60,
+    "vSyncCount": 0,
+    "logicalFPS": 30
+  },
+  "heldOutSeeds": [
+    {
+      "seed": 932,
+      "valid": false,
+      "clear": false,
+      "damageAfterFailedAxis": 987666,
+      "rejections": [
+        {
+          "frame": 443,
+          "slot": 2,
+          "reason": "card_not_ready_at_exact_frame"
+        }
+      ]
+    },
+    {
+      "seed": 609,
+      "valid": false,
+      "clear": false,
+      "damageAfterFailedAxis": 310588,
+      "rejections": [
+        {
+          "frame": 280,
+          "slot": 1,
+          "reason": "card_not_ready_at_exact_frame"
+        }
+      ]
+    }
+  ],
+  "closedClientRepeats": [
+    {
+      "run": "run-001",
+      "timingsMs": {
+        "load": 3235.500200004026,
+        "initialize": 179.60589999711374,
+        "compute_with_host_calls": 2749.615500040818,
+        "battle_with_observation": 2939.2900000020745
+      },
+      "totalMs": 6354.396100003214,
+      "originalExeLoaded": false,
+      "unityPlayerLoaded": false
+    },
+    {
+      "run": "run-002",
+      "timingsMs": {
+        "load": 25.095900004089344,
+        "initialize": 64.22229999589035,
+        "compute_with_host_calls": 2716.680700003053,
+        "battle_with_observation": 2902.2150000018883
+      },
+      "totalMs": 2991.533200001868,
+      "originalExeLoaded": false,
+      "unityPlayerLoaded": false
+    },
+    {
+      "run": "run-003",
+      "timingsMs": {
+        "load": 23.95290000276873,
+        "initialize": 67.34490000235382,
+        "compute_with_host_calls": 2723.427699995227,
+        "battle_with_observation": 2910.624399999506
+      },
+      "totalMs": 3001.9222000046284,
+      "originalExeLoaded": false,
+      "unityPlayerLoaded": false
+    },
+    {
+      "run": "run-004",
+      "timingsMs": {
+        "load": 25.672099996882025,
+        "initialize": 67.90729999920586,
+        "compute_with_host_calls": 2826.7558999796165,
+        "battle_with_observation": 3007.140100002289
+      },
+      "totalMs": 3100.7194999983767,
+      "originalExeLoaded": false,
+      "unityPlayerLoaded": false
+    },
+    {
+      "run": "run-005",
+      "timingsMs": {
+        "load": 24.35929999774089,
+        "initialize": 69.29769999987911,
+        "compute_with_host_calls": 2773.291000004974,
+        "battle_with_observation": 2965.0806999998167
+      },
+      "totalMs": 3058.7376999974367,
+      "originalExeLoaded": false,
+      "unityPlayerLoaded": false
+    }
+  ],
+  "closedClientRepeatCheckpointPairs": 100,
+  "bestAxis": "../examples/geburah-torment-best-axis.json",
+  "bestTextAxis": "20261204-geburah-best-axis.txt",
+  "limitations": [
+    "Neither method cleared Torment",
+    "Both held-out exact-axis replays failed; this is not a robust practical timeline",
+    "Manual UI targeting and acceptance remain unverified",
+    "EX comparison covers eight groups every 30 frames; world object getter coverage is incomplete",
+    "Search timings overlapped diagnostic recording; use closed-client repeats for isolated latency",
+    "ALNS used the pre-fix invalid-late-acceptance handler; shared first 256 native runs are exact, no such abort occurred in this ALNS run"
+  ],
+  "failuresPreserved": [
+    "World observation get_MaxHitPoint null on some EX-created object; not replaced with zero",
+    "Full-frame 46-EX recording reached the recording deadline; separate 52-EX best-axis whole-battle stride-30 recording completed",
+    "Random search attempt 01 aborted on a late skill acceptance after the host deadline; corrected handler keeps these candidates invalid and records unmatched native uses"
+  ],
+  "artifactHashes": {
+    "bestRawReport": "80fe7e0cb70b0331219e218e52672af8ab84d7c2af380e0466dbd5ea992ed0be",
+    "bestReferenceFrames": "69eb98dd0cd53de143564a48b32879cc6126e07caa5fc62a82a987cb4502e4e8",
+    "bestBackgroundFrames": "c3de49705703ce08ebc566a86a8ae6e9f6599ab07251851119a2c6101e7daec6",
+    "fixedAccountBuilds": "00f850e23f65e3d836002cc6786845d38bf53614a2d8ec427dab316e4bc8a6d0",
+    "alnsManifest": "67751857455cd6ebf0aa579132c5f05a8599723e3bb051e146cb42ca1f76729f",
+    "randomManifest": "4bdb52887ba689ee33ef418a04f1bd7f7548202d33eccf790c4daf4583d8e503"
+  },
+  "searchWinnerVersusClientReference": {
+    "sameObservedState": true,
+    "checkpointPairs": 25,
+    "comparedFields": [
+      "battle",
+      "logicState",
+      "entities",
+      "summary",
+      "cards",
+      "skillUses"
+    ],
+    "acceptedSkills": 52
+  }
+}

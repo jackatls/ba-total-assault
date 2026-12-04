@@ -41,6 +41,18 @@ class Contracts(unittest.TestCase):
         controller.finish(dict(battle=dict(CurrentFrame=42), skillUses=[]))
         self.assertEqual(calls, [(42, False)])
 
+    def test_late_acceptance_stays_invalid_without_aborting_the_batch(self):
+        controller = SearchController(dict(kind='program', slots=[dict(hand=0, wait=0)]), None)
+        late = dict(frame='1625', characterId='10106', cost=3, level=5)
+        final = dict(battle=dict(CurrentFrame=7200), skillUses=[late])
+        with self.assertRaises(RuntimeError):
+            controller.finish(final)
+        controller.valid = False
+        controller.rejections = [dict(frame=1623, reason='native_acceptance_deadline')]
+        result = controller.finish(final)
+        self.assertFalse(result['valid'])
+        self.assertEqual(result['unmatchedNativeSkillUses'], [late])
+
 
 if __name__ == '__main__':
     unittest.main()

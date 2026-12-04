@@ -16,12 +16,13 @@ spec.loader.exec_module(diff)
 FIELDS = ['battle', 'logicState', 'entities', 'summary', 'cards', 'skillUses', 'buffs', 'internals', 'world']
 
 
-def comparable(row):
-    result = {key: row[key] for key in FIELDS}
-    cards = result['cards']
-    for card in cards['deck'] + [slot['card'] for slot in cards['hand']]:
-        if card:
-            card.pop('SkillCardUniqueId', None)
+def comparable(row, fields=FIELDS):
+    result = {key: row[key] for key in fields}
+    cards = result.get('cards')
+    if cards:
+        for card in cards['deck'] + [slot['card'] for slot in cards['hand']]:
+            if card:
+                card.pop('SkillCardUniqueId', None)
     return result
 
 
@@ -30,7 +31,11 @@ def main():
     parser.add_argument('reference', type=Path)
     parser.add_argument('candidate', type=Path)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--fields', nargs='+', choices=FIELDS, default=FIELDS)
+    parser.add_argument('--stride', type=int, default=1)
     args = parser.parse_args()
+    if not 1 <= args.stride <= 300:
+        parser.error('Observation stride must be 1..300')
     reference_result = json.loads((args.reference / 'result.json').read_bytes())
     process = json.loads((args.candidate / 'process.json').read_bytes())
     report = json.loads((args.candidate / 'report.json').read_bytes())
@@ -45,17 +50,19 @@ def main():
                 difference = dict(reason='different trace lengths', pair=count)
                 break
             aa, bb = json.loads(a), json.loads(b)
-            if aa['battle']['CurrentFrame'] != count or bb['battle']['CurrentFrame'] != count:
+            expected = min(count * args.stride, report['final']['battle']['CurrentFrame'])
+            if aa['battle']['CurrentFrame'] != expected or bb['battle']['CurrentFrame'] != expected:
                 difference = dict(reason='missing or duplicated logic frame', pair=count)
                 break
-            difference = diff.first_difference(comparable(aa), comparable(bb))
+            difference = diff.first_difference(comparable(aa, args.fields), comparable(bb, args.fields))
             if difference:
                 difference['frame'] = count
                 break
             count += 1
-    if count != report['final']['battle']['CurrentFrame'] + 1 and not difference:
+    if count != (report['final']['battle']['CurrentFrame'] + args.stride - 1) // args.stride + 1 and not difference:
         difference = dict(reason='trace does not cover completed battle')
-    result = dict(same_observed_state=not difference, compared_frame_pairs=count, compared_fields=FIELDS,
+    result = dict(same_observed_state=not difference, compared_frame_pairs=count, compared_fields=args.fields,
+                  observation_stride=args.stride,
                   ignored_fields=['cards.hand[].card.SkillCardUniqueId', 'cards.deck[].SkillCardUniqueId'],
                   first_difference=difference, complete_world_equivalence_verified=False, ui_equivalence_verified=False)
     with args.output.open('x', encoding='utf-8') as output:

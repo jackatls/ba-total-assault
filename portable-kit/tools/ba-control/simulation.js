@@ -386,6 +386,8 @@ rpc.exports.simulation = (action, options={}) => main(() => {
   if(action==='step') {
     const frames=options.frames??30,budget=options.budgetMs??10;
     if(!Number.isSafeInteger(frames)||frames<1||frames>20000||!Number.isFinite(budget)||budget<1||budget>50)throw Error('INVALID_SIMULATION_BUDGET');
+    const observationStride=options.observationStride??1;
+    if(!Number.isSafeInteger(observationStride)||observationStride<1||observationStride>300)throw Error('INVALID_OBSERVATION_STRIDE');
       const began=Date.now(),frameTrace=[];let calls=0;
     while(calls<frames&&Date.now()-began<budget) {
       if(num(invoke(s.battle,'O69b423202e5b75dc8e95077a8e45765e09c75c39f2435f30397099fc39164604'))===3)break;
@@ -393,7 +395,7 @@ rpc.exports.simulation = (action, options={}) => main(() => {
       invokeMethod(method(a.objectClass(s.battle),'Update',0),s.battle,[],true);calls++;
       // Presentation consumes these normally. They are output events, not save states.
       invoke(s.battle,'PopSnapshot');
-        if(options.observeEveryFrame===true){
+        if(options.observeEveryFrame===true&&(num(invoke(s.battle,'get_CurrentFrame'))%observationStride===0||num(invoke(s.battle,'O69b423202e5b75dc8e95077a8e45765e09c75c39f2435f30397099fc39164604'))===3)){
           const state=simulationState(s);
           if(options.observeBuffs===true){const buffs=simulationBuffs(s,undefined,options.includeSupport===true);if(buffs.coverage.gaps.length)throw Error('BUFF_OBSERVATION_INCOMPLETE '+JSON.stringify({frame:buffs.frame,gaps:buffs.coverage.gaps}));state.buffs={frame:buffs.frame,entities:buffs.entities};}
           if(options.observeInternals===true)state.internals=simulationInternals(s,options.includeQueues===true);
