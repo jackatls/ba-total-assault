@@ -432,11 +432,10 @@
   },
   "eliminate": {
     "counts": {
-      "observed_match": 34,
-      "worker_failed": 23,
+      "observed_match": 57,
       "reference_unavailable": 15
     },
-    "matchedCheckpointPairs": 2317,
+    "matchedCheckpointPairs": 4265,
     "results": [
       {
         "stageId": "2012407",
@@ -608,11 +607,13 @@
         },
         "referenceStatus": "native_reference_completed",
         "referenceEndFrame": 1263,
-        "backgroundStatus": "worker_failed",
-        "evidenceDirectory": ".local/eliminate-ground-command-retry-01/2033407",
-        "attempts": 4,
+        "backgroundStatus": "observed_match",
+        "evidenceDirectory": ".local/eliminate-skill-logic-retry-01/2033407",
+        "attempts": 5,
+        "comparedPairs": 44,
+        "firstDifference": null,
         "process": {
-          "exit_hex": "0xc0000409",
+          "exit_hex": "0x0",
           "timeout": false
         }
       },
@@ -626,11 +627,13 @@
         },
         "referenceStatus": "native_reference_completed",
         "referenceEndFrame": 1261,
-        "backgroundStatus": "worker_failed",
-        "evidenceDirectory": ".local/eliminate-ground-command-retry-01/2033207",
-        "attempts": 4,
+        "backgroundStatus": "observed_match",
+        "evidenceDirectory": ".local/eliminate-skill-logic-retry-01/2033207",
+        "attempts": 5,
+        "comparedPairs": 44,
+        "firstDifference": null,
         "process": {
-          "exit_hex": "0xc0000409",
+          "exit_hex": "0x0",
           "timeout": false
         }
       },
@@ -644,11 +647,13 @@
         },
         "referenceStatus": "native_reference_completed",
         "referenceEndFrame": 1261,
-        "backgroundStatus": "worker_failed",
-        "evidenceDirectory": ".local/eliminate-ground-command-retry-01/2033107",
-        "attempts": 4,
+        "backgroundStatus": "observed_match",
+        "evidenceDirectory": ".local/eliminate-skill-logic-retry-01/2033107",
+        "attempts": 5,
+        "comparedPairs": 44,
+        "firstDifference": null,
         "process": {
-          "exit_hex": "0xc0000409",
+          "exit_hex": "0x0",
           "timeout": false
         }
       },
@@ -677,11 +682,13 @@
         },
         "referenceStatus": "native_reference_completed",
         "referenceEndFrame": 1258,
-        "backgroundStatus": "worker_failed",
-        "evidenceDirectory": ".local/eliminate-ground-command-retry-01/2032407",
-        "attempts": 4,
+        "backgroundStatus": "observed_match",
+        "evidenceDirectory": ".local/eliminate-skill-logic-retry-01/2032407",
+        "attempts": 5,
+        "comparedPairs": 43,
+        "firstDifference": null,
         "process": {
-          "exit_hex": "0xc0000409",
+          "exit_hex": "0x0",
           "timeout": false
         }
       },
@@ -695,11 +702,13 @@
         },
         "referenceStatus": "native_reference_completed",
         "referenceEndFrame": 1356,
-        "backgroundStatus": "worker_failed",
-        "evidenceDirectory": ".local/eliminate-ground-command-retry-01/2032207",
-        "attempts": 4,
+        "backgroundStatus": "observed_match",
+        "evidenceDirectory": ".local/eliminate-skill-logic-retry-01/2032207",
+        "attempts": 5,
+        "comparedPairs": 47,
+        "firstDifference": null,
         "process": {
-          "exit_hex": "0xc0000409",
+          "exit_hex": "0x0",
           "timeout": false
         }
       },
@@ -713,11 +722,13 @@
         },
         "referenceStatus": "native_reference_completed",
         "referenceEndFrame": 1356,
-        "backgroundStatus": "worker_failed",
-        "evidenceDirectory": ".local/eliminate-ground-command-retry-01/2032107",
-        "attempts": 4,
+        "backgroundStatus": "observed_match",
+        "evidenceDirectory": ".local/eliminate-skill-logic-retry-01/2032107",
+        "attempts": 5,
+        "comparedPairs": 47,
+        "firstDifference": null,
         "process": {
-          "exit_hex": "0xc0000409",
+          "exit_hex": "0x0",
           "timeout": false
         }
       },
@@ -731,11 +742,13 @@
         },
         "referenceStatus": "native_reference_completed",
         "referenceEndFrame": 1258,
-        "backgroundStatus": "worker_failed",
-        "evidenceDirectory": ".local/eliminate-ground-command-retry-01/2032307",
-        "attempts": 4,
+        "backgroundStatus": "observed_match",
+        "evidenceDirectory": ".local/eliminate-skill-logic-retry-01/2032307",
+        "attempts": 5,
+        "comparedPairs": 43,
+        "firstDifference": null,
         "process": {
-          "exit_hex": "0xc0000409",
+          "exit_hex": "0x0",
           "timeout": false
         }
       },
@@ -824,11 +837,13 @@
         },
         "referenceStatus": "native_reference_completed",
         "referenceEndFrame": 2667,
-        "backgroundStatus": "worker_failed",
-        "evidenceDirectory": ".local/eliminate-ground-command-retry-01/2111407",
-        "attempts": 4,
+        "backgroundStatus": "observed_match",
+        "evidenceDirectory": ".local/eliminate-skill-logic-retry-01/2111407",
+        "attempts": 5,
+        "comparedPairs": 90,
+        "firstDifference": null,
         "process": {
-          "exit_hex": "0x1",
+          "exit_hex": "0x0",
           "timeout": false
         }
       },
@@ -857,11 +872,13 @@
         },
         "referenceStatus": "native_reference_completed",
         "referenceEndFrame": 2667,
-        "backgroundStatus": "worker_failed",
-        "evidenceDirectory": ".local/eliminate-ground-command-retry-01/2111107",
-        "attempts": 4,
+        "backgroundStatus": "observed_match",
+        "evidenceDirectory": ".local/eliminate-skill-logic-retry-01/2111107",
+        "attempts": 5,
+        "comparedPairs": 90,
+        "firstDifference": null,
         "process": {
-          "exit_hex": "0x1",
+          "exit_hex": "0x0",
           "timeout": false
         }
       },
@@ -875,11 +892,13 @@
         },
         "referenceStatus": "native_reference_completed",
         "referenceEndFrame": 2667,
-        "backgroundStatus": "worker_failed",
-        "evidenceDirectory": ".local/eliminate-ground-command-retry-01/2111307",
-        "attempts": 4,
+        "backgroundStatus": "observed_match",
+        "evidenceDirectory": ".local/eliminate-skill-logic-retry-01/2111307",
+        "attempts": 5,
+        "comparedPairs": 90,
+        "firstDifference": null,
         "process": {
-          "exit_hex": "0x1",
+          "exit_hex": "0x0",
           "timeout": false
         }
       },
@@ -967,11 +986,13 @@
         },
         "referenceStatus": "native_reference_completed",
         "referenceEndFrame": 1451,
-        "backgroundStatus": "worker_failed",
-        "evidenceDirectory": ".local/eliminate-ground-command-retry-01/2082207",
-        "attempts": 4,
+        "backgroundStatus": "observed_match",
+        "evidenceDirectory": ".local/eliminate-skill-logic-retry-01/2082207",
+        "attempts": 5,
+        "comparedPairs": 50,
+        "firstDifference": null,
         "process": {
-          "exit_hex": "0xe06d7363",
+          "exit_hex": "0x0",
           "timeout": false
         }
       },
@@ -985,11 +1006,13 @@
         },
         "referenceStatus": "native_reference_completed",
         "referenceEndFrame": 1881,
-        "backgroundStatus": "worker_failed",
-        "evidenceDirectory": ".local/eliminate-ground-command-retry-01/2082107",
-        "attempts": 4,
+        "backgroundStatus": "observed_match",
+        "evidenceDirectory": ".local/eliminate-skill-logic-retry-01/2082107",
+        "attempts": 5,
+        "comparedPairs": 64,
+        "firstDifference": null,
         "process": {
-          "exit_hex": "0xe06d7363",
+          "exit_hex": "0x0",
           "timeout": false
         }
       },
@@ -1003,11 +1026,13 @@
         },
         "referenceStatus": "native_reference_completed",
         "referenceEndFrame": 1274,
-        "backgroundStatus": "worker_failed",
-        "evidenceDirectory": ".local/eliminate-ground-command-retry-01/2082307",
-        "attempts": 4,
+        "backgroundStatus": "observed_match",
+        "evidenceDirectory": ".local/eliminate-skill-logic-retry-01/2082307",
+        "attempts": 5,
+        "comparedPairs": 44,
+        "firstDifference": null,
         "process": {
-          "exit_hex": "0xe06d7363",
+          "exit_hex": "0x0",
           "timeout": false
         }
       },
@@ -1021,11 +1046,13 @@
         },
         "referenceStatus": "native_reference_completed",
         "referenceEndFrame": 3824,
-        "backgroundStatus": "worker_failed",
-        "evidenceDirectory": ".local/eliminate-ground-command-retry-01/2073407",
-        "attempts": 4,
+        "backgroundStatus": "observed_match",
+        "evidenceDirectory": ".local/eliminate-skill-logic-retry-01/2073407",
+        "attempts": 5,
+        "comparedPairs": 129,
+        "firstDifference": null,
         "process": {
-          "exit_hex": "0xe06d7363",
+          "exit_hex": "0x0",
           "timeout": false
         }
       },
@@ -1039,11 +1066,13 @@
         },
         "referenceStatus": "native_reference_completed",
         "referenceEndFrame": 3824,
-        "backgroundStatus": "worker_failed",
-        "evidenceDirectory": ".local/eliminate-ground-command-retry-01/2073207",
-        "attempts": 4,
+        "backgroundStatus": "observed_match",
+        "evidenceDirectory": ".local/eliminate-skill-logic-retry-01/2073207",
+        "attempts": 5,
+        "comparedPairs": 129,
+        "firstDifference": null,
         "process": {
-          "exit_hex": "0xe06d7363",
+          "exit_hex": "0x0",
           "timeout": false
         }
       },
@@ -1057,11 +1086,13 @@
         },
         "referenceStatus": "native_reference_completed",
         "referenceEndFrame": 3824,
-        "backgroundStatus": "worker_failed",
-        "evidenceDirectory": ".local/eliminate-ground-command-retry-01/2073107",
-        "attempts": 4,
+        "backgroundStatus": "observed_match",
+        "evidenceDirectory": ".local/eliminate-skill-logic-retry-01/2073107",
+        "attempts": 5,
+        "comparedPairs": 129,
+        "firstDifference": null,
         "process": {
-          "exit_hex": "0xe06d7363",
+          "exit_hex": "0x0",
           "timeout": false
         }
       },
@@ -1105,11 +1136,13 @@
         },
         "referenceStatus": "native_reference_completed",
         "referenceEndFrame": 3824,
-        "backgroundStatus": "worker_failed",
-        "evidenceDirectory": ".local/eliminate-ground-command-retry-01/2071207",
-        "attempts": 4,
+        "backgroundStatus": "observed_match",
+        "evidenceDirectory": ".local/eliminate-skill-logic-retry-01/2071207",
+        "attempts": 5,
+        "comparedPairs": 129,
+        "firstDifference": null,
         "process": {
-          "exit_hex": "0xe06d7363",
+          "exit_hex": "0x0",
           "timeout": false
         }
       },
@@ -1123,11 +1156,13 @@
         },
         "referenceStatus": "native_reference_completed",
         "referenceEndFrame": 3824,
-        "backgroundStatus": "worker_failed",
-        "evidenceDirectory": ".local/eliminate-ground-command-retry-01/2071107",
-        "attempts": 4,
+        "backgroundStatus": "observed_match",
+        "evidenceDirectory": ".local/eliminate-skill-logic-retry-01/2071107",
+        "attempts": 5,
+        "comparedPairs": 129,
+        "firstDifference": null,
         "process": {
-          "exit_hex": "0xe06d7363",
+          "exit_hex": "0x0",
           "timeout": false
         }
       },
@@ -1141,11 +1176,13 @@
         },
         "referenceStatus": "native_reference_completed",
         "referenceEndFrame": 3824,
-        "backgroundStatus": "worker_failed",
-        "evidenceDirectory": ".local/eliminate-ground-command-retry-01/2071307",
-        "attempts": 4,
+        "backgroundStatus": "observed_match",
+        "evidenceDirectory": ".local/eliminate-skill-logic-retry-01/2071307",
+        "attempts": 5,
+        "comparedPairs": 129,
+        "firstDifference": null,
         "process": {
-          "exit_hex": "0xe06d7363",
+          "exit_hex": "0x0",
           "timeout": false
         }
       },
@@ -1534,11 +1571,13 @@
         },
         "referenceStatus": "native_reference_completed",
         "referenceEndFrame": 3194,
-        "backgroundStatus": "worker_failed",
-        "evidenceDirectory": ".local/eliminate-ground-command-retry-01/2062407",
-        "attempts": 4,
+        "backgroundStatus": "observed_match",
+        "evidenceDirectory": ".local/eliminate-skill-logic-retry-01/2062407",
+        "attempts": 5,
+        "comparedPairs": 108,
+        "firstDifference": null,
         "process": {
-          "exit_hex": "0xe06d7363",
+          "exit_hex": "0x0",
           "timeout": false
         }
       },
@@ -1552,11 +1591,13 @@
         },
         "referenceStatus": "native_reference_completed",
         "referenceEndFrame": 3242,
-        "backgroundStatus": "worker_failed",
-        "evidenceDirectory": ".local/eliminate-ground-command-retry-01/2062207",
-        "attempts": 4,
+        "backgroundStatus": "observed_match",
+        "evidenceDirectory": ".local/eliminate-skill-logic-retry-01/2062207",
+        "attempts": 5,
+        "comparedPairs": 110,
+        "firstDifference": null,
         "process": {
-          "exit_hex": "0xe06d7363",
+          "exit_hex": "0x0",
           "timeout": false
         }
       },
@@ -1570,11 +1611,13 @@
         },
         "referenceStatus": "native_reference_completed",
         "referenceEndFrame": 3194,
-        "backgroundStatus": "worker_failed",
-        "evidenceDirectory": ".local/eliminate-ground-command-retry-01/2062107",
-        "attempts": 4,
+        "backgroundStatus": "observed_match",
+        "evidenceDirectory": ".local/eliminate-skill-logic-retry-01/2062107",
+        "attempts": 5,
+        "comparedPairs": 108,
+        "firstDifference": null,
         "process": {
-          "exit_hex": "0xe06d7363",
+          "exit_hex": "0x0",
           "timeout": false
         }
       },
@@ -1588,11 +1631,13 @@
         },
         "referenceStatus": "native_reference_completed",
         "referenceEndFrame": 3194,
-        "backgroundStatus": "worker_failed",
-        "evidenceDirectory": ".local/eliminate-ground-command-retry-01/2062307",
-        "attempts": 4,
+        "backgroundStatus": "observed_match",
+        "evidenceDirectory": ".local/eliminate-skill-logic-retry-01/2062307",
+        "attempts": 5,
+        "comparedPairs": 108,
+        "firstDifference": null,
         "process": {
-          "exit_hex": "0xe06d7363",
+          "exit_hex": "0x0",
           "timeout": false
         }
       },
@@ -1872,6 +1917,40 @@
     "stageId": "1131408",
     "nativeKey": "EN0013BlueCorePassive03",
     "nativeFound": false,
-    "workerFailure": "SQLiteConnectionManager.AllocateConnection during missing skill logic lookup"
-  }
+    "workerFailure": "SQLiteConnectionManager.AllocateConnection during missing skill logic lookup",
+    "originalDatabaseReadOnlyOpen": true,
+    "originalDatabaseQueryInProbe": "SQLiteException: file is not a database"
+  },
+  "clientClosedChecks": [
+    {
+      "stageId": "1007",
+      "group": "Binah_Street",
+      "observedEquivalent": true,
+      "updates": 1550,
+      "comparedPairs": 53,
+      "originalExeLoaded": false,
+      "unityPlayerLoaded": false,
+      "evidenceDirectory": ".local/client-closed-raid-1007/1007"
+    },
+    {
+      "stageId": "2033407",
+      "group": "Chesed_Indoor_ElasticArmor",
+      "observedEquivalent": true,
+      "updates": 1263,
+      "comparedPairs": 44,
+      "originalExeLoaded": false,
+      "unityPlayerLoaded": false,
+      "evidenceDirectory": ".local/client-closed-eliminate-2033407/2033407"
+    },
+    {
+      "stageId": "31124",
+      "group": "EN0011_HeavyArmor",
+      "observedEquivalent": true,
+      "updates": 1611,
+      "comparedPairs": 55,
+      "originalExeLoaded": false,
+      "unityPlayerLoaded": false,
+      "evidenceDirectory": ".local/client-closed-floor-31124/31124"
+    }
+  ]
 }
