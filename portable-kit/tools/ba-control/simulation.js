@@ -313,9 +313,9 @@ rpc.exports.simulation = (action, options={}) => main(() => {
   }
   if(action==='create') {
     if(simulations.size>=2)throw Error('SIMULATION_LIMIT');
-    const live=battleRoot(); if(!live)throw Error('NO_SOURCE_BATTLE');
-    const scene=readProps(live.scene,['PauseUpdate','BattleState']);
-    if(!scene.PauseUpdate && scene.BattleState?.label!=='ShowResult')throw Error('PAUSE_LIVE_BATTLE_FIRST');
+    const live=battleRoot(); if(!live&&!options.raidStage)throw Error('NO_SOURCE_BATTLE');
+    const scene=live?readProps(live.scene,['PauseUpdate','BattleState']):null;
+    if(scene&&!scene.PauseUpdate && scene.BattleState?.label!=='ShowResult')throw Error('PAUSE_LIVE_BATTLE_FIRST');
     const parent=options.from?simulations.get(options.from):null;
     if(options.from&&!parent)throw Error('SIMULATION_NOT_FOUND');
     if(parent&&options.raidStage)throw Error('RAID_FACTORY_CANNOT_REPLACE_FORK_TEMPLATE');
@@ -325,7 +325,7 @@ rpc.exports.simulation = (action, options={}) => main(() => {
     }finally{built?.handles.forEach(h=>a.gcFree(h));}
     const id='sim-'+(++simulationSerial), s={id,handles:copied.handles,cloneObjects:copied.objects,
       sourceFactory:built?.provenance??parent?.sourceFactory??null,
-      sourceBattleId:parent?.sourceBattleId??ensureBattle(live.battle),computeMs:0,updateCalls:0,events:[],eventCount:0,inputs:[]};
+      sourceBattleId:parent?.sourceBattleId??(live?ensureBattle(live.battle):null),computeMs:0,updateCalls:0,events:[],eventCount:0,inputs:[]};
     try {
       s.patches=[...(parent?.patches??[]),...patchSetting(copied.value,options.patches??[])];
       if(options.resetRaidDamage===true) {
@@ -341,7 +341,7 @@ rpc.exports.simulation = (action, options={}) => main(() => {
       s.handles.push(a.gcHandle(wrapper,0)); invoke(wrapper,'.ctor');
       invoke(wrapper,'Initialize',[working.value]);
       s.wrapper=wrapper;s.battle=invoke(wrapper,'get_Battle');
-      if(s.battle.isNull()||s.battle.equals(live.battle))throw Error('ISOLATED_BATTLE_REQUIRED');
+      if(s.battle.isNull()||(live&&s.battle.equals(live.battle)))throw Error('ISOLATED_BATTLE_REQUIRED');
       simulations.set(id,s);
       invoke(s.battle,'Prepare'); invoke(s.battle,'Begin');
         const cardBase=cls('MX.Logic.Battles','O77533641b82ba6e89f996bbc3b5e92529689bb22f4cb6de3fd954b660194fff1');

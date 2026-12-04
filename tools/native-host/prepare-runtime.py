@@ -27,7 +27,7 @@ def main():
     if build['library_sha256'] != digest(args.loop_library) or build['source_sha256'] != digest(Path(__file__).with_name('native-loop.c')):
         parser.error('Batching library build does not match current source')
     manifest = read(args.assets / 'manifest.json')
-    if manifest.get('format') != 'ba-captured-native-assets-v1' or not manifest['files']:
+    if manifest.get('format') != 'ba-captured-native-assets-v1' or not manifest['files'] or manifest.get('complete') is False:
         parser.error('Captured native asset manifest required')
     pairs = [(args.client / name, name) for name in ('GameAssembly.dll', 'baselib.dll')]
     pairs += [(args.metadata, 'BlueArchive_Data/il2cpp_data/Metadata/global-metadata.dat'),

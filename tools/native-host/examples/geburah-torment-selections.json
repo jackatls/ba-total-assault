@@ -1,0 +1,1321 @@
+[
+  {
+    "name": "bullet-armor-factors.json",
+    "action": "exportField",
+    "options": {
+      "field": "bulletArmorDamageFactorDic",
+      "service": "MX.Data.CharacterData"
+    }
+  },
+  {
+    "name": "character-damagecalculationidealmaxdic.json",
+    "action": "exportField",
+    "options": {
+      "field": "damageCalculationIdealMaxDic",
+      "service": "MX.Data.CharacterData"
+    }
+  },
+  {
+    "name": "character-damagecalculationminmaxdic.json",
+    "action": "exportField",
+    "options": {
+      "field": "damageCalculationMinMaxDic",
+      "service": "MX.Data.CharacterData"
+    }
+  },
+  {
+    "name": "character-default-bullet-armor-factor.json",
+    "action": "exportField",
+    "options": {
+      "service": "MX.Data.CharacterData",
+      "field": "defaultBulletArmorDamageFactorByAttributeDic"
+    }
+  },
+  {
+    "name": "character-level-damage.json",
+    "action": "exportField",
+    "options": {
+      "service": "MX.Data.CharacterData",
+      "field": "levelDamageFactorTable"
+    }
+  },
+  {
+    "name": "character-potential-scalars.json",
+    "action": "exportScalars",
+    "options": {
+      "service": "MX.Data.CharacterPotentialData"
+    }
+  },
+  {
+    "name": "character-statdetaildic.json",
+    "action": "exportField",
+    "options": {
+      "field": "statDetailDic",
+      "service": "MX.Data.CharacterData"
+    }
+  },
+  {
+    "name": "character-statminmaxdic.json",
+    "action": "exportField",
+    "options": {
+      "field": "statMinMaxDic",
+      "service": "MX.Data.CharacterData"
+    }
+  },
+  {
+    "name": "character-statstrans.json",
+    "action": "exportValue",
+    "options": {
+      "field": "characterStatsTransExcels",
+      "service": "MX.Data.CharacterData"
+    }
+  },
+  {
+    "name": "character-tacticalsupportsystemdic.json",
+    "action": "exportField",
+    "options": {
+      "field": "tacticalSupportSystemDic",
+      "service": "MX.Data.CharacterData"
+    }
+  },
+  {
+    "name": "character-terrain-adaptation.json",
+    "action": "exportField",
+    "options": {
+      "service": "MX.Data.CharacterData",
+      "field": "terrainAdaptationFactorDic"
+    }
+  },
+  {
+    "name": "const-combat.json",
+    "action": "exportValue",
+    "options": {
+      "service": "MX.Data.ConstData",
+      "field": "CombatConst"
+    }
+  },
+  {
+    "name": "formation-locations.json",
+    "action": "exportField",
+    "options": {
+      "service": "MX.Data.FormationData",
+      "field": "locationDic"
+    }
+  },
+  {
+    "name": "growth-coefficients.json",
+    "action": "exportValue",
+    "options": {
+      "service": "MX.Data.GrowthScoreCalculationData",
+      "field": "allCoefficients"
+    }
+  },
+  {
+    "name": "obstacle-fireline-check.json",
+    "action": "exportValue",
+    "options": {
+      "service": "MX.Data.CharacterData",
+      "field": "obstacleFireLineCheckExcel"
+    }
+  },
+  {
+    "name": "repository-lru-logiceffectdaorepository.json",
+    "action": "exportRepositoryLRU",
+    "options": {
+      "reader": "MX.GameData.Repository.LogicEffectDAORepository"
+    }
+  },
+  {
+    "name": "repository-lru-skillvisualdaorepository.json",
+    "action": "exportRepositoryLRU",
+    "options": {
+      "reader": "MX.GameData.Repository.SkillVisualDAORepository"
+    }
+  },
+  {
+    "name": "repository-manualskilldatadic.json",
+    "action": "exportRepositoryField",
+    "options": {
+      "reader": "MX.GameData.Repository.SkillLogicDAORepository",
+      "field": "manualSkillDataDic"
+    }
+  },
+  {
+    "name": "repository-passiveskilldatadic.json",
+    "action": "exportRepositoryField",
+    "options": {
+      "reader": "MX.GameData.Repository.SkillLogicDAORepository",
+      "field": "passiveSkillDataDic"
+    }
+  },
+  {
+    "name": "repository-selectexskilldatadic.json",
+    "action": "exportRepositoryField",
+    "options": {
+      "reader": "MX.GameData.Repository.SkillLogicDAORepository",
+      "field": "selectExSkillDataDic"
+    }
+  },
+  {
+    "name": "repository-skillactiondatadic.json",
+    "action": "exportRepositoryField",
+    "options": {
+      "reader": "MX.GameData.Repository.SkillLogicDAORepository",
+      "field": "skillActionDataDic"
+    }
+  },
+  {
+    "name": "service-scalars-characterdata.json",
+    "action": "exportScalars",
+    "options": {
+      "service": "MX.Data.CharacterData"
+    }
+  },
+  {
+    "name": "service-scalars-constdata.json",
+    "action": "exportScalars",
+    "options": {
+      "service": "MX.Data.ConstData"
+    }
+  },
+  {
+    "name": "service-scalars-formationdata.json",
+    "action": "exportScalars",
+    "options": {
+      "service": "MX.Data.FormationData"
+    }
+  },
+  {
+    "name": "service-scalars-grounddata.json",
+    "action": "exportScalars",
+    "options": {
+      "service": "MX.Data.GroundData"
+    }
+  },
+  {
+    "name": "service-scalars-obstacledata.json",
+    "action": "exportScalars",
+    "options": {
+      "service": "MX.Data.ObstacleData"
+    }
+  },
+  {
+    "name": "service-scalars-skilldata.json",
+    "action": "exportScalars",
+    "options": {
+      "service": "MX.Data.SkillData"
+    }
+  },
+  {
+    "name": "service-scalars-statlevelinterpolationdata.json",
+    "action": "exportScalars",
+    "options": {
+      "service": "MX.Data.StatLevelInterpolationData"
+    }
+  },
+  {
+    "name": "service-scalars-weapondata.json",
+    "action": "exportScalars",
+    "options": {
+      "service": "MX.Data.WeaponData"
+    }
+  },
+  {
+    "name": "skill-fever-table.json",
+    "action": "exportField",
+    "options": {
+      "service": "MX.Data.SkillData",
+      "field": "contentsFeverTable"
+    }
+  },
+  {
+    "name": "stat-interpolation.json",
+    "action": "exportField",
+    "options": {
+      "service": "MX.Data.StatLevelInterpolationData",
+      "field": "interpolationDictionary"
+    }
+  },
+  {
+    "name": "weapon-level-table.json",
+    "action": "exportValue",
+    "options": {
+      "field": "weaponLevelTable",
+      "service": "MX.Data.WeaponData"
+    }
+  },
+  {
+    "name": "characterdic-10007.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.CharacterData",
+      "field": "characterDic",
+      "key": "10007"
+    }
+  },
+  {
+    "name": "statdic-10007.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.CharacterData",
+      "field": "statDic",
+      "key": "10007"
+    }
+  },
+  {
+    "name": "defaultcostumedictionary-10007.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.CharacterData",
+      "field": "defaultCostumeDictionary",
+      "key": "10007"
+    }
+  },
+  {
+    "name": "transcendencedic-10007.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.CharacterData",
+      "field": "transcendenceDic",
+      "key": "10007"
+    }
+  },
+  {
+    "name": "characterdic-10105.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.CharacterData",
+      "field": "characterDic",
+      "key": "10105"
+    }
+  },
+  {
+    "name": "statdic-10105.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.CharacterData",
+      "field": "statDic",
+      "key": "10105"
+    }
+  },
+  {
+    "name": "defaultcostumedictionary-10105.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.CharacterData",
+      "field": "defaultCostumeDictionary",
+      "key": "10105"
+    }
+  },
+  {
+    "name": "transcendencedic-10105.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.CharacterData",
+      "field": "transcendenceDic",
+      "key": "10105"
+    }
+  },
+  {
+    "name": "characterdic-10106.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.CharacterData",
+      "field": "characterDic",
+      "key": "10106"
+    }
+  },
+  {
+    "name": "statdic-10106.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.CharacterData",
+      "field": "statDic",
+      "key": "10106"
+    }
+  },
+  {
+    "name": "defaultcostumedictionary-10106.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.CharacterData",
+      "field": "defaultCostumeDictionary",
+      "key": "10106"
+    }
+  },
+  {
+    "name": "transcendencedic-10106.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.CharacterData",
+      "field": "transcendenceDic",
+      "key": "10106"
+    }
+  },
+  {
+    "name": "characterdic-16016.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.CharacterData",
+      "field": "characterDic",
+      "key": "16016"
+    }
+  },
+  {
+    "name": "statdic-16016.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.CharacterData",
+      "field": "statDic",
+      "key": "16016"
+    }
+  },
+  {
+    "name": "defaultcostumedictionary-16016.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.CharacterData",
+      "field": "defaultCostumeDictionary",
+      "key": "16016"
+    }
+  },
+  {
+    "name": "transcendencedic-16016.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.CharacterData",
+      "field": "transcendenceDic",
+      "key": "16016"
+    }
+  },
+  {
+    "name": "characterdic-20027.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.CharacterData",
+      "field": "characterDic",
+      "key": "20027"
+    }
+  },
+  {
+    "name": "statdic-20027.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.CharacterData",
+      "field": "statDic",
+      "key": "20027"
+    }
+  },
+  {
+    "name": "defaultcostumedictionary-20027.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.CharacterData",
+      "field": "defaultCostumeDictionary",
+      "key": "20027"
+    }
+  },
+  {
+    "name": "transcendencedic-20027.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.CharacterData",
+      "field": "transcendenceDic",
+      "key": "20027"
+    }
+  },
+  {
+    "name": "characterdic-20040.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.CharacterData",
+      "field": "characterDic",
+      "key": "20040"
+    }
+  },
+  {
+    "name": "statdic-20040.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.CharacterData",
+      "field": "statDic",
+      "key": "20040"
+    }
+  },
+  {
+    "name": "defaultcostumedictionary-20040.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.CharacterData",
+      "field": "defaultCostumeDictionary",
+      "key": "20040"
+    }
+  },
+  {
+    "name": "transcendencedic-20040.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.CharacterData",
+      "field": "transcendenceDic",
+      "key": "20040"
+    }
+  },
+  {
+    "name": "characterdic-612210701.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.CharacterData",
+      "field": "characterDic",
+      "key": "612210701"
+    }
+  },
+  {
+    "name": "statdic-612210701.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.CharacterData",
+      "field": "statDic",
+      "key": "612210701"
+    }
+  },
+  {
+    "name": "defaultcostumedictionary-612210701.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.CharacterData",
+      "field": "defaultCostumeDictionary",
+      "key": "612210701"
+    }
+  },
+  {
+    "name": "characterdic-612210702.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.CharacterData",
+      "field": "characterDic",
+      "key": "612210702"
+    }
+  },
+  {
+    "name": "statdic-612210702.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.CharacterData",
+      "field": "statDic",
+      "key": "612210702"
+    }
+  },
+  {
+    "name": "defaultcostumedictionary-612210702.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.CharacterData",
+      "field": "defaultCostumeDictionary",
+      "key": "612210702"
+    }
+  },
+  {
+    "name": "characterdic-612210703.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.CharacterData",
+      "field": "characterDic",
+      "key": "612210703"
+    }
+  },
+  {
+    "name": "statdic-612210703.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.CharacterData",
+      "field": "statDic",
+      "key": "612210703"
+    }
+  },
+  {
+    "name": "defaultcostumedictionary-612210703.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.CharacterData",
+      "field": "defaultCostumeDictionary",
+      "key": "612210703"
+    }
+  },
+  {
+    "name": "ai-1001.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.CharacterData",
+      "field": "aiDic",
+      "key": "1001"
+    }
+  },
+  {
+    "name": "ai-1011.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.CharacterData",
+      "field": "aiDic",
+      "key": "1011"
+    }
+  },
+  {
+    "name": "ai-1603.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.CharacterData",
+      "field": "aiDic",
+      "key": "1603"
+    }
+  },
+  {
+    "name": "ai-1700.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.CharacterData",
+      "field": "aiDic",
+      "key": "1700"
+    }
+  },
+  {
+    "name": "ai-5002.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.CharacterData",
+      "field": "aiDic",
+      "key": "5002"
+    }
+  },
+  {
+    "name": "bt-612210701.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.CharacterData",
+      "field": "characterExternalBTDic",
+      "key": "612210701"
+    }
+  },
+  {
+    "name": "spawn-664771941.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.CharacterData",
+      "field": "characterSpawnTempleteIdDic",
+      "key": "664771941"
+    }
+  },
+  {
+    "name": "spawn-4134552169.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.CharacterData",
+      "field": "characterSpawnTempleteIdDic",
+      "key": "4134552169"
+    }
+  },
+  {
+    "name": "spawn-2753716356.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.CharacterData",
+      "field": "characterSpawnTempleteIdDic",
+      "key": "2753716356"
+    }
+  },
+  {
+    "name": "equipmentstattable-1009.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.EquipmentItemData",
+      "field": "equipmentStatTable",
+      "key": "1009"
+    }
+  },
+  {
+    "name": "equipmentstattable-2009.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.EquipmentItemData",
+      "field": "equipmentStatTable",
+      "key": "2009"
+    }
+  },
+  {
+    "name": "equipmentstattable-3009.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.EquipmentItemData",
+      "field": "equipmentStatTable",
+      "key": "3009"
+    }
+  },
+  {
+    "name": "equipmentstattable-4009.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.EquipmentItemData",
+      "field": "equipmentStatTable",
+      "key": "4009"
+    }
+  },
+  {
+    "name": "equipmentstattable-6009.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.EquipmentItemData",
+      "field": "equipmentStatTable",
+      "key": "6009"
+    }
+  },
+  {
+    "name": "equipmentstattable-7009.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.EquipmentItemData",
+      "field": "equipmentStatTable",
+      "key": "7009"
+    }
+  },
+  {
+    "name": "equipmentstattable-8009.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.EquipmentItemData",
+      "field": "equipmentStatTable",
+      "key": "8009"
+    }
+  },
+  {
+    "name": "equipmentstattable-9009.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.EquipmentItemData",
+      "field": "equipmentStatTable",
+      "key": "9009"
+    }
+  },
+  {
+    "name": "equipmenttable-1009.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.EquipmentItemData",
+      "field": "equipmentTable",
+      "key": "1009"
+    }
+  },
+  {
+    "name": "equipmenttable-2009.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.EquipmentItemData",
+      "field": "equipmentTable",
+      "key": "2009"
+    }
+  },
+  {
+    "name": "equipmenttable-3009.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.EquipmentItemData",
+      "field": "equipmentTable",
+      "key": "3009"
+    }
+  },
+  {
+    "name": "equipmenttable-4009.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.EquipmentItemData",
+      "field": "equipmentTable",
+      "key": "4009"
+    }
+  },
+  {
+    "name": "equipmenttable-6009.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.EquipmentItemData",
+      "field": "equipmentTable",
+      "key": "6009"
+    }
+  },
+  {
+    "name": "equipmenttable-7009.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.EquipmentItemData",
+      "field": "equipmentTable",
+      "key": "7009"
+    }
+  },
+  {
+    "name": "equipmenttable-8009.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.EquipmentItemData",
+      "field": "equipmentTable",
+      "key": "8009"
+    }
+  },
+  {
+    "name": "equipmenttable-9009.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.EquipmentItemData",
+      "field": "equipmentTable",
+      "key": "9009"
+    }
+  },
+  {
+    "name": "weapon-10007.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.WeaponData",
+      "field": "weaponDic",
+      "key": "10007"
+    }
+  },
+  {
+    "name": "weapon-10105.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.WeaponData",
+      "field": "weaponDic",
+      "key": "10105"
+    }
+  },
+  {
+    "name": "weapon-10106.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.WeaponData",
+      "field": "weaponDic",
+      "key": "10106"
+    }
+  },
+  {
+    "name": "weapon-16016.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.WeaponData",
+      "field": "weaponDic",
+      "key": "16016"
+    }
+  },
+  {
+    "name": "weapon-20027.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.WeaponData",
+      "field": "weaponDic",
+      "key": "20027"
+    }
+  },
+  {
+    "name": "weapon-20040.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.WeaponData",
+      "field": "weaponDic",
+      "key": "20040"
+    }
+  },
+  {
+    "name": "favor-10007.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.FavorData",
+      "field": "rewardTable",
+      "key": "10007"
+    }
+  },
+  {
+    "name": "favor-10010.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.FavorData",
+      "field": "rewardTable",
+      "key": "10010"
+    }
+  },
+  {
+    "name": "favor-10024.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.FavorData",
+      "field": "rewardTable",
+      "key": "10024"
+    }
+  },
+  {
+    "name": "favor-10054.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.FavorData",
+      "field": "rewardTable",
+      "key": "10054"
+    }
+  },
+  {
+    "name": "favor-10058.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.FavorData",
+      "field": "rewardTable",
+      "key": "10058"
+    }
+  },
+  {
+    "name": "favor-10061.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.FavorData",
+      "field": "rewardTable",
+      "key": "10061"
+    }
+  },
+  {
+    "name": "favor-10105.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.FavorData",
+      "field": "rewardTable",
+      "key": "10105"
+    }
+  },
+  {
+    "name": "favor-10106.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.FavorData",
+      "field": "rewardTable",
+      "key": "10106"
+    }
+  },
+  {
+    "name": "favor-10147.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.FavorData",
+      "field": "rewardTable",
+      "key": "10147"
+    }
+  },
+  {
+    "name": "favor-16016.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.FavorData",
+      "field": "rewardTable",
+      "key": "16016"
+    }
+  },
+  {
+    "name": "favor-20027.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.FavorData",
+      "field": "rewardTable",
+      "key": "20027"
+    }
+  },
+  {
+    "name": "favor-20040.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.FavorData",
+      "field": "rewardTable",
+      "key": "20040"
+    }
+  },
+  {
+    "name": "favor-20042.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.FavorData",
+      "field": "rewardTable",
+      "key": "20042"
+    }
+  },
+  {
+    "name": "favor-23008.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.FavorData",
+      "field": "rewardTable",
+      "key": "23008"
+    }
+  },
+  {
+    "name": "level-90.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.CharacterData",
+      "field": "levelStatFactorDic",
+      "key": "90"
+    }
+  },
+  {
+    "name": "ground-212200007.json",
+    "action": "exportRow",
+    "options": {
+      "service": "MX.Data.GroundData",
+      "field": "dic",
+      "key": "212200007"
+    }
+  },
+  {
+    "name": "character-skill-groups.json",
+    "action": "exportField",
+    "options": {
+      "service": "MX.Data.CharacterData",
+      "field": "characterSkillDic",
+      "where": {
+        "Item1": [
+          "10007",
+          "10105",
+          "10106",
+          "16016",
+          "20027",
+          "20040",
+          "612210701",
+          "612210702",
+          "612210703"
+        ]
+      }
+    }
+  },
+  {
+    "name": "character-potential-zcache.json",
+    "action": "exportExcelCache",
+    "options": {
+      "service": "MX.Data.CharacterPotentialData",
+      "repository": "MX.Data.Excel.CharacterPotentialExcelRepository",
+      "filters": {
+        "Id": [
+          "10007",
+          "10105",
+          "10106",
+          "16016",
+          "20027",
+          "20040"
+        ]
+      }
+    }
+  },
+  {
+    "name": "character-potential-zstatcache.json",
+    "action": "exportExcelCache",
+    "options": {
+      "service": "MX.Data.CharacterPotentialData",
+      "repository": "MX.Data.Excel.CharacterPotentialStatExcelRepository",
+      "filters": {
+        "PotentialStatGroupId": [
+          "11010",
+          "11020",
+          "11030",
+          "13010",
+          "13020",
+          "13030",
+          "14010",
+          "14020",
+          "14030",
+          "15010",
+          "15020",
+          "15030",
+          "20010",
+          "20020",
+          "20030",
+          "24010",
+          "24020",
+          "24030"
+        ],
+        "PotentialLevel": [
+          25
+        ]
+      }
+    }
+  },
+  {
+    "name": "skill-bullet-type-selected.json",
+    "action": "exportField",
+    "options": {
+      "service": "MX.Data.SkillData",
+      "field": "skillBulletTypeTable",
+      "keys": [
+        "CH0080Ex01",
+        "CH0080ExtraPassive01",
+        "CH0080Passive01",
+        "CH0080Public01",
+        "CH0080WeaponPassive01",
+        "CH0188Ex01",
+        "CH0188ExtraPassive01",
+        "CH0188Passive01",
+        "CH0188Public01",
+        "CH0188WeaponPassive01",
+        "CH0273Ex01",
+        "CH0273ExtraPassive01",
+        "CH0273HiddenPassive01",
+        "CH0273HiddenPassive02",
+        "CH0273Normal01",
+        "CH0273Passive01",
+        "CH0273Public01",
+        "CH0273WeaponPassive01",
+        "CH0274Ex01",
+        "CH0274ExtraPassive01",
+        "CH0274HiddenPassive01",
+        "CH0274HiddenPassive02",
+        "CH0274HiddenPassive03",
+        "CH0274Normal01",
+        "CH0274Passive01",
+        "CH0274Public01",
+        "CH0274WeaponPassive01",
+        "CH0275Ex01",
+        "CH0275ExtraPassive01",
+        "CH0275HiddenPassive01",
+        "CH0275HiddenPassive02",
+        "CH0275Normal01",
+        "CH0275Passive01",
+        "CH0275Public01",
+        "CH0275WeaponPassive01",
+        "EN0010AllyPassive01",
+        "EN0010AllyPassive02",
+        "EN0010AllyPassive03",
+        "EN0010AllyPassive04",
+        "EN0010AllyPassive05",
+        "EN0010AllyPassive06",
+        "EN0010AllyPassive07",
+        "EN0010AllyPassive08",
+        "EN0010AllyPassive09",
+        "EN0010AllyPassive10",
+        "EN0010AllyPassive11",
+        "EN0010AllyPassive12",
+        "EN0010AllyPassive13",
+        "EN0010AllyPassive14",
+        "EN0010HeaterPassive01",
+        "EN0010HeaterPassive02",
+        "EN0010HeaterPassive03",
+        "EN0010HeaterPassive04",
+        "EN0010HeaterPassive05",
+        "EN0010HeaterPassive06",
+        "EN0010HeaterPassive07",
+        "EN0010HeaterPassive08",
+        "EN0010HeaterPassive09",
+        "EN0010IcePropInsanePassive01",
+        "EN0010IcePropPassive02",
+        "EN0010IcePropPassive03",
+        "EN0010InsaneEx01",
+        "EN0010InsaneEx02",
+        "EN0010InsaneEx03",
+        "EN0010InsaneEx04",
+        "EN0010InsaneNormal01",
+        "EN0010Passive01",
+        "EN0010Passive02",
+        "EN0010Passive03",
+        "EN0010Passive04",
+        "MakiEx01",
+        "MakiExtraPassive01",
+        "MakiNormal01",
+        "MakiPassive01",
+        "MakiPublic01",
+        "MakiWeaponPassive01"
+      ]
+    }
+  },
+  {
+    "name": "skill-data-0.json",
+    "action": "exportField",
+    "options": {
+      "service": "MX.Data.SkillData",
+      "field": "skillData",
+      "where": {
+        "Item1": [
+          "CH0080Ex01",
+          "CH0080ExtraPassive01",
+          "CH0080Passive01",
+          "CH0080Public01",
+          "CH0080WeaponPassive01",
+          "CH0188Ex01",
+          "CH0188ExtraPassive01",
+          "CH0188Passive01"
+        ]
+      }
+    }
+  },
+  {
+    "name": "skill-data-1.json",
+    "action": "exportField",
+    "options": {
+      "service": "MX.Data.SkillData",
+      "field": "skillData",
+      "where": {
+        "Item1": [
+          "CH0188Public01",
+          "CH0188WeaponPassive01",
+          "CH0273Ex01",
+          "CH0273ExtraPassive01",
+          "CH0273HiddenPassive01",
+          "CH0273HiddenPassive02",
+          "CH0273Normal01",
+          "CH0273Passive01"
+        ]
+      }
+    }
+  },
+  {
+    "name": "skill-data-2.json",
+    "action": "exportField",
+    "options": {
+      "service": "MX.Data.SkillData",
+      "field": "skillData",
+      "where": {
+        "Item1": [
+          "CH0273Public01",
+          "CH0273WeaponPassive01",
+          "CH0274Ex01",
+          "CH0274ExtraPassive01",
+          "CH0274HiddenPassive01",
+          "CH0274HiddenPassive02",
+          "CH0274HiddenPassive03",
+          "CH0274Normal01"
+        ]
+      }
+    }
+  },
+  {
+    "name": "skill-data-3.json",
+    "action": "exportField",
+    "options": {
+      "service": "MX.Data.SkillData",
+      "field": "skillData",
+      "where": {
+        "Item1": [
+          "CH0274Passive01",
+          "CH0274Public01",
+          "CH0274WeaponPassive01",
+          "CH0275Ex01",
+          "CH0275ExtraPassive01",
+          "CH0275HiddenPassive01",
+          "CH0275HiddenPassive02",
+          "CH0275Normal01"
+        ]
+      }
+    }
+  },
+  {
+    "name": "skill-data-4.json",
+    "action": "exportField",
+    "options": {
+      "service": "MX.Data.SkillData",
+      "field": "skillData",
+      "where": {
+        "Item1": [
+          "CH0275Passive01",
+          "CH0275Public01",
+          "CH0275WeaponPassive01",
+          "EN0010AllyPassive01",
+          "EN0010AllyPassive02",
+          "EN0010AllyPassive03",
+          "EN0010AllyPassive04",
+          "EN0010AllyPassive05"
+        ]
+      }
+    }
+  },
+  {
+    "name": "skill-data-5.json",
+    "action": "exportField",
+    "options": {
+      "service": "MX.Data.SkillData",
+      "field": "skillData",
+      "where": {
+        "Item1": [
+          "EN0010AllyPassive06",
+          "EN0010AllyPassive07",
+          "EN0010AllyPassive08",
+          "EN0010AllyPassive09",
+          "EN0010AllyPassive10",
+          "EN0010AllyPassive11",
+          "EN0010AllyPassive12",
+          "EN0010AllyPassive13"
+        ]
+      }
+    }
+  },
+  {
+    "name": "skill-data-6.json",
+    "action": "exportField",
+    "options": {
+      "service": "MX.Data.SkillData",
+      "field": "skillData",
+      "where": {
+        "Item1": [
+          "EN0010AllyPassive14",
+          "EN0010HeaterPassive01",
+          "EN0010HeaterPassive02",
+          "EN0010HeaterPassive03",
+          "EN0010HeaterPassive04",
+          "EN0010HeaterPassive05",
+          "EN0010HeaterPassive06",
+          "EN0010HeaterPassive07"
+        ]
+      }
+    }
+  },
+  {
+    "name": "skill-data-7.json",
+    "action": "exportField",
+    "options": {
+      "service": "MX.Data.SkillData",
+      "field": "skillData",
+      "where": {
+        "Item1": [
+          "EN0010HeaterPassive08",
+          "EN0010HeaterPassive09",
+          "EN0010IcePropInsanePassive01",
+          "EN0010IcePropPassive02",
+          "EN0010IcePropPassive03",
+          "EN0010InsaneEx01",
+          "EN0010InsaneEx02",
+          "EN0010InsaneEx03"
+        ]
+      }
+    }
+  },
+  {
+    "name": "skill-data-8.json",
+    "action": "exportField",
+    "options": {
+      "service": "MX.Data.SkillData",
+      "field": "skillData",
+      "where": {
+        "Item1": [
+          "EN0010InsaneEx04",
+          "EN0010InsaneNormal01",
+          "EN0010Passive01",
+          "EN0010Passive02",
+          "EN0010Passive03",
+          "EN0010Passive04",
+          "MakiEx01",
+          "MakiExtraPassive01"
+        ]
+      }
+    }
+  },
+  {
+    "name": "skill-data-9.json",
+    "action": "exportField",
+    "options": {
+      "service": "MX.Data.SkillData",
+      "field": "skillData",
+      "where": {
+        "Item1": [
+          "MakiNormal01",
+          "MakiPassive01",
+          "MakiPublic01",
+          "MakiWeaponPassive01"
+        ]
+      }
+    }
+  }
+]

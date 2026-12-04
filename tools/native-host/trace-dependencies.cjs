@@ -47,6 +47,18 @@ async function main() {
         for(const [name,rva] of methods) Interceptor.attach(mod.base.add(rva),{
           onEnter(){send({event:'enter',name});},onLeave(){send({event:'leave',name});}
         });
+        // Dynamic skill references are not necessarily listed on the character's
+        // initial skill sheet (for example, a passive can grant another skill).
+        for(const [name,rva,hasLevel] of [['GetData',0x1bd2880,true],['GetMaxSkillLevel',0x1bd2d30,false],
+          ['HasSkillData',0x1bd2e50,true],['TryGetSkillData',0x1bd2f80,true]]){
+          Interceptor.attach(mod.base.add(rva),{onEnter(args){
+            // GetData returns a FlatBuffer value struct via the Windows x64
+            // hidden return buffer; the other methods return scalar values.
+            const index=name==='GetData'?2:1,p=args[index];
+            send({event:'skill_lookup',method:name,group:p.isNull()?null:p.add(20).readUtf16String(p.add(16).readS32()),
+              ...(hasLevel?{level:args[index+1].toInt32()}:{})});
+          }});
+        }
         Interceptor.attach(mod.base.add(0x24299c0),{onEnter(args){
           const string=p=>p.isNull()?null:p.add(20).readUtf16String(p.add(16).readS32());
           this.asset={path:string(args[0]),extension:string(args[1]),flag:args[2].toInt32()};

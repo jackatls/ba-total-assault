@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-04",
+  "clientVersion": "1.96.480345",
+  "stageId": "1122107",
+  "groundId": "212200007",
+  "team": [
+    10105,
+    10007,
+    10106,
+    16016,
+    20027,
+    20040
+  ],
+  "seed": 371,
+  "manualEX": 0,
+  "catalog": {
+    "stages": 167,
+    "grounds": 167,
+    "bossTerrainGroups": 22,
+    "sha256": "c93f9fbfa47b28e56a22a02296c60d6797a32466e3f846878669c0372469a23a",
+    "scope": "RaidData.stageDic (total assault; does not include eliminate/world boss tables)"
+  },
+  "assets": {
+    "files": 515,
+    "bytes": 46068593,
+    "failures": [],
+    "manifestSha256": "39a4185d93254bf29aa5a24c40605459061d27220dcb2062a57402bc914c110d"
+  },
+  "comparison": {
+    "same_observed_state": true,
+    "compared_frame_pairs": 3104,
+    "compared_fields": [
+      "battle",
+      "logicState",
+      "entities",
+      "summary",
+      "cards",
+      "skillUses",
+      "buffs",
+      "internals",
+      "world"
+    ],
+    "ignored_fields": [
+      "cards.hand[].card.SkillCardUniqueId",
+      "cards.deck[].SkillCardUniqueId"
+    ],
+    "first_difference": null,
+    "complete_world_equivalence_verified": false,
+    "ui_equivalence_verified": false
+  },
+  "result": {
+    "endFrame": 3103,
+    "outcome": "AllNearlyDead / Group02 wins",
+    "nativeDamage": "275982"
+  },
+  "standalone": {
+    "originalExeLoaded": false,
+    "unityPlayerLoaded": false,
+    "timingsMs300FrameCheckpoints": {
+      "load": 3259.4256999946083,
+      "initialize": 158.67370000341907,
+      "compute_with_host_calls": 849.8111999942921,
+      "battle_with_observation": 1344.7881000029156
+    }
+  },
+  "failuresPreserved": [
+    "initial runtime missing dynamically loaded ice-prop passive repository cache; crashed after frame 900",
+    "random EX smoke: world observation get_MaxHitPoint threw; search input readiness not yet validated"
+  ],
+  "limitations": [
+    "No EX equivalence claim in this evidence",
+    "No held-out seed yet",
+    "Not a live UI comparison",
+    "All Boss dependency closure and equivalence unverified",
+    "Card serial IDs excluded as process-local values"
+  ],
+  "localArtifacts": {
+    "fixtureSha256": "fbb39331a5b252f1cd570e27abbbb278c44e418c1f934199e412c18c08392660",
+    "referenceFramesSha256": "9bac0f7a249bd984b3d0e9401c1bd6fb25119fd1f71e3c88a36e17c50e4dc217",
+    "backgroundFramesSha256": "19438633559e510bc66c5db62ff9d751b666dfea24c738e4c85a59c60c16fb46",
+    "dataFiles": 126
+  }
+}
