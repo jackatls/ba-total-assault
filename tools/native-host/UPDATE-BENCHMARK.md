@@ -230,3 +230,25 @@ $traversal = "$run/ba-entity-traversal.dll"
 默认和延迟 GC 各完成一次 7,201 条逐帧记录的原版对照，52 次 EX 全部接受。离线包的两种配置各复跑一次并通过 241 点对照。
 
 用相同的 `--entity-traversal` 构建命令编译新版辅助库。工作进程和离线包沿用上节的启动参数。
+
+## 被动技能条目遍历
+
+在原生 `PassiveSkillProcessor.UpdateAdd` 完成后，辅助库按当前字典条目顺序访问每个被动技能，并按原列表顺序调用原生处理器。字典和列表的版本变化使用原生异常路径。每次访问仍推进当前技能的帧计数和冷却计数，需要处理触发标记时调用原生 `PassiveSkill.Update`。
+
+| 同批等预算热跑中位数 | 已启用实体树遍历 | 加被动技能遍历 |
+| --- | ---: | ---: |
+| 默认 GC 单局耗时 | 2,066.999 ms | 2,068.873 ms |
+| 默认 GC 终局进程私有内存 | 277.38 MiB | 279.49 MiB |
+| 延迟 GC 单局耗时，含赛后回收 | 1,886.149 ms | 1,848.526 ms |
+| 延迟 GC 采样峰值私有内存 | 516.20 MiB | 517.31 MiB |
+
+各配置运行 6 次热跑和 2 次冷跑，计时采用相同的 600 帧观测间隔。延迟 GC 的热跑中位数缩短 1.99%，原生 `Battle.Update` 计数器中位数减少 5.43%。探针记录的被动技能更新和两类迭代器调用合计减少 3,931,873 次。 [测量数据与日志指纹](evidence/20261204-geburah-passive-scan.json)
+
+默认 GC 和延迟 GC 各完成 7,201 条逐帧记录对照，52 次 EX 全部接受。正式离线包两种配置各完成一次 241 点对照。正式和原型辅助库的执行、数据和异常展开段一致。
+
+```powershell
+$passiveScan = "$run/ba-passive-scan.dll"
+& $py tools/native-host/build-native-loop.py --zig $zig --output $passiveScan --passive-scan
+```
+
+向工作进程传入 `--experimental-passive-scan $passiveScan` 启用。打包时添加 `--passive-scan $passiveScan`，包内用不带路径的 `--experimental-passive-scan`。

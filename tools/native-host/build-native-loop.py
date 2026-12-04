@@ -15,6 +15,7 @@ helpers.add_argument('--passive-schedule', action='store_true', help='Build the 
 helpers.add_argument('--expiry', action='store_true', help='Build the optional standalone native expiry helper')
 helpers.add_argument('--binary-expression', action='store_true', help='Build the optional standalone binary expression helper')
 helpers.add_argument('--entity-traversal', action='store_true', help='Build the optional standalone entity traversal helper')
+helpers.add_argument('--passive-scan', action='store_true', help='Build the optional standalone passive entry scan helper')
 args = parser.parse_args()
 source_name = 'native-loop.c'
 if args.status_query:
@@ -29,6 +30,8 @@ elif args.binary_expression:
     source_name = 'native-binary-expression.c'
 elif args.entity_traversal:
     source_name = 'native-entity-traversal.c'
+elif args.passive_scan:
+    source_name = 'native-passive-scan.c'
 source = Path(__file__).with_name(source_name).resolve()
 args.output.parent.mkdir(parents=True, exist_ok=True)
 version = subprocess.check_output([str(args.zig.resolve()), 'version'], text=True).strip()
