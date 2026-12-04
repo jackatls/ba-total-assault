@@ -1,0 +1,866 @@
+{
+  "scenario": {
+    "stage": 1122107,
+    "seed": 371,
+    "frames": 7200,
+    "axis": {
+      "path": "tools/native-host/examples/geburah-torment-best-axis.json",
+      "bytes": 32402,
+      "sha256": "58fb7b0a42d74ee85ba530336f0698b728d2e675abbf4a15611e697b034cd47c"
+    }
+  },
+  "build": {
+    "command": {
+      "path": ".local/geburah-late-expiry-01/build/ba-late-expiry.build.json",
+      "bytes": 688,
+      "sha256": "e550031969be5e214b2d3924fffcb6ccaee0eb0d41ec3a71d8837ac36e9fc84e"
+    },
+    "helper": {
+      "path": ".local/geburah-late-expiry-01/build/ba-late-expiry.dll",
+      "bytes": 165888,
+      "sha256": "9c582908dabe63a0a378fc7a3cdcc7bc74ef9f7a3404642242d21d5dfc8b0e2f"
+    }
+  },
+  "benchmarks": {
+    "bench-default": {
+      "report": {
+        "path": ".local/geburah-late-expiry-01/bench-default-late-expiry.summary.json",
+        "bytes": 4124,
+        "sha256": "72eb0400b7a8e29585d261f614c9c1e666e4e73b95d001831e27938a48885a4e"
+      },
+      "result": {
+        "A": {
+          "ms": 1957.901050001965,
+          "mib": 275.595703125,
+          "runs": [
+            {
+              "reused_data": false,
+              "ms": 2024.7346999967704,
+              "mib": 258.59765625,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-late-expiry-01/bench-default-late-expiry-A1/run-001/report.json",
+                "bytes": 71493,
+                "sha256": "55c0f9bc2e5a72540047e8de463a417277828bc90c78aa9077f0b2bedb4569fe"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 2007.630699998117,
+              "mib": 289.67578125,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-late-expiry-01/bench-default-late-expiry-A1/run-002/report.json",
+                "bytes": 71491,
+                "sha256": "807b265bc1d453140b1d1d6877ec4c451ec773f4fc371e2ff3e1f801e387b251"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1949.3040000088513,
+              "mib": 275.015625,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-late-expiry-01/bench-default-late-expiry-A1/run-003/report.json",
+                "bytes": 71493,
+                "sha256": "9f3092c9867c480c73c48ecb46b223dba61502bd385d9ba84d15fbbe44cf29a5"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 2080.976899989764,
+              "mib": 274.37890625,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-late-expiry-01/bench-default-late-expiry-A1/run-004/report.json",
+                "bytes": 71489,
+                "sha256": "d6637df0f293795247b3bcb121ad469e313958ca736b35e5ae890522862d4c95"
+              }
+            },
+            {
+              "reused_data": false,
+              "ms": 1956.9563999975799,
+              "mib": 270.95703125,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-late-expiry-01/bench-default-late-expiry-A2/run-001/report.json",
+                "bytes": 71490,
+                "sha256": "7bc404e1d76e4ef0d0d7b79ce780dc58f7e254391a8347626fa9c965938823f4"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1880.2116000006208,
+              "mib": 289.34375,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-late-expiry-01/bench-default-late-expiry-A2/run-002/report.json",
+                "bytes": 71491,
+                "sha256": "76aa78557963bfe1d93ad382fe09771fa94b00f3c69c1ef3bb9c4c822ff9cf98"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1917.7226000028895,
+              "mib": 275.40234375,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-late-expiry-01/bench-default-late-expiry-A2/run-003/report.json",
+                "bytes": 71491,
+                "sha256": "e6b5a085ecbf05220248a2aa5b0aaf0f44958c0133e1466c3b15bc1509b62a67"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1966.4980999950785,
+              "mib": 275.7890625,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-late-expiry-01/bench-default-late-expiry-A2/run-004/report.json",
+                "bytes": 71490,
+                "sha256": "a7386a1c2d0e5a91afc52ff4e954dc991a7cca08ebc78dd33132c18401d8f116"
+              }
+            }
+          ]
+        },
+        "B": {
+          "ms": 2012.0722499923431,
+          "mib": 276.373046875,
+          "runs": [
+            {
+              "reused_data": false,
+              "ms": 1967.7026999997906,
+              "mib": 269.625,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-late-expiry-01/bench-default-late-expiry-B1/run-001/report.json",
+                "bytes": 71756,
+                "sha256": "32b60ca1ccba0e3ad2c82b9d13e77eec1d42e42f5faf8d4a2a4d94f2a1d6c532"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1930.563899994013,
+              "mib": 288.01171875,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-late-expiry-01/bench-default-late-expiry-B1/run-002/report.json",
+                "bytes": 71757,
+                "sha256": "1a35ef4908ad66088c1e6eff5b74d4bdcd7769b52f9c26a6a007750eb51c0465"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 2023.6442999885185,
+              "mib": 274.3046875,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-late-expiry-01/bench-default-late-expiry-B1/run-003/report.json",
+                "bytes": 71752,
+                "sha256": "85ef0787ef2abda73a9ac10e731460870d31e788fe6afc4dc0edf19c12e80b5e"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 2101.4678000065032,
+              "mib": 274.8125,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-late-expiry-01/bench-default-late-expiry-B1/run-004/report.json",
+                "bytes": 71755,
+                "sha256": "302794edab338a32d7eff8782bbfdc954715910a59bdcd5d054d565932126c5f"
+              }
+            },
+            {
+              "reused_data": false,
+              "ms": 1951.3886999920942,
+              "mib": 270.03125,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-late-expiry-01/bench-default-late-expiry-B2/run-001/report.json",
+                "bytes": 71758,
+                "sha256": "205f4798176212eb4d5633ee845e6212f46e4fb7cea0c52c47a75f24bdf8407f"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 2000.5001999961678,
+              "mib": 277.01953125,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-late-expiry-01/bench-default-late-expiry-B2/run-002/report.json",
+                "bytes": 71757,
+                "sha256": "7479e8ed36626987a85ffccddeaa8eb427ba3763ccfb36e042c8cbf34e373d9e"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1984.6645000070566,
+              "mib": 286.8203125,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-late-expiry-01/bench-default-late-expiry-B2/run-003/report.json",
+                "bytes": 71758,
+                "sha256": "3d8c285520bc9d7ba822978c682900d4e8548e1e893d995611b813a8db4cb663"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 2078.3512000052724,
+              "mib": 275.7265625,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-late-expiry-01/bench-default-late-expiry-B2/run-004/report.json",
+                "bytes": 71759,
+                "sha256": "bbd1c0776bfd33eba33838c33955cd1c6fbf4546775d6df5ad64f15314cf6b07"
+              }
+            }
+          ]
+        }
+      },
+      "checkpoint_equivalence": {
+        "path": ".local/geburah-late-expiry-01/bench-default-late-expiry.checkpoints.json",
+        "bytes": 59429,
+        "sha256": "82ca139b160bfb7bad97c3c2bfd181336fa0e712cf2bc3c2d8ca5b4384612143"
+      }
+    },
+    "bench-deferred": {
+      "report": {
+        "path": ".local/geburah-late-expiry-01/bench-deferred-late-expiry.summary.json",
+        "bytes": 4134,
+        "sha256": "70f6d1f7b68fe3f46c9afe65ee8bb70fb4e88cd906c9216d9595d74b20956b67"
+      },
+      "result": {
+        "A": {
+          "ms": 1782.5094500076375,
+          "mib": 501.140625,
+          "runs": [
+            {
+              "reused_data": false,
+              "ms": 1779.3577999836998,
+              "mib": 483.46875,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-late-expiry-01/bench-deferred-late-expiry-A1/run-001/report.json",
+                "bytes": 71492,
+                "sha256": "a50a78542e94008c6851f87548a8fbae7344db705640748fd06c33243d3d2321"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1705.473099995288,
+              "mib": 484.8203125,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-late-expiry-01/bench-deferred-late-expiry-A1/run-002/report.json",
+                "bytes": 71490,
+                "sha256": "4f15f021ab2fc63b79423eb740608831822e103604c4acbfb2517b0f97e62855"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1632.5564000144368,
+              "mib": 501.1015625,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-late-expiry-01/bench-deferred-late-expiry-A1/run-003/report.json",
+                "bytes": 71493,
+                "sha256": "a9f5b832392e2b4876644f1d11ff4f503292539f5d1e1d090a0682aa07ae94dd"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1765.8134000084829,
+              "mib": 501.3515625,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-late-expiry-01/bench-deferred-late-expiry-A1/run-004/report.json",
+                "bytes": 71490,
+                "sha256": "01989f9361093a74495d348699cc1af8b5d26ee1b25d0edc1a50fd09ab159ac3"
+              }
+            },
+            {
+              "reused_data": false,
+              "ms": 1923.986200024956,
+              "mib": 483.53125,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-late-expiry-01/bench-deferred-late-expiry-A2/run-001/report.json",
+                "bytes": 71490,
+                "sha256": "ccf48a19b562ec2eea1230a38b59d1395baae323d2fbd0fc82ef77bd90b232e8"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1833.0763999983901,
+              "mib": 484.8984375,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-late-expiry-01/bench-deferred-late-expiry-A2/run-002/report.json",
+                "bytes": 71491,
+                "sha256": "f856ab51f8fef6d3e95298613259fe5e9947bf49be43268490a6c200286418ed"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1820.6847999972524,
+              "mib": 501.1796875,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-late-expiry-01/bench-deferred-late-expiry-A2/run-003/report.json",
+                "bytes": 71489,
+                "sha256": "18b6d40f3b7943e3eb5e0b4e909151f57a8e9953630ffcf1c5ea48623ea712a9"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1799.2055000067921,
+              "mib": 501.4296875,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-late-expiry-01/bench-deferred-late-expiry-A2/run-004/report.json",
+                "bytes": 71491,
+                "sha256": "42cc8c246054dd19c1653b0b8b309c48d5e8945e0e401fbd7f9474263032d2e8"
+              }
+            }
+          ]
+        },
+        "B": {
+          "ms": 1764.8070499999449,
+          "mib": 500.951171875,
+          "runs": [
+            {
+              "reused_data": false,
+              "ms": 1773.2748999987962,
+              "mib": 483.171875,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-late-expiry-01/bench-deferred-late-expiry-B1/run-001/report.json",
+                "bytes": 71753,
+                "sha256": "7ec6f37ca5a0702ac447e577c35541aca8d45c09a4ac869757c83dbf47a21241"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1768.213100003777,
+              "mib": 484.52734375,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-late-expiry-01/bench-deferred-late-expiry-B1/run-002/report.json",
+                "bytes": 71757,
+                "sha256": "1229b3e798013b8aee23b55d96db4465e58bcbfd0ca4d008e351eb7da573d41a"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1711.4161000063177,
+              "mib": 500.82421875,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-late-expiry-01/bench-deferred-late-expiry-B1/run-003/report.json",
+                "bytes": 71759,
+                "sha256": "8ec6fc3076fa29cc0baac6d386b0a4f3b32ee840ec203f1da1e2106cea9597b3"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1761.4009999961127,
+              "mib": 501.625,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-late-expiry-01/bench-deferred-late-expiry-B1/run-004/report.json",
+                "bytes": 71757,
+                "sha256": "bbc3ffc83141d266e42b34394fb8120dc5fc07cb6d4fcf60defc6bc3dadc21dc"
+              }
+            },
+            {
+              "reused_data": false,
+              "ms": 1878.5415000020294,
+              "mib": 482.890625,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-late-expiry-01/bench-deferred-late-expiry-B2/run-001/report.json",
+                "bytes": 71756,
+                "sha256": "8900ed03542974f89bb6596a504b164157ab391fd5f4d5092d7e0ba3f886d457"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1754.7309000074165,
+              "mib": 484.24609375,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-late-expiry-01/bench-deferred-late-expiry-B2/run-002/report.json",
+                "bytes": 71756,
+                "sha256": "44f454485d90122ca1d9ef0e7ed107dcd64ecdffa1015ea747fd08453a4ec795"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1825.6533999810927,
+              "mib": 501.078125,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-late-expiry-01/bench-deferred-late-expiry-B2/run-003/report.json",
+                "bytes": 71755,
+                "sha256": "92d11c18f600e71819fe5e0bde639b63747061341c5b19627222dc074b662e16"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1822.4775999842677,
+              "mib": 501.328125,
+              "update_tsc": null,
+              "raw_report": {
+                "path": ".local/geburah-late-expiry-01/bench-deferred-late-expiry-B2/run-004/report.json",
+                "bytes": 71757,
+                "sha256": "f1dce6471a92950de80ffc15ea27380d40d36cc386181746d9d885a97e2e30e5"
+              }
+            }
+          ]
+        }
+      },
+      "checkpoint_equivalence": {
+        "path": ".local/geburah-late-expiry-01/bench-deferred-late-expiry.checkpoints.json",
+        "bytes": 59428,
+        "sha256": "9bfeac2fff3d1001086ec464d960a548bd27f78d59c0455bf81cc2dc41e165d2"
+      }
+    },
+    "cycles-deferred": {
+      "report": {
+        "path": ".local/geburah-late-expiry-01/cycles-deferred-late-expiry.summary.json",
+        "bytes": 4321,
+        "sha256": "518a48201559ab614f6644d584031418a91ca9f1b3c434a1c29c6e7485d49484"
+      },
+      "result": {
+        "A": {
+          "ms": 1756.3769499902264,
+          "mib": 501.552734375,
+          "update_tsc": 3842893602.5,
+          "runs": [
+            {
+              "reused_data": false,
+              "ms": 1730.275799985975,
+              "mib": 484.91015625,
+              "update_tsc": 3876040327,
+              "raw_report": {
+                "path": ".local/geburah-late-expiry-01/cycles-deferred-late-expiry-A1/run-001/report.json",
+                "bytes": 71582,
+                "sha256": "eec2bd518e1c0ec4787beea5090c8b7d32fb6fc8929c456d2023224c5feb4e6d"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1752.2697999957018,
+              "mib": 486.265625,
+              "update_tsc": 3815941133,
+              "raw_report": {
+                "path": ".local/geburah-late-expiry-01/cycles-deferred-late-expiry-A1/run-002/report.json",
+                "bytes": 71579,
+                "sha256": "e4d7933dfa4b3c656183ce801769ff76fe515b4313e4c56ad2a4423d2bf171be"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1760.484099984751,
+              "mib": 501.546875,
+              "update_tsc": 3858065083,
+              "raw_report": {
+                "path": ".local/geburah-late-expiry-01/cycles-deferred-late-expiry-A1/run-003/report.json",
+                "bytes": 71581,
+                "sha256": "66782a2bdb9a90d02ffbd24d9b86e3dcba37270de118b30513c20b59b28f2d96"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1708.2093000062741,
+              "mib": 501.796875,
+              "update_tsc": 3747382697,
+              "raw_report": {
+                "path": ".local/geburah-late-expiry-01/cycles-deferred-late-expiry-A1/run-004/report.json",
+                "bytes": 71579,
+                "sha256": "3b98e74a2e497846b2a0ddbbb45a4433454173e72328ab635750ce59e61445ba"
+              }
+            },
+            {
+              "reused_data": false,
+              "ms": 1837.9442999867024,
+              "mib": 483.37109375,
+              "update_tsc": 4096713188,
+              "raw_report": {
+                "path": ".local/geburah-late-expiry-01/cycles-deferred-late-expiry-A2/run-001/report.json",
+                "bytes": 71581,
+                "sha256": "7092d64fad5faaa52911c12e81b61f2f4b4599ea20fb5ec33705fa25914e3605"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1736.3612000044668,
+              "mib": 484.72265625,
+              "update_tsc": 3838548721,
+              "raw_report": {
+                "path": ".local/geburah-late-expiry-01/cycles-deferred-late-expiry-A2/run-002/report.json",
+                "bytes": 71581,
+                "sha256": "edaf97c31823a035e4b2d4d1e33c8398e0417ecb3620765dc1cfec90f0e93b37"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1763.926600004197,
+              "mib": 501.55859375,
+              "update_tsc": 3847238484,
+              "raw_report": {
+                "path": ".local/geburah-late-expiry-01/cycles-deferred-late-expiry-A2/run-003/report.json",
+                "bytes": 71581,
+                "sha256": "9a88a8d09cc69d2535e607ef7365a38e42cdf749e0764081e97c3060a25e9377"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1863.7894000130473,
+              "mib": 501.80859375,
+              "update_tsc": 4097681034,
+              "raw_report": {
+                "path": ".local/geburah-late-expiry-01/cycles-deferred-late-expiry-A2/run-004/report.json",
+                "bytes": 71579,
+                "sha256": "2de3f5967886b4487aa8bb9bc8a4bf2d7ede1932034c01d53bc9938e3513ec9c"
+              }
+            }
+          ]
+        },
+        "B": {
+          "ms": 1786.7751499870792,
+          "mib": 501.62890625,
+          "update_tsc": 3914373005.5,
+          "runs": [
+            {
+              "reused_data": false,
+              "ms": 1785.6539000058547,
+              "mib": 484.31640625,
+              "update_tsc": 3954886281,
+              "raw_report": {
+                "path": ".local/geburah-late-expiry-01/cycles-deferred-late-expiry-B1/run-001/report.json",
+                "bytes": 71848,
+                "sha256": "1c2f6d8bc36c26cad699776a481e164456691f6dd5a432f442b215f720fedc9c"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1778.0953999899793,
+              "mib": 485.671875,
+              "update_tsc": 3915596762,
+              "raw_report": {
+                "path": ".local/geburah-late-expiry-01/cycles-deferred-late-expiry-B1/run-002/report.json",
+                "bytes": 71846,
+                "sha256": "22bff82a0277fc3769263dfb2c6969f12a58210a6836257743d5232562c1f104"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1757.8781000047456,
+              "mib": 501.953125,
+              "update_tsc": 3860451232,
+              "raw_report": {
+                "path": ".local/geburah-late-expiry-01/cycles-deferred-late-expiry-B1/run-003/report.json",
+                "bytes": 71846,
+                "sha256": "f5694d3028eb28b6cf1b2e71ebe72769bd119e7c8d3a329c2b52c1407d62eb3f"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1795.454899984179,
+              "mib": 502.203125,
+              "update_tsc": 3913149249,
+              "raw_report": {
+                "path": ".local/geburah-late-expiry-01/cycles-deferred-late-expiry-B1/run-004/report.json",
+                "bytes": 71845,
+                "sha256": "5d122ddeefd38a719e54bf75364321524e7c910ff0e8f762aef799ad0b206208"
+              }
+            },
+            {
+              "reused_data": false,
+              "ms": 1822.309100010898,
+              "mib": 483.65234375,
+              "update_tsc": 4040597173,
+              "raw_report": {
+                "path": ".local/geburah-late-expiry-01/cycles-deferred-late-expiry-B2/run-001/report.json",
+                "bytes": 71846,
+                "sha256": "471a420b2f2a8fb2e0ae339580ce986e2d75a9ecfa3613ea82d477a396eae81e"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1858.2053999998607,
+              "mib": 485.0234375,
+              "update_tsc": 4167768669,
+              "raw_report": {
+                "path": ".local/geburah-late-expiry-01/cycles-deferred-late-expiry-B2/run-002/report.json",
+                "bytes": 71847,
+                "sha256": "aba761a5dc3bbeb4f311567d0e300fd7cb95947bb07428d02eecb77883c4c9ea"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1806.60429999989,
+              "mib": 501.3046875,
+              "update_tsc": 3946919053,
+              "raw_report": {
+                "path": ".local/geburah-late-expiry-01/cycles-deferred-late-expiry-B2/run-003/report.json",
+                "bytes": 71847,
+                "sha256": "8ad70d7e97dfcbd58a91cc9ecbcc367525d76dce06d2b885a1e8e135abd30d65"
+              }
+            },
+            {
+              "reused_data": true,
+              "ms": 1730.6047000165563,
+              "mib": 502.10546875,
+              "update_tsc": 3769275725,
+              "raw_report": {
+                "path": ".local/geburah-late-expiry-01/cycles-deferred-late-expiry-B2/run-004/report.json",
+                "bytes": 71846,
+                "sha256": "7660d0fdc2b678a77d9a3264e99a461bee05ff7ad842566ab289bebd7124e17c"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "benchmark_order": [
+    "A1",
+    "B1",
+    "B2",
+    "A2"
+  ],
+  "timing_observation_stride": 600,
+  "deferred_timing_includes_postbattle_gc": true,
+  "prototype_timings": {
+    "path": ".local/geburah-projectile-constraints-01/late-handler-summary.json",
+    "bytes": 1266,
+    "sha256": "1e728b50bc05135283c0f0cd587d5093adf76b80ec45449535858099d76a9284"
+  },
+  "allocation_probe": {
+    "A": {
+      "managed_allocations": 2461726,
+      "eager_closure": 72966,
+      "phase_visits": 72966,
+      "reference": {
+        "path": ".local/geburah-projectile-constraints-01/probe-rewrite/profile.json",
+        "bytes": 517424,
+        "sha256": "c0ccebcf8d10ed9e9ff6396a1c6f15a3f7d6745b60ca2db337ebb9216b0ebdc7"
+      }
+    },
+    "B": {
+      "managed_allocations": 2388938,
+      "eager_closure": 0,
+      "phase_visits": 72966,
+      "reference": {
+        "path": ".local/geburah-projectile-constraints-01/probe-late-handler/profile.json",
+        "bytes": 517421,
+        "sha256": "8f0997b68c518424f55a7d661e343d847ee9d3f5ecb174afacfe68d1dfb15760"
+      }
+    }
+  },
+  "full_replays": {
+    "default": {
+      "comparison": {
+        "original": "c5c6f464fb4ff5704c6a75f28978506964dc0288ed87689f4164e7cdc94cf0fc",
+        "candidate": "c5c6f464fb4ff5704c6a75f28978506964dc0288ed87689f4164e7cdc94cf0fc",
+        "records": 7201,
+        "matched": true,
+        "updates": 7200,
+        "accepted_ex": 52,
+        "boss": {
+          "CurrentBattlePlayerDamage": "32651415",
+          "RaidBossHPRate": "7563",
+          "RaidBossAIPhase": "0",
+          "TotalGroggyPoint": "28274773",
+          "GroggyProgressValue": "28274773",
+          "MaxGroggyPoint": "80400000",
+          "GroggyCount": "0"
+        }
+      },
+      "command": {
+        "path": ".local/geburah-late-expiry-01/full-default.command.json",
+        "bytes": 1985,
+        "sha256": "9d5b90e29c8eb829f3e5b7d00e94686c51a24677ade9676f91c74dda77d449a3"
+      },
+      "configuration": {
+        "path": ".local/geburah-late-expiry-01/full-default/configuration.json",
+        "bytes": 38385,
+        "sha256": "663312aed734245e9bffa5ea5fedf45052db1a89249d7184f970ec0956169968"
+      },
+      "report": {
+        "path": ".local/geburah-late-expiry-01/full-default/report.json",
+        "bytes": 272593,
+        "sha256": "2ef3a2cd2b3604b443f0bfa205b68c70a9ead89ca5460caa5706c5ec3bf31b18"
+      },
+      "checkpoints": {
+        "path": ".local/geburah-late-expiry-01/full-default/checkpoints.jsonl.gz",
+        "bytes": 57747557,
+        "sha256": "57063851aa1b8c27e7047d948b829fc8fc2095fdeb9cf5b4a17eb4c3818fcf0f"
+      },
+      "stdout": {
+        "path": ".local/geburah-late-expiry-01/full-default/stdout.jsonl",
+        "bytes": 1090648,
+        "sha256": "ca7e4660a7e158f2b775e7086e1b2012ad318ef88e15e6f1bd81ef734d08a32a"
+      },
+      "field_comparison": {
+        "path": ".local/geburah-late-expiry-01/full-default-fields.json",
+        "bytes": 2551,
+        "sha256": "295186080e303fb3ddf220ea6abed2dc69ff9f3f8fae1a67eac187c104018d47"
+      }
+    },
+    "deferred": {
+      "comparison": {
+        "original": "c5c6f464fb4ff5704c6a75f28978506964dc0288ed87689f4164e7cdc94cf0fc",
+        "candidate": "c5c6f464fb4ff5704c6a75f28978506964dc0288ed87689f4164e7cdc94cf0fc",
+        "records": 7201,
+        "matched": true,
+        "updates": 7200,
+        "accepted_ex": 52,
+        "boss": {
+          "CurrentBattlePlayerDamage": "32651415",
+          "RaidBossHPRate": "7563",
+          "RaidBossAIPhase": "0",
+          "TotalGroggyPoint": "28274773",
+          "GroggyProgressValue": "28274773",
+          "MaxGroggyPoint": "80400000",
+          "GroggyCount": "0"
+        }
+      },
+      "command": {
+        "path": ".local/geburah-late-expiry-01/full-deferred.command.json",
+        "bytes": 2010,
+        "sha256": "88fb56a5a5a90bb15426bc72f6372bcf28b4e047446bb3d0c76f18a46e8ccbe4"
+      },
+      "configuration": {
+        "path": ".local/geburah-late-expiry-01/full-deferred/configuration.json",
+        "bytes": 38385,
+        "sha256": "663312aed734245e9bffa5ea5fedf45052db1a89249d7184f970ec0956169968"
+      },
+      "report": {
+        "path": ".local/geburah-late-expiry-01/full-deferred/report.json",
+        "bytes": 272596,
+        "sha256": "02c7bfa1e2cbb8c1ee90c1c26aeb88e5569aedbb7af3c18cb4ed6001a076eda4"
+      },
+      "checkpoints": {
+        "path": ".local/geburah-late-expiry-01/full-deferred/checkpoints.jsonl.gz",
+        "bytes": 57747557,
+        "sha256": "e42fd152636fa0ef7834cf458ce1ccd1e6bce3f1cd31ae33fc4f0464bf811cad"
+      },
+      "stdout": {
+        "path": ".local/geburah-late-expiry-01/full-deferred/stdout.jsonl",
+        "bytes": 1090651,
+        "sha256": "de61a1cbb01868b611565c755b3d54a62d225b3a59f78db0e6e7c2769d678cc4"
+      },
+      "field_comparison": {
+        "path": ".local/geburah-late-expiry-01/full-deferred-fields.json",
+        "bytes": 2551,
+        "sha256": "295186080e303fb3ddf220ea6abed2dc69ff9f3f8fae1a67eac187c104018d47"
+      }
+    }
+  },
+  "offline": {
+    "manifest": {
+      "path": ".local/geburah-late-expiry-01/offline-release/pack.json",
+      "bytes": 297013,
+      "sha256": "506414cc9af34a1dd863701c257415fe184f243b3dcd6208e161282edea9cebe"
+    },
+    "create": {
+      "path": ".local/geburah-late-expiry-01/offline-create.command.json",
+      "bytes": 1537,
+      "sha256": "6282bd2324115a6ce65c5e85ad745421d60c603120ebf3662cc690c7aba9112d"
+    },
+    "replays": {
+      "default": {
+        "comparison": {
+          "original": "1fd4fd095ffe037519671f5ddb58e110d60a09b03b5451a4ed113aab34b1d96d",
+          "candidate": "1fd4fd095ffe037519671f5ddb58e110d60a09b03b5451a4ed113aab34b1d96d",
+          "records": 241,
+          "matched": true,
+          "updates": 7200,
+          "accepted_ex": 52,
+          "boss": {
+            "CurrentBattlePlayerDamage": "32651415",
+            "RaidBossHPRate": "7563",
+            "RaidBossAIPhase": "0",
+            "TotalGroggyPoint": "28274773",
+            "GroggyProgressValue": "28274773",
+            "MaxGroggyPoint": "80400000",
+            "GroggyCount": "0"
+          }
+        },
+        "command": {
+          "path": ".local/geburah-late-expiry-01/offline-default.command.json",
+          "bytes": 1114,
+          "sha256": "6864ee113a9449733a3dc678218067f2c6017686ae643e71dd50baddb4dd945d"
+        },
+        "configuration": {
+          "path": ".local/geburah-late-expiry-01/offline-default/configuration.json",
+          "bytes": 38386,
+          "sha256": "e47debbc32b33a154f6ac2ff8b465464333953bf0d0e946c06168333ce217086"
+        },
+        "report": {
+          "path": ".local/geburah-late-expiry-01/offline-default/report.json",
+          "bytes": 272706,
+          "sha256": "747642f30fa1966ba2a73fee198725e2e703cf42aa81cc18a6e6d9b0e872ab1a"
+        },
+        "checkpoints": {
+          "path": ".local/geburah-late-expiry-01/offline-default/checkpoints.jsonl.gz",
+          "bytes": 1933092,
+          "sha256": "095907dff6c9e446404ad6fb53437b7f67a05700a73d3c07c57cfe895b2622c2"
+        },
+        "stdout": {
+          "path": ".local/geburah-late-expiry-01/offline-default/stdout.jsonl",
+          "bytes": 647463,
+          "sha256": "525a9b9249fa6634dedfef19879841bbe05f66ae498d8ea32a1f22d18cd3eccd"
+        }
+      },
+      "deferred": {
+        "comparison": {
+          "original": "1fd4fd095ffe037519671f5ddb58e110d60a09b03b5451a4ed113aab34b1d96d",
+          "candidate": "1fd4fd095ffe037519671f5ddb58e110d60a09b03b5451a4ed113aab34b1d96d",
+          "records": 241,
+          "matched": true,
+          "updates": 7200,
+          "accepted_ex": 52,
+          "boss": {
+            "CurrentBattlePlayerDamage": "32651415",
+            "RaidBossHPRate": "7563",
+            "RaidBossAIPhase": "0",
+            "TotalGroggyPoint": "28274773",
+            "GroggyProgressValue": "28274773",
+            "MaxGroggyPoint": "80400000",
+            "GroggyCount": "0"
+          }
+        },
+        "command": {
+          "path": ".local/geburah-late-expiry-01/offline-deferred.command.json",
+          "bytes": 1139,
+          "sha256": "935120419ace4b796346e987491589a60a6fd42fcdabcfd7540f7bcc83369e25"
+        },
+        "configuration": {
+          "path": ".local/geburah-late-expiry-01/offline-deferred/configuration.json",
+          "bytes": 38386,
+          "sha256": "e47debbc32b33a154f6ac2ff8b465464333953bf0d0e946c06168333ce217086"
+        },
+        "report": {
+          "path": ".local/geburah-late-expiry-01/offline-deferred/report.json",
+          "bytes": 272707,
+          "sha256": "2ab743767a33fa3cd659c59a1cca1719b8019950c461ce9857edddb45127b497"
+        },
+        "checkpoints": {
+          "path": ".local/geburah-late-expiry-01/offline-deferred/checkpoints.jsonl.gz",
+          "bytes": 1933092,
+          "sha256": "1ae346c81dffb56802b8933f54a798596a435139708664f5b10629f1897c0818"
+        },
+        "stdout": {
+          "path": ".local/geburah-late-expiry-01/offline-deferred/stdout.jsonl",
+          "bytes": 647464,
+          "sha256": "b164b6b3dad9f7265e4bd272fd3d464ab98da1b9c6690d99654de8904198d932"
+        }
+      }
+    }
+  }
+}

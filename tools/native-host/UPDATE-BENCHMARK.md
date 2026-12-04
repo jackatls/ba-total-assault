@@ -300,3 +300,25 @@ $constraints = "$run/ba-effect-constraints.dll"
 ```
 
 向工作进程传入 `--experimental-effect-constraints $constraints`。打包时添加 `--effect-constraints $constraints`，运行包时用 `--experimental-effect-constraints`。
+
+## 延后创建效果到期动作
+
+`EffectProcessor.LateUpdate` 先在原生栈帧保留捕获的引用。进入实际需要到期动作的分支时，辅助库用原生分配接口、写屏障和委托构造器创建闭包与动作。原生枚举、效果回调和列表版本检查继续按原顺序执行。该路径需显式启用。
+
+| 正式构建的热跑中位数 | 已启用效果计数条件 | 加延后创建到期动作 |
+| --- | ---: | ---: |
+| 默认 GC 单局耗时 | 1,957.901 ms | 2,012.072 ms |
+| 默认 GC 终局进程私有内存 | 275.60 MiB | 276.37 MiB |
+| 延迟 GC 单局耗时，含赛后回收 | 1,782.509 ms | 1,764.807 ms |
+| 延迟 GC 采样峰值私有内存 | 501.14 MiB | 500.95 MiB |
+
+采用 ABBA 顺序，每组 6 次热跑和 2 次冷跑，计时观测间隔为 600 帧。正式构建在延迟 GC 下缩短 0.99%，默认 GC 的中位数增加 2.77%。独立的原生计时对照中，`Battle.Update` 的 TSC 计数中位数增加 1.86%，两组计时的变化方向不同。原型的延迟 GC 测量为 1,832.480 → 1,740.023 ms。另一次原型插桩记录显示，72,966 次 `LateUpdate` 只在 178 次实际使用时创建闭包，整局少了 72,788 次托管分配。[测量与日志索引](evidence/20261204-geburah-late-expiry.json)
+
+正式构建两种 GC 配置各完成 7,200 逻辑帧和 52 次 EX，解压后的 7,201 条记录与原版逐字节一致。两种配置均用包内 Python 从临时目录离线复跑，各通过 241 个状态采样点。
+
+```powershell
+$lateExpiry = "$run/ba-late-expiry.dll"
+& $py tools/native-host/build-native-loop.py --zig $zig --output $lateExpiry --late-expiry
+```
+
+向工作进程传入 `--experimental-late-expiry $lateExpiry`。打包时添加 `--late-expiry $lateExpiry`，运行包时用 `--experimental-late-expiry`。

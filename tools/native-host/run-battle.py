@@ -537,6 +537,13 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
         if previous_update := getattr(runtime, 'update_optimization', None):
             constraint_report['other_optimizations'] = previous_update
         runtime.update_optimization = constraint_report
+    late_expiry = getattr(args, 'experimental_late_expiry', None)
+    if late_expiry and not reuse_data:
+        from native_late_expiry import install_late_expiry
+        late_report = install_late_expiry(runtime, args.game, late_expiry)
+        if previous_update := getattr(runtime, 'update_optimization', None):
+            late_report['other_optimizations'] = previous_update
+        runtime.update_optimization = late_report
     round_root_mark = len(runtime.handles)
     if args.trace:
         host.emit(check='trace_ready', pid=os.getpid())
@@ -799,6 +806,8 @@ if __name__ == '__main__':
                         help='Read the native Aura.ApplyAbility effect lists directly')
     parser.add_argument('--experimental-effect-constraints', type=Path, metavar='DLL',
                         help='Evaluate native effect count predicates without temporary delegates')
+    parser.add_argument('--experimental-late-expiry', type=Path, metavar='DLL',
+                        help='Allocate the native LateUpdate expiration action on the branch that uses it')
     parser.add_argument('--worker', action='store_true')
     parser.add_argument('--trace', action='store_true')
     parser.add_argument('--plan', type=Path)
@@ -844,7 +853,7 @@ if __name__ == '__main__':
                                      args.experimental_passive_schedule, args.experimental_expiry,
                                      args.experimental_binary_expression, args.experimental_entity_traversal,
                                      args.experimental_passive_scan, args.experimental_aura_effect_scan,
-                                     args.experimental_effect_constraints) if path),
+                                     args.experimental_effect_constraints, args.experimental_late_expiry) if path),
                  *data_files(args),
                  *sorted(args.game.rglob('*')), *sorted(Path(__file__).parent.glob('*.py'))]
         manifest = [{'path': str(path.resolve()), 'bytes': path.stat().st_size,

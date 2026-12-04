@@ -39,6 +39,8 @@ NATIVE_HELPERS = (
      'native-aura-effect-scan.c', 'ba-aura-effect-scan.dll'),
     ('effect_constraints', ('native_effect_constraints.py', 'native_position_center.py'),
      'native-effect-constraints.c', 'ba-effect-constraints.dll'),
+    ('late_expiry', ('native_late_expiry.py', 'native_entity_traversal.py', 'native_position_center.py'),
+     'native-late-expiry.c', 'ba-late-expiry.dll'),
 )
 COROUTINE_UPDATE_FILES = ('host/native_update.py', 'host/native_coroutines.py')
 RUN_FLAGS = ('buffs', 'internals', 'support', 'queues', 'world', 'boss_state', 'compress_checkpoints',
