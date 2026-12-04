@@ -12,18 +12,19 @@ class SearchController:
     def __init__(self, genome, output, objective='win-frames'):
         self.genome, self.output = genome, output
         self.objective = objective
-        if genome.get('kind') not in ('program', 'axis'):
+        self.kind = genome.get('kind')
+        if self.kind not in ('program', 'sequence', 'axis'):
             raise ValueError('Unknown native search genome')
         self.slots = genome.get('slots', [])
         if not 1 <= len(self.slots) <= 256:
             raise ValueError('One to 256 action slots required')
         for slot in self.slots:
-            if genome['kind'] == 'program':
+            if self.kind in ('program', 'sequence'):
                 if set(slot) != {'hand', 'wait'} or type(slot['hand']) is not int or not 0 <= slot['hand'] < 3 or type(slot['wait']) is not int or not 0 <= slot['wait'] <= 600:
                     raise ValueError('Invalid hand/wait program slot')
             elif set(slot) != {'characterId', 'atFrame'} or not isinstance(slot['characterId'], str) or type(slot['atFrame']) is not int or slot['atFrame'] < 0:
                 raise ValueError('Invalid exact-frame axis slot')
-        if genome['kind'] == 'axis' and [s['atFrame'] for s in self.slots] != sorted(s['atFrame'] for s in self.slots):
+        if self.kind == 'axis' and [s['atFrame'] for s in self.slots] != sorted(s['atFrame'] for s in self.slots):
             raise ValueError('Axis frames must be ordered')
         self.inputs, self.casts, self.rejections = [], [], []
         self.slot_index, self.pending, self.valid = 0, None, True
@@ -41,8 +42,10 @@ class SearchController:
 
     def advance_slot(self, frame):
         self.slot_index += 1
-        if self.genome['kind'] == 'program':
+        if self.kind == 'program':
             self.next_frame = frame + self.slots[self.slot_index % len(self.slots)]['wait']
+        elif self.kind == 'sequence':
+            self.next_frame = frame + self.slots[self.slot_index]['wait'] if self.slot_index < len(self.slots) else None
         else:
             self.next_frame = self.slots[self.slot_index]['atFrame'] if self.slot_index < len(self.slots) else None
 
@@ -77,7 +80,7 @@ class SearchController:
             return
         slot = self.slots[self.slot_index % len(self.slots)]
         hand = [o.field(s, 'SkillCard') for s in o.items(o.call(self.manager, 'get_Hand'))]
-        if self.genome['kind'] == 'program':
+        if self.kind in ('program', 'sequence'):
             card = hand[slot['hand']] if slot['hand'] < len(hand) else None
         else:
             if frame != slot['atFrame']:
@@ -106,7 +109,7 @@ class SearchController:
                     'O4b13896f317e72e56e983254567f06cfeb8911b37d1fa215b72ab02a73e18353',
                     [C.addressof(behavior)])))
         if not ready:
-            if self.genome['kind'] == 'axis':
+            if self.kind == 'axis':
                 self.reject(frame, 'card_not_ready_at_exact_frame')
             else:
                 self.next_frame = frame + 1
@@ -127,7 +130,7 @@ class SearchController:
             if o.call(card, 'get_InputInfos') != previous_inputs:
                 raise RuntimeError('Unrecognized native input transition')
             self.log('ignored_by_native', dict(frame=frame, slot=self.slot_index, characterId=character))
-            if self.genome['kind'] == 'axis':
+            if self.kind == 'axis':
                 self.reject(frame, 'native_input_ignored_at_exact_frame')
             else:
                 self.next_frame = frame + 1

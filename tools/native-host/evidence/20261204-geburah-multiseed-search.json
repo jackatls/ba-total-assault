@@ -1,0 +1,637 @@
+{
+  "protocol": {
+    "stageId": "1122107",
+    "trainingSeeds": [
+      371,
+      1049
+    ],
+    "holdoutSeeds": [
+      609,
+      932,
+      202612041,
+      202612042
+    ],
+    "selectionUses": "Training-seed scores only. Both selected genomes are frozen before held-out runs.",
+    "replayCandidates": [
+      "legacy-random-exact-axis",
+      "legacy-alns-exact-axis",
+      "legacy-random-cyclic-program",
+      "legacy-alns-cyclic-program",
+      "two-seed-random",
+      "two-seed-alns"
+    ]
+  },
+  "comparisonKind": "original native search",
+  "initialization": {
+    "equalBattles": 512,
+    "equalCheckpointPairs": 5304
+  },
+  "methods": {
+    "random": {
+      "genomes": 384,
+      "nativeBattles": 768,
+      "wallSeconds": 256.0217802999978,
+      "validOnBoth": 308,
+      "selectedGenome": 328,
+      "selectedKind": "sequence",
+      "worstFitness": 789.12,
+      "training": [
+        {
+          "seed": 371,
+          "fitness": 789.12,
+          "valid": true,
+          "win": false,
+          "frame": 5805,
+          "casts": 29,
+          "raidProgress": {
+            "remainingHPRate": 8904,
+            "damage": 14679286,
+            "durationFrames": 7200
+          }
+        },
+        {
+          "seed": 1049,
+          "fitness": 862.56,
+          "valid": true,
+          "win": false,
+          "frame": 7200,
+          "casts": 44,
+          "raidProgress": {
+            "remainingHPRate": 8802,
+            "damage": 16044357,
+            "durationFrames": 7200
+          }
+        }
+      ],
+      "fullHistorySha256": "f9598c1279dc215ab64a04992611b6c257f1b6c7f8baf374d7b8160d2b2fa85a",
+      "milestones": [
+        {
+          "nativeBattles": 2,
+          "phase": "initialize",
+          "bestFitness": 93.6
+        },
+        {
+          "nativeBattles": 6,
+          "phase": "initialize",
+          "bestFitness": 151.2
+        },
+        {
+          "nativeBattles": 8,
+          "phase": "initialize",
+          "bestFitness": 272.88
+        },
+        {
+          "nativeBattles": 16,
+          "phase": "initialize",
+          "bestFitness": 339.12
+        },
+        {
+          "nativeBattles": 18,
+          "phase": "initialize",
+          "bestFitness": 353.52
+        },
+        {
+          "nativeBattles": 24,
+          "phase": "initialize",
+          "bestFitness": 476.64
+        },
+        {
+          "nativeBattles": 76,
+          "phase": "initialize",
+          "bestFitness": 646.56
+        },
+        {
+          "nativeBattles": 226,
+          "phase": "initialize",
+          "bestFitness": 682.56
+        },
+        {
+          "nativeBattles": 296,
+          "phase": "initialize",
+          "bestFitness": 750.96
+        },
+        {
+          "nativeBattles": 514,
+          "phase": "random",
+          "bestFitness": 750.96
+        },
+        {
+          "nativeBattles": 584,
+          "phase": "random",
+          "bestFitness": 786.24
+        },
+        {
+          "nativeBattles": 642,
+          "phase": "unroll_sequence",
+          "bestFitness": 786.24
+        },
+        {
+          "nativeBattles": 644,
+          "phase": "full_sequence_refine",
+          "bestFitness": 786.24
+        },
+        {
+          "nativeBattles": 658,
+          "phase": "full_sequence_refine",
+          "bestFitness": 789.12
+        },
+        {
+          "nativeBattles": 768,
+          "phase": "full_sequence_refine",
+          "bestFitness": 789.12
+        }
+      ]
+    },
+    "alns_uniform": {
+      "genomes": 384,
+      "nativeBattles": 768,
+      "wallSeconds": 259.9519779999973,
+      "validOnBoth": 309,
+      "selectedGenome": 383,
+      "selectedKind": "sequence",
+      "worstFitness": 1370.16,
+      "training": [
+        {
+          "seed": 371,
+          "fitness": 1370.16,
+          "valid": true,
+          "win": false,
+          "frame": 7200,
+          "casts": 48,
+          "raidProgress": {
+            "remainingHPRate": 8097,
+            "damage": 25490001,
+            "durationFrames": 7200
+          }
+        },
+        {
+          "seed": 1049,
+          "fitness": 1386.72,
+          "valid": true,
+          "win": false,
+          "frame": 7200,
+          "casts": 48,
+          "raidProgress": {
+            "remainingHPRate": 8074,
+            "damage": 25801491,
+            "durationFrames": 7200
+          }
+        }
+      ],
+      "fullHistorySha256": "6f797b9801ea38fdb34571bbffe0f9249c134db9fe1104ff52ccf7482528bee7",
+      "milestones": [
+        {
+          "nativeBattles": 2,
+          "phase": "initialize",
+          "bestFitness": 93.6
+        },
+        {
+          "nativeBattles": 6,
+          "phase": "initialize",
+          "bestFitness": 151.2
+        },
+        {
+          "nativeBattles": 8,
+          "phase": "initialize",
+          "bestFitness": 272.88
+        },
+        {
+          "nativeBattles": 16,
+          "phase": "initialize",
+          "bestFitness": 339.12
+        },
+        {
+          "nativeBattles": 18,
+          "phase": "initialize",
+          "bestFitness": 353.52
+        },
+        {
+          "nativeBattles": 24,
+          "phase": "initialize",
+          "bestFitness": 476.64
+        },
+        {
+          "nativeBattles": 76,
+          "phase": "initialize",
+          "bestFitness": 646.56
+        },
+        {
+          "nativeBattles": 226,
+          "phase": "initialize",
+          "bestFitness": 682.56
+        },
+        {
+          "nativeBattles": 296,
+          "phase": "initialize",
+          "bestFitness": 750.96
+        },
+        {
+          "nativeBattles": 514,
+          "phase": "rebuild",
+          "bestFitness": 750.96
+        },
+        {
+          "nativeBattles": 526,
+          "phase": "rebuild",
+          "bestFitness": 784.08
+        },
+        {
+          "nativeBattles": 628,
+          "phase": "rebuild",
+          "bestFitness": 835.2
+        },
+        {
+          "nativeBattles": 636,
+          "phase": "rebuild",
+          "bestFitness": 840.24
+        },
+        {
+          "nativeBattles": 642,
+          "phase": "unroll_sequence",
+          "bestFitness": 840.24
+        },
+        {
+          "nativeBattles": 644,
+          "phase": "full_sequence_refine",
+          "bestFitness": 840.24
+        },
+        {
+          "nativeBattles": 646,
+          "phase": "full_sequence_refine",
+          "bestFitness": 959.76
+        },
+        {
+          "nativeBattles": 670,
+          "phase": "full_sequence_refine",
+          "bestFitness": 960.48
+        },
+        {
+          "nativeBattles": 690,
+          "phase": "full_sequence_refine",
+          "bestFitness": 1020.24
+        },
+        {
+          "nativeBattles": 728,
+          "phase": "full_sequence_refine",
+          "bestFitness": 1278.72
+        },
+        {
+          "nativeBattles": 744,
+          "phase": "full_sequence_refine",
+          "bestFitness": 1314.0
+        },
+        {
+          "nativeBattles": 768,
+          "phase": "full_sequence_refine",
+          "bestFitness": 1370.16
+        }
+      ]
+    }
+  },
+  "holdout": [
+    {
+      "label": "legacy-random-exact-axis",
+      "results": [
+        {
+          "seed": 609,
+          "fitness": -1,
+          "valid": false,
+          "win": false,
+          "frame": 3103,
+          "casts": 1,
+          "raidProgress": {
+            "remainingHPRate": 9976,
+            "damage": 310588,
+            "durationFrames": 7200
+          }
+        },
+        {
+          "seed": 932,
+          "fitness": -1,
+          "valid": false,
+          "win": false,
+          "frame": 3103,
+          "casts": 2,
+          "raidProgress": {
+            "remainingHPRate": 9926,
+            "damage": 987666,
+            "durationFrames": 7200
+          }
+        },
+        {
+          "seed": 202612041,
+          "fitness": -1,
+          "valid": false,
+          "win": false,
+          "frame": 3103,
+          "casts": 0,
+          "raidProgress": {
+            "remainingHPRate": 9979,
+            "damage": 277380,
+            "durationFrames": 7200
+          }
+        },
+        {
+          "seed": 202612042,
+          "fitness": -1,
+          "valid": false,
+          "win": false,
+          "frame": 3103,
+          "casts": 0,
+          "raidProgress": {
+            "remainingHPRate": 9979,
+            "damage": 276853,
+            "durationFrames": 7200
+          }
+        }
+      ]
+    },
+    {
+      "label": "legacy-alns-exact-axis",
+      "results": [
+        {
+          "seed": 609,
+          "fitness": -1,
+          "valid": false,
+          "win": false,
+          "frame": 3103,
+          "casts": 1,
+          "raidProgress": {
+            "remainingHPRate": 9976,
+            "damage": 310588,
+            "durationFrames": 7200
+          }
+        },
+        {
+          "seed": 932,
+          "fitness": -1,
+          "valid": false,
+          "win": false,
+          "frame": 3103,
+          "casts": 2,
+          "raidProgress": {
+            "remainingHPRate": 9926,
+            "damage": 987666,
+            "durationFrames": 7200
+          }
+        },
+        {
+          "seed": 202612041,
+          "fitness": -1,
+          "valid": false,
+          "win": false,
+          "frame": 3103,
+          "casts": 0,
+          "raidProgress": {
+            "remainingHPRate": 9979,
+            "damage": 277380,
+            "durationFrames": 7200
+          }
+        },
+        {
+          "seed": 202612042,
+          "fitness": -1,
+          "valid": false,
+          "win": false,
+          "frame": 3103,
+          "casts": 0,
+          "raidProgress": {
+            "remainingHPRate": 9979,
+            "damage": 276853,
+            "durationFrames": 7200
+          }
+        }
+      ]
+    },
+    {
+      "label": "legacy-random-cyclic-program",
+      "results": [
+        {
+          "seed": 609,
+          "fitness": 128.16,
+          "valid": true,
+          "win": false,
+          "frame": 4212,
+          "casts": 16,
+          "raidProgress": {
+            "remainingHPRate": 9822,
+            "damage": 2372137,
+            "durationFrames": 7200
+          }
+        },
+        {
+          "seed": 932,
+          "fitness": 706.32,
+          "valid": true,
+          "win": false,
+          "frame": 5835,
+          "casts": 32,
+          "raidProgress": {
+            "remainingHPRate": 9019,
+            "damage": 13140528,
+            "durationFrames": 7200
+          }
+        },
+        {
+          "seed": 202612041,
+          "fitness": 324.72,
+          "valid": true,
+          "win": false,
+          "frame": 4676,
+          "casts": 23,
+          "raidProgress": {
+            "remainingHPRate": 9549,
+            "damage": 6042130,
+            "durationFrames": 7200
+          }
+        },
+        {
+          "seed": 202612042,
+          "fitness": 827.28,
+          "valid": true,
+          "win": false,
+          "frame": 7082,
+          "casts": 45,
+          "raidProgress": {
+            "remainingHPRate": 8851,
+            "damage": 15392380,
+            "durationFrames": 7200
+          }
+        }
+      ]
+    },
+    {
+      "label": "legacy-alns-cyclic-program",
+      "results": [
+        {
+          "seed": 609,
+          "fitness": 465.12,
+          "valid": true,
+          "win": false,
+          "frame": 6245,
+          "casts": 39,
+          "raidProgress": {
+            "remainingHPRate": 9354,
+            "damage": 8649368,
+            "durationFrames": 7200
+          }
+        },
+        {
+          "seed": 932,
+          "fitness": 451.44,
+          "valid": true,
+          "win": false,
+          "frame": 4682,
+          "casts": 30,
+          "raidProgress": {
+            "remainingHPRate": 9373,
+            "damage": 8393195,
+            "durationFrames": 7200
+          }
+        },
+        {
+          "seed": 202612041,
+          "fitness": 493.2,
+          "valid": true,
+          "win": false,
+          "frame": 5850,
+          "casts": 35,
+          "raidProgress": {
+            "remainingHPRate": 9315,
+            "damage": 9168307,
+            "durationFrames": 7200
+          }
+        },
+        {
+          "seed": 202612042,
+          "fitness": 876.24,
+          "valid": true,
+          "win": false,
+          "frame": 7200,
+          "casts": 53,
+          "raidProgress": {
+            "remainingHPRate": 8783,
+            "damage": 16295647,
+            "durationFrames": 7200
+          }
+        }
+      ]
+    },
+    {
+      "label": "two-seed-random",
+      "results": [
+        {
+          "seed": 609,
+          "fitness": 241.92,
+          "valid": true,
+          "win": false,
+          "frame": 4666,
+          "casts": 21,
+          "raidProgress": {
+            "remainingHPRate": 9664,
+            "damage": 4491445,
+            "durationFrames": 7200
+          }
+        },
+        {
+          "seed": 932,
+          "fitness": 359.28,
+          "valid": true,
+          "win": false,
+          "frame": 7200,
+          "casts": 50,
+          "raidProgress": {
+            "remainingHPRate": 9501,
+            "damage": 6682153,
+            "durationFrames": 7200
+          }
+        },
+        {
+          "seed": 202612041,
+          "fitness": 463.68,
+          "valid": true,
+          "win": false,
+          "frame": 6945,
+          "casts": 41,
+          "raidProgress": {
+            "remainingHPRate": 9356,
+            "damage": 8629019,
+            "durationFrames": 7200
+          }
+        },
+        {
+          "seed": 202612042,
+          "fitness": 738.0,
+          "valid": true,
+          "win": false,
+          "frame": 5519,
+          "casts": 34,
+          "raidProgress": {
+            "remainingHPRate": 8975,
+            "damage": 13726571,
+            "durationFrames": 7200
+          }
+        }
+      ]
+    },
+    {
+      "label": "two-seed-alns",
+      "results": [
+        {
+          "seed": 609,
+          "fitness": 375.12,
+          "valid": true,
+          "win": false,
+          "frame": 6725,
+          "casts": 35,
+          "raidProgress": {
+            "remainingHPRate": 9479,
+            "damage": 6977894,
+            "durationFrames": 7200
+          }
+        },
+        {
+          "seed": 932,
+          "fitness": -1,
+          "valid": false,
+          "win": false,
+          "frame": 6852,
+          "casts": 38,
+          "raidProgress": {
+            "remainingHPRate": 8943,
+            "damage": 14156975,
+            "durationFrames": 7200
+          }
+        },
+        {
+          "seed": 202612041,
+          "fitness": 686.88,
+          "valid": true,
+          "win": false,
+          "frame": 6238,
+          "casts": 42,
+          "raidProgress": {
+            "remainingHPRate": 9046,
+            "damage": 12778422,
+            "durationFrames": 7200
+          }
+        },
+        {
+          "seed": 202612042,
+          "fitness": 916.56,
+          "valid": true,
+          "win": false,
+          "frame": 6238,
+          "casts": 39,
+          "raidProgress": {
+            "remainingHPRate": 8727,
+            "damage": 17054565,
+            "durationFrames": 7200
+          }
+        }
+      ]
+    }
+  ],
+  "officialScoreVerified": false,
+  "manualUIEquivalenceVerified": false
+}

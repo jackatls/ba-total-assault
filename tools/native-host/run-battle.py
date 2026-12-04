@@ -407,7 +407,52 @@ def data_files(args):
     return [files[name] for name in sorted(files)]
 
 
+class NativeGcWindow:
+    limit_bytes = 1536 * 1024**2
+
+    def __init__(self, output):
+        self.output = output
+        self.runtime = None
+        self.sampled_peak_bytes = 0
+
+    def begin(self, runtime):
+        if runtime.api('gc_is_disabled', C.c_bool)():
+            raise RuntimeError('Native GC already disabled before battle')
+        self.check()
+        runtime.api('gc_disable', None)()
+        self.runtime = runtime
+
+    def check(self):
+        size = process_memory()['private_bytes']
+        self.sampled_peak_bytes = max(size, self.sampled_peak_bytes)
+        if size > self.limit_bytes:
+            raise RuntimeError('Deferred native GC exceeded the private-memory limit at a checkpoint')
+
+    def restore(self):
+        if self.runtime is None:
+            return
+        started = time.perf_counter()
+        self.runtime.api('gc_enable', None)()
+        self.runtime.api('gc_collect', None, C.c_int)(2)
+        result = dict(maintenance_ms=(time.perf_counter()-started)*1000,
+                      sampled_peak_private_bytes=self.sampled_peak_bytes, private_memory_limit_bytes=self.limit_bytes,
+                      private_bytes_after_collection=process_memory()['private_bytes'])
+        (self.output / 'native-gc.json').write_text(json.dumps(result, indent=2), encoding='utf-8')
+
+
 def worker(args, runtime=None, controller=None):
+    if not getattr(args, 'defer_native_gc', False):
+        return run_round(args, runtime, controller)
+    if args.checkpoint_frames > 600 or not args.release_observation_roots or not args.release_battle_roots:
+        raise ValueError('Deferred native GC requires both root-release options and checkpoints at most 600 frames apart')
+    window = NativeGcWindow(args.output)
+    try:
+        return run_round(args, runtime, controller, window)
+    finally:
+        window.restore()
+
+
+def run_round(args, runtime=None, controller=None, gc_window=None):
     C.windll.kernel32.SetErrorMode(0x0001 | 0x0002 | 0x8000)
     execution_started_ns, cpu_started = time.perf_counter_ns(), time.process_time()
     started = time.perf_counter()
@@ -497,6 +542,8 @@ def worker(args, runtime=None, controller=None):
     ready = time.perf_counter()
     observation_mark, released_roots = len(runtime.handles), 0
     batch = NativeBatch(runtime, battle, args.game / 'ba-loop.dll', args.engine == 'native-direct', args.engine == 'native-profile') if args.engine != 'python' else None
+    if gc_window:
+        gc_window.begin(runtime)
     updates, compute_seconds, step_index, inputs, casts, pending = 0, 0.0, 0, [], [], None
     with (args.output / 'checkpoints.jsonl').open('x', encoding='utf-8') as log:
         state = obs.state(wrapper, battle)
@@ -579,6 +626,8 @@ def worker(args, runtime=None, controller=None):
             log.write(json.dumps(state) + '\n')
             log.flush()
             host.emit(check='native_checkpoint', frame=state['battle']['CurrentFrame'], updates=updates)
+            if gc_window:
+                gc_window.check()
     controls.finish()
     program_result = controller.finish(state) if controller is not None else None
     if controller is not None:
@@ -652,6 +701,7 @@ if __name__ == '__main__':
     parser.add_argument('--ground-visual-directions', action='store_true', help='Experimental native-timed ground visual direction side-effect adapter')
     parser.add_argument('--release-observation-roots', action='store_true', help='Release temporary managed roots after each complete observation')
     parser.add_argument('--release-battle-roots', action='store_true', help='Release per-round host GC roots after capturing the final native state')
+    parser.add_argument('--defer-native-gc', action='store_true', help='Defer IL2CPP collection during battle and collect after releasing the round')
     parser.add_argument('--api-cache', action=argparse.BooleanOptionalAction, default=True, help='Cache typed native API bindings; --no-api-cache retains baseline behavior')
     parser.add_argument('--engine', choices=['python', 'native-batch', 'native-direct', 'native-profile'], default='python')
     parser.add_argument('--repeat', type=int, default=1, help='Sequential new battles with shared loaded data; no battle snapshot reuse')
@@ -682,7 +732,7 @@ if __name__ == '__main__':
         manifest = [{'path': str(path.resolve()), 'bytes': path.stat().st_size,
                      'sha256': hashlib.sha256(path.read_bytes()).hexdigest()} for path in files if path.is_file()]
         (args.output / 'manifest.json').write_text(json.dumps(manifest, indent=2), encoding='utf-8')
-        command = [sys.executable, str(Path(__file__).resolve()), *sys.argv[1:], '--worker']
+        command = [sys.executable, '-B', str(Path(__file__).resolve()), *sys.argv[1:], '--worker']
         with (args.output / 'stdout.jsonl').open('xb') as stdout, (args.output / 'stderr.log').open('xb') as stderr:
             try:
                 process = subprocess.run(command, stdout=stdout, stderr=stderr, timeout=args.timeout_seconds * args.repeat)

@@ -1,0 +1,199 @@
+[
+    {
+        "kind":  "sequence",
+        "slots":  [
+                      {
+                          "hand":  1,
+                          "wait":  57
+                      },
+                      {
+                          "hand":  2,
+                          "wait":  257
+                      },
+                      {
+                          "hand":  2,
+                          "wait":  79
+                      },
+                      {
+                          "hand":  1,
+                          "wait":  45
+                      },
+                      {
+                          "hand":  2,
+                          "wait":  27
+                      },
+                      {
+                          "hand":  0,
+                          "wait":  167
+                      },
+                      {
+                          "hand":  0,
+                          "wait":  136
+                      },
+                      {
+                          "hand":  1,
+                          "wait":  57
+                      },
+                      {
+                          "hand":  2,
+                          "wait":  257
+                      },
+                      {
+                          "hand":  2,
+                          "wait":  79
+                      },
+                      {
+                          "hand":  1,
+                          "wait":  45
+                      },
+                      {
+                          "hand":  2,
+                          "wait":  27
+                      },
+                      {
+                          "hand":  0,
+                          "wait":  167
+                      },
+                      {
+                          "hand":  0,
+                          "wait":  136
+                      },
+                      {
+                          "hand":  1,
+                          "wait":  57
+                      },
+                      {
+                          "hand":  2,
+                          "wait":  257
+                      },
+                      {
+                          "hand":  2,
+                          "wait":  79
+                      },
+                      {
+                          "hand":  1,
+                          "wait":  45
+                      },
+                      {
+                          "hand":  2,
+                          "wait":  28
+                      },
+                      {
+                          "hand":  0,
+                          "wait":  167
+                      },
+                      {
+                          "hand":  0,
+                          "wait":  136
+                      },
+                      {
+                          "hand":  1,
+                          "wait":  27
+                      },
+                      {
+                          "hand":  2,
+                          "wait":  257
+                      },
+                      {
+                          "hand":  2,
+                          "wait":  79
+                      },
+                      {
+                          "hand":  1,
+                          "wait":  45
+                      },
+                      {
+                          "hand":  2,
+                          "wait":  27
+                      },
+                      {
+                          "hand":  0,
+                          "wait":  167
+                      },
+                      {
+                          "hand":  0,
+                          "wait":  136
+                      },
+                      {
+                          "hand":  1,
+                          "wait":  57
+                      },
+                      {
+                          "hand":  2,
+                          "wait":  257
+                      },
+                      {
+                          "hand":  1,
+                          "wait":  45
+                      },
+                      {
+                          "hand":  2,
+                          "wait":  27
+                      },
+                      {
+                          "hand":  0,
+                          "wait":  167
+                      },
+                      {
+                          "hand":  0,
+                          "wait":  136
+                      },
+                      {
+                          "hand":  1,
+                          "wait":  57
+                      },
+                      {
+                          "hand":  2,
+                          "wait":  257
+                      },
+                      {
+                          "hand":  1,
+                          "wait":  45
+                      },
+                      {
+                          "hand":  2,
+                          "wait":  79
+                      },
+                      {
+                          "hand":  2,
+                          "wait":  27
+                      },
+                      {
+                          "hand":  0,
+                          "wait":  167
+                      },
+                      {
+                          "hand":  1,
+                          "wait":  46
+                      },
+                      {
+                          "hand":  0,
+                          "wait":  136
+                      },
+                      {
+                          "hand":  1,
+                          "wait":  57
+                      },
+                      {
+                          "hand":  2,
+                          "wait":  257
+                      },
+                      {
+                          "hand":  0,
+                          "wait":  31
+                      },
+                      {
+                          "hand":  1,
+                          "wait":  45
+                      },
+                      {
+                          "hand":  1,
+                          "wait":  258
+                      },
+                      {
+                          "hand":  2,
+                          "wait":  79
+                      }
+                  ]
+    }
+]

@@ -9,7 +9,26 @@ def random_program(rng, length=None):
                                      for _ in range(length or rng.randint(3, 12))])
 
 
-def optimize(evaluate, rng, budget, method, refine_budget=128):
+def sequence_candidate(slots, rng):
+    trial = copy.deepcopy(slots)
+    index = rng.randrange(len(trial))
+    operation = rng.randrange(4)
+    if operation == 0:
+        shift = rng.choice((-30, -10, -3, -1, 1, 3, 10, 30))
+        trial[index]['wait'] = max(0, min(600, trial[index]['wait'] + shift))
+    elif operation == 1 and len(trial) > 1:
+        other = index + 1 if index + 1 < len(trial) else index - 1
+        trial[index], trial[other] = trial[other], trial[index]
+    elif operation == 2 and len(trial) > 1:
+        trial.pop(index)
+    elif len(trial) < 256:
+        trial.insert(rng.randrange(len(trial) + 1), random_program(rng, 1)['slots'][0])
+    else:
+        trial[index]['hand'] = (trial[index]['hand'] + rng.randrange(1, 3)) % 3
+    return dict(kind='sequence', slots=trial)
+
+
+def optimize(evaluate, rng, budget, method, refine_budget=128, multi_seed=False):
     if method not in ('random', 'alns_uniform') or budget < 256:
         raise ValueError('Supported methods require at least 256 evaluations')
     if not 0 <= refine_budget <= budget - 256:
@@ -74,7 +93,21 @@ def optimize(evaluate, rng, budget, method, refine_budget=128):
             delta = rebuilt['fitness']-current['fitness']
             if delta >= 0 or rng.random() < math.exp(delta/temperature):
                 current = rebuilt
-    # Freeze best cyclic axis, then mutate individual actions independently.
+    if multi_seed and used < budget:
+        # Unroll in relative time so each original seed can supply its own hand
+        # and acceptance frames. Each later mutation addresses one action.
+        slots = best['genome']['slots']
+        observed = max(len(row['expandedAxis']['slots']) for row in best['seedResults'])
+        count = min(256, max(len(slots), observed + 8))
+        unrolled = [copy.deepcopy(slots[i % len(slots)]) for i in range(count)]
+        current, = score([dict(kind='sequence', slots=unrolled)], 'unroll_sequence')
+        while used < budget:
+            proposals = [sequence_candidate(current['genome']['slots'], rng) for _ in range(min(8, budget-used))]
+            candidate = max(score(proposals, 'full_sequence_refine'), key=lambda x: x['fitness'])
+            if candidate['fitness'] >= current['fitness']:
+                current = candidate
+
+    # Single-seed search refines the original expanded axis in absolute frames.
     current = best
     while used < budget:
         slots = current['expandedAxis']['slots']

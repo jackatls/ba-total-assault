@@ -48,7 +48,7 @@ def evaluate(job):
         trace=False, profile_wait=False, plan=None, seed=job['seed'],
         stats=full, buffs=full, internals=full, support=full, queues=full, world=full,
         ground_visual_directions=True, release_observation_roots=True, release_battle_roots=True,
-        api_cache=True, engine=job.get('engine', 'native-direct'))
+        api_cache=True, engine=job.get('engine', 'native-direct'), defer_native_gc=job.get('defer_native_gc', False))
     start = time.perf_counter()
     with (output / 'worker.log').open('w', encoding='utf-8') as log, contextlib.redirect_stdout(log), contextlib.redirect_stderr(log):
         try:
@@ -75,24 +75,40 @@ def program(rng, length=None):
     return random_program(rng, length)
 
 
+def summarize_seeds(genome_id, genome, rows):
+    if len(rows) == 1:
+        return rows[0]
+    return dict(id=genome_id, genome=genome, fitness=min(row['fitness'] for row in rows),
+                valid=all(row['valid'] for row in rows), win=all(row['win'] for row in rows),
+                seedResults=rows)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ('game', 'data', 'fixture', 'output'):
         parser.add_argument('--' + key, type=Path, required=True)
     parser.add_argument('--workers', type=int, default=1)
     parser.add_argument('--count', type=int, default=16)
-    parser.add_argument('--seed', type=int, default=371)
+    seeds = parser.add_mutually_exclusive_group()
+    seeds.add_argument('--seed', type=int, default=371)
+    seeds.add_argument('--seeds', type=int, nargs='+', help='Rebuild for every seed and rank by worst native fitness')
     parser.add_argument('--search-seed', type=int, default=20261204)
     parser.add_argument('--genomes', type=Path)
     parser.add_argument('--full', action='store_true')
     parser.add_argument('--checkpoint', type=int, default=300)
     parser.add_argument('--engine', choices=('python', 'native-direct'), default='native-direct')
+    parser.add_argument('--defer-native-gc', action='store_true', help='Defer collection during battle and include collection time in candidate timing')
     parser.add_argument('--method', choices=('batch', 'random', 'alns_uniform'), default='batch')
     parser.add_argument('--objective', choices=('win-frames', 'raid-progress'), default='win-frames')
     parser.add_argument('--refine-budget', type=int, default=128)
     args = parser.parse_args()
+    battle_seeds = args.seeds if args.seeds is not None else [args.seed]
     if not 1 <= args.workers <= 16 or args.count < 1 or args.checkpoint < 1:
         parser.error('workers 1..16, positive count/checkpoint required')
+    if len(set(battle_seeds)) != len(battle_seeds) or any(not -(2**31) <= seed < 2**31 for seed in battle_seeds):
+        parser.error('Battle seeds must be distinct native Int32 values')
+    if args.defer_native_gc and args.checkpoint > 600:
+        parser.error('Deferred native GC requires checkpoints at most 600 frames apart')
     if args.method != 'batch' and (args.genomes or args.count < 256 or not 0 <= args.refine_budget <= args.count-256):
         parser.error('Search needs count >=256, valid refinement budget, no supplied genomes')
     args.output.mkdir(parents=True, exist_ok=False)
@@ -110,33 +126,50 @@ def main():
                         *sorted(p for p in args.game.rglob('*') if p.is_file())]}
     save(args.output / 'manifest.json', dict(arguments={k:str(v) if isinstance(v, Path) else v for k,v in vars(args).items()},
          source_sha256=source, input_sha256=inputs,
+         battle_seeds=battle_seeds, native_evaluations_per_genome=len(battle_seeds),
+         seed_aggregation='minimum native fitness' if len(battle_seeds) > 1 else 'single seed',
          objective=('native win: remaining game frames; loss -1; invalid -2' if args.objective == 'win-frames' else
                     'native win: duration + remaining game frames; loss: duration * (10000 - RaidBossHPRate) / 10000; invalid -1') + '; NOT official raid score'))
-    def job(i, genome):
+    def job(i, genome, seed):
+        folder = f'candidate-{i:06d}'
+        if len(battle_seeds) > 1:
+            folder += f'-seed-{seed}'
         return dict(id=i, game=str(args.game.resolve()), data=str(args.data.resolve()), fixture=str(args.fixture.resolve()),
-            output=str((args.output / f'candidate-{i:06d}').resolve()), seed=args.seed, genome=genome,
-            full=args.full, checkpoint=args.checkpoint, engine=args.engine, objective=args.objective)
+            output=str((args.output / folder).resolve()), seed=seed, genome=genome,
+            full=args.full, checkpoint=args.checkpoint, engine=args.engine, objective=args.objective,
+            defer_native_gc=args.defer_native_gc)
     started = time.perf_counter()
     results = []
     with ProcessPoolExecutor(args.workers, mp_context=multiprocessing.get_context('spawn')) as pool:
         def batch(proposals):
-            rows = list(pool.map(evaluate, [job(len(results)+i,g) for i,g in enumerate(proposals)]))
-            results.extend(rows)
+            start = len(results)
+            jobs = [job(start+i, genome, seed) for i, genome in enumerate(proposals) for seed in battle_seeds]
+            evaluated = iter(pool.map(evaluate, jobs))
+            rows = []
             with (args.output / 'evaluations.jsonl').open('a', encoding='utf-8') as stream:
-                for row in rows:
+                for i, genome in enumerate(proposals):
+                    seed_rows = [next(evaluated) for _ in battle_seeds]
+                    row = summarize_seeds(start+i, genome, seed_rows)
+                    rows.append(row)
                     stream.write(json.dumps(row)+'\n')
-            print(json.dumps(dict(evaluated=len(results), best=max(r['fitness'] for r in results), elapsed=time.perf_counter()-started)), flush=True)
+                    stream.flush()
+            results.extend(rows)
+            print(json.dumps(dict(evaluated=len(results), native_evaluations=len(results)*len(battle_seeds),
+                                  best=max(r['fitness'] for r in results), elapsed=time.perf_counter()-started)), flush=True)
             return rows
         if args.method == 'batch':
             batch(genomes)
         else:
-            search = optimize(batch, rng, args.count, args.method, args.refine_budget)
+            search = optimize(batch, rng, args.count, args.method, args.refine_budget, multi_seed=len(battle_seeds) > 1)
             save(args.output / 'search.json', search)
     elapsed = time.perf_counter()-started
+    native_evaluations = len(results)*len(battle_seeds)
     save(args.output / 'results.json', dict(wall_seconds=elapsed, candidates=len(results),
-         candidates_per_second=len(results)/elapsed, results=results))
+         candidates_per_second=len(results)/elapsed, native_evaluations=native_evaluations,
+         native_evaluations_per_second=native_evaluations/elapsed, results=results))
     save(args.output / 'best.json', max(results, key=lambda x:x['fitness']))
-    print(json.dumps(dict(wall_seconds=elapsed, candidates=len(results), candidates_per_second=len(results)/elapsed,
+    print(json.dumps(dict(wall_seconds=elapsed, candidates=len(results), native_evaluations=native_evaluations,
+                         native_evaluations_per_second=native_evaluations/elapsed,
                          valid=sum(r['valid'] for r in results), best=max(r['fitness'] for r in results))))
 
 

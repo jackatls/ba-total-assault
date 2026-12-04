@@ -30,6 +30,26 @@ class Contracts(unittest.TestCase):
         with self.assertRaises(ValueError):
             optimize(None, random.Random(1), 300, 'alns_uniform', 128)
 
+    def test_multi_seed_refinement_keeps_actions_from_the_longer_replay(self):
+        proposed = []
+
+        def evaluate(genomes):
+            rows = []
+            for genome in genomes:
+                rows.append(dict(id=len(proposed), fitness=1, valid=True, genome=genome,
+                                 seedResults=[dict(expandedAxis=dict(slots=[{}] * n)) for n in (5, 20)]))
+                proposed.append(genome)
+            return rows
+
+        optimize(evaluate, random.Random(17), 257, 'random', 1, multi_seed=True)
+        self.assertEqual(len(proposed), 257)
+        self.assertEqual(proposed[-1]['kind'], 'sequence')
+        self.assertGreaterEqual(len(proposed[-1]['slots']), 20)
+        controller = SearchController(proposed[-1], None)
+        for _ in controller.slots:
+            controller.advance_slot(3000)
+        self.assertIsNone(controller.next_frame)
+
     def test_finish_cannot_submit(self):
         controller = SearchController(dict(kind='program', slots=[dict(hand=0, wait=0)]), None)
         controller.pending = {'dummy': True}

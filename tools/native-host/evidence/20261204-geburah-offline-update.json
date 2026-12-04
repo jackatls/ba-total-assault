@@ -1,0 +1,322 @@
+{
+  "stageId": "1122107",
+  "seed": 371,
+  "durationFrames": 7200,
+  "updateProfile": {
+    "instrumented": true,
+    "runs": [
+      {
+        "updates": 7200,
+        "state_ticks": 687358,
+        "update_ticks": 6424016258,
+        "pop_ticks": 29755566,
+        "updateFraction": 0.9952834276053836,
+        "computeWithHostMs": 2519.304200002807
+      },
+      {
+        "updates": 7200,
+        "state_ticks": 724971,
+        "update_ticks": 6789146442,
+        "pop_ticks": 28899428,
+        "updateFraction": 0.9956554634712353,
+        "computeWithHostMs": 2650.665699999081
+      },
+      {
+        "updates": 7200,
+        "state_ticks": 689098,
+        "update_ticks": 7507184035,
+        "pop_ticks": 29410727,
+        "updateFraction": 0.9960065422028566,
+        "computeWithHostMs": 2901.840800019272
+      }
+    ]
+  },
+  "deferredGC": {
+    "order": [
+      false,
+      true,
+      true,
+      false
+    ],
+    "baselineWarm": {
+      "rounds": 6,
+      "wallMs": 3015.9124999991036,
+      "computeMs": 2723.733499999071,
+      "privateBytes": 265209856.0
+    },
+    "deferredWarm": {
+      "rounds": 6,
+      "wallMs": 2501.043849999405,
+      "computeMs": 2186.8789499822014,
+      "privateBytes": 795961344.0
+    },
+    "trials": [
+      {
+        "group": "ab-a1",
+        "run": 1,
+        "deferred": false,
+        "wall_ms": 6251.9739999988815,
+        "maintenance_ms": 0.0015999976312741637,
+        "compute_ms": 2732.8149000095436,
+        "updates": 7200,
+        "private_bytes": 276455424,
+        "completed": true,
+        "original_exe_loaded": false
+      },
+      {
+        "group": "ab-a1",
+        "run": 2,
+        "deferred": false,
+        "wall_ms": 3013.2800999999745,
+        "maintenance_ms": 0.001400003384333104,
+        "compute_ms": 2692.9842000172357,
+        "updates": 7200,
+        "private_bytes": 264904704,
+        "completed": true,
+        "original_exe_loaded": false
+      },
+      {
+        "group": "ab-a1",
+        "run": 3,
+        "deferred": false,
+        "wall_ms": 3018.5448999982327,
+        "maintenance_ms": 0.0020000006770715117,
+        "compute_ms": 2737.2307000041474,
+        "updates": 7200,
+        "private_bytes": 264421376,
+        "completed": true,
+        "original_exe_loaded": false
+      },
+      {
+        "group": "ab-a1",
+        "run": 4,
+        "deferred": false,
+        "wall_ms": 3031.912200000079,
+        "maintenance_ms": 0.0021000014385208488,
+        "compute_ms": 2746.7632999978377,
+        "updates": 7200,
+        "private_bytes": 265515008,
+        "completed": true,
+        "original_exe_loaded": false
+      },
+      {
+        "group": "ab-b1",
+        "run": 1,
+        "deferred": true,
+        "wall_ms": 5926.604899999802,
+        "maintenance_ms": 52.641800000856165,
+        "compute_ms": 2341.9901999950525,
+        "updates": 7200,
+        "private_bytes": 776888320,
+        "completed": true,
+        "original_exe_loaded": false
+      },
+      {
+        "group": "ab-b1",
+        "run": 2,
+        "deferred": true,
+        "wall_ms": 2663.4271000002627,
+        "maintenance_ms": 22.415300001739524,
+        "compute_ms": 2356.8124000012176,
+        "updates": 7200,
+        "private_bytes": 795381760,
+        "completed": true,
+        "original_exe_loaded": false
+      },
+      {
+        "group": "ab-b1",
+        "run": 3,
+        "deferred": true,
+        "wall_ms": 2435.148399999889,
+        "maintenance_ms": 29.18629999476252,
+        "compute_ms": 2139.3882999909692,
+        "updates": 7200,
+        "private_bytes": 796221440,
+        "completed": true,
+        "original_exe_loaded": false
+      },
+      {
+        "group": "ab-b1",
+        "run": 4,
+        "deferred": true,
+        "wall_ms": 2552.9504000005545,
+        "maintenance_ms": 40.24329999811016,
+        "compute_ms": 2234.3695999734337,
+        "updates": 7200,
+        "private_bytes": 796483584,
+        "completed": true,
+        "original_exe_loaded": false
+      },
+      {
+        "group": "ab-b2",
+        "run": 1,
+        "deferred": true,
+        "wall_ms": 5909.413100001984,
+        "maintenance_ms": 20.266800005629193,
+        "compute_ms": 2318.99400002294,
+        "updates": 7200,
+        "private_bytes": 777211904,
+        "completed": true,
+        "original_exe_loaded": false
+      },
+      {
+        "group": "ab-b2",
+        "run": 2,
+        "deferred": true,
+        "wall_ms": 2418.7012999973376,
+        "maintenance_ms": 22.480600004200824,
+        "compute_ms": 2126.6865999932634,
+        "updates": 7200,
+        "private_bytes": 795439104,
+        "completed": true,
+        "original_exe_loaded": false
+      },
+      {
+        "group": "ab-b2",
+        "run": 3,
+        "deferred": true,
+        "wall_ms": 2449.137299998256,
+        "maintenance_ms": 43.85809999803314,
+        "compute_ms": 2119.2283000054886,
+        "updates": 7200,
+        "private_bytes": 795701248,
+        "completed": true,
+        "original_exe_loaded": false
+      },
+      {
+        "group": "ab-b2",
+        "run": 4,
+        "deferred": true,
+        "wall_ms": 2571.2767000004533,
+        "maintenance_ms": 55.10399999911897,
+        "compute_ms": 2257.6659000042127,
+        "updates": 7200,
+        "private_bytes": 813879296,
+        "completed": true,
+        "original_exe_loaded": false
+      },
+      {
+        "group": "ab-a2",
+        "run": 1,
+        "deferred": false,
+        "wall_ms": 6644.494199994369,
+        "maintenance_ms": 0.0016999983927235007,
+        "compute_ms": 2631.5052000354626,
+        "updates": 7200,
+        "private_bytes": 276070400,
+        "completed": true,
+        "original_exe_loaded": false
+      },
+      {
+        "group": "ab-a2",
+        "run": 2,
+        "deferred": false,
+        "wall_ms": 2945.178499998292,
+        "maintenance_ms": 0.0016999983927235007,
+        "compute_ms": 2672.7481999769225,
+        "updates": 7200,
+        "private_bytes": 264171520,
+        "completed": true,
+        "original_exe_loaded": false
+      },
+      {
+        "group": "ab-a2",
+        "run": 3,
+        "deferred": false,
+        "wall_ms": 2984.124200003862,
+        "maintenance_ms": 0.0012000018614344299,
+        "compute_ms": 2710.236299993994,
+        "updates": 7200,
+        "private_bytes": 279977984,
+        "completed": true,
+        "original_exe_loaded": false
+      },
+      {
+        "group": "ab-a2",
+        "run": 4,
+        "deferred": false,
+        "wall_ms": 3126.622199997655,
+        "maintenance_ms": 0.0016999983927235007,
+        "compute_ms": 2839.643100000103,
+        "updates": 7200,
+        "private_bytes": 270438400,
+        "completed": true,
+        "original_exe_loaded": false
+      }
+    ],
+    "exactComparedTrials": 15,
+    "exactCheckpointPairs": 375
+  },
+  "localPack": {
+    "files": 1448,
+    "bytes": 403645784,
+    "manifestSha256": "0465cd458bdd207d538b2075a560d537d387f8faba156ab05f3832de014e5f10",
+    "bundledPython": true,
+    "workingDirectory": "C:/Windows/Temp",
+    "bundledInterpreterUsed": true,
+    "gameClientClosed": true,
+    "originalExeLoaded": false,
+    "unityPlayerLoaded": false,
+    "exactReplay": {
+      "same_observed_state": true,
+      "compared_frame_pairs": 241,
+      "compared_fields": [
+        "battle",
+        "logicState",
+        "entities",
+        "summary",
+        "cards",
+        "skillUses",
+        "buffs",
+        "internals"
+      ],
+      "comparison_kind": "native-reference-to-independent-host",
+      "observation_stride": 30,
+      "reference_end_frame": 7200,
+      "candidate_end_frame": 7200,
+      "ignored_fields": [
+        "cards.hand[].card.SkillCardUniqueId",
+        "cards.deck[].SkillCardUniqueId"
+      ],
+      "first_difference": null,
+      "complete_world_equivalence_verified": false,
+      "ui_equivalence_verified": false
+    },
+    "nativeInputsAccepted": 52,
+    "packagedReplayGC": {
+      "maintenance_ms": 26.216000005661044,
+      "sampled_peak_private_bytes": 812400640,
+      "private_memory_limit_bytes": 1610612736,
+      "private_bytes_after_collection": 812945408
+    },
+    "packagedSearch": [
+      {
+        "seed": 371,
+        "fitness": 1370.16,
+        "valid": true,
+        "win": false,
+        "frame": 7200,
+        "casts": 48,
+        "raidProgress": {
+          "remainingHPRate": 8097,
+          "damage": 25490001,
+          "durationFrames": 7200
+        }
+      },
+      {
+        "seed": 1049,
+        "fitness": 1386.72,
+        "valid": true,
+        "win": false,
+        "frame": 7200,
+        "casts": 48,
+        "raidProgress": {
+          "remainingHPRate": 8074,
+          "damage": 25801491,
+          "durationFrames": 7200
+        }
+      }
+    ],
+    "packagedSearchMatchesOriginalInputs": true
+  }
+}

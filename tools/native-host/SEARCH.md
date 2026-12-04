@@ -101,3 +101,20 @@ python -m unittest discover -s tools/native-host -p 'test_*.py'
 例如 `capture-frame-reference.cjs output plan.json 371 buffs,internals,support,queues create.json 30`，
 对应 `run-battle.py --checkpoint-frames 30` 和 `compare-frame-reference.py --stride 30 --fields battle logicState entities summary cards skillUses buffs internals`。
 全帧录制需要更长时间时，可在计划中提高 `timeoutMs`；记录器不再覆盖更大的显式时限。
+
+## 盖布拉 TM 双种子对照
+
+`--seeds 371 1049` 让每个候选在两颗种子上分别重建开局，使用较差的原生进度目标值排序。
+`--count` 仍是候选数。`results.json` 同时记录实际战斗数，包含无效候选和重复候选。
+双种子末段把循环展开成有限序列，逐次调整手牌槽和相对等待。每颗种子会生成自己的实际出牌帧和角色，固定帧轴的单种子行为保持兼容。
+
+两条方法各跑 384 个候选、768 场原生战斗，使用 8 个进程和相等的 64 次末段微调。共享初始化的 512 场、5,304 对检查点一致。
+
+| 方法 | 训练种子原生伤害 | 全部训练种子有效 | 耗时 |
+| --- | ---: | ---: | ---: |
+| 随机＋微调 | 14,679,286 / 16,044,357 | 308/384 | 256.02 秒 |
+| `alns_uniform`＋微调 | 25,490,001 / 25,801,491 | 309/384 | 259.95 秒 |
+
+按训练成绩冻结后，随机序列在四颗留出种子上都有效，最低伤害为 4,491,445。ALNS 序列有三颗有效，最高伤害为 17,054,565，另一颗触发原生输入接受时限。这两条序列在训练和留出种子上均未通关。此前的两条固定高伤轴在四颗留出种子上均未完成合法执行。
+
+公开了[可执行的训练优胜序列](examples/geburah-torment-multiseed-program.json)、[两个训练种子的完整文字轴](evidence/20261204-geburah-multiseed-axis.md)和[同预算与留出结果](evidence/20261204-geburah-multiseed-search.json)。

@@ -1,7 +1,7 @@
 """Create, verify, and run a local-only portable native battle scenario pack.
 
-Packages an already captured scenario closure, not arbitrary installed assets.
-Python x64 and Windows remain external dependencies. No network service is used.
+Packages an already captured scenario closure. Windows x64 is required;
+an optional local CPython bundle removes the separate Python installation.
 """
 import argparse
 import hashlib
@@ -9,20 +9,39 @@ import json
 import os
 from pathlib import Path, PurePosixPath
 import shutil
+import struct
 import subprocess
 import sys
 
 ASSEMBLY_SHA256 = 'acbf539cc78af4652dbc08af0ec7db081c4aa50635fb0c3ab9f6cc3016b4ded9'
 METADATA_SHA256 = 'dabc629e989728a8083ec9eac551e07aa41406d55facd535c071a4dd860ce3b0'
-FORMAT = 'ba-native-scenario-pack-v4'
+FORMAT = 'ba-native-scenario-pack-v5'
+CONTROL_FORMAT = 'ba-native-scenario-pack-v4'
 GROUND_VISUAL_FORMAT = 'ba-native-scenario-pack-v3'
 RAW_INPUT_FORMAT = 'ba-native-scenario-pack-v2'
 LEGACY_FORMAT = 'ba-native-scenario-pack-v1'
 LEGACY_HOST_FILES = ('run-battle.py', 'restore-setting.py', 'managed_effects.py', 'native-loop.c')
 RAW_INPUT_HOST_FILES = (*LEGACY_HOST_FILES, 'native_input.py')
 GROUND_VISUAL_HOST_FILES = (*RAW_INPUT_HOST_FILES, 'ground_visual.py')
-HOST_FILES = (*GROUND_VISUAL_HOST_FILES, 'native_controls.py')
+CONTROL_HOST_FILES = (*GROUND_VISUAL_HOST_FILES, 'native_controls.py')
+HOST_FILES = (*CONTROL_HOST_FILES, 'search-native.py', 'search_controller.py', 'search_algorithm.py', 'search_objective.py')
 DATA_FORMATS = {'ba-managed-data-row-v1', 'ba-managed-data-field-v1', 'ba-native-excel-cache-v1'}
+BUNDLED_PYTHON_FILES = ('python.exe', 'python313.dll', 'python3.dll', 'vcruntime140.dll', 'vcruntime140_1.dll', 'LICENSE.txt')
+
+
+def python_bundle():
+    if os.name != 'nt' or sys.version_info[:2] != (3, 13) or struct.calcsize('P') != 8:
+        raise ValueError('Bundling requires an installed Windows x64 CPython 3.13')
+    home = Path(sys.base_prefix)
+    paths = [home / name for name in BUNDLED_PYTHON_FILES]
+    for folder in ('Lib', 'DLLs'):
+        for path in sorted((home / folder).rglob('*')):
+            relative = path.relative_to(home)
+            if path.is_file() and not {'__pycache__', 'site-packages', 'test', 'tests'}.intersection(relative.parts):
+                paths.append(path)
+    if home / 'Lib/os.py' not in paths or home / 'DLLs/_ctypes.pyd' not in paths:
+        raise ValueError('CPython standard library or ctypes extension missing')
+    return [(path, 'python/' + path.relative_to(home).as_posix()) for path in paths]
 
 
 def digest(path):
@@ -47,7 +66,7 @@ def confined(root, name):
 def verify(directory):
     directory = directory.resolve()
     manifest = read(directory / 'pack.json')
-    if manifest.get('format') not in (FORMAT, GROUND_VISUAL_FORMAT, RAW_INPUT_FORMAT, LEGACY_FORMAT):
+    if manifest.get('format') not in (FORMAT, CONTROL_FORMAT, GROUND_VISUAL_FORMAT, RAW_INPUT_FORMAT, LEGACY_FORMAT):
         raise ValueError('Unsupported scenario pack format')
     names = set()
     for entry in manifest['files']:
@@ -58,11 +77,17 @@ def verify(directory):
         path = confined(directory, name)
         if not path.is_file() or path.stat().st_size != entry['bytes'] or digest(path) != entry['sha256']:
             raise ValueError('Pack file integrity mismatch: ' + name)
-    host_files = {FORMAT: HOST_FILES, GROUND_VISUAL_FORMAT: GROUND_VISUAL_HOST_FILES, RAW_INPUT_FORMAT: RAW_INPUT_HOST_FILES,
+    host_files = {FORMAT: HOST_FILES, CONTROL_FORMAT: CONTROL_HOST_FILES,
+                  GROUND_VISUAL_FORMAT: GROUND_VISUAL_HOST_FILES, RAW_INPUT_FORMAT: RAW_INPUT_HOST_FILES,
                   LEGACY_FORMAT: LEGACY_HOST_FILES}[manifest['format']]
     required = {'runtime/GameAssembly.dll', 'runtime/baselib.dll', 'runtime/ba-loop.dll',
                 'runtime/BlueArchive_Data/il2cpp_data/Metadata/global-metadata.dat',
                 'scenario/fixture.json', 'scenario/plan.json', 'pack.py', *('host/' + name for name in host_files)}
+    if manifest.get('bundled_python'):
+        required.update({'run.cmd', 'python/python313._pth', 'python/Lib/os.py', 'python/DLLs/_ctypes.pyd',
+                         *('python/' + name for name in BUNDLED_PYTHON_FILES)})
+        if manifest['format'] == FORMAT:
+            required.add('search.cmd')
     if not required.issubset(names) or not any(name.startswith('data/') for name in names):
         raise ValueError('Required pack dependencies missing')
     allowed = names | {'pack.json', '.gitignore', 'LOCAL-ONLY.txt'}
@@ -107,6 +132,8 @@ def create(args):
         if read(path).get('format') not in DATA_FORMATS:
             raise ValueError('Unexpected data file format: ' + path.name)
         pairs.append((path, 'data/' + path.name))
+    if args.bundle_python:
+        pairs += python_bundle()
     for source, _ in pairs:
         if not source.is_file() or source.is_symlink():
             raise ValueError('Missing regular source file: ' + str(source))
@@ -119,15 +146,38 @@ def create(args):
     (directory / '.gitignore').write_text('*\n', encoding='utf-8')
     (directory / 'LOCAL-ONLY.txt').write_text('Contains local original game binaries and captured assets. Keep this pack out of the source repository.\n', encoding='utf-8')
     entries = []
+    def add_entry(target, name):
+        entries.append(dict(path=name, bytes=target.stat().st_size, sha256=digest(target)))
+
     for source, name in pairs:
         target = confined(directory, name)
         target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(source, target)
-        entries.append(dict(path=name, bytes=target.stat().st_size, sha256=digest(target)))
+        if args.link_local_inputs and name.startswith(('runtime/', 'data/')):
+            os.link(source.resolve(), target)
+        else:
+            shutil.copyfile(source, target)
+        add_entry(target, name)
+    if args.bundle_python:
+        generated = {
+            'python/python313._pth': 'Lib\nDLLs\n../host\n..\n',
+            'run.cmd': '@echo off\n' + r'"%~dp0python\python.exe" -B "%~dp0pack.py" run --pack "%~dp0." %*' + '\nexit /b %ERRORLEVEL%\n',
+            'search.cmd': '\n'.join((
+                '@echo off',
+                r'"%~dp0python\python.exe" -B "%~dp0pack.py" verify --pack "%~dp0."',
+                'if errorlevel 1 exit /b 1',
+                r'"%~dp0python\python.exe" -B "%~dp0host\search-native.py" --game "%~dp0runtime" --data "%~dp0data" --fixture "%~dp0scenario\fixture.json" %*',
+                'exit /b %ERRORLEVEL%', '',
+            )),
+        }
+        for name, contents in generated.items():
+            target = confined(directory, name)
+            target.write_text(contents, encoding='ascii')
+            add_entry(target, name)
     manifest = dict(format=FORMAT, files=entries, platform='Windows x64', python='3.13 (tested 3.13.17)',
+                    bundled_python=args.bundle_python, local_input_links=args.link_local_inputs,
                     native_loop_build={key: build[key] for key in ('compiler', 'version', 'source_sha256', 'library_sha256')},
                     provenance='Already captured local scenario closure; file content hashes identify exact inputs and host code',
-                    external_runtime_dependencies=['Python x64', 'Windows system libraries'],
+                    external_runtime_dependencies=([] if args.bundle_python else ['Python x64']) + ['Windows system libraries'],
                     game_application_required=False, unity_player_required=False, server_required=False,
                     minimality_verified=False, complete_world_equivalence_verified=False,
                     scenario_or_seed_changes_require_validation=True)
@@ -139,14 +189,15 @@ def create(args):
 def run(args):
     directory = args.pack.resolve()
     manifest = verify(directory)
-    if args.ground_visual_directions and manifest['format'] not in (FORMAT, GROUND_VISUAL_FORMAT):
+    if args.ground_visual_directions and manifest['format'] not in (FORMAT, CONTROL_FORMAT, GROUND_VISUAL_FORMAT):
         raise ValueError('Ground visual direction adapter requires a v3 or newer scenario pack')
-    if read(directory / 'scenario/plan.json').get('controls') and manifest['format'] != FORMAT:
-        raise ValueError('Native UI control replay requires a v4 scenario pack')
+    if read(directory / 'scenario/plan.json').get('controls') and manifest['format'] not in (FORMAT, CONTROL_FORMAT):
+        raise ValueError('Native UI control replay requires a v4 or newer scenario pack')
     output = args.output.resolve()
     if output.exists() or output.is_relative_to(directory):
         raise ValueError('Run output must be new and outside the immutable scenario pack')
-    command = [sys.executable, str(directory / 'host/run-battle.py'), '--game', str(directory / 'runtime'),
+    interpreter = str(directory / 'python/python.exe') if manifest.get('bundled_python') else sys.executable
+    command = [interpreter, '-B', str(directory / 'host/run-battle.py'), '--game', str(directory / 'runtime'),
                '--fixture', str(directory / 'scenario/fixture.json'), '--data-dir', str(directory / 'data'),
                '--plan', str(directory / 'scenario/plan.json'), '--output', str(output), '--engine', args.engine,
                '--repeat', str(args.repeat), '--checkpoint-frames', str(args.checkpoint_frames),
@@ -157,7 +208,7 @@ def run(args):
         command += ['--max-updates', str(args.max_updates)]
     if not args.api_cache:
         command.append('--no-api-cache')
-    for name in ('buffs', 'internals', 'support', 'queues', 'world', 'release_observation_roots', 'release_battle_roots', 'ground_visual_directions'):
+    for name in ('buffs', 'internals', 'support', 'queues', 'world', 'release_observation_roots', 'release_battle_roots', 'ground_visual_directions', 'defer_native_gc'):
         if getattr(args, name):
             command.append('--' + name.replace('_', '-'))
     environment = os.environ.copy()
@@ -177,6 +228,8 @@ def main():
     build = commands.add_parser('create')
     for name in ('runtime', 'data-dir', 'fixture', 'plan', 'output'):
         build.add_argument('--' + name, type=Path, required=True)
+    build.add_argument('--bundle-python', action='store_true', help='Copy the local CPython 3.13 runtime and standard library')
+    build.add_argument('--link-local-inputs', action='store_true', help='Hard-link game inputs on the same local volume')
     check = commands.add_parser('verify')
     check.add_argument('--pack', type=Path, default=Path(__file__).parent)
     execute = commands.add_parser('run')
@@ -189,7 +242,7 @@ def main():
     execute.add_argument('--seed', type=int)
     execute.add_argument('--max-updates', type=int)
     execute.add_argument('--api-cache', action=argparse.BooleanOptionalAction, default=True)
-    for name in ('buffs', 'internals', 'support', 'queues', 'world', 'release-observation-roots', 'release-battle-roots', 'ground-visual-directions'):
+    for name in ('buffs', 'internals', 'support', 'queues', 'world', 'release-observation-roots', 'release-battle-roots', 'ground-visual-directions', 'defer-native-gc'):
         execute.add_argument('--' + name, action='store_true')
     args = parser.parse_args()
     if args.action == 'create':
