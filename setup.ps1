@@ -115,6 +115,13 @@ function Check-Client {
     Check-ProxyException
     Require-Key
 }
+function Check-ServerVersion($Status) {
+    $keyState = Read-Json (Join-Path $private 'gateway-key-state.json')
+    $clientVersion = if ($keyState.clientVersion) { $keyState.clientVersion } else { '1.96.480345' }
+    if (-not $Status -or $Status.gameVersion -ne $clientVersion) {
+        throw "Server version does not match the hash-verified client ($clientVersion)."
+    }
+}
 function Run-Gateway([string]$Mode) {
     if ($install.releaseMode) { Run $install.dotnet @((Join-Path $root 'payload\kit-config\kit-config.dll'),'gateway',$root,$Mode) }
     else { Run $install.node @((Join-Path $root 'tools\apply-gateway-key.cjs'),$Mode) }
@@ -259,7 +266,7 @@ switch ($Phase) {
                 if (-not (Get-Tracked 'server')) { throw 'Server exited. Inspect .local/logs/server.stderr.log and server.stdout.log.' }
                 try { $status = Admin-Api 'status'; break } catch { Start-Sleep -Seconds 1 }
             }
-            if (-not $status -or $status.gameVersion -ne '1.96.480345') { throw 'Server did not become ready for 480345. Inspect server logs.' }
+            Check-ServerVersion $status
             $selected = Admin-Api 'account/selected'
             if (-not $selected.selectedAccountId) {
                 $accounts = @(Admin-Api 'accounts')
@@ -281,7 +288,8 @@ switch ($Phase) {
         $status = Admin-Api 'status'
         $selected = Admin-Api 'account/selected'
         $detail = Admin-Api "account/$($selected.selectedAccountId)/detail"
-        if ($status.gameVersion -ne '1.96.480345' -or $detail.characterCount -lt 1) { throw 'Version/account validation failed.' }
+        Check-ServerVersion $status
+        if ($detail.characterCount -lt 1) { throw 'Account validation failed.' }
         $report = @{ checkedAt=(Get-Date).ToUniversalTime().ToString('o'); serverReady=$true; gameVersion=$status.gameVersion; accountId=$selected.selectedAccountId; nickname=$detail.nickname; characterCount=$detail.characterCount; clientPublicKeyMatches=$true; certificateTrusted=$true; proxyExceptionPresent=$true; actualLobby='Requires visual confirmation by user'; battleAndSettlement='Not verified' }
         Write-Json $report (Join-Path $work 'check.json')
         $report | ConvertTo-Json

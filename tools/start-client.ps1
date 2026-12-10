@@ -1,5 +1,5 @@
 ﻿[CmdletBinding()]
-param([string]$SteamExe,[ValidateRange(800,3840)][int]$Width=1280,[ValidateRange(600,2160)][int]$Height=720,[switch]$Plan)
+param([string]$SteamExe,[ValidateRange(640,3840)][int]$Width=960,[ValidateRange(360,2160)][int]$Height=540,[switch]$Plan,[switch]$KeepMinimizedUntilReady)
 $ErrorActionPreference='Stop'
 $root=Split-Path $PSScriptRoot -Parent
 $work=Join-Path $root '.local'
@@ -26,5 +26,7 @@ if(Get-Process BlueArchive -ErrorAction SilentlyContinue) {throw 'Blue Archive i
 # diagnostics never call it automatically or activate an existing game window.
 Start-Process -FilePath $SteamExe -ArgumentList $arguments -WindowStyle Hidden
 $watch=Join-Path $root 'tools\game-window.ps1'
-Start-Process powershell.exe -ArgumentList @('-NoProfile','-ExecutionPolicy','Bypass','-File',('"'+$watch+'"'),'-GameDirectory',('"'+$install.gameDirectory+'"'),'-Width',$Width,'-Height',$Height) -WindowStyle Hidden
+$watchArgs=@('-NoProfile','-ExecutionPolicy','Bypass','-File',('"'+$watch+'"'),'-GameDirectory',('"'+$install.gameDirectory+'"'),'-Width',$Width,'-Height',$Height)
+if($KeepMinimizedUntilReady){$watchArgs+='-MinimizeOnArrival'}
+Start-Process powershell.exe -ArgumentList $watchArgs -WindowStyle Hidden -RedirectStandardOutput (Join-Path $work 'logs\window-watch.stdout.log') -RedirectStandardError (Join-Path $work 'logs\window-watch.stderr.log')
 Write-Output "Steam launch requested. Client diagnostic log: $log"

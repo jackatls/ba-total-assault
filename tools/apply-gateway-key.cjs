@@ -11,10 +11,11 @@ const install = read(path.join(work, 'install.json'));
 const target = path.join(install.gameDirectory, 'BlueArchive_Data/il2cpp_data/Metadata/global-metadata.dat');
 const statePath = path.join(work, 'private/gateway-key-state.json');
 const planPath = path.join(work, 'gateway-key-plan.json');
-const expected = 'dabc629e989728a8083ec9eac551e07aa41406d55facd535c071a4dd860ce3b0';
+const {identifyMetadata} = require('./client-build.cjs');
 const mode = process.argv[2] || '--plan';
 const current = fs.readFileSync(target);
 const state = fs.existsSync(statePath) ? read(statePath) : null;
+const {originalSha256: expected, version: clientVersion} = identifyMetadata(sha(current), target, state);
 if (mode === '--restore') {
   if (!state) { console.log('No patch state; nothing to restore.'); process.exit(0); }
   if (path.resolve(state.target) !== path.resolve(target)) throw Error('Restore target changed.');
@@ -37,7 +38,7 @@ if (state && sha(current) === state.patchedSha256 && path.resolve(state.target) 
   process.exit(0);
 }
 if (mode === '--check') throw Error('Client public-key adaptation is missing or has changed.');
-if (sha(current) !== expected) throw Error('Unsupported client metadata; expected original Steam 1.96.480345.');
+if (sha(current) !== expected) throw Error('Client metadata does not match its registered Steam version.');
 const source = fs.readFileSync(path.join(work, 'source/Shittim-Server/Services/ClientMetadataPatchService.cs'), 'utf8');
 const literal = source.match(/private const string OfficialGatewayPublicKeyPem =([\s\S]*?);/);
 if (!literal) throw Error('Pinned upstream key definition missing.');
@@ -56,8 +57,9 @@ const chunks = [272, 272, 255].map(length => {
   to.copy(patched, offset);
   return {offset, length};
 });
-const backup = path.join(work, 'private/original-global-metadata.dat');
-const plan = {target, backup, originalSha256:expected, patchedSha256:sha(patched), publicKeySha256, chunks};
+const backup = path.join(work, clientVersion === '1.96.480345' ? 'private/original-global-metadata.dat' :
+  'private/original-global-metadata-'+clientVersion+'.dat');
+const plan = {target, backup, clientVersion, originalSha256:expected, patchedSha256:sha(patched), publicKeySha256, chunks};
 if (mode === '--plan') {
   fs.writeFileSync(planPath, JSON.stringify(plan, null, 2));
   console.log(JSON.stringify(plan, null, 2));
@@ -68,6 +70,10 @@ fs.mkdirSync(path.dirname(backup), {recursive:true});
 if (fs.existsSync(backup)) {
   if (sha(fs.readFileSync(backup)) !== expected) throw Error('Existing backup hash mismatch.');
 } else fs.writeFileSync(backup, current, {flag:'wx'});
+if (state && state.originalSha256 !== expected) {
+  const previousState = path.join(work, 'private/gateway-key-state-'+state.originalSha256+'.json');
+  if (!fs.existsSync(previousState)) fs.writeFileSync(previousState, JSON.stringify(state, null, 2), {flag:'wx'});
+}
 fs.writeFileSync(statePath, JSON.stringify(plan, null, 2));
 try {
   const fd = fs.openSync(target, 'r+');

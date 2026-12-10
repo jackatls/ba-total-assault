@@ -1,10 +1,15 @@
 'use strict';
 // Local Unity UI bridge. All Unity object access is scheduled on EventSystem.Update.
 const mod=Process.getModuleByName('GameAssembly.dll');
+const uiCardField=globalThis.baClientVersion==='1.96.485453'?'O2003fc5e4bb621048dd7cc0f1ec5d860c45e8fcf004ff57848b89d61f8c78d06':'O17bd0c2e6eed1e7774fa4d1d45ec65fa740cc06f63d371ba5988294a2b08ad8f';
+const costFieldNames=globalThis.baClientVersion==='1.96.485453'
+ ?['O20bc0552ce347ac3af33ee6383084b873e024eeca599c370f607cc3ecbb7b8e0','Od24ddf76e74bde8728e9b9a52ad1f0ac6f792871b942eaae7038730757ef7668','O9a5f305e48735f636d12f2365c18383462bb37682dd81c763ca7d914d8aa47fe']
+ :['Oc1f93d48b603aaa34d662940d00e47746bbdaa75a3a883f98363f1065704ef4e','Ob068340ef3867c90529eabeaa25fdf63cc8855f735950ca0a282d23bbfe5231c','O564e3e72161a96b7bbc42e1d3f8d920ec89f8651b990a195c955ab9ea625ee62'];
 const api=(name,ret,args)=>new NativeFunction(mod.getExportByName('il2cpp_'+name),ret,args);
 const a={domain:api('domain_get','pointer',[]),assemblies:api('domain_get_assemblies','pointer',['pointer','pointer']),image:api('assembly_get_image','pointer',['pointer']),imageName:api('image_get_name','pointer',['pointer']),klass:api('class_from_name','pointer',['pointer','pointer','pointer']),method:api('class_get_method_from_name','pointer',['pointer','pointer','int']),parent:api('class_get_parent','pointer',['pointer']),invoke:api('runtime_invoke','pointer',['pointer','pointer','pointer','pointer']),objectClass:api('object_get_class','pointer',['pointer']),unbox:api('object_unbox','pointer',['pointer']),stringChars:api('string_chars','pointer',['pointer']),stringLength:api('string_length','int',['pointer']),classType:api('class_get_type','pointer',['pointer']),typeObject:api('type_get_object','pointer',['pointer']),arrayLength:api('array_length','uint64',['pointer']),attach:api('thread_attach','pointer',['pointer']),className:api('class_get_name','pointer',['pointer']),classNamespace:api('class_get_namespace','pointer',['pointer']),newObject:api('object_new','pointer',['pointer']),field:api('class_get_field_from_name','pointer',['pointer','pointer']),fieldValue:api('field_get_value','void',['pointer','pointer','pointer']),fields:api('class_get_fields','pointer',['pointer','pointer']),fieldName:api('field_get_name','pointer',['pointer']),fieldType:api('field_get_type','pointer',['pointer']),typeName:api('type_get_name','pointer',['pointer']),fieldFlags:api('field_get_flags','uint',['pointer']),fieldOffset:api('field_get_offset','int',['pointer'])};
 a.attach(a.domain());
 a.classMethods=api('class_get_methods','pointer',['pointer','pointer']);a.methodName=api('method_get_name','pointer',['pointer']);a.paramCount=api('method_get_param_count','uint',['pointer']);a.param=api('method_get_param','pointer',['pointer','uint']);
+a.methodReturnType=api('method_get_return_type','pointer',['pointer']);a.classFromType=api('class_from_type','pointer',['pointer']);
 a.staticData=api('class_get_static_field_data','pointer',['pointer']);a.writeBarrier=api('gc_wbarrier_set_field','void',['pointer','pointer','pointer']);
 a.fieldObject=api('field_get_value_object','pointer',['pointer','pointer']);a.isValue=api('class_is_valuetype','bool',['pointer']);a.isEnum=api('class_is_enum','bool',['pointer']);a.elementClass=api('class_get_element_class','pointer',['pointer']);a.elementSize=api('array_element_size','int',['pointer']);a.box=api('value_box','pointer',['pointer','pointer']);
 a.staticGet=api('field_static_get_value','void',['pointer','pointer']);a.staticSet=api('field_static_set_value','void',['pointer','pointer']);a.fieldSet=api('field_set_value','void',['pointer','pointer','pointer']);a.fieldSetObject=api('field_set_value_object','void',['pointer','pointer','pointer']);a.gcHandle=api('gchandle_new','uint',['pointer','bool']);a.gcFree=api('gchandle_free','void',['uint']);
@@ -33,10 +38,10 @@ function arrayAt(o,i){const n=a.arrayLength(o).toNumber();if(!Number.isInteger(i
 function fieldsPlain(o,names){const result={};for(const n of names)try{result[n]=simple(fieldObject(o,n))}catch(e){result[n]={unavailable:String(e)}}return result;}
 function cardSnapshot(card){if(card.isNull())return null;const row={type:typeName(a.objectClass(card)),...readProps(card,['CharacterId','OwnerEntityId','CastCharacterId','SkillGroupId','SkillLevel','State','HandIndex','CoolTime','RemainCoolTime','CostUsed','SkillRemainCount','IsCopyCard','BaseCostLength','MinBaseCost']),...fieldsPlain(card,['SkillCardUniqueId','SelectedSkillIndex','CopyUseCount','CopyUseMaxCount'])};row.costOptions=[];if(typeof row.BaseCostLength==='number')for(let i=0;i<row.BaseCostLength;i++)row.costOptions.push({index:i,base:scalar(invoke(card,'GetBaseCost',[val('i32',i)])),extra:scalar(invoke(card,'GetExtraCost',[val('i32',i)]))});const owner=invoke(card,'get_OwnerEntity');if(!owner.isNull())row.owner=readProps(owner,['EntityId','Alive','CurrentActionState','CurrentBehavior']);return row;}
 function cardsSnapshot(manager,includeUI=true){
- const out={manager:readProps(manager,['CostPerFrame','IsRegenBan','IsAutoUse','LastSkillUseIndex','IsBulletTime']),costFields:fieldsPlain(manager,['Oc1f93d48b603aaa34d662940d00e47746bbdaa75a3a883f98363f1065704ef4e','Ob068340ef3867c90529eabeaa25fdf63cc8855f735950ca0a282d23bbfe5231c','O564e3e72161a96b7bbc42e1d3f8d920ec89f8651b990a195c955ab9ea625ee62']),hand:[],deck:[],ui:[]};
+ const out={manager:readProps(manager,['CostPerFrame','IsRegenBan','IsAutoUse','LastSkillUseIndex','IsBulletTime']),costFields:fieldsPlain(manager,costFieldNames),hand:[],deck:[],ui:[]};
  for(const [index,slot] of collection(invoke(manager,'get_Hand')).entries())out.hand.push({index,slotCoolFrame:simple(fieldObject(slot,'SlotCoolFrame')),card:cardSnapshot(ref(slot,'SkillCard'))});
  out.deck=collection(invoke(manager,'get_Deck')).map(cardSnapshot);
- if(includeUI)for(const u of findAll(cls('','UISkillCard'))){const go=invoke(u,'get_gameObject');if(!bool(invoke(go,'get_activeInHierarchy')))continue;const card=ref(u,'O17bd0c2e6eed1e7774fa4d1d45ec65fa740cc06f63d371ba5988294a2b08ad8f');if(card.isNull())continue;const row={id:num(invoke(go,'GetInstanceID')),path:goPath(go),cardId:simple(fieldObject(card,'SkillCardUniqueId')),state:simple(invoke(u,'get_CurState')),dimmed:bool(invoke(u,'IsDimed',[card])),...fieldsPlain(u,['isWaiting','<isTweenPlaying>k__BackingField','Selected','isPressStarted'])};try{row.point=point(go)}catch(error){row.pointError=String(error)}const pending=ref(u,'snapshotQueue');row.pendingSnapshots=scalar(invoke(pending,'get_Count'));for(const n of ['Enable','Disable','Cancel','Parcel']){const x=ref(u,n);row[n]=!x.isNull()&&bool(invoke(x,'get_activeInHierarchy'));}out.ui.push(row);}
+ if(includeUI)for(const u of findAll(cls('','UISkillCard'))){const go=invoke(u,'get_gameObject');if(!bool(invoke(go,'get_activeInHierarchy')))continue;const card=ref(u,uiCardField);if(card.isNull())continue;const row={id:num(invoke(go,'GetInstanceID')),path:goPath(go),cardId:simple(fieldObject(card,'SkillCardUniqueId')),state:simple(invoke(u,'get_CurState')),dimmed:bool(invoke(u,'IsDimed',[card])),...fieldsPlain(u,['isWaiting','<isTweenPlaying>k__BackingField','Selected','isPressStarted'])};try{row.point=point(go)}catch(error){row.pointError=String(error)}const pending=ref(u,'snapshotQueue');row.pendingSnapshots=scalar(invoke(pending,'get_Count'));for(const n of ['Enable','Disable','Cancel','Parcel']){const x=ref(u,n);row[n]=!x.isNull()&&bool(invoke(x,'get_activeInHierarchy'));}out.ui.push(row);}
  return out;
 }
 function graph(root,options={}){
@@ -61,6 +66,21 @@ function captureWorld(battle,result){
 }
 function battleState(){const r=battleRoot();if(!r)return {active:false};const result={active:true,battleId:ensureBattle(r.battle),scene:readProps(r.scene,['LogicFrame','FramePerSecond','PauseUpdate','BattleState','IsBulletTime','SelectedSkillIndex']),battle:readProps(r.battle,['CurrentFrame','RemainGameTimeFrame','StageId','GroundId','BattleType','PlayerHasSurvivor','IsPlayerWin']),coverage:{complete:false}};const setting=invoke(r.battle,'get_Setting');result.initial=readProps(setting,['RandomSeed','BattleDurationInFrame','StageId','EnvironmentType']);const group=invoke(r.battle,'get_PlayerGroup');if(!group.isNull()){const manager=invoke(group,'get_PlayerSkillCardManager');result.cards=cardsSnapshot(manager);}result.entities=collection(invoke(r.battle,'get_AllActiveCharacters')).map(e=>({type:typeName(a.objectClass(e)),...readProps(e,['EntityId','Name','Alive','GroupTag','HitPoint','MaxHitPoint','Position2D','PositionVisual','Direction','CurrentBehavior','CurrentActionState','Level','Grade'])}));captureWorld(r.battle,result);try{result.summary=readProps(invoke(ref(r.scene,'logicComponent'),'get_Summary'),['EndType','EndFrame','Winner']);}catch(error){result.summary={unavailable:String(error)};}return result;}
 const core={event:cls('UnityEngine.EventSystems','EventSystem'),resources:cls('UnityEngine','Resources'),gameObject:cls('UnityEngine','GameObject'),selectable:cls('UnityEngine.UI','Selectable'),application:cls('UnityEngine','Application'),time:cls('UnityEngine','Time'),screen:cls('UnityEngine','Screen')};
+const windowHooks=[];let windowWidth=640,windowHeight=360,windowOverrides=0;
+const resolveEngineCall=api('resolve_icall','pointer',['pointer']);
+const resolutionCall=resolveEngineCall(Memory.allocUtf8String('UnityEngine.Screen::SetResolution'));
+const fullScreenModeCall=resolveEngineCall(Memory.allocUtf8String('UnityEngine.Screen::set_fullScreenMode'));
+if(globalThis.baClientVersion==='1.96.485453'){
+ const it=Memory.alloc(8),seen=new Set();it.writePointer(ptr(0));
+ for(;;){const m=a.classMethods(core.screen,it);if(m.isNull())break;
+  const name=a.methodName(m).readUtf8String(),n=a.paramCount(m);
+  if(!name.startsWith('SetResolution')||n<3||a.typeName(a.param(m,0)).readUtf8String()!=='System.Int32'||a.typeName(a.param(m,1)).readUtf8String()!=='System.Int32')continue;
+  const mode=a.typeName(a.param(m,2)).readUtf8String();if(!['System.Boolean','UnityEngine.FullScreenMode'].includes(mode))continue;
+  const address=m.readPointer();if(address.isNull()||seen.has(address.toString()))continue;seen.add(address.toString());
+  windowHooks.push(Interceptor.attach(address,{onEnter(args){args[0]=ptr(windowWidth);args[1]=ptr(windowHeight);args[2]=ptr(mode==='System.Boolean'?0:3);windowOverrides++;}}));
+ }
+ if(!resolutionCall.isNull()&&!seen.has(resolutionCall.toString()))windowHooks.push(Interceptor.attach(resolutionCall,{onEnter(args){args[0]=ptr(windowWidth);args[1]=ptr(windowHeight);args[2]=ptr(3);windowOverrides++;}}));
+}
 core.ngui=cls('','UICamera');
 let ticks=0,queue=[],closing=false;
 const inputTrace=[];
@@ -73,9 +93,10 @@ battleHooks.push(Interceptor.attach(method(battleClass,'Update',0).readPointer()
 for(const [name,kind,props] of [['OnPlayerSkillCardUsed','skill_used',['CharacterId','Cost','GroupId','Level','GroupTag']],['OnPlayerSkillCardCostAdded','cost_added',[]],['OnSkillCardRedrawed','card_redrawn',[]]]){
  battleHooks.push(Interceptor.attach(method(battleClass,name,1).readPointer(),{onEnter(args){try{let data=props.length?readProps(args[1],props):graph(args[1],{depth:1,nodes:12,items:8,budgetMs:5});if(kind==='card_redrawn')data=cardSnapshot(invoke(args[1],'get_SkillCard'));logBattleEvent(kind,args[0],data);}catch(e){send({type:'capture-error',kind,error:String(e)})}}}));
 }
-const cardManagerClass=cls('MX.Logic.Battles','O1e14c1609b6c7e47d36d01a3714796609068ffe2708d278b7ab1bc7372003e26');
+const playerGroupClass=cls('MX.Logic.Battles','PlayerGroup');
+const cardManagerClass=a.classFromType(a.methodReturnType(method(playerGroupClass,'get_PlayerSkillCardManager',0)));
 battleHooks.push(Interceptor.attach(method(cardManagerClass,'OnSkillCardEvent',1).readPointer(),{onEnter(args){try{const card=invoke(args[1],'get_SkillCard');logBattleEvent('card_state',invoke(args[0],'get_Battle'),{...readProps(args[1],['Index','State','GroupTag']),card:cardSnapshot(card)});}catch(e){send({type:'capture-error',kind:'card_state',error:String(e)})}}}));
-battleHooks.push(Interceptor.attach(method(cls('','UISkillCard'),'set_CurState',1).readPointer(),{onEnter(args){this.ui=args[0]},onLeave(){try{const manager=ref(this.ui,'<skillCardManager>k__BackingField');if(manager.isNull())return;const card=ref(this.ui,'O17bd0c2e6eed1e7774fa4d1d45ec65fa740cc06f63d371ba5988294a2b08ad8f');logBattleEvent('card_ui_state',invoke(manager,'get_Battle'),{state:simple(invoke(this.ui,'get_CurState')),card:card.isNull()?null:readProps(card,['CharacterId','OwnerEntityId','HandIndex']),...fieldsPlain(this.ui,['isWaiting','<isTweenPlaying>k__BackingField'])});}catch(e){send({type:'capture-error',kind:'card_ui_state',error:String(e)})}}}));
+battleHooks.push(Interceptor.attach(method(cls('','UISkillCard'),'set_CurState',1).readPointer(),{onEnter(args){this.ui=args[0]},onLeave(){try{const manager=ref(this.ui,'<skillCardManager>k__BackingField');if(manager.isNull())return;const card=ref(this.ui,uiCardField);logBattleEvent('card_ui_state',invoke(manager,'get_Battle'),{state:simple(invoke(this.ui,'get_CurState')),card:card.isNull()?null:readProps(card,['CharacterId','OwnerEntityId','HandIndex']),...fieldsPlain(this.ui,['isWaiting','<isTweenPlaying>k__BackingField'])});}catch(e){send({type:'capture-error',kind:'card_ui_state',error:String(e)})}}}));
 const pressHook=Interceptor.attach(method(cls('','MXButton'),'OnPress',1).readPointer(),{onEnter(args){inputTrace.push({pressed:args[1].toInt32(),time:Date.now()});if(inputTrace.length>20)inputTrace.shift();}});
 let backgroundBefore=null;
 const hook=Interceptor.attach(method(core.event,'Update',0).readPointer(),{onLeave(){ticks++;const jobs=queue.splice(0,1);for(const job of jobs){if(job.cancelled)continue;try{job.resolve(job.fn());}catch(e){job.reject(e);}}}});
@@ -126,10 +147,33 @@ function ui(){const rows=[];const counts={};for(const kind of ['MXButton','UIBut
 function roster(){const out=[];for(const slot of findAll(cls('','UIPopupFormationCharSlot'))){const go=invoke(slot,'get_gameObject');if(!bool(invoke(go,'get_activeInHierarchy')))continue;const card=ref(slot,'CharacterCard'),character=invoke(card,'get_CharacterObject');if(character.isNull())continue;const db=invoke(character,'get_DB');out.push({id:num(invoke(go,'GetInstanceID')),path:goPath(go),point:point(go),selected:bool(invoke(slot,'get_IsSelect')),character:readProps(db,['UniqueId','ServerId','Level','StarGrade','ExSkillLevel','PublicSkillLevel','PassiveSkillLevel','ExtraPassiveSkillLevel']),...readProps(character,['WeaponStarGrade','WeaponLevel','GearTier'])});}return {slots:out,coverage:{complete:false,scope:'active formation inventory slots; virtualized slots require scrolling'}};}
 a.stringNew=api('string_new','pointer',['pointer']);
 rpc.exports={
+ closewebnotice(){return main(()=>{
+  const expected='NXPWebView(Clone)/Overlay/Window/Header/CloseButton';
+  const matches=findAll(cls('UnityEngine.UI','Button')).filter(button=>{const go=invoke(button,'get_gameObject');return bool(invoke(go,'get_activeInHierarchy'))&&goPath(go)===expected;});
+  if(matches.length!==1)throw Error('ONE_VISIBLE_WEB_NOTICE_CLOSE_BUTTON_REQUIRED');
+  if(!bool(invoke(matches[0],'get_interactable')))throw Error('WEB_NOTICE_CLOSE_BUTTON_DISABLED');
+  invoke(invoke(matches[0],'get_onClick'),'Invoke');
+  return {invoked:true,path:expected,backend:'native Unity Button.onClick'};
+ })},
+ display(width,height){return main(()=>{
+  if(!Number.isInteger(width)||!Number.isInteger(height)||width<640||width>960||height<360||height>540)throw Error('SMALL_WINDOW_DIMENSIONS_REQUIRED');
+  windowWidth=width;windowHeight=height;
+  const it=Memory.alloc(8);it.writePointer(ptr(0));let chosen=null;
+  for(;;){const m=a.classMethods(core.screen,it);if(m.isNull())break;
+   if(a.methodName(m).readUtf8String()==='SetResolution'&&a.paramCount(m)===3&&a.typeName(a.param(m,2)).readUtf8String()==='System.Boolean'){chosen=m;break;}}
+  if(!chosen)throw Error('WINDOWED_SET_RESOLUTION_SIGNATURE_NOT_FOUND');
+  call(core.application,'set_runInBackground',null,[val('bool',true)]);
+  const signatures=[];const signatureIt=Memory.alloc(8);signatureIt.writePointer(ptr(0));
+  for(;;){const m=a.classMethods(core.screen,signatureIt);if(m.isNull())break;if(a.methodName(m).readUtf8String()==='SetResolution')signatures.push(Array.from({length:a.paramCount(m)},(_,i)=>a.typeName(a.param(m,i)).readUtf8String()).join(','));}
+  if(resolutionCall.isNull()||fullScreenModeCall.isNull()||!signatures.includes('System.Int32,System.Int32,UnityEngine.FullScreenMode,System.Int32'))throw Error('NATIVE_RESOLUTION_SIGNATURE_NOT_VERIFIED');
+  new NativeFunction(fullScreenModeCall,'void',['int'])(3);
+  new NativeFunction(resolutionCall,'void',['int','int','int','int'])(width,height,3,60);
+  return {requested:{width,height,fullscreen:false},beforeNextFrame:state()};
+ })},
  runtimedata(action,options={}){return main(()=>runtimeData(action,options))},
  roster(){return main(()=>{const out=roster();out.mulligan=[];for(const card of findAll(cls('','UIMulliganCardInfo'))){const go=invoke(card,'get_gameObject');if(!bool(invoke(go,'get_activeInHierarchy')))continue;const c=invoke(card,'get_ChracterObject');if(c.isNull())continue;const label=ref(card,'mulliganIndexLabel');out.mulligan.push({id:num(invoke(go,'GetInstanceID')),path:goPath(go),selected:bool(invoke(card,'get_IsSelected')),index:label.isNull()?null:text(invoke(label,'get_text')),character:readProps(invoke(c,'get_DB'),['UniqueId'])});}out.formationCards=[];for(const card of findAll(cls('','UICharacterCard'))){const go=invoke(card,'get_gameObject');if(!bool(invoke(go,'get_activeInHierarchy')))continue;const path=goPath(go);if(!path.includes('/Bottom/Normal/'))continue;const character=invoke(card,'get_CharacterObject');if(character.isNull())continue;out.formationCards.push({path,character:readProps(invoke(character,'get_DB'),['UniqueId','ServerId','Level','StarGrade'])});}return out;})},
  settext(selector,value){return main(()=>{assertUIInput();if(typeof value!=='string'||value.length>1024)throw Error('INVALID_TEXT');const c=resolveControl(selector);const input=invoke(c.go,'GetComponent',[a.typeObject(a.classType(cls('','UIInput')))]);if(input.isNull())throw Error('NOT_TEXT_INPUT');invoke(input,'set_value',[a.stringNew(Memory.allocUtf8String(value))]);return {value:text(invoke(input,'get_value'))};})},
- info(){return {pid:Process.id,updates:ticks,bridge:'experimental',version:'1.96.480345',sourceSha256:globalThis.baAgentSourceSha256??null,inputTrace,coverageComplete:false}},
+ info(){return {pid:Process.id,updates:ticks,bridge:'experimental',version:globalThis.baClientVersion??'1.96.480345',sourceSha256:globalThis.baAgentSourceSha256??null,inputTrace,windowGuard:{hooks:windowHooks.length,overrides:windowOverrides,width:windowWidth,height:windowHeight},coverageComplete:false}},
  state(){return main(state)},
  inputstate(){return main(()=>graph(a.fieldObject(field(cls('','UIManager'),'CanInputLayer'),ptr(0)),{depth:5,nodes:150,items:20}))},
  renderstate(){return main(()=>{const manager=findAll(cls('','UIManager'))[0];const last=ref(manager,'<LastOpenUI>k__BackingField');const ani=ref(last,'ChangeUIAni');const clip=invoke(ani,'get_clip');const out={frame:nowFrame(),focus:scalar(call(core.application,'get_isFocused')),last:typeName(a.objectClass(last)),animation:readProps(ani,['isPlaying','enabled','cullingType']),clip:readProps(clip,['name','length'])};const animState=invoke(ani,'get_Item',[invoke(clip,'get_name')]);out.state=readProps(animState,['enabled','normalizedTime','time','speed','length']);return out;})},
@@ -144,5 +188,5 @@ rpc.exports={
  schema(ns,name){return schema(ns,name)},
  background(enabled){return main(()=>{if(backgroundBefore===null)backgroundBefore=bool(call(core.application,'get_runInBackground'));call(core.application,'set_runInBackground',null,[val('bool',enabled)]);return state();})},
  async release(){return releaseInput()},
- async shutdown(){await releaseInput();return main(()=>{inputAuditStop();if(backgroundBefore!==null)call(core.application,'set_runInBackground',null,[val('bool',backgroundBefore)]);for(const id of [...simulations.keys()])dropSimulation(id);closing=true;inputHooks.forEach(h=>h.detach());battleHooks.forEach(h=>h.detach());if(observedHandle)a.gcFree(observedHandle);pressHook.detach();hook.detach();return {detached:true};})}
+ async shutdown(){await releaseInput();return main(()=>{inputAuditStop();if(backgroundBefore!==null)call(core.application,'set_runInBackground',null,[val('bool',backgroundBefore)]);for(const id of [...simulations.keys()])dropSimulation(id);closing=true;inputHooks.forEach(h=>h.detach());battleHooks.forEach(h=>h.detach());windowHooks.forEach(h=>h.detach());if(observedHandle)a.gcFree(observedHandle);pressHook.detach();hook.detach();return {detached:true};})}
 };

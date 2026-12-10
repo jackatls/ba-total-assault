@@ -7,12 +7,12 @@ const install = JSON.parse(fs.readFileSync(path.join(work, 'install.json'), 'utf
 const server = path.join(work, 'server');
 const configDir = path.join(server, 'Config');
 const sha = file => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
-const expected = 'dabc629e989728a8083ec9eac551e07aa41406d55facd535c071a4dd860ce3b0';
+const {identifyMetadata} = require('./client-build.cjs');
 const metadata = path.join(install.gameDirectory, 'BlueArchive_Data/il2cpp_data/Metadata/global-metadata.dat');
 const metadataHash = sha(metadata);
 const patchStateFile = path.join(work, 'private', 'gateway-key-state.json');
 const patchState = fs.existsSync(patchStateFile) ? JSON.parse(fs.readFileSync(patchStateFile,'utf8')) : null;
-if (metadataHash !== expected && (!patchState || metadataHash !== patchState.patchedSha256 || path.resolve(patchState.target) !== path.resolve(metadata))) throw Error('Unsupported or modified client metadata. This kit requires the verified 480345 build; restore your original client before preparing a new install.');
+const {version: clientVersion, build, originalSha256: expected} = identifyMetadata(metadataHash, metadata, patchState);
 fs.mkdirSync(configDir, {recursive:true});
 fs.mkdirSync(path.join(work,'private'), {recursive:true});
 const publicFile = path.join(configDir,'GatewayPublicKey.pem');
@@ -42,12 +42,12 @@ for (const relative of resources) {
 const configFile=path.join(configDir,'Config.json');
 const previous=fs.existsSync(configFile)?JSON.parse(fs.readFileSync(configFile,'utf8').replace(/^\uFEFF/,'')):{};
 const config={...previous,ServerConfiguration:{...previous.ServerConfiguration,
- GameVersion:'1.96.480345',AuthCurrentVersion:480345,ClientInstallDirectory:install.gameDirectory,
+ GameVersion:clientVersion,AuthCurrentVersion:build,ClientInstallDirectory:install.gameDirectory,
  HostAddress:'127.0.0.1',HostPort:String(install.apiPort||5000),GatewayPort:String(install.gatewayPort||5100),EnableGateway:true,
  AutoPatchClientMetadata:false,AutoPatchClientSteamOffline:false,AutoPatchClientGamescaleIas:false,AutoPatchClientInfaceConfig:false,
  AutoManageGrap64:false,AutoPatchClientBanners:false,AutoPatchClientStoreUrl:false,
  AutoCheckVersion:false,AutoUpdateVersion:false,AutoUpdateResources:false,UseCustomExcel:true,
- OverrideVersionId:'480345-local',OverrideCdnBaseUrl:`http://127.0.0.1:${install.apiPort||5000}/local-resources`,
+ VersionId:`${build}-local`,OverrideVersionId:`${build}-local`,OverrideCdnBaseUrl:`http://127.0.0.1:${install.apiPort||5000}/local-resources`,
  WorldRaidCoordinatorUrl:'',RegionDisplayText:'',SQLProvider:'SQLite3',SQLConnectionString:'Data Source=shittim.sqlite3',
  BypassAuthentication:false,UseEncryption:false,ExcelDbSqlCipherKey:'',
  PacketLogging:{RequestPacket:true,ResponsePacket:false,WireDump:false}
@@ -57,6 +57,6 @@ const api=`http://127.0.0.1:${install.apiPort||5000}/api/`,gateway=`http://127.0
 const groups=[{Name:'review',ApiUrl:api,GatewayUrl:gateway,DisableWebviewBanner:true,NXSID:'stage-review'},
  {Name:'stage-beta',ApiUrl:api,GatewayUrl:gateway,DisableWebviewBanner:true,NXSID:'stage-beta'},
  {Name:'live',ApiUrl:api,GatewayUrl:gateway,OverrideConnectionGroups:['kr','tw','asia','na','global'].map(Name=>({Name,ApiUrl:api,GatewayUrl:gateway,NXSID:'live-'+Name}))}];
-fs.writeFileSync(path.join(configDir,'ServerInfoConfig.json'),JSON.stringify({DefaultConnectionGroup:'live',DefaultConnectionMode:'no',ConnectionGroupsJson:JSON.stringify(groups),Desc:'1.96.480345'},null,2));
-fs.writeFileSync(path.join(work,'prepared.json'),JSON.stringify({clientVersion:'1.96.480345',originalMetadataSha256:expected,resources:resources.map(r=>({path:r,sha256:sha(path.join(sourceResources,r))})),publicKeySha256:sha(publicFile)},null,2));
+fs.writeFileSync(path.join(configDir,'ServerInfoConfig.json'),JSON.stringify({DefaultConnectionGroup:'live',DefaultConnectionMode:'no',ConnectionGroupsJson:JSON.stringify(groups),Desc:clientVersion},null,2));
+fs.writeFileSync(path.join(work,'prepared.json'),JSON.stringify({clientVersion,originalMetadataSha256:expected,resources:resources.map(r=>({path:r,sha256:sha(path.join(sourceResources,r))})),publicKeySha256:sha(publicFile)},null,2));
 console.log('Prepared version-locked configuration, four resource files and a local RSA key pair. Secret values omitted.');
