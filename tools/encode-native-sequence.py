@@ -64,7 +64,7 @@ def main():
     if count != len(rows):
         raise ValueError('Decoded frame count differs')
     receipt = {'schema': 'ba-native-sequence-video-v1', 'source': 'private-server-native-render',
-               'split': 'development', 'review_status': 'unreviewed', 'video_sha256': digest(destination.read_bytes()),
+               'split': source['split'], 'context': source.get('context'), 'review_status': 'unreviewed', 'video_sha256': digest(destination.read_bytes()),
                'sequence_sha256': digest(manifest_bytes), 'frames': count, 'width': source['width'],
                'height': source['height'], 'clock_scope': source['clockScope'],
                'pixel_roundtrip_all_frames': True, 'request_pts_roundtrip_all_frames': True,

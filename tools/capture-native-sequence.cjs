@@ -8,6 +8,8 @@ async function main(){
  const output=path.resolve(process.argv[2]||''),seconds=Number(process.argv[3]);
  if(!process.argv[2]||!Number.isFinite(seconds)||seconds<1||seconds>30)throw Error('NEW_DIRECTORY_AND_1_TO_30_SECONDS_REQUIRED');
  const info=await request('info'),state=await request('state'),battle=await request('battle'),graphics=await request('graphics');
+ const context=process.argv[4]?JSON.parse(fs.readFileSync(process.argv[4],'utf8').replace(/^\uFEFF/,'')):null;
+ if(context&&(!['train','development','test'].includes(context.split)||String(context.stageId)!==String(battle.result?.initial?.StageId)||!context.sceneGroup))throw Error('CAPTURE_CONTEXT_DOES_NOT_MATCH_NATIVE_SCENE');
  if(!info.ok||info.result.version!=='1.96.485453'||!state.ok||state.result.screen.fullScreen)throw Error('SUPPORTED_WINDOWED_BRIDGE_REQUIRED');
  if(!graphics.ok||graphics.result.device.DeviceWidth!==640||graphics.result.device.DeviceHeight!==360||graphics.result.device.NeedsTopBottomLetterBox)throw Error('NATIVE_GRAPHICS_CACHE_MISMATCH');
  fs.mkdirSync(output);fs.writeFileSync(path.join(output,'initial.json'),JSON.stringify({info:info.result,state:state.result,battle:battle.result,graphics:graphics.result},null,2));
@@ -62,7 +64,7 @@ async function main(){
    if(bytes.readUInt32BE(16)!==640||bytes.readUInt32BE(20)!==360)throw Error('PNG_GEOMETRY_DIFFERS');
    row.sha256=crypto.createHash('sha256').update(bytes).digest('hex');row.bytes=bytes.length;
   }
-  const receipt={schema:'ba-native-png-sequence-probe-v1',source:'private-server-native-render',split:'development',reviewStatus:'unreviewed',
+  const receipt={schema:'ba-native-png-sequence-probe-v1',source:'private-server-native-render',split:context?.split??'development',context,reviewStatus:'unreviewed',
    ...result,requestedSeconds:seconds,width:640,height:360,
    clockScope:'QPC at screenshot request, NOT compositor/presentation timestamps; visual frame and event alignment remains to be reviewed.',
    skippedUnityFrames:result.rows.slice(1).reduce((sum,r,i)=>sum+r.requestedUnityFrame-result.rows[i].requestedUnityFrame-1,0)};
