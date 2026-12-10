@@ -1,4 +1,4 @@
-﻿[CmdletBinding()]
+[CmdletBinding()]
 param(
     [Parameter(Mandatory=$true)]
     [ValidateSet('Prepare','ReadKey','Configure','Start','Check','Stop','Restore')][string]$Phase,
@@ -164,7 +164,7 @@ if ($Phase -eq 'Prepare' -and (Test-Path -LiteralPath (Join-Path $root 'release-
 }
 
 if ($Phase -eq 'Prepare') {
-    $patchNames=@('shittim-steam-480345-sdk.patch','shittim-steam-480345-ims-identity.patch','shittim-steam-480345-permanent-raid.patch')
+    $patchNames=@('shittim-steam-480345-sdk.patch','shittim-steam-480345-ims-identity.patch','shittim-steam-480345-permanent-raid.patch','shittim-local-capture-idle.patch')
     $patchRevision=($patchNames | ForEach-Object {(Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $root ('patches\'+$_))).Hash}) -join ':'
     $sourceMarker = Join-Path $work 'source-ready.json'
     if ((Test-Path -LiteralPath $sourceMarker) -and (Read-Json $sourceMarker).patchRevision -ne $patchRevision) {
