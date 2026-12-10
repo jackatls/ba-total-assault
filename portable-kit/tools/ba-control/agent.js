@@ -39,6 +39,7 @@ function fieldsPlain(o,names){const result={};for(const n of names)try{result[n]
 function cardSnapshot(card){if(card.isNull())return null;const row={type:typeName(a.objectClass(card)),...readProps(card,['CharacterId','OwnerEntityId','CastCharacterId','SkillGroupId','SkillLevel','State','HandIndex','CoolTime','RemainCoolTime','CostUsed','SkillRemainCount','IsCopyCard','BaseCostLength','MinBaseCost']),...fieldsPlain(card,['SkillCardUniqueId','SelectedSkillIndex','CopyUseCount','CopyUseMaxCount'])};row.costOptions=[];if(typeof row.BaseCostLength==='number')for(let i=0;i<row.BaseCostLength;i++)row.costOptions.push({index:i,base:scalar(invoke(card,'GetBaseCost',[val('i32',i)])),extra:scalar(invoke(card,'GetExtraCost',[val('i32',i)]))});const owner=invoke(card,'get_OwnerEntity');if(!owner.isNull())row.owner=readProps(owner,['EntityId','Alive','CurrentActionState','CurrentBehavior']);return row;}
 function cardsSnapshot(manager,includeUI=true){
  const out={manager:readProps(manager,['CostPerFrame','IsRegenBan','IsAutoUse','LastSkillUseIndex','IsBulletTime']),costFields:fieldsPlain(manager,costFieldNames),hand:[],deck:[],ui:[]};
+ out.currentCostField=costFieldNames[2];out.currentCost=out.costFields[out.currentCostField];
  for(const [index,slot] of collection(invoke(manager,'get_Hand')).entries())out.hand.push({index,slotCoolFrame:simple(fieldObject(slot,'SlotCoolFrame')),card:cardSnapshot(ref(slot,'SkillCard'))});
  out.deck=collection(invoke(manager,'get_Deck')).map(cardSnapshot);
  if(includeUI)for(const u of findAll(cls('','UISkillCard'))){const go=invoke(u,'get_gameObject');if(!bool(invoke(go,'get_activeInHierarchy')))continue;const card=ref(u,uiCardField);if(card.isNull())continue;const row={id:num(invoke(go,'GetInstanceID')),path:goPath(go),cardId:simple(fieldObject(card,'SkillCardUniqueId')),state:simple(invoke(u,'get_CurState')),dimmed:bool(invoke(u,'IsDimed',[card])),...fieldsPlain(u,['isWaiting','<isTweenPlaying>k__BackingField','Selected','isPressStarted'])};try{row.point=point(go)}catch(error){row.pointError=String(error)}const pending=ref(u,'snapshotQueue');row.pendingSnapshots=scalar(invoke(pending,'get_Count'));for(const n of ['Enable','Disable','Cancel','Parcel']){const x=ref(u,n);row[n]=!x.isNull()&&bool(invoke(x,'get_activeInHierarchy'));}out.ui.push(row);}
@@ -80,6 +81,14 @@ if(globalThis.baClientVersion==='1.96.485453'){
   windowHooks.push(Interceptor.attach(address,{onEnter(args){args[0]=ptr(windowWidth);args[1]=ptr(windowHeight);args[2]=ptr(mode==='System.Boolean'?0:3);windowOverrides++;}}));
  }
  if(!resolutionCall.isNull()&&!seen.has(resolutionCall.toString()))windowHooks.push(Interceptor.attach(resolutionCall,{onEnter(args){args[0]=ptr(windowWidth);args[1]=ptr(windowHeight);args[2]=ptr(3);windowOverrides++;}}));
+ // The PC client also resizes through Win32Native without calling Unity SetResolution.
+ const resizeClass=cls('Win32Native','ResizeWindow'),controllerClass=cls('Win32Native','ScreenController');
+ for(const name of ['SetExactWindowSize','SyncLastSize'])windowHooks.push(Interceptor.attach(method(resizeClass,name,2).readPointer(),{
+  onEnter(args){args[1]=ptr(windowWidth);args[2]=ptr(windowHeight);windowOverrides++;}
+ }));
+ windowHooks.push(Interceptor.attach(method(controllerClass,'SetOptions',2).readPointer(),{
+  onEnter(args){args[1]=ptr(1);args[2]=ptr(1);}
+ }));
 }
 core.ngui=cls('','UICamera');
 let ticks=0,queue=[],closing=false;
@@ -146,7 +155,47 @@ function clickStart(selector){
 function ui(){const rows=[];const counts={};for(const kind of ['MXButton','UIButton','UIToggle','UISlider','UIInput','UIScrollView']){const objects=findAll(cls('',kind));counts[kind]=objects.length;for(const s of objects){try{const go=invoke(s,'get_gameObject');if(!bool(invoke(go,'get_activeInHierarchy')))continue;const row={id:num(invoke(go,'GetInstanceID')),path:goPath(go),type:typeName(a.objectClass(s)),enabled:bool(invoke(s,'get_enabled'))};try{row.point=point(go)}catch(e){row.pointError=String(e)}if(kind==='MXButton'){row.interactable=bool(invoke(s,'get_isColliderEnabled'));const label=ref(s,'label');if(!label.isNull())row.text=text(invoke(label,'get_text'));}rows.push(row);}catch(e){rows.push({error:String(e),kind})}}}return {state:state(),controls:rows,counts,coverage:{ngui:'active known controls',customPointerHandlers:'not yet enumerated',complete:false}};}
 function roster(){const out=[];for(const slot of findAll(cls('','UIPopupFormationCharSlot'))){const go=invoke(slot,'get_gameObject');if(!bool(invoke(go,'get_activeInHierarchy')))continue;const card=ref(slot,'CharacterCard'),character=invoke(card,'get_CharacterObject');if(character.isNull())continue;const db=invoke(character,'get_DB');out.push({id:num(invoke(go,'GetInstanceID')),path:goPath(go),point:point(go),selected:bool(invoke(slot,'get_IsSelect')),character:readProps(db,['UniqueId','ServerId','Level','StarGrade','ExSkillLevel','PublicSkillLevel','PassiveSkillLevel','ExtraPassiveSkillLevel']),...readProps(character,['WeaponStarGrade','WeaponLevel','GearTier'])});}return {slots:out,coverage:{complete:false,scope:'active formation inventory slots; virtualized slots require scrolling'}};}
 a.stringNew=api('string_new','pointer',['pointer']);
+function nativeGraphics(){
+ if(globalThis.baClientVersion!=='1.96.485453')throw Error('GRAPHICS_INSPECTION_REQUIRES_485453');
+ const resize=staticValue(cls('Win32Native','ResizeWindow'),'s_instance').readPointer();
+ if(resize.isNull())throw Error('NATIVE_WINDOW_CONTROLLER_NOT_READY');
+ const manager=invoke(ref(resize,'onSizeChanged'),'get_Target');
+ if(manager.isNull()||typeName(a.objectClass(manager))!=='.GraphicsManager')throw Error('GRAPHICS_MANAGER_NOT_READY');
+ return {resize,manager,controller:ref(resize,'screenController')};
+}
+function graphicsState(){
+ const {manager,controller}=nativeGraphics();
+ return {screen:state().screen,controller:readProps(controller,['ScreenMode','RatioType','CurrentAspect','IsFullScreen']),
+  device:readProps(manager,['DeviceWidth','DeviceHeight','DeviceAspect','NeedsTopBottomLetterBox']),
+  renderScale:scalar(fieldObject(manager,'currentRenderScale')),
+  mostNarrowAspect:scalar(call(cls('','ScreenService'),'get_MostNarrowAspectRatio'))};
+}
 rpc.exports={
+ graphics(){return main(graphicsState)},
+ syncdisplay(width,height){return main(()=>{
+  if(!Number.isInteger(width)||!Number.isInteger(height)||width<640||width>960||height<360||height>540)throw Error('SMALL_WINDOW_DIMENSIONS_REQUIRED');
+  const screen=state().screen;
+  if(screen.fullScreen||screen.width!==width||screen.height!==height)throw Error('RESTORE_PHYSICAL_WINDOW_BEFORE_SYNC');
+  const {manager,controller}=nativeGraphics();
+  invoke(controller,'SetOptions',[val('i32',1),val('i32',1)]);
+  invoke(manager,'StopChangeWindowCoroutine');
+  invoke(manager,'CacheDeviceScreenResolution',[val('i32',width),val('i32',height)]);
+  invoke(manager,'SetRenderScale',[val('f32',scalar(fieldObject(manager,'currentRenderScale')))]);
+  const changed=ref(manager,'OnScreenResolutionChanged');
+  if(!changed.isNull())invoke(changed,'Invoke');
+  // Recompute letterboxing using the game's own current aspect constraints.
+  invoke(manager,'ChangeMostNarrowAspectRatio',[val('f32',scalar(call(cls('','ScreenService'),'get_MostNarrowAspectRatio')))]);
+  return graphicsState();
+ })},
+ cardlayout(side){return main(()=>{
+  if(!['Left','Right'].includes(side))throw Error('CARD_LAYOUT_SIDE_REQUIRED');
+  if(battleRoot())throw Error('CARD_LAYOUT_REQUIRES_LOBBY');
+  const suffix='/UIPopup_Option_PC/Center/Popup/List/Game_Scroll View/Table_1/BattleBottomLeftHanded/Type_1/'+side;
+  const matches=findAll(cls('','UIToggle')).filter(toggle=>{const go=invoke(toggle,'get_gameObject');return bool(invoke(go,'get_activeInHierarchy'))&&goPath(go).endsWith(suffix);});
+  if(matches.length!==1)throw Error('OPEN_GAME_OPTIONS_REQUIRED');
+  invoke(matches[0],'set_value',[val('bool',true)]);
+  return {side,selected:bool(invoke(matches[0],'get_value')),backend:'native options UIToggle'};
+ })},
  closewebnotice(){return main(()=>{
   const expected='NXPWebView(Clone)/Overlay/Window/Header/CloseButton';
   const matches=findAll(cls('UnityEngine.UI','Button')).filter(button=>{const go=invoke(button,'get_gameObject');return bool(invoke(go,'get_activeInHierarchy'))&&goPath(go)===expected;});
@@ -158,6 +207,17 @@ rpc.exports={
  display(width,height){return main(()=>{
   if(!Number.isInteger(width)||!Number.isInteger(height)||width<640||width>960||height<360||height>540)throw Error('SMALL_WINDOW_DIMENSIONS_REQUIRED');
   windowWidth=width;windowHeight=height;
+  let gameWindow;
+  if(globalThis.baClientVersion==='1.96.485453'){
+   const resize=staticValue(cls('Win32Native','ResizeWindow'),'s_instance').readPointer();
+   if(resize.isNull())throw Error('NATIVE_WINDOW_CONTROLLER_NOT_READY');
+   const controller=ref(resize,'screenController');
+   // Verified native enums: ScreenModeType.Window=1, ScreenRatioType.Ratio169=1.
+   invoke(controller,'SetOptions',[val('i32',1),val('i32',1)]);
+   invoke(resize,'SetExactWindowSize',[val('i32',width),val('i32',height)]);
+   invoke(resize,'SyncLastSize',[val('i32',width),val('i32',height)]);
+   gameWindow=readProps(controller,['ScreenMode','RatioType','CurrentAspect','IsFullScreen']);
+  }
   const it=Memory.alloc(8);it.writePointer(ptr(0));let chosen=null;
   for(;;){const m=a.classMethods(core.screen,it);if(m.isNull())break;
    if(a.methodName(m).readUtf8String()==='SetResolution'&&a.paramCount(m)===3&&a.typeName(a.param(m,2)).readUtf8String()==='System.Boolean'){chosen=m;break;}}
@@ -168,7 +228,7 @@ rpc.exports={
   if(resolutionCall.isNull()||fullScreenModeCall.isNull()||!signatures.includes('System.Int32,System.Int32,UnityEngine.FullScreenMode,System.Int32'))throw Error('NATIVE_RESOLUTION_SIGNATURE_NOT_VERIFIED');
   new NativeFunction(fullScreenModeCall,'void',['int'])(3);
   new NativeFunction(resolutionCall,'void',['int','int','int','int'])(width,height,3,60);
-  return {requested:{width,height,fullscreen:false},beforeNextFrame:state()};
+  return {requested:{width,height,fullscreen:false},gameWindow,beforeNextFrame:state()};
  })},
  runtimedata(action,options={}){return main(()=>runtimeData(action,options))},
  roster(){return main(()=>{const out=roster();out.mulligan=[];for(const card of findAll(cls('','UIMulliganCardInfo'))){const go=invoke(card,'get_gameObject');if(!bool(invoke(go,'get_activeInHierarchy')))continue;const c=invoke(card,'get_ChracterObject');if(c.isNull())continue;const label=ref(card,'mulliganIndexLabel');out.mulligan.push({id:num(invoke(go,'GetInstanceID')),path:goPath(go),selected:bool(invoke(card,'get_IsSelected')),index:label.isNull()?null:text(invoke(label,'get_text')),character:readProps(invoke(c,'get_DB'),['UniqueId'])});}out.formationCards=[];for(const card of findAll(cls('','UICharacterCard'))){const go=invoke(card,'get_gameObject');if(!bool(invoke(go,'get_activeInHierarchy')))continue;const path=goPath(go);if(!path.includes('/Bottom/Normal/'))continue;const character=invoke(card,'get_CharacterObject');if(character.isNull())continue;out.formationCards.push({path,character:readProps(invoke(character,'get_DB'),['UniqueId','ServerId','Level','StarGrade'])});}return out;})},

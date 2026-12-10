@@ -10,8 +10,8 @@ async function createHost({directory, connect, port = 47834, onClosed = () => {}
   const sessionFile = path.join(directory, 'session.json');
   const token = crypto.randomBytes(32).toString('hex');
   let bridge, ready = false, closing;
-  const allowed = new Set(['info', 'state', 'display', 'renderstate', 'inputstate', 'ui', 'texts', 'schema', 'runtimedata',
-    'background', 'click', 'pointer', 'battle', 'inspect', 'release', 'events', 'project', 'roster', 'settext', 'simulation', 'inputaudit', 'closewebnotice']);
+  const allowed = new Set(['info', 'state', 'display', 'syncdisplay', 'graphics', 'renderstate', 'inputstate', 'ui', 'texts', 'schema', 'runtimedata',
+    'background', 'click', 'pointer', 'battle', 'inspect', 'release', 'events', 'project', 'roster', 'settext', 'simulation', 'inputaudit', 'closewebnotice', 'cardlayout']);
   const server = http.createServer(async (req, res) => {
     res.setHeader('Content-Type', 'application/json');
     if (req.method !== 'POST' || req.url !== '/rpc' || req.headers.authorization !== 'Bearer ' + token) {
