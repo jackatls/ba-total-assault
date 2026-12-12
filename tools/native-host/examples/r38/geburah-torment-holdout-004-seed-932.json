@@ -1,0 +1,1458 @@
+{
+  "schemaVersion": 1,
+  "stageId": "1122107",
+  "requireWin": false,
+  "timeoutMs": 600000,
+  "steps": [
+    {
+      "atFrame": 186,
+      "latestFrame": 216,
+      "card": {
+        "characterId": "16016"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    },
+    {
+      "atFrame": 269,
+      "latestFrame": 299,
+      "card": {
+        "characterId": "20040"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    },
+    {
+      "atFrame": 415,
+      "latestFrame": 445,
+      "card": {
+        "characterId": "10105"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    },
+    {
+      "atFrame": 642,
+      "latestFrame": 672,
+      "card": {
+        "characterId": "10007"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    },
+    {
+      "atFrame": 716,
+      "latestFrame": 746,
+      "card": {
+        "characterId": "20027"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    },
+    {
+      "atFrame": 909,
+      "latestFrame": 939,
+      "card": {
+        "characterId": "10106"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    },
+    {
+      "atFrame": 932,
+      "latestFrame": 962,
+      "card": {
+        "characterId": "10105"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    },
+    {
+      "atFrame": 1176,
+      "latestFrame": 1206,
+      "card": {
+        "characterId": "16016"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    },
+    {
+      "atFrame": 1218,
+      "latestFrame": 1248,
+      "card": {
+        "characterId": "20027"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    },
+    {
+      "atFrame": 1271,
+      "latestFrame": 1301,
+      "card": {
+        "characterId": "10007"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    },
+    {
+      "atFrame": 1388,
+      "latestFrame": 1418,
+      "card": {
+        "characterId": "10106"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    },
+    {
+      "atFrame": 1564,
+      "latestFrame": 1594,
+      "card": {
+        "characterId": "16016"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    },
+    {
+      "atFrame": 1752,
+      "latestFrame": 1782,
+      "card": {
+        "characterId": "20027"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    },
+    {
+      "atFrame": 1754,
+      "latestFrame": 1784,
+      "card": {
+        "characterId": "20040"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    },
+    {
+      "atFrame": 1900,
+      "latestFrame": 1930,
+      "card": {
+        "characterId": "10105"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    },
+    {
+      "atFrame": 2127,
+      "latestFrame": 2157,
+      "card": {
+        "characterId": "16016"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    },
+    {
+      "atFrame": 2222,
+      "latestFrame": 2252,
+      "card": {
+        "characterId": "10106"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    },
+    {
+      "atFrame": 2416,
+      "latestFrame": 2446,
+      "card": {
+        "characterId": "20027"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    },
+    {
+      "atFrame": 2438,
+      "latestFrame": 2468,
+      "card": {
+        "characterId": "16016"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    },
+    {
+      "atFrame": 2682,
+      "latestFrame": 2712,
+      "card": {
+        "characterId": "20040"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    },
+    {
+      "atFrame": 2723,
+      "latestFrame": 2753,
+      "card": {
+        "characterId": "20027"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    },
+    {
+      "atFrame": 2746,
+      "latestFrame": 2776,
+      "card": {
+        "characterId": "10106"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    },
+    {
+      "atFrame": 2863,
+      "latestFrame": 2893,
+      "card": {
+        "characterId": "16016"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    },
+    {
+      "atFrame": 3083,
+      "latestFrame": 3113,
+      "card": {
+        "characterId": "10105"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    },
+    {
+      "atFrame": 3259,
+      "latestFrame": 3289,
+      "card": {
+        "characterId": "20027"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    },
+    {
+      "atFrame": 3446,
+      "latestFrame": 3476,
+      "card": {
+        "characterId": "16016"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    },
+    {
+      "atFrame": 3449,
+      "latestFrame": 3479,
+      "card": {
+        "characterId": "10106"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    },
+    {
+      "atFrame": 3596,
+      "latestFrame": 3626,
+      "card": {
+        "characterId": "20040"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    },
+    {
+      "atFrame": 3822,
+      "latestFrame": 3852,
+      "card": {
+        "characterId": "10105"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    },
+    {
+      "atFrame": 3896,
+      "latestFrame": 3926,
+      "card": {
+        "characterId": "20027"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    },
+    {
+      "atFrame": 4089,
+      "latestFrame": 4119,
+      "card": {
+        "characterId": "16016"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    },
+    {
+      "atFrame": 4192,
+      "latestFrame": 4222,
+      "card": {
+        "characterId": "10105"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    },
+    {
+      "atFrame": 4436,
+      "latestFrame": 4466,
+      "card": {
+        "characterId": "10106"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    },
+    {
+      "atFrame": 4478,
+      "latestFrame": 4508,
+      "card": {
+        "characterId": "16016"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    },
+    {
+      "atFrame": 4573,
+      "latestFrame": 4603,
+      "card": {
+        "characterId": "20027"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    },
+    {
+      "atFrame": 4699,
+      "latestFrame": 4729,
+      "card": {
+        "characterId": "10105"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    },
+    {
+      "atFrame": 4889,
+      "latestFrame": 4919,
+      "card": {
+        "characterId": "16016"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    },
+    {
+      "atFrame": 5079,
+      "latestFrame": 5109,
+      "card": {
+        "characterId": "20027"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    },
+    {
+      "atFrame": 5206,
+      "latestFrame": 5236,
+      "card": {
+        "characterId": "20040"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    },
+    {
+      "atFrame": 5396,
+      "latestFrame": 5426,
+      "card": {
+        "characterId": "10106"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    },
+    {
+      "atFrame": 5623,
+      "latestFrame": 5653,
+      "card": {
+        "characterId": "10105"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    },
+    {
+      "atFrame": 5744,
+      "latestFrame": 5774,
+      "card": {
+        "characterId": "16016"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    },
+    {
+      "atFrame": 5938,
+      "latestFrame": 5968,
+      "card": {
+        "characterId": "20027"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    },
+    {
+      "atFrame": 6027,
+      "latestFrame": 6057,
+      "card": {
+        "characterId": "16016"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    },
+    {
+      "atFrame": 6271,
+      "latestFrame": 6301,
+      "card": {
+        "characterId": "20040"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    },
+    {
+      "atFrame": 6404,
+      "latestFrame": 6434,
+      "card": {
+        "characterId": "16016"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    },
+    {
+      "atFrame": 6545,
+      "latestFrame": 6575,
+      "card": {
+        "characterId": "20027"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    },
+    {
+      "atFrame": 6686,
+      "latestFrame": 6716,
+      "card": {
+        "characterId": "20040"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    },
+    {
+      "atFrame": 6915,
+      "latestFrame": 6945,
+      "card": {
+        "characterId": "20027"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    },
+    {
+      "atFrame": 7157,
+      "latestFrame": 7187,
+      "card": {
+        "characterId": "20040"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuidePosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "GuideDirection": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      }
+    }
+  ]
+}

@@ -133,6 +133,9 @@ class Runtime:
         method = self.method(klass, name.encode(), len(args))
         if not method:
             raise RuntimeError('Method not found: ' + name)
+        return self.invoke_resolved(method, name, obj, args)
+
+    def invoke_resolved(self, method, name, obj, args):
         exception = P()
         result = self.invoke(method, obj, (P * len(args))(*args) if args else None, C.byref(exception))
         if exception.value:

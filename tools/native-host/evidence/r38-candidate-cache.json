@@ -1,0 +1,26 @@
+{
+  "profile_sha256": "5f1f1a10a6fd6a1faae5f64eddf4cfc9378ddd9a1b4e46d0c0eafd45dd6956d6",
+  "reproduce": "python tools/native-host/audit-candidate-cache.py profile.json",
+  "key": [
+    "side",
+    "initial output count",
+    "ordered entity IDs passed to IsMatch"
+  ],
+  "test": "Compare ordered appends with the preceding native result for this key. Call positions are one-based probe rows, not frame numbers.",
+  "candidate_calls": 20229,
+  "is_match_calls": 167235,
+  "distinct_keys": 83,
+  "keys_with_conflicting_outputs": 28,
+  "minimum_errors_for_any_fixed_output_per_key": 846,
+  "shadow_hits": 20146,
+  "wrong_hits": 212,
+  "wrong_hits_with_unchanged_length": 13,
+  "first_mismatch": {
+    "previous_call": 25,
+    "current_call": 26,
+    "predicted_count": 1,
+    "actual_count": 4
+  },
+  "conclusion": "Reject this key. Identical inputs to the proposed key give different ordered appends.",
+  "scope": "Offline diagnostic only. The key requires the observed filter order. No timing, side-effect or RNG equivalence is inferred."
+}

@@ -57,7 +57,8 @@ def install_entity_traversal(runtime, game, library):
             code = bytes.fromhex('4c8b4520 41b9') + struct.pack('<I', index) + jump(target)
             C.memmove(address, code, len(code))
             dispatches[index] = address
-        name = 'live_sorted_native_entity_traversals'
+        name = ('versioned_native_entity_batches' if getattr(helper, 'ba_reset_entity_batch', None)
+                else 'live_sorted_native_entity_traversals')
 
     for index, (_, resume, restore) in enumerate(SITES, 1):
         address = page + index * 16

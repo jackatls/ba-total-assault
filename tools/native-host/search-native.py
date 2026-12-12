@@ -19,6 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from search_controller import SearchController
 from search_algorithm import optimize, random_program
 from search_objective import score_native_result
+from update_profiles import GROUPS, options
 
 RUNTIME = None
 RUNNER = None
@@ -31,9 +32,10 @@ def save(path, value):
 
 def evaluate(job):
     global RUNTIME, RUNNER, RUNTIME_KEY
-    key = tuple(str(Path(job[name]).resolve()) for name in ('game', 'data'))
+    settings = options(job.get('update_profile', 'native'), job.get('helpers'), job.get('entity_batch'))
+    key = (str(Path(job['game']).resolve()), str(Path(job['data']).resolve()), tuple(settings.items()))
     if RUNTIME_KEY is not None and key != RUNTIME_KEY:
-        raise RuntimeError('A persistent worker cannot change native runtime/data repositories')
+        raise RuntimeError('A persistent worker cannot change runtime, data or Update profile')
     RUNTIME_KEY = key
     if RUNNER is None:
         spec = importlib.util.spec_from_file_location('native_battle_runner', Path(__file__).with_name('run-battle.py'))
@@ -48,7 +50,10 @@ def evaluate(job):
         trace=False, profile_wait=False, plan=None, seed=job['seed'],
         stats=full, buffs=full, internals=full, support=full, queues=full, world=full,
         ground_visual_directions=True, release_observation_roots=True, release_battle_roots=True,
-        api_cache=True, engine=job.get('engine', 'native-direct'), defer_native_gc=job.get('defer_native_gc', False))
+        api_cache=True, engine=job.get('engine', 'native-direct'), defer_native_gc=job.get('defer_native_gc', False),
+        experimental_indexed_uses=job.get('experimental_indexed_uses', False),
+        experimental_observation_metadata=job.get('experimental_observation_metadata', False))
+    vars(args).update(settings)
     start = time.perf_counter()
     with (output / 'worker.log').open('w', encoding='utf-8') as log, contextlib.redirect_stdout(log), contextlib.redirect_stderr(log):
         try:
@@ -98,6 +103,11 @@ def main():
     parser.add_argument('--checkpoint', type=int, default=300)
     parser.add_argument('--engine', choices=('python', 'native-direct'), default='native-direct')
     parser.add_argument('--defer-native-gc', action='store_true', help='Defer collection during battle and include collection time in candidate timing')
+    parser.add_argument('--experimental-indexed-uses', action='store_true', help='Poll native cost-use count and tail between checkpoints')
+    parser.add_argument('--experimental-observation-metadata', action='store_true', help='Cache observation metadata within each battle')
+    parser.add_argument('--update-profile', choices=GROUPS, default='native', help='Opt into a benchmarked set of offline helpers')
+    parser.add_argument('--helpers', type=Path, help='Directory with compiled ba-*.dll helpers')
+    parser.add_argument('--entity-batch', type=Path, help='Versioned entity helper DLL for the batch Update profile')
     parser.add_argument('--method', choices=('batch', 'random', 'alns_uniform'), default='batch')
     parser.add_argument('--objective', choices=('win-frames', 'raid-progress'), default='win-frames')
     parser.add_argument('--refine-budget', type=int, default=128)
@@ -109,6 +119,9 @@ def main():
         parser.error('Battle seeds must be distinct native Int32 values')
     if args.defer_native_gc and args.checkpoint > 600:
         parser.error('Deferred native GC requires checkpoints at most 600 frames apart')
+    settings = options(args.update_profile, args.helpers, args.entity_batch)
+    if settings and args.engine != 'native-direct':
+        parser.error('Update profiles require native-direct')
     if args.method != 'batch' and (args.genomes or args.count < 256 or not 0 <= args.refine_budget <= args.count-256):
         parser.error('Search needs count >=256, valid refinement budget, no supplied genomes')
     args.output.mkdir(parents=True, exist_ok=False)
@@ -122,7 +135,8 @@ def main():
     for path in source_files:
         shutil.copyfile(path, args.output / 'source' / path.name)
     inputs = {str(p.resolve()): hashlib.sha256(p.read_bytes()).hexdigest()
-              for p in [args.fixture, *sorted(args.data.glob('*.json')),
+              for p in [args.fixture, *(p for p in settings.values() if isinstance(p, Path)),
+                        *sorted(args.data.glob('*.json')),
                         *sorted(p for p in args.game.rglob('*') if p.is_file())]}
     save(args.output / 'manifest.json', dict(arguments={k:str(v) if isinstance(v, Path) else v for k,v in vars(args).items()},
          source_sha256=source, input_sha256=inputs,
@@ -135,9 +149,12 @@ def main():
         if len(battle_seeds) > 1:
             folder += f'-seed-{seed}'
         return dict(id=i, game=str(args.game.resolve()), data=str(args.data.resolve()), fixture=str(args.fixture.resolve()),
+            update_profile=args.update_profile, helpers=str(args.helpers.resolve()) if args.helpers else None,
+            entity_batch=str(args.entity_batch.resolve()) if args.entity_batch else None,
             output=str((args.output / folder).resolve()), seed=seed, genome=genome,
             full=args.full, checkpoint=args.checkpoint, engine=args.engine, objective=args.objective,
-            defer_native_gc=args.defer_native_gc)
+            defer_native_gc=args.defer_native_gc, experimental_indexed_uses=args.experimental_indexed_uses,
+            experimental_observation_metadata=args.experimental_observation_metadata)
     started = time.perf_counter()
     results = []
     with ProcessPoolExecutor(args.workers, mp_context=multiprocessing.get_context('spawn')) as pool:

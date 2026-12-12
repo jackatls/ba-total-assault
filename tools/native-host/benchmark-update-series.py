@@ -1,0 +1,153 @@
+"""Run isolated, affinity-pinned standalone Update comparisons on Windows.
+
+Times cover a fresh battle after Begin, including input, state observations,
+logging, root release and post-battle GC. They do not include loading the
+runtime or preparing a new initial setting. See UPDATE-BENCHMARK.md.
+"""
+import argparse
+import ctypes as C
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import platform
+import statistics
+import subprocess
+import sys
+import time
+
+from update_profiles import GROUPS, profile
+
+HERE = Path(__file__).resolve().parent
+RICH = ('--internals', '--buffs', '--support', '--queues', '--boss-state')
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def save(path, value):
+    path.write_text(json.dumps(value, indent=2, allow_nan=False) + '\n', encoding='utf-8')
+
+
+def pin(cpu):
+    kernel = C.WinDLL('kernel32', use_last_error=True)
+    set_mask = kernel.SetProcessAffinityMask
+    set_mask.argtypes, set_mask.restype = [C.c_void_p, C.c_size_t], C.c_int
+    require(0 <= cpu < 8 * C.sizeof(C.c_size_t), 'Bad CPU index')
+    # Inherited by the launcher and its worker. Never change another process.
+    if not set_mask(C.c_void_p(-1), 1 << cpu):
+        raise C.WinError(C.get_last_error())
+
+
+def sample(path, args, index):
+    r = read(path / 'report.json')
+    c = read(path / 'configuration.json')
+    gc = read(path / 'native-gc.json')
+    require(r['completed'] and r['battle_executed'] and r['loop'] == 'native-direct'
+            and not r['original_exe_loaded'] and not r['unity_player_loaded']
+            and not r['timing_is_diagnostic'], 'Invalid worker or timing mode')
+    require(r['worker_affinity_mask'] == 1 << args.cpu, 'Worker affinity mismatch')
+    require(r['reused_data'] == (index > 0), 'Cold/warm classification mismatch')
+    require(c['initial']['RandomSeed'] == args.seed and c['checkpoint_frames'] == args.checkpoint,
+            'Seed or interval mismatch')
+    require(r['updates'] == args.frames and r['accepted_steps'] == r['planned_steps']
+            and r['accepted_steps'] == r['submitted_steps'], 'Incomplete battle')
+    if args.casts is not None:
+        require(r['accepted_steps'] == args.casts, 'Wrong number of EX casts')
+    with gzip.open(path / 'checkpoints.jsonl.gz', 'rb') as log:
+        states = hashlib.sha256()
+        count = 0
+        for line in log:
+            frame = json.loads(line)['battle']['CurrentFrame']
+            require(frame == min(count * args.checkpoint, args.frames), 'Missing checkpoint')
+            states.update(line)
+            count += 1
+    require(count == 1 + (args.frames + args.checkpoint - 1) // args.checkpoint, 'Wrong checkpoint count')
+    inputs = path / 'inputs.jsonl'
+    require(inputs.exists() or not r['accepted_steps'], 'Missing inputs')
+    timing = r['timings_ms']
+    return dict(warm=index > 0, updates=r['updates'], accepted=r['accepted_steps'],
+                frames_logged=count, checkpoints_sha256=states.hexdigest(),
+                inputs_sha256=digest(inputs.read_bytes() if inputs.exists() else b''),
+                casts_sha256=digest(json.dumps(r['casts'], sort_keys=True).encode()),
+                report_sha256=digest((path / 'report.json').read_bytes()),
+                worker_mask=r['worker_affinity_mask'], standalone=True,
+                host_compute_ms=timing['compute_with_host_calls'],
+                observed_ms=timing['battle_with_observation'], gc_ms=gc['maintenance_ms'],
+                total_ms=timing['battle_with_observation'] + gc['maintenance_ms'],
+                peak_private_bytes=gc['sampled_peak_private_bytes'],
+                polling=r['skill_polling'], metadata=r['observation_metadata'],
+                entity_batch=r.get('entity_batch'))
+
+
+def run(args):
+    pin(args.cpu)
+    args.output.mkdir(parents=True, exist_ok=False)
+    jobs, reference, warm = [], None, {}
+    result = dict(cpu_index=args.cpu, processor=platform.processor(), python=platform.python_version(),
+                  seed=args.seed, checkpoint=args.checkpoint, rich=args.rich, repeat=args.repeat,
+                  fixture_sha256=digest(args.fixture.read_bytes()), plan_sha256=digest(args.plan.read_bytes()),
+                  order=args.order, jobs=jobs)
+    for index, group in enumerate(args.order):
+        path = args.output / f'{index+1:02}-{group}'
+        flags = profile(group, args.helpers, args.entity_batch)
+        command = [sys.executable, '-B', str(HERE / 'run-battle.py'),
+                   '--game', str(args.game), '--data-dir', str(args.data_dir),
+                   '--fixture', str(args.fixture), '--plan', str(args.plan), '--seed', str(args.seed),
+                   '--engine', 'native-direct', '--ground-visual-directions', '--compress-checkpoints',
+                   '--release-observation-roots', '--release-battle-roots', '--defer-native-gc',
+                   '--repeat', str(args.repeat), '--checkpoint-frames', str(args.checkpoint),
+                   '--timeout-seconds', '1200', '--output', str(path), *flags]
+        if args.rich:
+            command.extend(RICH)
+        save(path.with_suffix('.command.json'), command)
+        start = time.perf_counter()
+        subprocess.run(command, check=True)
+        elapsed = time.perf_counter() - start
+        manifest = read(path / 'manifest.json')
+        files = sorted((Path(f['path']).name, f['sha256']) for f in manifest)
+        libraries = {name: sha for name, sha in files if name.endswith(('.dll', '.dat'))}
+        rows = [sample(path if args.repeat == 1 else path / f'run-{i+1:03}', args, i)
+                for i in range(args.repeat)]
+        for row in rows:
+            actual = tuple(row[key] for key in ('checkpoints_sha256', 'inputs_sha256', 'casts_sha256'))
+            if reference is None:
+                reference = actual
+            require(actual == reference, f'{path} changed state, inputs or casts')
+            if row['warm']:
+                warm.setdefault(group, []).append(row['total_ms'])
+        jobs.append(dict(group=group, process_seconds=elapsed, libraries=libraries,
+                         options=[Path(f).name if f.endswith('.dll') else f for f in flags],
+                         files_sha256=digest(json.dumps(files).encode()), rows=rows))
+        result['warm_ms'] = {name: dict(n=len(times), median=statistics.median(times),
+                                       minimum=min(times), maximum=max(times)) for name, times in warm.items()}
+        save(args.output / 'series.json', result)
+        print(path.name, [round(r['total_ms'], 3) for r in rows], flush=True)
+    print(json.dumps(result['warm_ms'], indent=2))
+
+
+if __name__ == '__main__':
+    p = argparse.ArgumentParser(description=__doc__)
+    for name in ('game', 'data-dir', 'fixture', 'helpers', 'output'):
+        p.add_argument('--' + name, type=Path, required=True)
+    p.add_argument('--entity-batch', type=Path)
+    p.add_argument('--plan', type=Path, default=HERE / 'examples/geburah-torment-best-axis.json')
+    p.add_argument('--seed', type=int, default=371)
+    p.add_argument('--frames', type=int, default=7200)
+    p.add_argument('--casts', type=int)
+    p.add_argument('--cpu', type=int, required=True)
+    p.add_argument('--repeat', type=int, default=4)
+    p.add_argument('--checkpoint', type=int, default=600)
+    p.add_argument('--rich', action='store_true')
+    p.add_argument('--order', nargs='+', choices=GROUPS, default=['legacy', 'host', 'host', 'legacy'])
+    run(p.parse_args())

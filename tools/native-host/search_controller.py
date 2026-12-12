@@ -59,11 +59,11 @@ class SearchController:
     def tick(self, frame, submit=True):
         o = self.obs
         if self.pending:
-            uses = o.skill_uses(self.wrapper)
-            if len(uses) > self.pending['before']:
-                if len(uses) != self.pending['before'] + 1 or uses[-1]['characterId'] != self.pending['characterId']:
+            count, last = o.poll_skills(self.wrapper, self.pending['before'])
+            if count > self.pending['before']:
+                if count != self.pending['before'] + 1 or last['characterId'] != self.pending['characterId']:
                     raise RuntimeError('Unexpected native auto-skill acceptance')
-                cast = dict(step=len(self.casts), inputFrame=self.pending['atFrame'], actual=uses[-1])
+                cast = dict(step=len(self.casts), inputFrame=self.pending['atFrame'], actual=last)
                 self.casts.append(cast)
                 self.log('accepted', cast)
                 self.pending = None
@@ -115,7 +115,7 @@ class SearchController:
                 self.next_frame = frame + 1
             return
         character = str(o.scalar(o.call(card, 'get_CharacterId')))
-        before = len(o.skill_uses(self.wrapper))
+        before, _ = o.poll_skills(self.wrapper)
         native_input = {name: dict(x=0.0, y=0.0, z=0.0) for name in ('InputPosition', 'GuidePosition', 'GuideDirection')}
         native_input.update(AutoTargeting=True, IsAutoUse=False, IsIgnoreCoolTime=False, IsEmpty=False, SelectTargets=None)
         previous_inputs = o.call(card, 'get_InputInfos')

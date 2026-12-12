@@ -28,6 +28,27 @@ COST_FIELDS = ['Oc1f93d48b603aaa34d662940d00e47746bbdaa75a3a883f98363f1065704ef4
                'O564e3e72161a96b7bbc42e1d3f8d920ec89f8651b990a195c955ab9ea625ee62']
 
 
+def batch_counters(helper):
+    read = getattr(helper, 'ba_entity_batch_counters', None)
+    if not read:
+        return None
+    names = ('resets', 'uncached', 'builds', 'hits', 'entities', 'spawners',
+             'misses', 'invalidations', 'empty', 'malformed')
+    values = (C.c_uint64 * len(names))()
+    read.argtypes, read.restype = [C.POINTER(C.c_uint64)], None
+    read(values)
+    return dict(zip(names, values))
+
+
+def process_affinity():
+    current, system = C.c_size_t(), C.c_size_t()
+    query = C.WinDLL('kernel32', use_last_error=True).GetProcessAffinityMask
+    query.argtypes, query.restype = [P, C.POINTER(C.c_size_t), C.POINTER(C.c_size_t)], C.c_int
+    if not query(P(-1), C.byref(current), C.byref(system)):
+        raise C.WinError(C.get_last_error())
+    return current.value
+
+
 def process_memory():
     class Counters(C.Structure):
         _fields_ = [('cb', C.c_uint32), ('page_faults', C.c_uint32)] + [(name, C.c_size_t) for name in
@@ -103,15 +124,34 @@ class Observation:
         self.world_reader = EffectReader(self) if include_world else None
         self.include_boss_state = include_boss_state
         self.world_fields = {}
+        self.indexed_uses = False
+        self.use_polls = dict(indexed=0, fallback=0)
+        self.cache_metadata = False
+        self.methods, self.fields, self.scalar_types = {}, {}, {}
 
     def call(self, obj, name, args=()):
         klass = self.r.object_class(obj)
+        if self.cache_metadata:
+            key = (klass, name, len(args))
+            if key not in self.methods:
+                method = self.r.method(klass, name.encode(), len(args))
+                if not method:
+                    raise RuntimeError('Method not found: ' + name)
+                owner = self.r.api('method_get_class', P, P)(method)
+                self.methods[key] = (method, self.r.is_value(owner))
+            method, unbox = self.methods[key]
+            return self.r.invoke_resolved(method, name, self.r.unbox(obj) if unbox else obj, args)
         method = self.r.method(klass, name.encode(), len(args))
         owner = self.r.api('method_get_class', P, P)(method) if method else klass
         return self.r.call(klass, name, self.r.unbox(obj) if self.r.is_value(owner) else obj, args)
 
     def field(self, obj, name):
-        definition = self.r.field(self.r.object_class(obj), name.encode())
+        klass = self.r.object_class(obj)
+        definition = self.fields.get((klass, name))
+        if not definition:
+            definition = self.r.field(klass, name.encode())
+            if self.cache_metadata and definition:
+                self.fields[klass, name] = definition
         if not definition:
             raise RuntimeError('Observation field missing: ' + name)
         return self.r.keep(self.r.api('field_get_value_object', P, P, P)(definition, obj))
@@ -121,10 +161,16 @@ class Observation:
             return None
         r = self.r
         klass = r.object_class(obj)
-        name = r.api('class_get_name', C.c_char_p, P)(klass).decode()
+        if klass not in self.scalar_types:
+            name = r.api('class_get_name', C.c_char_p, P)(klass).decode()
+            is_enum = name != 'String' and r.api('class_is_enum', C.c_bool, P)(klass)
+            if self.cache_metadata:
+                self.scalar_types[klass] = name, is_enum
+        else:
+            name, is_enum = self.scalar_types[klass]
         if name == 'String':
             return C.wstring_at(r.api('string_chars', P, P)(obj), r.api('string_length', C.c_int, P)(obj))
-        if r.api('class_is_enum', C.c_bool, P)(klass):
+        if is_enum:
             return {'value': self.scalar(self.field(obj, 'value__')), 'label': self.scalar(self.call(obj, 'ToString'))}
         primitives = {'Boolean': C.c_bool, 'Byte': C.c_uint8, 'SByte': C.c_int8,
                       'Int16': C.c_int16, 'UInt16': C.c_uint16, 'Int32': C.c_int32,
@@ -227,12 +273,36 @@ class Observation:
                          for i, slot in enumerate(self.items(self.call(manager, 'get_Hand')))],
                 'deck': [self.card(card) for card in self.items(self.call(manager, 'get_Deck'))], 'ui': []}
 
-    def skill_uses(self, wrapper):
+    def skill_history(self, wrapper):
         summary = self.call(wrapper, 'get_Summary')
         costs = self.call(self.call(summary, 'get_Group01Summary'), 'get_SkillCostSummary')
-        return [{label: self.scalar(self.field(item, '<' + name + '>k__BackingField'))
-                 for label, name in [('frame', 'Frame'), ('characterId', 'CharId'), ('cost', 'Used'), ('level', 'Level')]}
-                for item in self.items(self.call(costs, 'get_CostUseSnapshots'))]
+        return self.call(costs, 'get_CostUseSnapshots')
+
+    def skill_use(self, item):
+        return {label: self.scalar(self.field(item, '<' + name + '>k__BackingField'))
+                for label, name in [('frame', 'Frame'), ('characterId', 'CharId'), ('cost', 'Used'), ('level', 'Level')]}
+
+    def skill_uses(self, wrapper):
+        return [self.skill_use(item) for item in self.items(self.skill_history(wrapper))]
+
+    def poll_skills(self, wrapper, before=None):
+        # Only the count and the new tail are consumed during acceptance.
+        # Reacquire the live collection after every Update. No value or object
+        # pointer is retained. Checkpoints always enumerate the entire history.
+        if self.indexed_uses:
+            history = self.skill_history(wrapper)
+            if history and self.typename(history) == 'System.Collections.Generic.List`1':
+                count = self.scalar(self.call(history, 'get_Count'))
+                if not 0 <= count <= 100000:
+                    raise RuntimeError('Observation collection limit')
+                self.use_polls['indexed'] += 1
+                if before is None or count != before + 1:
+                    return count, None
+                index = C.c_int32(before)
+                return count, self.skill_use(self.call(history, 'get_Item', [C.addressof(index)]))
+            self.use_polls['fallback'] += 1
+        history = self.skill_uses(wrapper)
+        return len(history), history[-1] if history else None
 
     def buffs(self, battle):
         def members(obj, names):
@@ -516,6 +586,11 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
         if previous_update := getattr(runtime, 'update_optimization', None):
             traversal_report['other_optimizations'] = previous_update
         runtime.update_optimization = traversal_report
+    traversal_helper = getattr(runtime, 'entity_traversal', None)
+    counter_start = batch_counters(traversal_helper)
+    if entity_traversal and (reset := getattr(traversal_helper, 'ba_reset_entity_batch', None)):
+        reset.argtypes, reset.restype = [], None
+        reset()
     passive_scan = getattr(args, 'experimental_passive_scan', None)
     if passive_scan and not reuse_data:
         from native_passive_scan import install_passive_scan
@@ -586,6 +661,8 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
     loaded = time.perf_counter()
     obs = Observation(runtime, args.stats, args.buffs, args.internals, args.support, args.queues, args.world,
                       getattr(args, 'boss_state', False))
+    obs.indexed_uses = getattr(args, 'experimental_indexed_uses', False)
+    obs.cache_metadata = getattr(args, 'experimental_observation_metadata', False)
     context = fixture.get('initialRuntimeContext')
     if context:
         card_base = runtime.resolve('MX.Logic.Battles.O77533641b82ba6e89f996bbc3b5e92529689bb22f4cb6de3fd954b660194fff1, BlueArchive')
@@ -687,13 +764,13 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
                     step = steps[step_index]
                     frame = obs.scalar(obs.call(battle, 'get_CurrentFrame'))
                     if pending:
-                        uses = obs.skill_uses(wrapper)
-                        if len(uses) > pending['before']:
-                            if len(uses) != pending['before'] + 1 or uses[-1]['characterId'] != str(step['card']['characterId']):
+                        count, last = obs.poll_skills(wrapper, pending['before'])
+                        if count > pending['before']:
+                            if count != pending['before'] + 1 or last['characterId'] != str(step['card']['characterId']):
                                 raise RuntimeError('Unexpected native skill acceptance')
-                            if int(uses[-1]['frame']) > step['latestFrame']:
+                            if int(last['frame']) > step['latestFrame']:
                                 raise RuntimeError('Native skill accepted after deadline')
-                            casts.append(dict(step=step_index, plannedFrame=step['atFrame'], inputFrame=pending['inputFrame'], actual=uses[-1]))
+                            casts.append(dict(step=step_index, plannedFrame=step['atFrame'], inputFrame=pending['inputFrame'], actual=last))
                             step_index += 1
                             pending = None
                             # Next step may target this same frame, as in the
@@ -708,7 +785,7 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
                         if 'nativeInput' in step and frame != step['atFrame']:
                             raise RuntimeError('Native replay input frame missed; refusing to move recorded input')
                         controls.apply(frame, step.get('sequence'))
-                        before = len(obs.skill_uses(wrapper))
+                        before, _ = obs.poll_skills(wrapper)
                         submitted = obs.submit_when_ready(battle, step)
                         if 'nativeInput' in step and not submitted:
                             raise RuntimeError('Native replay card not ready at recorded input frame')
@@ -762,9 +839,13 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
     # wrapper, Battle, and batch-context pointers must never be invoked again.
     roots_before_release = len(runtime.handles)
     released_battle_roots = runtime.release_since(round_root_mark) if args.release_battle_roots else 0
+    batch_counts = None
+    if counter_start is not None:
+        batch_counts = {k: v - counter_start[k] for k, v in batch_counters(traversal_helper).items()}
     report = dict(engine='original GameAssembly in standalone Python process', loop=args.engine,
                   update_optimization=getattr(runtime, 'update_optimization', None),
-                  worker_pid=os.getpid(), execution_interval_ns=[execution_started_ns, time.perf_counter_ns()],
+                  worker_pid=os.getpid(), worker_affinity_mask=process_affinity(),
+                  execution_interval_ns=[execution_started_ns, time.perf_counter_ns()],
                   worker_cpu_seconds=time.process_time()-cpu_started, process_memory_bytes=process_memory(),
                   original_exe_loaded=bool(modules['BlueArchive.exe']), unity_player_loaded=bool(modules['UnityPlayer.dll']),
                   loaded_modules=modules,
@@ -777,12 +858,16 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
                   search_program=program_result,
                   reused_data=reuse_data,
                   profile_tsc_buckets=batch.profile if batch else None,
-                  timing_is_diagnostic=args.engine == 'native-profile' or args.profile_wait or args.trace,
+                  timing_is_diagnostic=args.engine == 'native-profile' or args.profile_wait or args.trace or batch_counts is not None,
+                  entity_batch=batch_counts,
                   native_roots=dict(retained=len(runtime.handles), released_observations=released_roots,
                                     round_baseline=round_root_mark, before_battle_release=roots_before_release,
                                     released_battle=released_battle_roots, release_battle_roots=args.release_battle_roots,
                                     release_observation_roots=args.release_observation_roots),
                   api_cache=dict(enabled=runtime.cache_api, signatures=len(runtime.api_cache)),
+                  skill_polling=dict(enabled=obs.indexed_uses, **obs.use_polls),
+                  observation_metadata=dict(enabled=obs.cache_metadata, methods=len(obs.methods),
+                                            fields=len(obs.fields), scalar_types=len(obs.scalar_types)),
                   timings_ms=dict(load=(loaded-started)*1000, initialize=(ready-loaded)*1000,
                                   compute_with_host_calls=compute_seconds*1000,
                                   battle_with_observation=(time.perf_counter()-ready)*1000))
@@ -809,6 +894,10 @@ if __name__ == '__main__':
     parser.add_argument('--max-updates', type=int, help='Host safety budget; default is original duration plus 600 updates')
     parser.add_argument('--checkpoint-frames', type=int, default=300)
     parser.add_argument('--compress-checkpoints', action='store_true', help='Store complete checkpoint JSONL in a gzip stream')
+    parser.add_argument('--experimental-indexed-uses', action='store_true',
+                        help='Read live native List count and accepted tail between full checkpoints')
+    parser.add_argument('--experimental-observation-metadata', action='store_true',
+                        help='Cache only IL2CPP class metadata for the current battle')
     parser.add_argument('--experimental-status-query', type=Path, metavar='DLL',
                         help='Opt in to the exact-build standalone status query fast path')
     parser.add_argument('--experimental-coroutine-closures', action='store_true',
