@@ -1,0 +1,450 @@
+{
+  "A": {
+    "sha256": {
+      "profile.json": "6cdf1cd45de82fc5055aaffb88f0d57d90095f04efcd6245b7dfdd7d39a19865",
+      "report.json": "a0f124d51f63d48c9e4c6bab9cf6f958057783533816b3240bc4cb47d548acda",
+      "configuration.json": "67eb9af2a4ad8ba531ca39bbe84ccf00a29434c2e8b0099e8a218463f3e5ae46",
+      "manifest.json": "bc740629f697af7d6337d75e8caae9eebb716be67bfbddb4ab7ba7bceee158f0"
+    },
+    "options": [
+      "native_absent_skill_slots",
+      "deferred_native_late_expiration_action",
+      "direct_native_effect_constraint_scan",
+      "direct_native_aura_effect_scan",
+      "direct_native_passive_entry_scan",
+      "live_sorted_native_entity_traversals",
+      "direct_native_binary_expression_integral_comparison",
+      "empty_native_expiry_operations",
+      "passive_schedule_no_match",
+      "position_center_list_enumerator",
+      "deferred_coroutine_closures",
+      "direct_status_query"
+    ],
+    "profile": {
+      "diagnostic": true,
+      "frequency": 10000000,
+      "balanced": true,
+      "methods": [
+        {
+          "rva": "0x1400270",
+          "name": "MX.Logic.Battles.Battle::Update/0",
+          "calls": 7200,
+          "inclusive": 16054110,
+          "exclusive": 79694,
+          "maximum": 373854
+        },
+        {
+          "rva": "0x1400440",
+          "name": "MX.Logic.Battles.Battle::UpdateInProgress/0",
+          "calls": 7200,
+          "inclusive": 15951613,
+          "exclusive": 1427026,
+          "maximum": 373714
+        },
+        {
+          "rva": "0x1444ee0",
+          "name": "MX.Logic.Battles.LogicGameTime::Tick/0",
+          "calls": 7200,
+          "inclusive": 22803,
+          "exclusive": 22803,
+          "maximum": 265
+        },
+        {
+          "rva": "0x15eb930",
+          "name": "MX.Logic.Coroutine.BattleCoroutineManager::Update/0",
+          "calls": 7200,
+          "inclusive": 764639,
+          "exclusive": 764639,
+          "maximum": 33210
+        },
+        {
+          "rva": "0x15ec420",
+          "name": "MX.Logic.Coroutine.BattleCoroutineManager::LateUpdate/0",
+          "calls": 7200,
+          "inclusive": 847611,
+          "exclusive": 847611,
+          "maximum": 2625
+        },
+        {
+          "rva": "0x14012c0",
+          "name": "MX.Logic.Battles.Battle::ProcessCharacter/0",
+          "calls": 7200,
+          "inclusive": 1403518,
+          "exclusive": 1403518,
+          "maximum": 17443
+        },
+        {
+          "rva": "0x1403010",
+          "name": "MX.Logic.Battles.Battle::ProcessEntityUpdate/0",
+          "calls": 7200,
+          "inclusive": 6342504,
+          "exclusive": 6342504,
+          "maximum": 41853
+        },
+        {
+          "rva": "0x1579980",
+          "name": "MX.Logic.Battles.PlayerGroup::UpdatePassive/1",
+          "calls": 7200,
+          "inclusive": 2058365,
+          "exclusive": 39540,
+          "maximum": 136933
+        },
+        {
+          "rva": "0x156f7e0",
+          "name": "MX.Logic.Battles.CharacterGroup::UpdatePassive/1",
+          "calls": 14400,
+          "inclusive": 2522582,
+          "exclusive": 1576248,
+          "maximum": 231755
+        },
+        {
+          "rva": "0x12f4430",
+          "name": "MX.Logic.BattleEntities.SupportActor::UpdatePassive/1",
+          "calls": 14400,
+          "inclusive": 946334,
+          "exclusive": 946334,
+          "maximum": 1833
+        },
+        {
+          "rva": "0x13feec0",
+          "name": "MX.Logic.Battles.Battle::Oe4d3afaefdf6c3d7da6f75789315a06aaf053398a40ee64b85022a5478c34922/0",
+          "calls": 7200,
+          "inclusive": 2081549,
+          "exclusive": 72374,
+          "maximum": 206597
+        },
+        {
+          "rva": "0x1431530",
+          "name": "MX.Logic.Battles.Oad30e89d33afdb38b03edaa4f25da78bf7606567b0aea160304d9ecdf601cacb::Ofd418d05b5afbf19abc52500944b75111dddd5f53e7419b80329a27dc6e883ad/1",
+          "calls": 14400,
+          "inclusive": 2028148,
+          "exclusive": 2028148,
+          "maximum": 206558
+        },
+        {
+          "rva": "0x14016e0",
+          "name": "MX.Logic.Battles.Battle::WriteSummaryPerFrame/0",
+          "calls": 7200,
+          "inclusive": 161753,
+          "exclusive": 161753,
+          "maximum": 1560
+        },
+        {
+          "rva": "0x14018c0",
+          "name": "MX.Logic.Battles.Battle::ProcessRemove/0",
+          "calls": 7200,
+          "inclusive": 196530,
+          "exclusive": 196530,
+          "maximum": 1979
+        },
+        {
+          "rva": "0x141a0e0",
+          "name": "MX.Logic.Battles.BattleCommandExecuter::Process/1",
+          "calls": 7200,
+          "inclusive": 34032,
+          "exclusive": 34032,
+          "maximum": 1586
+        },
+        {
+          "rva": "0x144bc50",
+          "name": "MX.Logic.Battles.SpawnProcessor::Update/1",
+          "calls": 7200,
+          "inclusive": 24932,
+          "exclusive": 24932,
+          "maximum": 983
+        },
+        {
+          "rva": "0x1595800",
+          "name": "MX.Logic.Battles.EventSnapshot.BattleEventBroker::EndWrite/0",
+          "calls": 7200,
+          "inclusive": 51870,
+          "exclusive": 51870,
+          "maximum": 481
+        },
+        {
+          "rva": "0x1594a60",
+          "name": "MX.Logic.Battles.EventSnapshot.BattleEventBroker::BeginWrite/1",
+          "calls": 7200,
+          "inclusive": 34554,
+          "exclusive": 34554,
+          "maximum": 1961
+        }
+      ]
+    }
+  },
+  "B": {
+    "sha256": {
+      "profile.json": "c3da74589a41d777902b5ecbdf743ac8e0c3b163f912553d5168d4283b064658",
+      "report.json": "6057c581429dbc15dc05af96ca9d047a6d30d3426ef3ec9ec4b4c947b2a77646",
+      "configuration.json": "67eb9af2a4ad8ba531ca39bbe84ccf00a29434c2e8b0099e8a218463f3e5ae46",
+      "manifest.json": "f463fb27a7362237ee06b4d78a050a03e17a8651619b96ebcca3d9bf716e09da"
+    },
+    "options": [
+      "native_absent_skill_slots",
+      "deferred_native_late_expiration_action",
+      "direct_native_effect_constraint_scan",
+      "direct_native_aura_effect_scan",
+      "direct_native_passive_entry_scan",
+      "live_sorted_native_entity_traversals",
+      "direct_native_binary_expression_integral_comparison",
+      "empty_native_expiry_operations",
+      "passive_schedule_no_match",
+      "position_center_list_enumerator",
+      "deferred_coroutine_closures",
+      "direct_status_query"
+    ],
+    "profile": {
+      "diagnostic": true,
+      "frequency": 10000000,
+      "balanced": true,
+      "methods": [
+        {
+          "name": "Battle.ProcessEntityUpdate",
+          "rva": "0x1403010",
+          "calls": 7200,
+          "inclusive": 8760683,
+          "exclusive": 1005662,
+          "maximum": 59847
+        },
+        {
+          "name": "Character.Update",
+          "rva": "0x12aea40",
+          "calls": 43196,
+          "inclusive": 1768805,
+          "exclusive": 1768748,
+          "maximum": 11694
+        },
+        {
+          "name": "SummonedCharacter.Update",
+          "rva": "0x12eddb0",
+          "calls": 15370,
+          "inclusive": 151245,
+          "exclusive": 151245,
+          "maximum": 639
+        },
+        {
+          "name": "PassiveSkillSpawner.Update",
+          "rva": "0x1350d80",
+          "calls": 149134,
+          "inclusive": 1735730,
+          "exclusive": 1002641,
+          "maximum": 13708
+        },
+        {
+          "name": "PassiveSkillSpawner.SpawnSkillEntity",
+          "rva": "0x134fa70",
+          "calls": 149134,
+          "inclusive": 733020,
+          "exclusive": 733020,
+          "maximum": 13639
+        },
+        {
+          "name": "Aura.Update",
+          "rva": "0x1334a70",
+          "calls": 20520,
+          "inclusive": 1941798,
+          "exclusive": 1924433,
+          "maximum": 59023
+        },
+        {
+          "name": "TargetCharacterProjectile.Update",
+          "rva": "0x137bcd0",
+          "calls": 8179,
+          "inclusive": 1049552,
+          "exclusive": 1049552,
+          "maximum": 4967
+        },
+        {
+          "name": "BattleItem.Update",
+          "rva": "0x12cca20",
+          "calls": 4610,
+          "inclusive": 1006505,
+          "exclusive": 990899,
+          "maximum": 8685
+        },
+        {
+          "name": "Battle.get_AllActiveCharacters",
+          "rva": "0x13fb170",
+          "calls": 26463,
+          "inclusive": 46015,
+          "exclusive": 46015,
+          "maximum": 348
+        },
+        {
+          "name": "SpawningEntity.Update",
+          "rva": "0x1375510",
+          "calls": 718,
+          "inclusive": 64634,
+          "exclusive": 64634,
+          "maximum": 11828
+        },
+        {
+          "name": "Area update dispatch",
+          "rva": "0x133f7d0",
+          "calls": 424,
+          "inclusive": 23941,
+          "exclusive": 23834,
+          "maximum": 1259
+        }
+      ]
+    }
+  },
+  "C": {
+    "sha256": {
+      "profile.json": "127376c7a77c49cbdab94395217d696cf14cd2d3df8744af7d2d66842f4061b4",
+      "report.json": "5d3186ad8cc366218f2079762e3f3efbeb3834b764aacd0152c4e12143766d3d",
+      "configuration.json": "31dc2739ef49651b847826fed1d879cf2fa22d9585a4741692b99eb724183747",
+      "manifest.json": "467f0a36bcc9324406e0d99e0d1d776d18cbcc7b6ba066d151a8c9fc42d7f8c9"
+    },
+    "options": [
+      "native_coroutine_cleanup",
+      "native_absent_skill_slots",
+      "deferred_native_late_expiration_action",
+      "direct_native_effect_constraint_scan",
+      "direct_native_aura_effect_scan",
+      "direct_native_passive_entry_scan",
+      "live_sorted_native_entity_traversals",
+      "direct_native_binary_expression_integral_comparison",
+      "empty_native_expiry_operations",
+      "passive_schedule_no_match",
+      "position_center_list_enumerator",
+      "deferred_coroutine_closures",
+      "direct_status_query"
+    ],
+    "profile": {
+      "diagnostic": true,
+      "frequency": 10000000,
+      "balanced": true,
+      "methods": [
+        {
+          "name": "Battle.Update",
+          "rva": "0x1400270",
+          "calls": 7200,
+          "inclusive": 20621417,
+          "exclusive": 2496295,
+          "maximum": 309054
+        },
+        {
+          "name": "Battle.ProcessEntityUpdate",
+          "rva": "0x1403010",
+          "calls": 7200,
+          "inclusive": 9214661,
+          "exclusive": 4994974,
+          "maximum": 135561
+        },
+        {
+          "name": "Battle.ProcessCharacter",
+          "rva": "0x14012c0",
+          "calls": 7200,
+          "inclusive": 1775396,
+          "exclusive": 1705374,
+          "maximum": 32016
+        },
+        {
+          "name": "Coroutine.Update",
+          "rva": "0x15eb930",
+          "calls": 7200,
+          "inclusive": 688678,
+          "exclusive": 688314,
+          "maximum": 87733
+        },
+        {
+          "name": "Coroutine.LateUpdate",
+          "rva": "0x15ec420",
+          "calls": 7200,
+          "inclusive": 1365353,
+          "exclusive": 1365353,
+          "maximum": 262382
+        },
+        {
+          "name": "CharacterGroup.UpdatePassive",
+          "rva": "0x156f7e0",
+          "calls": 14400,
+          "inclusive": 2627996,
+          "exclusive": 2622026,
+          "maximum": 301429
+        },
+        {
+          "name": "Effects",
+          "rva": "0x13feec0",
+          "calls": 7200,
+          "inclusive": 2446104,
+          "exclusive": 2446104,
+          "maximum": 236194
+        },
+        {
+          "name": "Aura.Update",
+          "rva": "0x1334a70",
+          "calls": 20520,
+          "inclusive": 2792913,
+          "exclusive": 181420,
+          "maximum": 18850
+        },
+        {
+          "name": "Aura.ProcessHit",
+          "rva": "0x1335460",
+          "calls": 9914,
+          "inclusive": 2611493,
+          "exclusive": 312852,
+          "maximum": 18837
+        },
+        {
+          "name": "Aura.FindCollideTargets",
+          "rva": "0x13362c0",
+          "calls": 9914,
+          "inclusive": 1683674,
+          "exclusive": 242977,
+          "maximum": 4978
+        },
+        {
+          "name": "Aura.ApplyAbility",
+          "rva": "0x1336570",
+          "calls": 32434,
+          "inclusive": 614967,
+          "exclusive": 614967,
+          "maximum": 6499
+        },
+        {
+          "name": "EntityTargetFinder.FindTargets",
+          "rva": "0x131dee0",
+          "calls": 25485,
+          "inclusive": 2696228,
+          "exclusive": 477523,
+          "maximum": 30439
+        },
+        {
+          "name": "EntityTargetFinder.FindCandidates",
+          "rva": "0x131ee10",
+          "calls": 25485,
+          "inclusive": 2138977,
+          "exclusive": 289787,
+          "maximum": 30271
+        },
+        {
+          "name": "EntityTargetFinder.FindCharacterTSSCandidates",
+          "rva": "0x1321170",
+          "calls": 20229,
+          "inclusive": 1849190,
+          "exclusive": 1849190,
+          "maximum": 12390
+        },
+        {
+          "name": "EntityTargetFinder.ExcludeTargets",
+          "rva": "0x131f390",
+          "calls": 25477,
+          "inclusive": 79728,
+          "exclusive": 79728,
+          "maximum": 1374
+        },
+        {
+          "name": "Body2D.IsCollide",
+          "rva": "0x11ccb20",
+          "calls": 87360,
+          "inclusive": 254533,
+          "exclusive": 254533,
+          "maximum": 3283
+        }
+      ]
+    }
+  }
+}

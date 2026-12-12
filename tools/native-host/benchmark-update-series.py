@@ -16,7 +16,7 @@ import subprocess
 import sys
 import time
 
-from update_profiles import GROUPS, profile
+from update_r40 import GROUPS, R40, series_flags
 
 HERE = Path(__file__).resolve().parent
 RICH = ('--internals', '--buffs', '--support', '--queues', '--boss-state')
@@ -100,7 +100,7 @@ def run(args):
                   order=args.order, jobs=jobs)
     for index, group in enumerate(args.order):
         path = args.output / f'{index+1:02}-{group}'
-        flags = profile(group, args.helpers, args.entity_batch)
+        flags = series_flags(group, args)
         command = [sys.executable, '-B', str(HERE / 'run-battle.py'),
                    '--game', str(args.game), '--data-dir', str(args.data_dir),
                    '--fixture', str(args.fixture), '--plan', str(args.plan), '--seed', str(args.seed),
@@ -117,9 +117,14 @@ def run(args):
         manifest = read(path / 'manifest.json')
         files = sorted((Path(f['path']).name, f['sha256']) for f in manifest)
         libraries = {name: sha for name, sha in files if name.endswith(('.dll', '.dat'))}
+        if group in R40 or group == 'host':
+            path_used = Path(flags[flags.index('--experimental-passive-scan') + 1])
+            require(libraries.get(path_used.name) == digest(path_used.read_bytes()), 'Passive library mismatch')
         rows = [sample(path if args.repeat == 1 else path / f'run-{i+1:03}', args, i)
                 for i in range(args.repeat)]
         for row in rows:
+            require(row['metadata'].get('fast', False) == (group in ('observe', 'both')),
+                    'Fast observation mismatch')
             actual = tuple(row[key] for key in ('checkpoints_sha256', 'inputs_sha256', 'casts_sha256'))
             if reference is None:
                 reference = actual
@@ -141,6 +146,7 @@ if __name__ == '__main__':
     for name in ('game', 'data-dir', 'fixture', 'helpers', 'output'):
         p.add_argument('--' + name, type=Path, required=True)
     p.add_argument('--entity-batch', type=Path)
+    p.add_argument('--passive-r40', type=Path)
     p.add_argument('--plan', type=Path, default=HERE / 'examples/geburah-torment-best-axis.json')
     p.add_argument('--seed', type=int, default=371)
     p.add_argument('--frames', type=int, default=7200)

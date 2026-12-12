@@ -19,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from search_controller import SearchController
 from search_algorithm import optimize, random_program
 from search_objective import score_native_result
-from update_profiles import GROUPS, options
+from update_r40 import GROUPS, options
 
 RUNTIME = None
 RUNNER = None
@@ -32,7 +32,8 @@ def save(path, value):
 
 def evaluate(job):
     global RUNTIME, RUNNER, RUNTIME_KEY
-    settings = options(job.get('update_profile', 'native'), job.get('helpers'), job.get('entity_batch'))
+    settings = options(job.get('update_profile', 'native'), job.get('helpers'),
+                       job.get('entity_batch'), job.get('passive_r40'))
     key = (str(Path(job['game']).resolve()), str(Path(job['data']).resolve()), tuple(settings.items()))
     if RUNTIME_KEY is not None and key != RUNTIME_KEY:
         raise RuntimeError('A persistent worker cannot change runtime, data or Update profile')
@@ -107,6 +108,7 @@ def main():
     parser.add_argument('--experimental-observation-metadata', action='store_true', help='Cache observation metadata within each battle')
     parser.add_argument('--update-profile', choices=GROUPS, default='native', help='Opt into a benchmarked set of offline helpers')
     parser.add_argument('--helpers', type=Path, help='Directory with compiled ba-*.dll helpers')
+    parser.add_argument('--passive-r40', type=Path, help='Non-diagnostic DLL for passive/both profiles')
     parser.add_argument('--entity-batch', type=Path, help='Versioned entity helper DLL for the batch Update profile')
     parser.add_argument('--method', choices=('batch', 'random', 'alns_uniform'), default='batch')
     parser.add_argument('--objective', choices=('win-frames', 'raid-progress'), default='win-frames')
@@ -119,7 +121,7 @@ def main():
         parser.error('Battle seeds must be distinct native Int32 values')
     if args.defer_native_gc and args.checkpoint > 600:
         parser.error('Deferred native GC requires checkpoints at most 600 frames apart')
-    settings = options(args.update_profile, args.helpers, args.entity_batch)
+    settings = options(args.update_profile, args.helpers, args.entity_batch, args.passive_r40)
     if settings and args.engine != 'native-direct':
         parser.error('Update profiles require native-direct')
     if args.method != 'batch' and (args.genomes or args.count < 256 or not 0 <= args.refine_budget <= args.count-256):
@@ -151,6 +153,7 @@ def main():
         return dict(id=i, game=str(args.game.resolve()), data=str(args.data.resolve()), fixture=str(args.fixture.resolve()),
             update_profile=args.update_profile, helpers=str(args.helpers.resolve()) if args.helpers else None,
             entity_batch=str(args.entity_batch.resolve()) if args.entity_batch else None,
+            passive_r40=str(args.passive_r40.resolve()) if args.passive_r40 else None,
             output=str((args.output / folder).resolve()), seed=seed, genome=genome,
             full=args.full, checkpoint=args.checkpoint, engine=args.engine, objective=args.objective,
             defer_native_gc=args.defer_native_gc, experimental_indexed_uses=args.experimental_indexed_uses,

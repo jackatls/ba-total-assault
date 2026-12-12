@@ -1,0 +1,131 @@
+{
+  "diagnostic": true,
+  "timing": false,
+  "profile": "host",
+  "cpu": 4,
+  "seed": 371,
+  "stride": 600,
+  "python": "3.13.17",
+  "platform": "Windows",
+  "zig": "0.15.2",
+  "flags": [
+    "-O3",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-shared",
+    "-target",
+    "x86_64-windows-gnu",
+    "-DBA_R40_DIAGNOSTIC"
+  ],
+  "source_sha256": {
+    "native-passive-r40.c": "b0ac907c6796e6590b54ba5b98ed7b4cfa50ec4a3a3fbf1187e8383f4af3d641",
+    "native-passive-scan.c": "37393dae50a7ca91f3ecba26dc6a5da88831f754cb04e98dcdaa8c0426524872",
+    "native_passive_scan.py": "50eddfeb04083749ce73dc1b52febc8ba8f67d7621edf577e08a1df09bc47b39",
+    "run-battle.py": "56da0bd168b21136c6c0b066d0c703287b83a979c4f01bd5c35af7ef65bd5753",
+    "update_profiles.py": "f0642983013019ef3899cdff2c2ce7c573c98f554e59d456653d49b69c37ec83",
+    "diagnose-passive-r40.py": "3c1b78e7c077b0ce5b96ff40dceebb5cc240df0fa8a0aeadead8bc2e56107925"
+  },
+  "fixture_sha256": "fbb39331a5b252f1cd570e27abbbb278c44e418c1f934199e412c18c08392660",
+  "plan_sha256": "58fb7b0a42d74ee85ba530336f0698b728d2e675abbf4a15611e697b034cd47c",
+  "data_manifest_sha256": "442321463f49a12d556f243e6cb39e3190e6fd1792e42c6fd4d8a258866dfef9",
+  "data_tables": 126,
+  "helpers_sha256": {
+    "ba-status-query.dll": "95ebadf51047145dffd2c0030a4116c23506cf61611ed71e2911c5f6a2a555a2",
+    "ba-position-center.dll": "b52b4e7172d1bdc6fafdf84f4f805d3a1c9ec1efe45d815676f498381fe9423c",
+    "ba-passive-schedule.dll": "f21635553036b0d0c4fd9db9b0b8eb3580c766a5d33e2d43f4a1e41dcc65416f",
+    "ba-expiry.dll": "c128a75be6a1f98c47c9bc34c9fc830175f72395820ec94e5d7b06fc1e3d8581",
+    "ba-binary-expression.dll": "4d7a7e24a69d3c4aea7c0c3311af6abd6f3d0a040a25b06130c12914f1210c30",
+    "ba-entity-traversal.dll": "5c9b6e6ebc79837c7ae8c25be1867bdc0b7581b4ed81f414a262ada7eb19d8be",
+    "ba-passive-scan.dll": "2c6b31bccd842754930bc4b1025704eea52e0a7b325d7a9f3a4a826a955bbc30",
+    "ba-aura-effect-scan.dll": "a4d6ef7a66ee4c15bcbf76c7b062bc32c27cb8e89cde604d91da17e1ce5b4719",
+    "ba-effect-constraints.dll": "9ae262b09862ba480034a3009157593ec07c259c1cddc437fd768f28fcd7a461",
+    "ba-late-expiry.dll": "9c582908dabe63a0a378fc7a3cdcc7bc74ef9f7a3404642242d21d5dfc8b0e2f",
+    "ba-coroutine-cleanup.dll": "edec0a5d18e36aa39a28c5a6b36bdc88ab2f030a79f53702bb11d1354b2483f4",
+    "ba-skill-miss.dll": "02862c2b931af3f777c3ff53556c30909e8ce056c742388e14d2c3db505c8ed6"
+  },
+  "metadata_sha256": "dabc629e989728a8083ec9eac551e07aa41406d55facd535c071a4dd860ce3b0",
+  "assembly_sha256": "acbf539cc78af4652dbc08af0ec7db081c4aa50635fb0c3ab9f6cc3016b4ded9",
+  "arms": {
+    "host": {
+      "updates": 7200,
+      "casts": 52,
+      "checkpoints": 13,
+      "checkpoint_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+      "host_match": null
+    },
+    "shadow": {
+      "updates": 7200,
+      "casts": 52,
+      "checkpoints": 13,
+      "checkpoint_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+      "host_match": true,
+      "counts": {
+        "handlers": 917368,
+        "empty": 176892,
+        "disarmed": 197630,
+        "support": 144000,
+        "builds": 14522,
+        "reuse": 129478,
+        "advanced": 143878,
+        "fallback": 398968,
+        "skills": 982037,
+        "skill_callbacks": 4572
+      },
+      "probe_source_sha256": "7840c683b147c64621eb86ba1bbea42a2df046642fe9897f2c753f7f68b94e49",
+      "probe_dll_sha256": "a50f8b03f1926966c47a26f32f8396da4dbf3e7b7a454baaf69b7215e8ea9a13",
+      "verification": {
+        "compared": 518400,
+        "original_calls": 917368,
+        "invalid_layout": 0,
+        "fallback_writes": 0,
+        "mismatched": 0,
+        "first_bad_ordinal": 0,
+        "first_bad_target_rva": 0,
+        "first_bad_offset": 0
+      }
+    },
+    "candidate": {
+      "updates": 7200,
+      "casts": 52,
+      "checkpoints": 13,
+      "checkpoint_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+      "host_match": true,
+      "counts": {
+        "handlers": 917368,
+        "empty": 176892,
+        "disarmed": 197630,
+        "support": 144000,
+        "builds": 14522,
+        "reuse": 129478,
+        "advanced": 143878,
+        "fallback": 398968,
+        "skills": 982037,
+        "skill_callbacks": 4572
+      },
+      "probe_source_sha256": "b0ac907c6796e6590b54ba5b98ed7b4cfa50ec4a3a3fbf1187e8383f4af3d641",
+      "probe_dll_sha256": "8d58e8d526bbb898134810778366197613f556a3d12703e86ecaef58501026f5"
+    },
+    "direct_only": {
+      "updates": 7200,
+      "casts": 52,
+      "checkpoints": 13,
+      "checkpoint_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+      "host_match": true,
+      "counts": {
+        "handlers": 917368,
+        "empty": 176892,
+        "disarmed": 197630,
+        "support": 144000,
+        "builds": 0,
+        "reuse": 0,
+        "advanced": 0,
+        "fallback": 542846,
+        "skills": 982037,
+        "skill_callbacks": 4572
+      },
+      "probe_source_sha256": "d9fe7678a1d0249db569a6f7a8860d3ffa908ddc70fab622807481a492b431a9",
+      "probe_dll_sha256": "0fd170bf02dc4600d9e914c2a41cf87a9c7d6fc7d9a61f5691028f69f1be29b8"
+    }
+  }
+}

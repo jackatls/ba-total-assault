@@ -1,0 +1,35 @@
+"""Named, opt-in R40 arms shared by the standalone runner and search worker."""
+from pathlib import Path
+
+from update_profiles import GROUPS as STABLE, options as stable_options
+
+R40 = ('observe', 'passive', 'both')
+GROUPS = STABLE + R40
+
+
+def options(group, helpers=None, batch=None, passive=None):
+    if group not in R40:
+        return stable_options(group, helpers, batch)
+    flags = stable_options('host', helpers)
+    if group in ('passive', 'both'):
+        if not passive:
+            raise ValueError('Supply --passive-r40 for passive/both')
+        path = Path(passive).resolve()
+        data = path.read_bytes()
+        # This excludes profiling builds. Image checks still belong to the native loader.
+        if (b'ba_passive_r40_counts' in data or b'ba_reference_passive_scan' not in data
+                or b'ba_passive_scan' not in data):
+            raise ValueError('Expected a non-diagnostic R40 passive library')
+        flags['experimental_passive_scan'] = path
+    if group in ('observe', 'both'):
+        flags['experimental_fast_observation'] = True
+    return flags
+
+
+def series_flags(group, args):
+    argv = []
+    for name, value in options(group, args.helpers, args.entity_batch, args.passive_r40).items():
+        argv.append('--' + name.replace('_', '-'))
+        if isinstance(value, Path):
+            argv.append(str(value))
+    return argv

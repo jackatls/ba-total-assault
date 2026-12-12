@@ -4,6 +4,7 @@ All data and observations stay in the explicitly selected local output folder.
 The default path calls the untouched native battle methods.
 """
 import argparse
+from contextlib import ExitStack
 import ctypes as C
 import gzip
 import hashlib
@@ -114,6 +115,10 @@ class NativeBatch:
 
 
 class Observation:
+    fast = False
+    _primitives = None
+    _skill_fields = (('frame', 'Frame'), ('characterId', 'CharId'), ('cost', 'Used'), ('level', 'Level'))
+
     def __init__(self, runtime, include_stats=False, include_buffs=False, include_internals=False, include_support=False, include_queues=False, include_world=False, include_boss_state=False):
         self.r = runtime
         self.include_stats = include_stats
@@ -128,6 +133,10 @@ class Observation:
         self.use_polls = dict(indexed=0, fallback=0)
         self.cache_metadata = False
         self.methods, self.fields, self.scalar_types = {}, {}, {}
+
+    def metadata_report(self):
+        return dict(enabled=self.cache_metadata, fast=self.fast, methods=len(self.methods),
+                    fields=len(self.fields), scalar_types=len(self.scalar_types))
 
     def call(self, obj, name, args=()):
         klass = self.r.object_class(obj)
@@ -172,10 +181,12 @@ class Observation:
             return C.wstring_at(r.api('string_chars', P, P)(obj), r.api('string_length', C.c_int, P)(obj))
         if is_enum:
             return {'value': self.scalar(self.field(obj, 'value__')), 'label': self.scalar(self.call(obj, 'ToString'))}
-        primitives = {'Boolean': C.c_bool, 'Byte': C.c_uint8, 'SByte': C.c_int8,
+        primitives = self._primitives or {'Boolean': C.c_bool, 'Byte': C.c_uint8, 'SByte': C.c_int8,
                       'Int16': C.c_int16, 'UInt16': C.c_uint16, 'Int32': C.c_int32,
                       'UInt32': C.c_uint32, 'Int64': C.c_int64, 'UInt64': C.c_uint64,
                       'Single': C.c_float, 'Double': C.c_double}
+        if self.fast and self._primitives is None:
+            self._primitives = primitives
         if name in primitives:
             value = primitives[name].from_address(r.unbox(obj)).value
             return str(value) if name in ('Int64', 'UInt64') else value
@@ -280,7 +291,7 @@ class Observation:
 
     def skill_use(self, item):
         return {label: self.scalar(self.field(item, '<' + name + '>k__BackingField'))
-                for label, name in [('frame', 'Frame'), ('characterId', 'CharId'), ('cost', 'Used'), ('level', 'Level')]}
+                for label, name in self._skill_fields}
 
     def skill_uses(self, wrapper):
         return [self.skill_use(item) for item in self.items(self.skill_history(wrapper))]
@@ -479,6 +490,100 @@ class Observation:
         return state
 
 
+class FastObservation(Observation):
+    """Round-local metadata only. Never retain a managed object or a getter result."""
+    fast = True
+
+    def __init__(self, runtime, *args, **kwargs):
+        super().__init__(runtime, *args, **kwargs)
+        self.cache_metadata = True
+        self.type_names, self.property_plans, self.skill_plans, self.iterator_plans = {}, {}, {}, {}
+        self.field_value = runtime.api('field_get_value_object', P, P, P) if runtime.cache_api else None
+
+    def typename(self, obj):
+        klass = self.r.object_class(obj)
+        if klass not in self.type_names:
+            self.type_names[klass] = super().typename(obj)
+        return self.type_names[klass]
+
+    def props(self, obj, names):
+        # Learn the plan only after the original read completed. This preserves
+        # the first failing getter, property order and per-getter root lifetime.
+        r = self.r
+        klass, names = r.object_class(obj), tuple(names)
+        key = klass, names
+        plan = self.property_plans.get(key)
+        if plan is None:
+            row = super().props(obj, names)
+            self.property_plans[key] = tuple(
+                (name, 'get_' + name, *self.methods[klass, 'get_' + name, 0]) for name in names)
+            return row
+        return {name: self.scalar(r.invoke_resolved(method, getter, r.unbox(obj) if value else obj, ()))
+                for name, getter, method, value in plan}
+
+    def skill_use(self, item):
+        if self.field_value is None:
+            return super().skill_use(item)
+        r = self.r
+        klass = r.object_class(item)
+        plan = self.skill_plans.get(klass)
+        if plan is None:
+            row = super().skill_use(item)
+            self.skill_plans[klass] = tuple((label, self.fields[klass, '<' + name + '>k__BackingField'])
+                                           for label, name in self._skill_fields)
+            return row
+        return {label: self.scalar(r.keep(self.field_value(field, item))) for label, field in plan}
+
+    def items(self, obj):
+        if not obj:
+            return []
+        iterator = self.call(obj, 'GetEnumerator')
+        r = self.r
+        klass = r.object_class(iterator)
+        plan = self.iterator_plans.get(klass)
+        values = []
+        if plan is None:
+            # Empty iterators need not implement a usable Current.
+            if not self.scalar(self.call(iterator, 'MoveNext')):
+                return values
+            values.append(self.call(iterator, 'get_Current'))
+            plan = self.methods[klass, 'MoveNext', 0], self.methods[klass, 'get_Current', 0]
+            self.iterator_plans[klass] = plan
+        (move, unbox_move), (current, unbox_current) = plan
+        while self.scalar(r.invoke_resolved(move, 'MoveNext', r.unbox(iterator) if unbox_move else iterator, ())):
+            values.append(r.invoke_resolved(current, 'get_Current', r.unbox(iterator) if unbox_current else iterator, ()))
+            if len(values) > 100000:
+                raise RuntimeError('Observation collection limit')
+        return values
+
+
+def make_observation(runtime, args):
+    # Older search workers may send a namespace without the experimental flags.
+    observe = FastObservation if getattr(args, 'experimental_fast_observation', False) else Observation
+    obs = observe(runtime, args.stats, args.buffs, args.internals, args.support, args.queues, args.world,
+                  getattr(args, 'boss_state', False))
+    obs.indexed_uses = getattr(args, 'experimental_indexed_uses', False)
+    obs.cache_metadata = obs.fast or getattr(args, 'experimental_observation_metadata', False)
+    return obs
+
+
+class InputLog(ExitStack):
+    """Open only on submission, before the separate acceptance check. Flush each line."""
+
+    def __init__(self, path, reuse):
+        super().__init__()
+        self.path, self.reuse, self.stream = path, reuse, None
+
+    def append(self, submitted):
+        if not self.reuse:
+            with self.path.open('a', encoding='utf-8') as stream:
+                stream.write(json.dumps(submitted) + '\n')
+            return
+        if self.stream is None:
+            self.stream = self.enter_context(self.path.open('a', encoding='utf-8', buffering=1))
+        self.stream.write(json.dumps(submitted) + '\n')
+
+
 def data_files(args):
     files = {path.name: path for path in args.data_dir.glob('*.json')}
     overlay = getattr(args, 'data_overlay', None)
@@ -659,10 +764,7 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
         # or native initialization behavior changes for this ownership option.
         round_root_mark = len(runtime.handles)
     loaded = time.perf_counter()
-    obs = Observation(runtime, args.stats, args.buffs, args.internals, args.support, args.queues, args.world,
-                      getattr(args, 'boss_state', False))
-    obs.indexed_uses = getattr(args, 'experimental_indexed_uses', False)
-    obs.cache_metadata = getattr(args, 'experimental_observation_metadata', False)
+    obs = make_observation(runtime, args)
     context = fixture.get('initialRuntimeContext')
     if context:
         card_base = runtime.resolve('MX.Logic.Battles.O77533641b82ba6e89f996bbc3b5e92529689bb22f4cb6de3fd954b660194fff1, BlueArchive')
@@ -739,7 +841,7 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
         checkpoint_log = gzip.open(args.output / 'checkpoints.jsonl.gz', 'xt', compresslevel=6, encoding='utf-8')
     else:
         checkpoint_log = (args.output / 'checkpoints.jsonl').open('x', encoding='utf-8')
-    with checkpoint_log as log:
+    with checkpoint_log as log, InputLog(args.output / 'inputs.jsonl', obs.fast) as input_log:
         state = obs.state(wrapper, battle)
         if args.release_observation_roots:
             released_roots += runtime.release_since(observation_mark)
@@ -791,8 +893,7 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
                             raise RuntimeError('Native replay card not ready at recorded input frame')
                         if submitted:
                             inputs.append(submitted)
-                            with (args.output / 'inputs.jsonl').open('a', encoding='utf-8') as input_log:
-                                input_log.write(json.dumps(submitted) + '\n')
+                            input_log.append(submitted)
                             pending = dict(before=before, inputFrame=frame)
                     if pending:
                         advance_count = 1
@@ -866,8 +967,7 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
                                     release_observation_roots=args.release_observation_roots),
                   api_cache=dict(enabled=runtime.cache_api, signatures=len(runtime.api_cache)),
                   skill_polling=dict(enabled=obs.indexed_uses, **obs.use_polls),
-                  observation_metadata=dict(enabled=obs.cache_metadata, methods=len(obs.methods),
-                                            fields=len(obs.fields), scalar_types=len(obs.scalar_types)),
+                  observation_metadata=obs.metadata_report(),
                   timings_ms=dict(load=(loaded-started)*1000, initialize=(ready-loaded)*1000,
                                   compute_with_host_calls=compute_seconds*1000,
                                   battle_with_observation=(time.perf_counter()-ready)*1000))
@@ -898,6 +998,8 @@ if __name__ == '__main__':
                         help='Read live native List count and accepted tail between full checkpoints')
     parser.add_argument('--experimental-observation-metadata', action='store_true',
                         help='Cache only IL2CPP class metadata for the current battle')
+    parser.add_argument('--experimental-fast-observation', action='store_true',
+                        help='Cache per-class read plans for one battle and reuse the line-buffered input log')
     parser.add_argument('--experimental-status-query', type=Path, metavar='DLL',
                         help='Opt in to the exact-build standalone status query fast path')
     parser.add_argument('--experimental-coroutine-closures', action='store_true',
