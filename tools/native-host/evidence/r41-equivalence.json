@@ -1,0 +1,299 @@
+{
+  "matched": true,
+  "cpu": 6,
+  "reference_index_sha256": "3a3b04b34f903241413cdc2056ceaa4e4561a513cd3594bed48a0905f09b8971",
+  "protocol": "Standalone native-direct, pinned R40 native logs vs passive41 and fast observations",
+  "original_exe_loaded": false,
+  "unity_player_loaded": false,
+  "runner_sha256": "56da0bd168b21136c6c0b066d0c703287b83a979c4f01bd5c35af7ef65bd5753",
+  "verifier_sha256": "1cc441e795e0b328e63cea25a78b6f5d0d06a57eb38eac8e0089a42a1e4663be",
+  "helper_sha256": {
+    "--experimental-status-query": "95ebadf51047145dffd2c0030a4116c23506cf61611ed71e2911c5f6a2a555a2",
+    "--experimental-position-center": "b52b4e7172d1bdc6fafdf84f4f805d3a1c9ec1efe45d815676f498381fe9423c",
+    "--experimental-passive-schedule": "f21635553036b0d0c4fd9db9b0b8eb3580c766a5d33e2d43f4a1e41dcc65416f",
+    "--experimental-expiry": "c128a75be6a1f98c47c9bc34c9fc830175f72395820ec94e5d7b06fc1e3d8581",
+    "--experimental-binary-expression": "4d7a7e24a69d3c4aea7c0c3311af6abd6f3d0a040a25b06130c12914f1210c30",
+    "--experimental-entity-traversal": "5c9b6e6ebc79837c7ae8c25be1867bdc0b7581b4ed81f414a262ada7eb19d8be",
+    "--experimental-passive-scan": "12a3c43350f025f39e16b951cbf79c236d72815993ee8741717ac84fb248d324",
+    "--experimental-aura-effect-scan": "a4d6ef7a66ee4c15bcbf76c7b062bc32c27cb8e89cde604d91da17e1ce5b4719",
+    "--experimental-effect-constraints": "9ae262b09862ba480034a3009157593ec07c259c1cddc437fd768f28fcd7a461",
+    "--experimental-late-expiry": "9c582908dabe63a0a378fc7a3cdcc7bc74ef9f7a3404642242d21d5dfc8b0e2f",
+    "--experimental-coroutine-cleanup": "edec0a5d18e36aa39a28c5a6b36bdc88ab2f030a79f53702bb11d1354b2483f4",
+    "--experimental-skill-miss": "02862c2b931af3f777c3ff53556c30909e8ce056c742388e14d2c3db505c8ed6"
+  },
+  "cases": [
+    {
+      "seed": 371,
+      "stage": "1122107",
+      "frames": 7200,
+      "casts": 52,
+      "raw_native": 52,
+      "controls": 0,
+      "native_affinity_mask": 64,
+      "candidate_affinity_mask": 64,
+      "matched": true,
+      "stride": 1,
+      "states": 7201,
+      "coverage": "every_frame",
+      "deferred_gc": false,
+      "fixture_sha256": "fbb39331a5b252f1cd570e27abbbb278c44e418c1f934199e412c18c08392660",
+      "plan_sha256": "58fb7b0a42d74ee85ba530336f0698b728d2e675abbf4a15611e697b034cd47c",
+      "runtime_tables_sha256": "ea7c7201a49c870e61348e6583052dc43bffe97a0c12827c219d54e5ec74cd17",
+      "observations": {
+        "stats": false,
+        "buffs": true,
+        "internals": true,
+        "support": true,
+        "queues": true,
+        "world": false,
+        "boss_state": true
+      },
+      "boss_final": {
+        "CurrentBattlePlayerDamage": "32651415",
+        "RaidBossHPRate": "7563",
+        "RaidBossAIPhase": "0",
+        "TotalGroggyPoint": "28274773",
+        "GroggyProgressValue": "28274773",
+        "MaxGroggyPoint": "80400000",
+        "GroggyCount": "0"
+      },
+      "skill_polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+      },
+      "observation_metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 194,
+        "fields": 162,
+        "scalar_types": 33
+      },
+      "accepted_casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+      "decompressed_sha256": "c5c6f464fb4ff5704c6a75f28978506964dc0288ed87689f4164e7cdc94cf0fc",
+      "native_raw_sha256": {
+        "process.json": "9b9621e938314c1751f8a39a43389303314ffd4705a3ae2b2bac07f801f1a57c",
+        "configuration.json": "65c2f6ac25d1ecfc074477028bd9b1564a804050ec6d17e0915b376036153f67",
+        "report.json": "d0ace3440e4e4571821fa1dd0924a49a6240cf5e834d84703b6a3bba04663bf5",
+        "manifest.json": "9a9c42462f798271731fee26add4db0c22c7b66863754dc8a60878949e1434c4",
+        "inputs.jsonl": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+        "stdout.jsonl": "cd2ee6b63b8f1c23dcdd29ec24d9f6c9f7ad483cc9a2faacfe71c3ab4af25594",
+        "checkpoints.jsonl.gz": "99625eabea1cf9828317c930638ea18da088022e562df799afaebb37b9235f13"
+      },
+      "candidate_raw_sha256": {
+        "process.json": "9b9621e938314c1751f8a39a43389303314ffd4705a3ae2b2bac07f801f1a57c",
+        "configuration.json": "d840211cc7b2eacdd34cb3725c899bcb78dad5f1b4ef026cf16da1fa8984a9bf",
+        "report.json": "981bdab1931c8b32b8412f2a0c63f5eadc5e398ea2d462773af7252eb8b2bb7d",
+        "manifest.json": "cd766c3096cb22fbc587769ddd8061a2cdd2876de2f699906fe1b5f966509167",
+        "inputs.jsonl": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+        "stdout.jsonl": "9a70c002f46e7c85605976b28727eba911be317f6afcee8d6cc59ecccc988872",
+        "checkpoints.jsonl.gz": "0bea811f657933951cdd9e907c40c9fb2c36f2f0eb76b04b9f2a8fd387adddb1"
+      }
+    },
+    {
+      "seed": 609,
+      "stage": "1122107",
+      "frames": 6245,
+      "casts": 39,
+      "raw_native": 39,
+      "controls": 0,
+      "native_affinity_mask": 64,
+      "candidate_affinity_mask": 64,
+      "matched": true,
+      "stride": 30,
+      "states": 210,
+      "coverage": "sampled",
+      "deferred_gc": true,
+      "fixture_sha256": "fbb39331a5b252f1cd570e27abbbb278c44e418c1f934199e412c18c08392660",
+      "plan_sha256": "c44836c111340716a91ce2bf881c5463fac0a67ca0fa0c776aac490781ffe331",
+      "runtime_tables_sha256": "ea7c7201a49c870e61348e6583052dc43bffe97a0c12827c219d54e5ec74cd17",
+      "observations": {
+        "stats": false,
+        "buffs": true,
+        "internals": true,
+        "support": true,
+        "queues": true,
+        "world": false,
+        "boss_state": true
+      },
+      "boss_final": {
+        "CurrentBattlePlayerDamage": "8649368",
+        "RaidBossHPRate": "9354",
+        "RaidBossAIPhase": "0",
+        "TotalGroggyPoint": "6304970",
+        "GroggyProgressValue": "6304970",
+        "MaxGroggyPoint": "80400000",
+        "GroggyCount": "0"
+      },
+      "skill_polling": {
+        "enabled": true,
+        "indexed": 104,
+        "fallback": 0
+      },
+      "observation_metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 194,
+        "fields": 162,
+        "scalar_types": 33
+      },
+      "accepted_casts_sha256": "234d5a29f411604e62ee86e25be7b518d95369a0c27db8be1be3b0fa7fbe128c",
+      "decompressed_sha256": "58a7c13d187b2c69480c89a9ef6faeb7f1974051a6c7a6e569f3ffc4dbfb6231",
+      "native_raw_sha256": {
+        "process.json": "9b9621e938314c1751f8a39a43389303314ffd4705a3ae2b2bac07f801f1a57c",
+        "configuration.json": "9fc18c2274d177cbc503d7acb1861d0571a9ff9df06de6d3529d0c442e29d14f",
+        "report.json": "b1ea5782147d11a2d34f182bef24bc236392a48c1badd1eb40c79f22f3c1cab9",
+        "manifest.json": "725aa0feec960f26ca069984c73f0c09c77a4b8c14ee32e1170f7468cd4cb4c4",
+        "inputs.jsonl": "9a8129e8674fca4860ed4873e37ebd4be836537e38c78f604131988da333f83a",
+        "stdout.jsonl": "7a78f54681aad7dcf22a7e14f08afd40104bf982fe32b83912a44f9b64a9145c",
+        "checkpoints.jsonl.gz": "46508f936e3d38a8f07f9f314c898f249400c0a3c23742cdc90640d1e28c621c"
+      },
+      "candidate_raw_sha256": {
+        "process.json": "9b9621e938314c1751f8a39a43389303314ffd4705a3ae2b2bac07f801f1a57c",
+        "configuration.json": "c0cccf9c89ffd558b939063b808e54b43d02fa511a42cc960a21656165a1eeb5",
+        "report.json": "0bc7b080a7c96353ca2ef8c36c2440afa2f9a660ab547c4c9833db6cb64d0890",
+        "manifest.json": "264fd3c3bb34fe4626f122ef2b7e9298b8032e6a64f306fdc2dc0b160e545033",
+        "inputs.jsonl": "9a8129e8674fca4860ed4873e37ebd4be836537e38c78f604131988da333f83a",
+        "stdout.jsonl": "c3ebd859f6bd1a563fbeed31dbcb4d5b44488aac26964429c8fe91d9ba0314b5",
+        "checkpoints.jsonl.gz": "3f7fce7fb7d99f85ff8cf810dcf6417fe877f35699a5ec52aaa67d02b7ee5046"
+      }
+    },
+    {
+      "seed": 932,
+      "stage": "1122107",
+      "frames": 7200,
+      "casts": 50,
+      "raw_native": 50,
+      "controls": 0,
+      "native_affinity_mask": 64,
+      "candidate_affinity_mask": 64,
+      "matched": true,
+      "stride": 30,
+      "states": 241,
+      "coverage": "sampled",
+      "deferred_gc": true,
+      "fixture_sha256": "fbb39331a5b252f1cd570e27abbbb278c44e418c1f934199e412c18c08392660",
+      "plan_sha256": "5b97fd3f173c15e27b0bdf18c7b476134b0c6ba9f20750a08cc06e564b302845",
+      "runtime_tables_sha256": "ea7c7201a49c870e61348e6583052dc43bffe97a0c12827c219d54e5ec74cd17",
+      "observations": {
+        "stats": false,
+        "buffs": true,
+        "internals": true,
+        "support": true,
+        "queues": true,
+        "world": false,
+        "boss_state": true
+      },
+      "boss_final": {
+        "CurrentBattlePlayerDamage": "6682153",
+        "RaidBossHPRate": "9501",
+        "RaidBossAIPhase": "0",
+        "TotalGroggyPoint": "5120640",
+        "GroggyProgressValue": "5120640",
+        "MaxGroggyPoint": "80400000",
+        "GroggyCount": "0"
+      },
+      "skill_polling": {
+        "enabled": true,
+        "indexed": 130,
+        "fallback": 0
+      },
+      "observation_metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 194,
+        "fields": 162,
+        "scalar_types": 33
+      },
+      "accepted_casts_sha256": "f5d8817079c342d2c0208324fa84d8b5535ab5e87bb063d3c9099dc4cd490de1",
+      "decompressed_sha256": "5aa1496dc3f8c5ae0e5241de112df661e2c8a8a707f2732c1304a9b5749e50ef",
+      "native_raw_sha256": {
+        "process.json": "9b9621e938314c1751f8a39a43389303314ffd4705a3ae2b2bac07f801f1a57c",
+        "configuration.json": "eb0a1682f47e88d3412eee44e2f543cfca1cf17f59a2a4d80b9058877538e58d",
+        "report.json": "914831f7a68f51e5574615c2383efb6f922da923aa7b5b3f50e2079762633278",
+        "manifest.json": "0a25a476c67f6f8994db320c4fee0c1f4a57f0153f81da311dba789b6ce9eaca",
+        "inputs.jsonl": "d4ab4ecb83e75333d7195c6090ba6cea21a810f1e5df08e795c6ea8cedb42f75",
+        "stdout.jsonl": "76a32df55ea57b709d92fbb836b1de6e77864fde119bef1889c0889e255983b1",
+        "checkpoints.jsonl.gz": "938bd34b185786302dad583d0a7d1289bbd221d45f992c1b5d35b3bb11caceb8"
+      },
+      "candidate_raw_sha256": {
+        "process.json": "9b9621e938314c1751f8a39a43389303314ffd4705a3ae2b2bac07f801f1a57c",
+        "configuration.json": "4c0d87155ec8905ae86e520eadd62789b1997ec50a41ac0df175046fae1c83f8",
+        "report.json": "7cd129c4f570425b84831a8741bf3ae86dc4e29ae129f36f01f315f983aa13c7",
+        "manifest.json": "30810369fe20310a67cc768939d93c76c0429391088aa24e4c28a847c8d3f3c2",
+        "inputs.jsonl": "d4ab4ecb83e75333d7195c6090ba6cea21a810f1e5df08e795c6ea8cedb42f75",
+        "stdout.jsonl": "283a35e9cd5cd3b1ffd11bc0e9e73c63eb912d3210d21a67b27021f837ff9a03",
+        "checkpoints.jsonl.gz": "e6abc7601b028a371167ac437bc7e7eb01d494e4896223b9de8c451263b7232e"
+      }
+    },
+    {
+      "seed": 314159,
+      "stage": "24",
+      "frames": 3588,
+      "casts": 3,
+      "raw_native": 3,
+      "controls": 0,
+      "native_affinity_mask": 64,
+      "candidate_affinity_mask": 64,
+      "matched": true,
+      "stride": 30,
+      "states": 121,
+      "coverage": "sampled",
+      "deferred_gc": true,
+      "fixture_sha256": "6fa684094589174b48c5bf7611ae4cf5e134da7bb110e374ef9b4c96997fdb05",
+      "plan_sha256": "85e6f6ecae1a22fb21b89a50824359be76225749cee352116f1897c99882fd08",
+      "runtime_tables_sha256": "ed830efc91e98589c5879a56860c16d59e12a20860befdaaee552dec6a17ced4",
+      "observations": {
+        "stats": false,
+        "buffs": true,
+        "internals": true,
+        "support": true,
+        "queues": true,
+        "world": false,
+        "boss_state": true
+      },
+      "boss_final": {
+        "CurrentBattlePlayerDamage": "2534649",
+        "RaidBossHPRate": "0",
+        "RaidBossAIPhase": "10",
+        "TotalGroggyPoint": "0",
+        "GroggyProgressValue": "0",
+        "MaxGroggyPoint": "800000",
+        "GroggyCount": "0"
+      },
+      "skill_polling": {
+        "enabled": true,
+        "indexed": 9,
+        "fallback": 0
+      },
+      "observation_metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 180,
+        "fields": 149,
+        "scalar_types": 25
+      },
+      "accepted_casts_sha256": "960ffd9f327014484003130177a26b4191a4dcbc90069db016e62e93f6a15e2a",
+      "decompressed_sha256": "3580fd4fa0c9fc8f6981210fb3d1dcc0f9d2bf44d0d32e6c1e5d5c3cea803435",
+      "native_raw_sha256": {
+        "process.json": "9b9621e938314c1751f8a39a43389303314ffd4705a3ae2b2bac07f801f1a57c",
+        "configuration.json": "971b1dddf125a267affd7b3f02e7c1617b4c4970c66215209fcdf8873dedba54",
+        "report.json": "f3e0181127e0a3ffca0655410f4b3476c80bc24a1c448800b07c38cdc5654cbe",
+        "manifest.json": "454674ca5fd30e24a19510138d5902b168384aaf9206520593d435038b5b21f5",
+        "inputs.jsonl": "9d2d62d8f34f58e47465006758f48fc786c38d7640c5e0b869560caec83eb0bc",
+        "stdout.jsonl": "596ede7b880dabad73198ea0e97b24517a11c0310f7fe26be086d6e0fdb08d59",
+        "checkpoints.jsonl.gz": "2dede805607a93d79524dd4ca33047f97acf5e9c101d01eb37b08ba3b58bd5e2"
+      },
+      "candidate_raw_sha256": {
+        "process.json": "9b9621e938314c1751f8a39a43389303314ffd4705a3ae2b2bac07f801f1a57c",
+        "configuration.json": "378e7d3d3851101fb2f314c3049d5b40522861df1d665836b3ee9a8f4821505c",
+        "report.json": "2544580bd3fffa1bd07eecec2075044ca2a5794380a41e71b8400ecb3c5e2fc1",
+        "manifest.json": "5bf2b72c90a3059d2e0e300ab50b10b08786b12c64af4d251217e05e4c8008f6",
+        "inputs.jsonl": "9d2d62d8f34f58e47465006758f48fc786c38d7640c5e0b869560caec83eb0bc",
+        "stdout.jsonl": "82867954e8362e88e1a4854e50232db8ab6f92d5cb6386b5354cab69623f4962",
+        "checkpoints.jsonl.gz": "71a559a0f9dcf16ec578efdeb3351019fb604deaf27af7dfddbdb5140f661f17"
+      }
+    }
+  ],
+  "failures": []
+}

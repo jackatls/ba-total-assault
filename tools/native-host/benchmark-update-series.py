@@ -117,13 +117,13 @@ def run(args):
         manifest = read(path / 'manifest.json')
         files = sorted((Path(f['path']).name, f['sha256']) for f in manifest)
         libraries = {name: sha for name, sha in files if name.endswith(('.dll', '.dat'))}
-        if group in R40 or group == 'host':
+        if group in R40 or group in ('host', 'r41'):
             path_used = Path(flags[flags.index('--experimental-passive-scan') + 1])
             require(libraries.get(path_used.name) == digest(path_used.read_bytes()), 'Passive library mismatch')
         rows = [sample(path if args.repeat == 1 else path / f'run-{i+1:03}', args, i)
                 for i in range(args.repeat)]
         for row in rows:
-            require(row['metadata'].get('fast', False) == (group in ('observe', 'both')),
+            require(row['metadata'].get('fast', False) == (group in ('observe', 'both', 'r41')),
                     'Fast observation mismatch')
             actual = tuple(row[key] for key in ('checkpoints_sha256', 'inputs_sha256', 'casts_sha256'))
             if reference is None:
@@ -147,6 +147,7 @@ if __name__ == '__main__':
         p.add_argument('--' + name, type=Path, required=True)
     p.add_argument('--entity-batch', type=Path)
     p.add_argument('--passive-r40', type=Path)
+    p.add_argument('--passive-r41', type=Path, help='Non-diagnostic R41 candidate for comparisons with both')
     p.add_argument('--plan', type=Path, default=HERE / 'examples/geburah-torment-best-axis.json')
     p.add_argument('--seed', type=int, default=371)
     p.add_argument('--frames', type=int, default=7200)
@@ -155,5 +156,5 @@ if __name__ == '__main__':
     p.add_argument('--repeat', type=int, default=4)
     p.add_argument('--checkpoint', type=int, default=600)
     p.add_argument('--rich', action='store_true')
-    p.add_argument('--order', nargs='+', choices=GROUPS, default=['legacy', 'host', 'host', 'legacy'])
+    p.add_argument('--order', nargs='+', choices=(*GROUPS, 'r41'), default=['legacy', 'host', 'host', 'legacy'])
     run(p.parse_args())

@@ -28,7 +28,15 @@ def options(group, helpers=None, batch=None, passive=None):
 
 def series_flags(group, args):
     argv = []
-    for name, value in options(group, args.helpers, args.entity_batch, args.passive_r40).items():
+    passive = args.passive_r40
+    if group == 'r41':
+        passive = args.passive_r41
+        if not passive or b'ba_passive_r41_counts' in passive.read_bytes():
+            raise ValueError('Supply a non-diagnostic --passive-r41 library')
+        if args.passive_r40 and passive.read_bytes() == args.passive_r40.read_bytes():
+            raise ValueError('R41 and R40 library images must differ')
+        group = 'both'
+    for name, value in options(group, args.helpers, args.entity_batch, passive).items():
         argv.append('--' + name.replace('_', '-'))
         if isinstance(value, Path):
             argv.append(str(value))

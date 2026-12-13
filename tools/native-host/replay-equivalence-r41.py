@@ -1,0 +1,187 @@
+r"""Compare the R41 passive helper and fast observations with pinned R40 native traces.
+
+  python -B tools/native-host/replay-equivalence-r41.py --local-root ../ba-total-assault/.local
+
+Defaults to logical CPU 6 and a new r41-eq directory beneath --local-root.
+Use --output for a different destination. --audit-only rechecks the raw runs in
+that directory without calling the battle engine. --dry-run validates inputs only.
+No historical logs, runtime libraries, fixtures, plans or scores are rewritten.
+
+On a second authorized Windows host, preserve the original bytes of the plans,
+R40 native traces and inputs under a relocated local root. It must contain
+all-raid-runtime-01, geburah-tm-fixture-01.json, geburah-tm-data-02,
+native-shiro-portable-raw-input-02, geburah-effect-compaction-01/offline-release/runtime,
+r40-eq/full-02/371/native and r40-eq/baseline-01/{609,932,314159}/native.
+From tools/native-host, with Zig 0.15.2 on PATH and a writable build directory:
+
+  $dll = 'D:/build/passive41.dll'
+  zig cc -O3 -Wall -Wextra -Werror -target x86_64-windows-gnu -shared native-passive-r41.c -o $dll
+  if ($LASTEXITCODE -ne 0) { throw 'R41 build failed' }
+  $sha = (Get-FileHash -Algorithm SHA256 -LiteralPath $dll).Hash
+  python -B replay-equivalence-r41.py --local-root D:/local --passive $dll --expected-sha256 $sha --output D:/build/eq
+
+The override pins only that locally built DLL. The resulting evidence records
+its actual digest. Other helper, native reference and data checks remain active.
+"""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import runpy
+import subprocess
+import tempfile
+
+
+HERE = Path(__file__).resolve().parent
+R40 = runpy.run_path(str(HERE / 'run-suite-r40.py'))
+read, write, digest = R40['read'], R40['write'], R40['digest']
+require, invoke = R40['require'], R40['invoke']
+INDEX = HERE / 'evidence' / 'r40-equivalence.json'
+EXPECTED_DLL = '12a3c43350f025f39e16b951cbf79c236d72815993ee8741717ac84fb248d324'
+RAW = {'process.json', 'configuration.json', 'report.json', 'manifest.json',
+       'inputs.jsonl', 'stdout.jsonl', 'checkpoints.jsonl.gz'}
+
+
+def prepare(args):
+    root = args.local_root.resolve()
+    library = (args.passive or root / 'r41-hotpath/passive41.dll').resolve()
+    require(digest(library) == args.expected_sha256, 'wrong R41 passive library')
+    image = library.read_bytes()
+    require(b'ba_passive_scan' in image and b'ba_reference_passive_scan' in image
+            and b'ba_passive_r41_counts' not in image and b'ba_passive_r40_counts' not in image,
+            'expected a non-diagnostic passive helper')
+    config = R40['parse'](['--local-root', str(root), '--cpu', str(args.cpu),
+                           '--output', str(args.output), '--candidate', 'custom',
+                           '--experimental-passive-scan', str(library), '--experimental-fast-observation'])
+    matrix = R40['build'](config)
+    index = read(INDEX)
+    require(index['matched'], 'incomplete reference index')
+    refs = {x['seed']: x for x in index['comparisons'] if x['group'] == 'custom'}
+    require(set(refs) == set(R40['SCENARIOS']), 'unexpected reference cases')
+    expected = {**index['helper_sha256']['custom'], '--experimental-passive-scan': args.expected_sha256}
+    for case in matrix['cases']:
+        seed = case['seed']
+        ref = refs[seed]
+        # The successful 371 run used ordinary GC in full-02. The attempt in
+        # baseline-01 hit the deferred GC limit and must never be substituted.
+        directory = root / 'r40-eq' / ('full-02' if seed == 371 else 'baseline-01') / str(seed) / 'native'
+        record = ref['baseline']
+        require(set(record['raw_sha256']) == RAW, 'missing reference digest')
+        for name, checksum in record['raw_sha256'].items():
+            require(digest(directory / name) == checksum, f'{seed}: changed native {name}')
+        native = read(directory / 'report.json')
+        require(native['update_optimization'] is None and native['worker_affinity_mask'] == record['affinity_mask']
+                and not native['skill_polling']['enabled'] and not native['observation_metadata']['enabled'],
+                f'{seed}: unexpected native worker')
+        prior = read(directory / 'manifest.json')
+        for name in ('GameAssembly.dll', 'baselib.dll', 'ba-loop.dll', 'global-metadata.dat'):
+            before = [x['sha256'] for x in prior if Path(x['path']).name == name]
+            now = [sha for path, sha in matrix['pinned'].items() if Path(path).name == name]
+            require(len(before) == 1 and now == before, f'{seed}: {name} changed')
+        for key in ('stage', 'frames', 'casts', 'stride', 'fixture_sha256'):
+            require(case[key] == ref[key], f'{seed}: {key} mismatch')
+        require(case['plan_sha256'] == ref['plan_file_sha256']
+                and case['defer_native_gc'] == record['deferred_gc'], f'{seed}: plan or GC mismatch')
+        case['commands'].pop('native')
+        verify = case['comparisons']['custom']
+        verify[verify.index('--pair') + 1] = str(directory)
+        flags = case['commands']['custom']
+        helpers = matrix['helpers']['custom']
+        actual = {flags[i - 1]: helpers[x] for i, x in enumerate(flags) if x in helpers}
+        require(actual == expected, 'helper set differs from the requested single R41 replacement')
+    return matrix, refs, expected
+
+
+def check_case(out, matrix, case, ref, audit_only, expected_sha256):
+    directory = out / str(case['seed'])
+    if not audit_only:
+        directory.mkdir()
+        invoke(case['commands']['custom'], directory / 'custom.log')
+    R40['validate_run'](directory / 'custom', 'custom', case, matrix)
+    verify = list(case['comparisons']['custom'])
+    logs = Path(tempfile.mkdtemp(prefix='audit-', dir=directory)) if audit_only else directory
+    verify[-1] = str(logs / 'custom.equivalence.json')
+    invoke(verify, logs / 'verify.log')
+    result = read(Path(verify[-1]))
+    require(result['matched'] and len(result['cases']) == 1, 'trace mismatch')
+    row = result['cases'][0]
+    a, b = row['baseline'], row['candidate']
+    require(row['matched_pairs'] == ref['states'] and row['scope'] == ref['coverage'], 'wrong coverage')
+    require(a['raw_sha256'] == ref['baseline']['raw_sha256'], 'native logs changed during run')
+    require(a['decompressed_sha256'] == b['decompressed_sha256'] == ref['decompressed_sha256'],
+            'trace bytes changed')
+    require(a['raw_sha256']['inputs.jsonl'] == b['raw_sha256']['inputs.jsonl']
+            and a['raw_native'] == b['raw_native'] == case['casts'], 'input bytes changed')
+    require(b['runtime_tables_sha256'] == ref['runtime_tables_sha256'], 'wrong runtime or tables')
+    optimization = b['optimization']
+    while optimization and optimization['name'] != 'direct_native_passive_entry_scan':
+        optimization = optimization.get('other_optimizations')
+    require(optimization and optimization['helper_sha256'] == expected_sha256, 'wrong passive helper active')
+    reports = [read(Path(side['path']) / 'report.json') for side in (a, b)]
+    hashes = [hashlib.sha256(json.dumps(r['casts'], sort_keys=True, allow_nan=False).encode()).hexdigest()
+              for r in reports]
+    require(hashes[0] == hashes[1], 'accepted cast trace changed')
+    require(b['skill_polling']['fallback'] == 0 and b['observation_metadata']['fast'] is True,
+            'unexpected polling or observation mode')
+    return dict(seed=case['seed'], stage=case['stage'], frames=case['frames'], casts=case['casts'],
+                raw_native=b['raw_native'], controls=b['controls'], native_affinity_mask=reports[0]['worker_affinity_mask'],
+                candidate_affinity_mask=reports[1]['worker_affinity_mask'], matched=True,
+                stride=case['stride'], states=row['matched_pairs'], coverage=row['scope'],
+                deferred_gc=case['defer_native_gc'], fixture_sha256=ref['fixture_sha256'],
+                plan_sha256=case['plan_sha256'], runtime_tables_sha256=b['runtime_tables_sha256'],
+                observations=b['observations'], boss_final=b['boss_final'], skill_polling=b['skill_polling'],
+                observation_metadata=b['observation_metadata'], accepted_casts_sha256=hashes[1],
+                decompressed_sha256=b['decompressed_sha256'], native_raw_sha256=a['raw_sha256'],
+                candidate_raw_sha256=b['raw_sha256'])
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter,
+                                allow_abbrev=False)
+    p.add_argument('--local-root', type=Path, required=True)
+    p.add_argument('--output', type=Path)
+    p.add_argument('--passive', type=Path)
+    p.add_argument('--expected-sha256', type=str.lower, default=EXPECTED_DLL,
+                   help='exact digest of an explicit --passive build, defaults to the published R41 digest')
+    p.add_argument('--cpu', type=int, default=6)
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument('--dry-run', action='store_true')
+    mode.add_argument('--audit-only', action='store_true')
+    args = p.parse_args()
+    if not re.fullmatch('[0-9a-f]{64}', args.expected_sha256):
+        p.error('--expected-sha256 must be a 64-digit hexadecimal SHA-256')
+    if args.expected_sha256 != EXPECTED_DLL and args.passive is None:
+        p.error('a non-default digest requires an explicit --passive path')
+    args.output = (args.output or args.local_root / 'r41-eq').resolve()
+    R40['BENCH']['pin'](args.cpu)
+    matrix, refs, helpers = prepare(args)
+    if args.dry_run:
+        print('Verified native inputs and helper identities for all four cases. No replay executed.')
+        return 0
+    if not args.audit_only:
+        args.output.mkdir(parents=True, exist_ok=False)
+        write(args.output / 'matrix.json', matrix)
+    evidence = dict(matched=False, cpu=args.cpu, reference_index_sha256=digest(INDEX),
+                    protocol='Standalone native-direct, pinned R40 native logs vs passive41 and fast observations',
+                    original_exe_loaded=False, unity_player_loaded=False,
+                    runner_sha256=matrix['pinned'][str(R40['RUNNER'])],
+                    verifier_sha256=matrix['pinned'][str(R40['VERIFY'])],
+                    helper_sha256=helpers, cases=[], failures=[])
+    for case in matrix['cases']:
+        seed = case['seed']
+        print(f'Checking {seed}', flush=True)
+        try:
+            row = check_case(args.output, matrix, case, refs[seed], args.audit_only, args.expected_sha256)
+            evidence['cases'].append(row)
+            print(seed, row['states'], row['coverage'], row['decompressed_sha256'], flush=True)
+        except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as exc:
+            evidence['failures'].append(seed)
+            print(f'{seed} failed: {exc}', flush=True)
+        evidence['matched'] = len(evidence['cases']) == len(refs) and not evidence['failures']
+        write(args.output / ('rechecked.json' if args.audit_only else 'evidence.json'), evidence)
+    return 0 if evidence['matched'] else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
