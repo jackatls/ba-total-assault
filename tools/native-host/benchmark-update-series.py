@@ -117,14 +117,21 @@ def run(args):
         manifest = read(path / 'manifest.json')
         files = sorted((Path(f['path']).name, f['sha256']) for f in manifest)
         libraries = {name: sha for name, sha in files if name.endswith(('.dll', '.dat'))}
-        if group in R40 or group in ('host', 'r41'):
+        if group in R40 or group in ('host', 'r41', 'history'):
             path_used = Path(flags[flags.index('--experimental-passive-scan') + 1])
             require(libraries.get(path_used.name) == digest(path_used.read_bytes()), 'Passive library mismatch')
         rows = [sample(path if args.repeat == 1 else path / f'run-{i+1:03}', args, i)
                 for i in range(args.repeat)]
         for row in rows:
-            require(row['metadata'].get('fast', False) == (group in ('observe', 'both', 'r41')),
+            require(row['metadata'].get('fast', False) == (group in ('observe', 'both', 'r41', 'history')),
                     'Fast observation mismatch')
+            history = row['metadata'].get('history')
+            require(bool(history) == (group == 'history'), 'History mode mismatch')
+            if group == 'history':
+                require(not row['metadata']['history_shadow'] and history['checked'] == 0,
+                        'Unexpected shadow profile in timing')
+                if row['accepted'] > 1:
+                    require(history['fast'] > 0, 'History reader did not run')
             actual = tuple(row[key] for key in ('checkpoints_sha256', 'inputs_sha256', 'casts_sha256'))
             if reference is None:
                 reference = actual
@@ -156,5 +163,5 @@ if __name__ == '__main__':
     p.add_argument('--repeat', type=int, default=4)
     p.add_argument('--checkpoint', type=int, default=600)
     p.add_argument('--rich', action='store_true')
-    p.add_argument('--order', nargs='+', choices=(*GROUPS, 'r41'), default=['legacy', 'host', 'host', 'legacy'])
+    p.add_argument('--order', nargs='+', choices=(*GROUPS, 'r41', 'history'), default=['legacy', 'host', 'host', 'legacy'])
     run(p.parse_args())

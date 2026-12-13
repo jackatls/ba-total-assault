@@ -29,6 +29,9 @@ def options(group, helpers=None, batch=None, passive=None):
 def series_flags(group, args):
     argv = []
     passive = args.passive_r40
+    if group == 'history':
+        argv += ['--experimental-history', 'live']
+        group = 'both'
     if group == 'r41':
         passive = args.passive_r41
         if not passive or b'ba_passive_r41_counts' in passive.read_bytes():

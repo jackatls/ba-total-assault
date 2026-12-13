@@ -560,8 +560,16 @@ class FastObservation(Observation):
 def make_observation(runtime, args):
     # Older search workers may send a namespace without the experimental flags.
     observe = FastObservation if getattr(args, 'experimental_fast_observation', False) else Observation
+    mode = getattr(args, 'experimental_history', None)
+    if mode:
+        if observe is not FastObservation or not runtime.cache_api:
+            raise ValueError('Live history requires fast observation and API cache')
+        from history_r42 import observer
+        observe = observer(observe)
     obs = observe(runtime, args.stats, args.buffs, args.internals, args.support, args.queues, args.world,
                   getattr(args, 'boss_state', False))
+    if mode:
+        obs.history_shadow = mode == 'shadow'
     obs.indexed_uses = getattr(args, 'experimental_indexed_uses', False)
     obs.cache_metadata = obs.fast or getattr(args, 'experimental_observation_metadata', False)
     return obs
@@ -959,7 +967,8 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
                   search_program=program_result,
                   reused_data=reuse_data,
                   profile_tsc_buckets=batch.profile if batch else None,
-                  timing_is_diagnostic=args.engine == 'native-profile' or args.profile_wait or args.trace or batch_counts is not None,
+                  timing_is_diagnostic=args.engine == 'native-profile' or args.profile_wait or args.trace or batch_counts is not None
+                                       or getattr(obs, 'history_shadow', False),
                   entity_batch=batch_counts,
                   native_roots=dict(retained=len(runtime.handles), released_observations=released_roots,
                                     round_baseline=round_root_mark, before_battle_release=roots_before_release,
@@ -998,6 +1007,8 @@ if __name__ == '__main__':
                         help='Read live native List count and accepted tail between full checkpoints')
     parser.add_argument('--experimental-observation-metadata', action='store_true',
                         help='Cache only IL2CPP class metadata for the current battle')
+    parser.add_argument('--experimental-history', choices=('shadow', 'live'),
+                        help='Test a metadata-validated primitive history reader with fast observation')
     parser.add_argument('--experimental-fast-observation', action='store_true',
                         help='Cache per-class read plans for one battle and reuse the line-buffered input log')
     parser.add_argument('--experimental-status-query', type=Path, metavar='DLL',
