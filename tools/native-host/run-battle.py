@@ -180,7 +180,7 @@ class Observation:
         if name == 'String':
             return C.wstring_at(r.api('string_chars', P, P)(obj), r.api('string_length', C.c_int, P)(obj))
         if is_enum:
-            return {'value': self.scalar(self.field(obj, 'value__')), 'label': self.scalar(self.call(obj, 'ToString'))}
+            return self.enum_scalar(obj, klass)
         primitives = self._primitives or {'Boolean': C.c_bool, 'Byte': C.c_uint8, 'SByte': C.c_int8,
                       'Int16': C.c_int16, 'UInt16': C.c_uint16, 'Int32': C.c_int32,
                       'UInt32': C.c_uint32, 'Int64': C.c_int64, 'UInt64': C.c_uint64,
@@ -197,6 +197,9 @@ class Observation:
         if name in ('Vector2', 'Vector3'):
             return {axis: self.scalar(self.field(obj, axis)) for axis in ('x', 'y', 'z')[:int(name[-1])]}
         raise RuntimeError('Unsupported observation scalar: ' + name)
+
+    def enum_scalar(self, obj, klass):
+        return {'value': self.scalar(self.field(obj, 'value__')), 'label': self.scalar(self.call(obj, 'ToString'))}
 
     def props(self, obj, names):
         return {name: self.scalar(self.call(obj, 'get_' + name)) for name in names}
@@ -566,6 +569,12 @@ def make_observation(runtime, args):
             raise ValueError('Live history requires fast observation and API cache')
         from history_r42 import observer
         observe = observer(observe)
+    enums = getattr(args, 'experimental_enum_labels', None)
+    if enums:
+        if not issubclass(observe, FastObservation) or not runtime.cache_api:
+            raise ValueError('Enum labels require fast observation and API cache')
+        from enum_r43 import observer
+        observe = observer(observe, enums == 'shadow')
     obs = observe(runtime, args.stats, args.buffs, args.internals, args.support, args.queues, args.world,
                   getattr(args, 'boss_state', False))
     if mode:
@@ -1007,6 +1016,8 @@ if __name__ == '__main__':
                         help='Read live native List count and accepted tail between full checkpoints')
     parser.add_argument('--experimental-observation-metadata', action='store_true',
                         help='Cache only IL2CPP class metadata for the current battle')
+    parser.add_argument('--experimental-enum-labels', choices=('shadow', 'live'),
+                        help='Reuse enum names for repeated class/value pairs under fast observation')
     parser.add_argument('--experimental-history', choices=('shadow', 'live'),
                         help='Test a metadata-validated primitive history reader with fast observation')
     parser.add_argument('--experimental-fast-observation', action='store_true',

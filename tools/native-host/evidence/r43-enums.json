@@ -1,0 +1,1151 @@
+{
+  "equivalence": {
+    "baseline": {
+      "raw_sha256": {
+        "process.json": "9b9621e938314c1751f8a39a43389303314ffd4705a3ae2b2bac07f801f1a57c",
+        "configuration.json": "65c2f6ac25d1ecfc074477028bd9b1564a804050ec6d17e0915b376036153f67",
+        "report.json": "d0ace3440e4e4571821fa1dd0924a49a6240cf5e834d84703b6a3bba04663bf5",
+        "manifest.json": "9a9c42462f798271731fee26add4db0c22c7b66863754dc8a60878949e1434c4",
+        "inputs.jsonl": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+        "stdout.jsonl": "cd2ee6b63b8f1c23dcdd29ec24d9f6c9f7ad483cc9a2faacfe71c3ab4af25594",
+        "checkpoints.jsonl.gz": "99625eabea1cf9828317c930638ea18da088022e562df799afaebb37b9235f13"
+      },
+      "stage": "1122107",
+      "seed": 371,
+      "frames": 7200,
+      "loop": "native-direct",
+      "stride": 1,
+      "plan_sha256": "bf31b9ea797c1aaaf60e2a59d435fe7c84e4efaa55ceaa60e64e43c6fd0cf789",
+      "observations": {
+        "stats": false,
+        "buffs": true,
+        "internals": true,
+        "support": true,
+        "queues": true,
+        "world": false,
+        "boss_state": true
+      },
+      "fallback_fields": null,
+      "skill_polling": {
+        "enabled": false,
+        "indexed": 0,
+        "fallback": 0
+      },
+      "observation_metadata": {
+        "enabled": false,
+        "fast": false,
+        "methods": 0,
+        "fields": 0,
+        "scalar_types": 0
+      },
+      "optimization": null,
+      "entity_batch": null,
+      "worker_affinity_mask": 64,
+      "fixture_sha256": "fbb39331a5b252f1cd570e27abbbb278c44e418c1f934199e412c18c08392660",
+      "runtime_tables_sha256": "ea7c7201a49c870e61348e6583052dc43bffe97a0c12827c219d54e5ec74cd17",
+      "runtime_tables_files": 644,
+      "plan_file_sha256": "58fb7b0a42d74ee85ba530336f0698b728d2e675abbf4a15611e697b034cd47c",
+      "casts": 52,
+      "planned": 52,
+      "delayed_inputs": [],
+      "raw_native": 52,
+      "inputs_sha256": "4ef88f8d22ba49378478d2d0b083484e18bc5f0e3b26911f168f930efdc155cb",
+      "controls": 0,
+      "boss_observed": true,
+      "boss_final": {
+        "CurrentBattlePlayerDamage": "32651415",
+        "RaidBossHPRate": "7563",
+        "RaidBossAIPhase": "0",
+        "TotalGroggyPoint": "28274773",
+        "GroggyProgressValue": "28274773",
+        "MaxGroggyPoint": "80400000",
+        "GroggyCount": "0"
+      },
+      "records": 7201,
+      "decompressed_sha256": "c5c6f464fb4ff5704c6a75f28978506964dc0288ed87689f4164e7cdc94cf0fc"
+    },
+    "candidate": {
+      "raw_sha256": {
+        "process.json": "9b9621e938314c1751f8a39a43389303314ffd4705a3ae2b2bac07f801f1a57c",
+        "configuration.json": "6b49ace7efc7b86f5e86fe8beb5066aa801c9abb9d4ca2542a48a538f3c6ca49",
+        "report.json": "03b0fe590f4ce973eaf3101417a245d08a8d6767d1d717974e8fdbbd59c1ab6e",
+        "manifest.json": "87d35115b32393c0ddd350817c161324c75b48fcc44e9e0f82649c6eb63a1683",
+        "inputs.jsonl": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+        "stdout.jsonl": "94f9082f610d00635ba19c04d5ec9ef99d95a4aa2f6d11fdf7b4a96e43bddaba",
+        "checkpoints.jsonl.gz": "96aedbafb080ac271f06920e11d12bbdfe75320061c3fc80a5cbd846a04ad244"
+      },
+      "stage": "1122107",
+      "seed": 371,
+      "frames": 7200,
+      "loop": "native-direct",
+      "stride": 1,
+      "plan_sha256": "bf31b9ea797c1aaaf60e2a59d435fe7c84e4efaa55ceaa60e64e43c6fd0cf789",
+      "observations": {
+        "stats": false,
+        "buffs": true,
+        "internals": true,
+        "support": true,
+        "queues": true,
+        "world": false,
+        "boss_state": true
+      },
+      "fallback_fields": null,
+      "skill_polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+      },
+      "observation_metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 194,
+        "fields": 162,
+        "scalar_types": 33,
+        "history": {
+          "fast": 171684,
+          "fallback": 0,
+          "learned": 1,
+          "checked": 0,
+          "boxed_ns": 0,
+          "direct_ns": 0
+        },
+        "history_shadow": false,
+        "enums": {
+          "shadow": false,
+          "hits": 3196694,
+          "misses": 147,
+          "checked": 0,
+          "fallback": 0
+        }
+      },
+      "optimization": {
+        "name": "native_coroutine_cleanup",
+        "helper_sha256": "edec0a5d18e36aa39a28c5a6b36bdc88ab2f030a79f53702bb11d1354b2483f4",
+        "other_optimizations": {
+          "name": "native_absent_skill_slots",
+          "helper_sha256": "02862c2b931af3f777c3ff53556c30909e8ce056c742388e14d2c3db505c8ed6",
+          "other_optimizations": {
+            "name": "deferred_native_late_expiration_action",
+            "helper_sha256": "9c582908dabe63a0a378fc7a3cdcc7bc74ef9f7a3404642242d21d5dfc8b0e2f",
+            "other_optimizations": {
+              "name": "direct_native_effect_constraint_scan",
+              "helper_sha256": "9ae262b09862ba480034a3009157593ec07c259c1cddc437fd768f28fcd7a461",
+              "other_optimizations": {
+                "name": "direct_native_aura_effect_scan",
+                "helper_sha256": "a4d6ef7a66ee4c15bcbf76c7b062bc32c27cb8e89cde604d91da17e1ce5b4719",
+                "other_optimizations": {
+                  "name": "direct_native_passive_entry_scan",
+                  "helper_sha256": "423076d2ffc650f6d0b95e0f3a477873638e9272ac86741f2d03d47504587fb5",
+                  "other_optimizations": {
+                    "name": "live_sorted_native_entity_traversals",
+                    "helper_sha256": "5c9b6e6ebc79837c7ae8c25be1867bdc0b7581b4ed81f414a262ada7eb19d8be",
+                    "other_optimizations": {
+                      "name": "direct_native_binary_expression_integral_comparison",
+                      "helper_sha256": "4d7a7e24a69d3c4aea7c0c3311af6abd6f3d0a040a25b06130c12914f1210c30",
+                      "other_optimizations": {
+                        "name": "empty_native_expiry_operations",
+                        "helper_sha256": "c128a75be6a1f98c47c9bc34c9fc830175f72395820ec94e5d7b06fc1e3d8581",
+                        "other_optimizations": {
+                          "name": "passive_schedule_no_match",
+                          "helper_sha256": "f21635553036b0d0c4fd9db9b0b8eb3580c766a5d33e2d43f4a1e41dcc65416f",
+                          "other_optimizations": {
+                            "name": "position_center_list_enumerator",
+                            "helper_sha256": "b52b4e7172d1bdc6fafdf84f4f805d3a1c9ec1efe45d815676f498381fe9423c",
+                            "other_optimizations": {
+                              "name": "deferred_coroutine_closures",
+                              "sites": [
+                                "0x15ebb2d",
+                                "0x15ebe09",
+                                "0x15ec7b9"
+                              ],
+                              "status_query": {
+                                "name": "direct_status_query",
+                                "helper_sha256": "95ebadf51047145dffd2c0030a4116c23506cf61611ed71e2911c5f6a2a555a2"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "entity_batch": null,
+      "worker_affinity_mask": 64,
+      "fixture_sha256": "fbb39331a5b252f1cd570e27abbbb278c44e418c1f934199e412c18c08392660",
+      "runtime_tables_sha256": "ea7c7201a49c870e61348e6583052dc43bffe97a0c12827c219d54e5ec74cd17",
+      "runtime_tables_files": 644,
+      "plan_file_sha256": "58fb7b0a42d74ee85ba530336f0698b728d2e675abbf4a15611e697b034cd47c",
+      "casts": 52,
+      "planned": 52,
+      "delayed_inputs": [],
+      "raw_native": 52,
+      "inputs_sha256": "4ef88f8d22ba49378478d2d0b083484e18bc5f0e3b26911f168f930efdc155cb",
+      "controls": 0,
+      "boss_observed": true,
+      "boss_final": {
+        "CurrentBattlePlayerDamage": "32651415",
+        "RaidBossHPRate": "7563",
+        "RaidBossAIPhase": "0",
+        "TotalGroggyPoint": "28274773",
+        "GroggyProgressValue": "28274773",
+        "MaxGroggyPoint": "80400000",
+        "GroggyCount": "0"
+      },
+      "records": 7201,
+      "decompressed_sha256": "c5c6f464fb4ff5704c6a75f28978506964dc0288ed87689f4164e7cdc94cf0fc"
+    },
+    "matched": true,
+    "stride": 1,
+    "scope": "every_frame",
+    "matched_pairs": 7201
+  },
+  "proof": "a6f1f35054a9568592a0e4fa00e09dc584ab1c6491a5fc46dc28686ab06514c0",
+  "full_counts": {
+    "shadow": false,
+    "hits": 3196694,
+    "misses": 147,
+    "checked": 0,
+    "fallback": 0
+  },
+  "shadow": [
+    {
+      "counts": {
+        "shadow": true,
+        "hits": 8801,
+        "misses": 28,
+        "checked": 8801,
+        "fallback": 0
+      },
+      "sha256": "f7ec837612518c2bce6c74d3109d1cb95b190c3ad92ea3e556d8232ef235b2fb"
+    },
+    {
+      "counts": {
+        "shadow": true,
+        "hits": 8801,
+        "misses": 28,
+        "checked": 8801,
+        "fallback": 0
+      },
+      "sha256": "80133571263bae9519b97958d98953fb416a5fdde8d58256ac2148189dd1ea59"
+    }
+  ],
+  "batches": {
+    "hot600": {
+      "sha256": "7ed919701c18dde953c1605cc150ee0a23a5930fe37358dd5f4b40dc36eeb048",
+      "order": [
+        "both",
+        "enums",
+        "enums",
+        "both"
+      ],
+      "plan": "58fb7b0a42d74ee85ba530336f0698b728d2e675abbf4a15611e697b034cd47c",
+      "fixture": "fbb39331a5b252f1cd570e27abbbb278c44e418c1f934199e412c18c08392660",
+      "warm_ms": {
+        "both": {
+          "n": 6,
+          "median": 1409.2460500032757,
+          "minimum": 1352.7446999942185,
+          "maximum": 1686.3130999990972
+        },
+        "enums": {
+          "n": 6,
+          "median": 1445.9883500094293,
+          "minimum": 1356.7600999813294,
+          "maximum": 1561.790200008545
+        }
+      },
+      "jobs": [
+        {
+          "group": "both",
+          "rows": [
+            {
+              "warm": false,
+              "report": "0a5542cf0fc6a7c8ac797d86c8b1fba439ecef1fb7228f3fd47307bb9a5c6961",
+              "enums": null,
+              "host_compute_ms": 1674.9103000183823,
+              "observed_ms": 1740.4723999934504,
+              "gc_ms": 26.848900000914,
+              "total_ms": 1767.3212999943644
+            },
+            {
+              "warm": true,
+              "report": "194a25fcbba7d0101675a102d35446c1d5cee018fb1a23016b27cdf54ed1722f",
+              "enums": null,
+              "host_compute_ms": 1570.418500006781,
+              "observed_ms": 1624.1256000066642,
+              "gc_ms": 19.180799994501285,
+              "total_ms": 1643.3064000011655
+            },
+            {
+              "warm": true,
+              "report": "601b265d4c1f8575ae35acade4675dc050fb755b4cad85dc269de9c88cf51710",
+              "enums": null,
+              "host_compute_ms": 1602.8642000455875,
+              "observed_ms": 1654.3440999957966,
+              "gc_ms": 31.969000003300607,
+              "total_ms": 1686.3130999990972
+            },
+            {
+              "warm": true,
+              "report": "19ab034db4dbc23c35664bf9d8b659fcba4a77e01acea2ac0640c7ef314e13af",
+              "enums": null,
+              "host_compute_ms": 1375.4189999744995,
+              "observed_ms": 1424.9588000093354,
+              "gc_ms": 25.969299997086637,
+              "total_ms": 1450.928100006422
+            }
+          ]
+        },
+        {
+          "group": "enums",
+          "rows": [
+            {
+              "warm": false,
+              "report": "cd32e1ebe16c9235e7d65ead027fe76f0e1d21bbb9d838118febbdd304e4f904",
+              "enums": {
+                "shadow": false,
+                "hits": 626,
+                "misses": 25,
+                "checked": 0,
+                "fallback": 0
+              },
+              "host_compute_ms": 1433.1623999751173,
+              "observed_ms": 1470.7768999942346,
+              "gc_ms": 29.361299995798618,
+              "total_ms": 1500.1381999900332
+            },
+            {
+              "warm": true,
+              "report": "bf9ac6273194551742ff6336ced6d031ae891bd517f81f4f66f3784907e1806a",
+              "enums": {
+                "shadow": false,
+                "hits": 626,
+                "misses": 25,
+                "checked": 0,
+                "fallback": 0
+              },
+              "host_compute_ms": 1493.9800000429386,
+              "observed_ms": 1544.8290000058478,
+              "gc_ms": 16.961200002697296,
+              "total_ms": 1561.790200008545
+            },
+            {
+              "warm": true,
+              "report": "699a66f0dfe335fb8f6fc9ba9168ddc262e67f5a4dc2b972dae12d8054592b25",
+              "enums": {
+                "shadow": false,
+                "hits": 626,
+                "misses": 25,
+                "checked": 0,
+                "fallback": 0
+              },
+              "host_compute_ms": 1443.5926000296604,
+              "observed_ms": 1491.9460999954026,
+              "gc_ms": 24.665499993716367,
+              "total_ms": 1516.611599989119
+            },
+            {
+              "warm": true,
+              "report": "9b49f7d53a7e74c5d1fc25ec6191424d8ae2753d6889568309dd7c5e4757b832",
+              "enums": {
+                "shadow": false,
+                "hits": 626,
+                "misses": 25,
+                "checked": 0,
+                "fallback": 0
+              },
+              "host_compute_ms": 1408.8122999673942,
+              "observed_ms": 1460.951400003978,
+              "gc_ms": 28.37490000820253,
+              "total_ms": 1489.3263000121806
+            }
+          ]
+        },
+        {
+          "group": "enums",
+          "rows": [
+            {
+              "warm": false,
+              "report": "9da4f105d0ce10115d393ce83219af5dd7756f1c3ca5f8c8c04f1a6ec0e4488b",
+              "enums": {
+                "shadow": false,
+                "hits": 626,
+                "misses": 25,
+                "checked": 0,
+                "fallback": 0
+              },
+              "host_compute_ms": 1471.8726999708451,
+              "observed_ms": 1513.9132000040263,
+              "gc_ms": 17.112200002884492,
+              "total_ms": 1531.0254000069108
+            },
+            {
+              "warm": true,
+              "report": "5c80eb21de7d64992ee78660a639f3742c759fe59f5abb7bd5df5ce06f2720e6",
+              "enums": {
+                "shadow": false,
+                "hits": 626,
+                "misses": 25,
+                "checked": 0,
+                "fallback": 0
+              },
+              "host_compute_ms": 1333.3279000216862,
+              "observed_ms": 1384.789899995667,
+              "gc_ms": 17.860500011011027,
+              "total_ms": 1402.650400006678
+            },
+            {
+              "warm": true,
+              "report": "fc63b7d862c6834ffae12da19a9aa8ee239c0e57e9c37848c17bb2f4519da695",
+              "enums": {
+                "shadow": false,
+                "hits": 626,
+                "misses": 25,
+                "checked": 0,
+                "fallback": 0
+              },
+              "host_compute_ms": 1318.8676999561721,
+              "observed_ms": 1362.829599995166,
+              "gc_ms": 17.897700003231876,
+              "total_ms": 1380.727299998398
+            },
+            {
+              "warm": true,
+              "report": "49b8e75898504b685edbc6b9e1e1f242b03a0f2b23fd28d1c33d14dd0eac6cf7",
+              "enums": {
+                "shadow": false,
+                "hits": 626,
+                "misses": 25,
+                "checked": 0,
+                "fallback": 0
+              },
+              "host_compute_ms": 1279.8318999848561,
+              "observed_ms": 1331.0590999899432,
+              "gc_ms": 25.700999991386198,
+              "total_ms": 1356.7600999813294
+            }
+          ]
+        },
+        {
+          "group": "both",
+          "rows": [
+            {
+              "warm": false,
+              "report": "4a588a908a47cbb9e5cb410e68953d806fcdc987080901065d15493c27d9aef4",
+              "enums": null,
+              "host_compute_ms": 1358.0459000222618,
+              "observed_ms": 1411.121600001934,
+              "gc_ms": 9.742900001583621,
+              "total_ms": 1420.8645000035176
+            },
+            {
+              "warm": true,
+              "report": "a859d48a5feed568ddc38486c4bc12289757aa53fc6beaaabad3966a5230c01f",
+              "enums": null,
+              "host_compute_ms": 1277.166399959242,
+              "observed_ms": 1336.7227999988245,
+              "gc_ms": 16.02189999539405,
+              "total_ms": 1352.7446999942185
+            },
+            {
+              "warm": true,
+              "report": "de729318dec10753900150435c6d6efebd1dfe0774409c18854ad37848a8d6d1",
+              "enums": null,
+              "host_compute_ms": 1290.3816000325605,
+              "observed_ms": 1342.53439999884,
+              "gc_ms": 14.147399997455068,
+              "total_ms": 1356.681799996295
+            },
+            {
+              "warm": true,
+              "report": "9cbb1f8188c3583a5a158650691322df7344b99babfc7dfcf446e5b4815b0620",
+              "enums": null,
+              "host_compute_ms": 1239.2643000202952,
+              "observed_ms": 1340.8399999898393,
+              "gc_ms": 26.724000010290183,
+              "total_ms": 1367.5640000001295
+            }
+          ]
+        }
+      ]
+    },
+    "confirm600": {
+      "sha256": "b576b7c6cb8f8b4678dd7573d9dfe6618d5a445ba375b7bf1c57a653d0b2f749",
+      "order": [
+        "enums",
+        "both",
+        "both",
+        "enums"
+      ],
+      "plan": "58fb7b0a42d74ee85ba530336f0698b728d2e675abbf4a15611e697b034cd47c",
+      "fixture": "fbb39331a5b252f1cd570e27abbbb278c44e418c1f934199e412c18c08392660",
+      "warm_ms": {
+        "enums": {
+          "n": 6,
+          "median": 1271.451149994391,
+          "minimum": 1244.0268999926047,
+          "maximum": 1358.7245999951847
+        },
+        "both": {
+          "n": 6,
+          "median": 1228.8619500031928,
+          "minimum": 1195.8332000067458,
+          "maximum": 1283.0528999911621
+        }
+      },
+      "jobs": [
+        {
+          "group": "enums",
+          "rows": [
+            {
+              "warm": false,
+              "report": "a0c698b9c1c78711f38b3ea65014b1d9bd33fae91a72456e1fa5242eb0c6f14e",
+              "enums": {
+                "shadow": false,
+                "hits": 626,
+                "misses": 25,
+                "checked": 0,
+                "fallback": 0
+              },
+              "host_compute_ms": 1345.482799981255,
+              "observed_ms": 1382.8895000042394,
+              "gc_ms": 18.214000010630116,
+              "total_ms": 1401.1035000148695
+            },
+            {
+              "warm": true,
+              "report": "763dfe000af344f131b18e258f697e766feb7874591a83bc0cf99fcfd5a37789",
+              "enums": {
+                "shadow": false,
+                "hits": 626,
+                "misses": 25,
+                "checked": 0,
+                "fallback": 0
+              },
+              "host_compute_ms": 1198.4711999975843,
+              "observed_ms": 1240.0688999914564,
+              "gc_ms": 14.192000002367422,
+              "total_ms": 1254.2608999938238
+            },
+            {
+              "warm": true,
+              "report": "32c20a1fc3630311c5b108ead4985a77f864a149af3cb5a6ac0f6172eff016b0",
+              "enums": {
+                "shadow": false,
+                "hits": 626,
+                "misses": 25,
+                "checked": 0,
+                "fallback": 0
+              },
+              "host_compute_ms": 1203.6906999710482,
+              "observed_ms": 1245.8015000011073,
+              "gc_ms": 12.564199991174974,
+              "total_ms": 1258.3656999922823
+            },
+            {
+              "warm": true,
+              "report": "7be3bb41ca3ec8bd58c9e04d32e36ce154521556dd6bf46c3ab614e410898e7a",
+              "enums": {
+                "shadow": false,
+                "hits": 626,
+                "misses": 25,
+                "checked": 0,
+                "fallback": 0
+              },
+              "host_compute_ms": 1297.9420000046957,
+              "observed_ms": 1343.2643999985885,
+              "gc_ms": 14.816399998380803,
+              "total_ms": 1358.0807999969693
+            }
+          ]
+        },
+        {
+          "group": "both",
+          "rows": [
+            {
+              "warm": false,
+              "report": "8e2510b1bb8ce4ec19a233cf14206190d5196115ec35ae9e56cbbc9ead5e63f9",
+              "enums": null,
+              "host_compute_ms": 1262.7149000036297,
+              "observed_ms": 1314.8733999987599,
+              "gc_ms": 15.459000002010725,
+              "total_ms": 1330.3324000007706
+            },
+            {
+              "warm": true,
+              "report": "ef6c211493d15dae5049eaf0a154a9ee808561b4cd1d39fed602e67c49c4b11b",
+              "enums": null,
+              "host_compute_ms": 1215.5792999983532,
+              "observed_ms": 1269.6428999915952,
+              "gc_ms": 13.409999999566935,
+              "total_ms": 1283.0528999911621
+            },
+            {
+              "warm": true,
+              "report": "bd5853f0971762623c2837ea31d5b3b5aa2853c60818bc02bef71e6a35af5fd0",
+              "enums": null,
+              "host_compute_ms": 1143.9800999796716,
+              "observed_ms": 1192.9904999997234,
+              "gc_ms": 13.107000006129965,
+              "total_ms": 1206.0975000058534
+            },
+            {
+              "warm": true,
+              "report": "be393b8b2eca3adfd5648756e033e6e755d0c55678d591716438df274996546b",
+              "enums": null,
+              "host_compute_ms": 1172.563899992383,
+              "observed_ms": 1236.007300001802,
+              "gc_ms": 14.14410000143107,
+              "total_ms": 1250.151400003233
+            }
+          ]
+        },
+        {
+          "group": "both",
+          "rows": [
+            {
+              "warm": false,
+              "report": "9bb145ebec801e9bb6aff99c5fc5dda1e57b3a84e2d60aca29a5ea1d0ffdc4b6",
+              "enums": null,
+              "host_compute_ms": 1240.5530999967596,
+              "observed_ms": 1293.6100000079023,
+              "gc_ms": 15.955499999108724,
+              "total_ms": 1309.565500007011
+            },
+            {
+              "warm": true,
+              "report": "dc4ee862a70e853d950c7c70832c523ffd6e64f8a388e71fa3d753cfe04211d3",
+              "enums": null,
+              "host_compute_ms": 1137.2424000292085,
+              "observed_ms": 1182.4454000015976,
+              "gc_ms": 13.387800005148165,
+              "total_ms": 1195.8332000067458
+            },
+            {
+              "warm": true,
+              "report": "46bfac85e635537cceac89210179190e6dbb143cadae580714dea41f665aa188",
+              "enums": null,
+              "host_compute_ms": 1167.3611999867717,
+              "observed_ms": 1213.1601000000956,
+              "gc_ms": 15.560899992124178,
+              "total_ms": 1228.7209999922197
+            },
+            {
+              "warm": true,
+              "report": "a5224d75fd981b3d06b8fe9d47b7463157714c657140b010e769d02b0ab0ba65",
+              "enums": null,
+              "host_compute_ms": 1167.7112999896053,
+              "observed_ms": 1215.3117000125349,
+              "gc_ms": 13.691200001630932,
+              "total_ms": 1229.0029000141658
+            }
+          ]
+        },
+        {
+          "group": "enums",
+          "rows": [
+            {
+              "warm": false,
+              "report": "85d36d118e98c9ad79b5d782426e5072f8178e7323876337fe408107017f4eba",
+              "enums": {
+                "shadow": false,
+                "hits": 626,
+                "misses": 25,
+                "checked": 0,
+                "fallback": 0
+              },
+              "host_compute_ms": 1242.108000034932,
+              "observed_ms": 1286.534800005029,
+              "gc_ms": 17.41270000638906,
+              "total_ms": 1303.947500011418
+            },
+            {
+              "warm": true,
+              "report": "3f6cfded8e48b17ec8a37d8e0299b6498f523a174be6a498931dee2be066cc38",
+              "enums": {
+                "shadow": false,
+                "hits": 626,
+                "misses": 25,
+                "checked": 0,
+                "fallback": 0
+              },
+              "host_compute_ms": 1211.3306000101147,
+              "observed_ms": 1272.754999998142,
+              "gc_ms": 11.781599998357706,
+              "total_ms": 1284.5365999964997
+            },
+            {
+              "warm": true,
+              "report": "10e4aba95887552cdaecc6789686f71a58b60e6d48ddde705705f13ba12f8939",
+              "enums": {
+                "shadow": false,
+                "hits": 626,
+                "misses": 25,
+                "checked": 0,
+                "fallback": 0
+              },
+              "host_compute_ms": 1182.0483000046806,
+              "observed_ms": 1228.5877999966033,
+              "gc_ms": 15.43909999600146,
+              "total_ms": 1244.0268999926047
+            },
+            {
+              "warm": true,
+              "report": "8f80e8de08484ed4662906840a23d157de157f1fdce198b8ad3d1414c1c9a668",
+              "enums": {
+                "shadow": false,
+                "hits": 626,
+                "misses": 25,
+                "checked": 0,
+                "fallback": 0
+              },
+              "host_compute_ms": 1305.9184000157984,
+              "observed_ms": 1345.200499999919,
+              "gc_ms": 13.524099995265715,
+              "total_ms": 1358.7245999951847
+            }
+          ]
+        }
+      ]
+    },
+    "hot30": {
+      "sha256": "2884f3b4698c45150b4a29c01019c554623a2cd0cb6cafae3f0449ddcbb7851e",
+      "order": [
+        "enums",
+        "history",
+        "history",
+        "enums"
+      ],
+      "plan": "58fb7b0a42d74ee85ba530336f0698b728d2e675abbf4a15611e697b034cd47c",
+      "fixture": "fbb39331a5b252f1cd570e27abbbb278c44e418c1f934199e412c18c08392660",
+      "warm_ms": {
+        "enums": {
+          "n": 4,
+          "median": 1917.5191500034998,
+          "minimum": 1914.0847000089707,
+          "maximum": 1954.5574999938253
+        },
+        "history": {
+          "n": 4,
+          "median": 2241.3311500058626,
+          "minimum": 2072.736000001896,
+          "maximum": 2462.5530000048457
+        }
+      },
+      "jobs": [
+        {
+          "group": "enums",
+          "rows": [
+            {
+              "warm": false,
+              "report": "1593bcb37a5cab077ff51f154b9c53ee0cdb6030b3fb23925624faf0a9d243a7",
+              "enums": {
+                "shadow": false,
+                "hits": 8801,
+                "misses": 28,
+                "checked": 0,
+                "fallback": 0
+              },
+              "host_compute_ms": 1443.2632997923065,
+              "observed_ms": 2050.1931000035256,
+              "gc_ms": 16.767799999797717,
+              "total_ms": 2066.9609000033233
+            },
+            {
+              "warm": true,
+              "report": "bddbae343905079b5e3b2f3976fd9c2f463f100ae92f0dd5a124cf224ab613ad",
+              "enums": {
+                "shadow": false,
+                "hits": 8801,
+                "misses": 28,
+                "checked": 0,
+                "fallback": 0
+              },
+              "host_compute_ms": 1273.814500134904,
+              "observed_ms": 1941.3321999891195,
+              "gc_ms": 13.225300004705787,
+              "total_ms": 1954.5574999938253
+            },
+            {
+              "warm": true,
+              "report": "261ebf5296bfb71c14ca320256558333a104c7d1060b0bf9b105c3c5b7d3aee4",
+              "enums": {
+                "shadow": false,
+                "hits": 8801,
+                "misses": 28,
+                "checked": 0,
+                "fallback": 0
+              },
+              "host_compute_ms": 1316.8542000639718,
+              "observed_ms": 1892.3861000075703,
+              "gc_ms": 26.948500002617948,
+              "total_ms": 1919.3346000101883
+            }
+          ]
+        },
+        {
+          "group": "history",
+          "rows": [
+            {
+              "warm": false,
+              "report": "eb855e20d771c5a920e85be92c1efc635f4e3bcf120bea818f9e6ec929c1fd01",
+              "enums": null,
+              "host_compute_ms": 1460.1984998880653,
+              "observed_ms": 2213.0930999992415,
+              "gc_ms": 10.087400005431846,
+              "total_ms": 2223.1805000046734
+            },
+            {
+              "warm": true,
+              "report": "26eb0c7f3345fc40cf1691f66268108cd89a58a1277d35619c107ed1e55730e3",
+              "enums": null,
+              "host_compute_ms": 1349.8687999526737,
+              "observed_ms": 2119.373199995607,
+              "gc_ms": 12.741900005494244,
+              "total_ms": 2132.1151000011014
+            },
+            {
+              "warm": true,
+              "report": "a142d6385552635d60899c471ea4dbe034110b4d734cd2f5fbdd2f7df56b3de3",
+              "enums": null,
+              "host_compute_ms": 1353.009899990866,
+              "observed_ms": 2055.9615999954985,
+              "gc_ms": 16.774400006397627,
+              "total_ms": 2072.736000001896
+            }
+          ]
+        },
+        {
+          "group": "history",
+          "rows": [
+            {
+              "warm": false,
+              "report": "7ab7aa0ddb9c0bc995f9100af903df7b01ae6e7ab10540adc6efbfe65212b301",
+              "enums": null,
+              "host_compute_ms": 1620.8784999325871,
+              "observed_ms": 2409.896999990451,
+              "gc_ms": 18.48020000034012,
+              "total_ms": 2428.3771999907913
+            },
+            {
+              "warm": true,
+              "report": "beed05ba024efd553fa70c32d9526c3eca6fee4186f488562024365cc5de42b7",
+              "enums": null,
+              "host_compute_ms": 1565.8753998868633,
+              "observed_ms": 2441.3621999992756,
+              "gc_ms": 21.190800005570054,
+              "total_ms": 2462.5530000048457
+            },
+            {
+              "warm": true,
+              "report": "4e99967901fe7db4f87e64ba84fde5abe92144c80c1ea8dc1e075b9be5401a92",
+              "enums": null,
+              "host_compute_ms": 1505.5852000659797,
+              "observed_ms": 2337.2878000081982,
+              "gc_ms": 13.259400002425537,
+              "total_ms": 2350.547200010624
+            }
+          ]
+        },
+        {
+          "group": "enums",
+          "rows": [
+            {
+              "warm": false,
+              "report": "da9b5d76d4f2bf6f47cf3b0c36ab722bea714583928987cea39d47e62dede997",
+              "enums": {
+                "shadow": false,
+                "hits": 8801,
+                "misses": 28,
+                "checked": 0,
+                "fallback": 0
+              },
+              "host_compute_ms": 1419.3858999497024,
+              "observed_ms": 2036.698099997011,
+              "gc_ms": 17.13559999188874,
+              "total_ms": 2053.8336999888998
+            },
+            {
+              "warm": true,
+              "report": "66bfddb4a9e9e8d6db0f0301389f4b320afaa0355c56fb49ef3d6abffe581fd7",
+              "enums": {
+                "shadow": false,
+                "hits": 8801,
+                "misses": 28,
+                "checked": 0,
+                "fallback": 0
+              },
+              "host_compute_ms": 1301.5752001083456,
+              "observed_ms": 1900.760700009414,
+              "gc_ms": 13.32399999955669,
+              "total_ms": 1914.0847000089707
+            },
+            {
+              "warm": true,
+              "report": "afdb04576f2c9d9facb9eff85ada6b43061b7ca16622e9004486f0953b7966cc",
+              "enums": {
+                "shadow": false,
+                "hits": 8801,
+                "misses": 28,
+                "checked": 0,
+                "fallback": 0
+              },
+              "host_compute_ms": 1295.0132998957997,
+              "observed_ms": 1888.226199997007,
+              "gc_ms": 27.477499999804422,
+              "total_ms": 1915.7036999968113
+            }
+          ]
+        }
+      ]
+    },
+    "confirm30": {
+      "sha256": "55d627e7afdb9086649182c3f4ed362eb7cb4136b645452c7e89c2668e6e28d8",
+      "order": [
+        "history",
+        "enums",
+        "enums",
+        "history"
+      ],
+      "plan": "58fb7b0a42d74ee85ba530336f0698b728d2e675abbf4a15611e697b034cd47c",
+      "fixture": "fbb39331a5b252f1cd570e27abbbb278c44e418c1f934199e412c18c08392660",
+      "warm_ms": {
+        "history": {
+          "n": 4,
+          "median": 2039.91710000264,
+          "minimum": 1951.7314000113402,
+          "maximum": 2156.3013000122737
+        },
+        "enums": {
+          "n": 4,
+          "median": 1886.1565500046709,
+          "minimum": 1811.3024000049336,
+          "maximum": 1946.4678000076674
+        }
+      },
+      "jobs": [
+        {
+          "group": "history",
+          "rows": [
+            {
+              "warm": false,
+              "report": "6ba2a142784e4a55846adfc7072ef1f55ad52c29cf406445feb9b17b24cf9ec6",
+              "enums": null,
+              "host_compute_ms": 1414.059999937308,
+              "observed_ms": 2140.738300004159,
+              "gc_ms": 23.817900000722148,
+              "total_ms": 2164.5562000048812
+            },
+            {
+              "warm": true,
+              "report": "04bd1a309e5249c230418128cc93097d137a17c06b4cb0168674644b560687e6",
+              "enums": null,
+              "host_compute_ms": 1375.7770000811433,
+              "observed_ms": 2075.845900006243,
+              "gc_ms": 12.643599999137223,
+              "total_ms": 2088.4895000053803
+            },
+            {
+              "warm": true,
+              "report": "e3773947439dda4b54f063694c989034ab99e6c24fdbadcb4cf744d388821b48",
+              "enums": null,
+              "host_compute_ms": 1270.2590002154466,
+              "observed_ms": 1937.3622000130126,
+              "gc_ms": 14.369199998327531,
+              "total_ms": 1951.7314000113402
+            }
+          ]
+        },
+        {
+          "group": "enums",
+          "rows": [
+            {
+              "warm": false,
+              "report": "25b33f9aee76a3b8a0eebf62a079c66aa5c24784fecd61af9ace44fd80f42de6",
+              "enums": {
+                "shadow": false,
+                "hits": 8801,
+                "misses": 28,
+                "checked": 0,
+                "fallback": 0
+              },
+              "host_compute_ms": 1312.6887000253191,
+              "observed_ms": 1881.8300999992061,
+              "gc_ms": 16.57639999757521,
+              "total_ms": 1898.4064999967813
+            },
+            {
+              "warm": true,
+              "report": "fa6174ae44bde38f64ed3fd6ca3a65e4f4362e06077aaebfd35024f121cd201d",
+              "enums": {
+                "shadow": false,
+                "hits": 8801,
+                "misses": 28,
+                "checked": 0,
+                "fallback": 0
+              },
+              "host_compute_ms": 1264.3182999745477,
+              "observed_ms": 1849.9677999934647,
+              "gc_ms": 12.61450001038611,
+              "total_ms": 1862.5823000038508
+            },
+            {
+              "warm": true,
+              "report": "776a2e49a05128befaccdfd5808f007d5b3293de2a3bfb21d157816186ac4146",
+              "enums": {
+                "shadow": false,
+                "hits": 8801,
+                "misses": 28,
+                "checked": 0,
+                "fallback": 0
+              },
+              "host_compute_ms": 1327.3698000848526,
+              "observed_ms": 1933.5863000014797,
+              "gc_ms": 12.881500006187707,
+              "total_ms": 1946.4678000076674
+            }
+          ]
+        },
+        {
+          "group": "enums",
+          "rows": [
+            {
+              "warm": false,
+              "report": "ce0cbc7740bd1bc1a26f2a04f167e7840e7565873d7c1b8499dd91713453ee2f",
+              "enums": {
+                "shadow": false,
+                "hits": 8801,
+                "misses": 28,
+                "checked": 0,
+                "fallback": 0
+              },
+              "host_compute_ms": 1383.6311000195565,
+              "observed_ms": 2008.656299993163,
+              "gc_ms": 17.640300007769838,
+              "total_ms": 2026.2966000009328
+            },
+            {
+              "warm": true,
+              "report": "df4dae5a444fe81148520490684acf8b858fdef53b63eb4bd9c41ab5630b1431",
+              "enums": {
+                "shadow": false,
+                "hits": 8801,
+                "misses": 28,
+                "checked": 0,
+                "fallback": 0
+              },
+              "host_compute_ms": 1262.1907999855466,
+              "observed_ms": 1894.7800000023562,
+              "gc_ms": 14.950800003134646,
+              "total_ms": 1909.730800005491
+            },
+            {
+              "warm": true,
+              "report": "2fcb44698e8e98bcc15d756340c183f0879e53c1b93c25e58786c9f0ddd1df44",
+              "enums": {
+                "shadow": false,
+                "hits": 8801,
+                "misses": 28,
+                "checked": 0,
+                "fallback": 0
+              },
+              "host_compute_ms": 1237.195999972755,
+              "observed_ms": 1795.560900005512,
+              "gc_ms": 15.741499999421649,
+              "total_ms": 1811.3024000049336
+            }
+          ]
+        },
+        {
+          "group": "history",
+          "rows": [
+            {
+              "warm": false,
+              "report": "97ea71c9de73c15606fa9372af4080f8331f223cb5a87a72b15a481894a23a6d",
+              "enums": null,
+              "host_compute_ms": 1369.6244999446208,
+              "observed_ms": 2063.829299993813,
+              "gc_ms": 16.85789998737164,
+              "total_ms": 2080.6871999811847
+            },
+            {
+              "warm": true,
+              "report": "497b27f0912ea9a88e61b7f0448969e021783d657d2d1204b827adc8046a6a36",
+              "enums": null,
+              "host_compute_ms": 1308.202700020047,
+              "observed_ms": 1978.148299996974,
+              "gc_ms": 13.196400002925657,
+              "total_ms": 1991.3446999998996
+            },
+            {
+              "warm": true,
+              "report": "135ecab757a7ee24e4ec43426afe4c7660d49b7cce8b55c8f2d2ad945d34a30f",
+              "enums": null,
+              "host_compute_ms": 1318.175100008375,
+              "observed_ms": 2143.6396000062814,
+              "gc_ms": 12.661700005992316,
+              "total_ms": 2156.3013000122737
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "totals": {
+    "600": {
+      "medians": {
+        "both": {
+          "n": 12,
+          "total_ms": 1317.899,
+          "observed_ms": 1303.183,
+          "host_compute_ms": 1227.422,
+          "gc_ms": 14.854
+        },
+        "enums": {
+          "n": 12,
+          "total_ms": 1358.403,
+          "observed_ms": 1344.232,
+          "host_compute_ms": 1301.93,
+          "gc_ms": 16.2
+        }
+      },
+      "hashes": {
+        "casts": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+        "checkpoints": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+        "inputs": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+        "plan": "58fb7b0a42d74ee85ba530336f0698b728d2e675abbf4a15611e697b034cd47c",
+        "fixture": "fbb39331a5b252f1cd570e27abbbb278c44e418c1f934199e412c18c08392660"
+      }
+    },
+    "30": {
+      "medians": {
+        "enums": {
+          "n": 8,
+          "total_ms": 1914.894,
+          "observed_ms": 1893.583,
+          "host_compute_ms": 1284.414,
+          "gc_ms": 14.137
+        },
+        "history": {
+          "n": 8,
+          "total_ms": 2110.302,
+          "observed_ms": 2097.61,
+          "host_compute_ms": 1351.439,
+          "gc_ms": 13.228
+        }
+      },
+      "hashes": {
+        "casts": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+        "checkpoints": "5e467141313587212a54cfc8d4da281477ada5029ded1057685897f7163b7aab",
+        "inputs": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+        "plan": "58fb7b0a42d74ee85ba530336f0698b728d2e675abbf4a15611e697b034cd47c",
+        "fixture": "fbb39331a5b252f1cd570e27abbbb278c44e418c1f934199e412c18c08392660"
+      }
+    }
+  }
+}

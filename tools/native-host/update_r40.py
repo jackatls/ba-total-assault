@@ -29,6 +29,9 @@ def options(group, helpers=None, batch=None, passive=None):
 def series_flags(group, args):
     argv = []
     passive = args.passive_r40
+    if group == 'enums':
+        argv += ['--experimental-enum-labels', 'live']
+        group = 'history'
     if group == 'history':
         argv += ['--experimental-history', 'live']
         group = 'both'
