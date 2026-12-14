@@ -4,6 +4,7 @@ $ErrorActionPreference='Stop'
 [Console]::OutputEncoding=New-Object Text.UTF8Encoding($false)
 $root=Split-Path $PSScriptRoot -Parent
 . (Join-Path $PSScriptRoot 'desktop-state.ps1')
+. (Join-Path $PSScriptRoot 'client-version.ps1')
 . (Join-Path $PSScriptRoot 'first-run.ps1')
 . (Join-Path $PSScriptRoot 'install-registry.ps1')
 $work=Join-Path $root '.local'
@@ -51,7 +52,7 @@ function Find-Existing([string]$Kind){
 }
 function Check-Existing {
  if(@(Find-Existing 'server').Count -ne 1 -or @(Find-Existing 'proxy').Count -ne 1){throw '本地服务或代理尚未启动。'}
- $s=Api 'status'; if($s.gameVersion -ne '1.96.480345'){throw '服务端版本不匹配。'}
+ $s=Api 'status'; Assert-LocalClientVersion $work $s
  $selected=Api 'account/selected';if(-not $selected.selectedAccountId){throw '没有选中的本地账号。'}
  Write-Output ('本地服务正常，账号 ID：'+$selected.selectedAccountId)
 }
@@ -112,10 +113,10 @@ function Launch-Game {
  $steam=$script:steamPath;$log=$script:clientLog
  Set-LaunchWindowPreferences
  if(Test-Path -LiteralPath $log){Copy-Item -LiteralPath $log -Destination ($log+'.previous') -Force}
- $args='-applaunch 3557620 -screen-fullscreen 0 -screen-width 1280 -screen-height 720 -logFile "'+$log+'"'
+ $args='-applaunch 3557620 -screen-fullscreen 0 -screen-width 640 -screen-height 360 -logFile "'+$log+'"'
  Start-Process -FilePath $steam -ArgumentList $args -WindowStyle Hidden | Out-Null
  Start-WindowWatch
- Write-Output '已通过 Steam 请求窗口化启动（1280×720）。'
+ Write-Output '已通过 Steam 请求窗口化启动（640×360）。'
 }
 function Start-WindowWatch {
  $helper=Join-Path $PSScriptRoot 'game-window.ps1'

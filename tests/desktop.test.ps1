@@ -8,6 +8,24 @@ function Start-WindowWatch {$script:launchSequence+='Watch'}
 function Set-LaunchWindowPreferences {$script:launchSequence+='Preferences'}
 function Assert($Condition,[string]$Message){if(-not $Condition){throw $Message}}
 $passed=0
+$work=$fixture
+& {
+ $privateDir=Join-Path $fixture 'private'
+ [void](New-Item -ItemType Directory -Path $privateDir)
+ $state=Join-Path $privateDir 'gateway-key-state.json'
+ foreach($version in @('1.96.480345','1.96.485453')){
+  @{clientVersion=$version}|ConvertTo-Json|Set-Content -Encoding UTF8 -LiteralPath $state
+  Assert-LocalClientVersion $fixture @{gameVersion=$version}
+  $other=if($version -eq '1.96.480345'){'1.96.485453'}else{'1.96.480345'}
+  $failed=$false;try{Assert-LocalClientVersion $fixture @{gameVersion=$other}}catch{$failed=$true}
+  Assert $failed 'Mismatched server accepted'
+ }
+ @{clientVersion='unsupported'}|ConvertTo-Json|Set-Content -Encoding UTF8 -LiteralPath $state
+ $failed=$false;try{Assert-LocalClientVersion $fixture @{gameVersion='unsupported'}}catch{$failed=$true}
+ Assert $failed 'Unknown client accepted'
+ '{}'|Set-Content -Encoding UTF8 -LiteralPath $state
+ Assert-LocalClientVersion $fixture @{gameVersion='1.96.480345'}
+};$passed++
 # A single CIM instance must count as one, including its proxy parent/child group.
 & {
  function Get-CimInstance { @(
@@ -21,22 +39,22 @@ $passed=0
  Check-Existing
 };$passed++
 & {
- $script:gamePath='E:\test game';$script:steamPath='steam.exe';$script:clientLog=Join-Path $fixture 'client.log'
+ $script:gamePath=(Join-Path $fixture 'test game');$script:steamPath='steam.exe';$script:clientLog=Join-Path $fixture 'client.log'
  function Get-Process {}
- function Start-Process {param($FilePath,$ArgumentList,$WindowStyle) Assert ($ArgumentList -match '-screen-fullscreen 0 -screen-width 1280 -screen-height 720') 'Missing window mode';Assert ($WindowStyle -eq 'Hidden') 'Visible helper';$script:launched=$true;$script:launchSequence+='Steam'}
+ function Start-Process {param($FilePath,$ArgumentList,$WindowStyle) Assert ($ArgumentList -match '-screen-fullscreen 0 -screen-width 640 -screen-height 360') 'Missing window mode';Assert ($WindowStyle -eq 'Hidden') 'Visible helper';$script:launched=$true;$script:launchSequence+='Steam'}
  $script:launchSequence=@();$script:launched=$false;Launch-Game;Assert $script:launched 'No Steam launch';Assert (($script:launchSequence -join ',') -eq 'Preferences,Steam,Watch') 'Window preferences/watch not applied on launch'
 };$passed++
 & {
- function Get-Process {[pscustomobject]@{Path='E:\test game\BlueArchive.exe'}}
+ function Get-Process {[pscustomobject]@{Path=(Join-Path $script:gamePath 'BlueArchive.exe')}}
  function Start-Process {throw 'Duplicate launch'}
  Launch-Game
 };$passed++
 & {
- function Get-Process {[pscustomobject]@{Path='E:\other\BlueArchive.exe'}}
+ function Get-Process {[pscustomobject]@{Path=(Join-Path $fixture 'other\BlueArchive.exe')}}
  $rejected=$false;try{Launch-Game}catch{$rejected=$true};Assert $rejected 'Other game directory accepted'
 };$passed++
 & {
- $game=New-Object PSObject -Property @{Id=100;Path='E:\test game\BlueArchive.exe'}
+ $game=New-Object PSObject -Property @{Id=100;Path=(Join-Path $script:gamePath 'BlueArchive.exe')}
  $game|Add-Member ScriptMethod CloseMainWindow {$script:closeSent=$true;return $true}
  function Get-Process {$game}
  function Get-CimInstance {}
@@ -53,7 +71,7 @@ $passed=0
 & {
  $existing=@{gameDirectory=$fixture;steamExe=(Join-Path $fixture 'steam.exe');clientLog=(Join-Path $fixture 'client.log')}
  ''|Set-Content (Join-Path $fixture 'BlueArchive.exe');''|Set-Content $existing.steamExe
- $request=@{gameDirectory='E:\wrong game'}
+ $request=@{gameDirectory=(Join-Path $fixture 'wrong game')}
  $rejected=$false;try{Resolve-Game}catch{$rejected=$true};Assert $rejected 'Mismatched directory accepted'
 };$passed++
 Write-Output "Desktop lifecycle: $passed tests passed. No real processes started or stopped."

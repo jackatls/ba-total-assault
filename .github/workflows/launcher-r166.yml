@@ -1,0 +1,42 @@
+name: Windows launcher R166
+on:
+  push:
+    branches: [master]
+    paths: ['.github/workflows/launcher-r166.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: launcher-r166
+  cancel-in-progress: false
+jobs:
+  windows:
+    if: github.ref == 'refs/heads/master'
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Build and exercise launcher without starting BA or Steam
+        shell: powershell
+        run: |
+          ./tools/launcher/build.ps1
+          ./tests/launcher.test.ps1
+          ./tools/launcher/package.ps1
+      - name: Publish the incremental update and verify its SHA-256
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $file='BA-Local-Launcher-R166-win-x64.zip'
+          $tag='launcher-r166'
+          $note='已有 Windows x64 私服工具目录的启动器增量更新。先备份同名脚本，再完整解压到原目录，双击 Launch-BA-Local.exe。已配置环境自动启动，默认 640×360 窗口。原 CMD 仍可打开管理面板。保留 setup.ps1 与 .local，需已配置对应版本的服务端。请阅读 LAUNCHER.md。已做无游戏自检，未重新验收登录。'
+          gh release create $tag $file "$file.sha256" --target $env:GITHUB_SHA --title 'BA Local · Windows 一键启动器 R166' --notes $note --prerelease --latest=false
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $dst=New-Item -ItemType Directory -Path (Join-Path $env:RUNNER_TEMP 'launcher-check')
+          gh release download $tag --dir $dst.FullName --pattern "$file*"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          foreach ($name in @($file,"$file.sha256")){
+            if ((Get-FileHash -LiteralPath $name).Hash -ne (Get-FileHash -LiteralPath (Join-Path $dst.FullName $name)).Hash){throw 'Download verification failed'}
+          }

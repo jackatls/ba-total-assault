@@ -1,5 +1,11 @@
 # Blue Archive Steam 本地私服：480345 复现步骤
 
+## Windows 一键启动器 R166
+
+[下载启动器更新包](https://github.com/jackatls/ba-total-assault/releases/tag/launcher-r166) · [使用说明和测试范围](LAUNCHER.md)
+
+已有安装可以双击 Launch-BA-Local.exe 启动。首次配置、检查或停止请用 Launch-BA-Local.cmd。默认请求 640×360 窗口。版本检查区分 480345 和 485453 的已配置环境。下方首次部署说明仍针对 480345。
+
 当前机器已实际进入 `RaidLocal` 私服账号大厅、学生列表和模拟总力战实际战斗，用户已确认。真实客户端的中途退出结算及放弃请求也已返回成功。**胜利结算、重登后的战绩和完整的第二台电脑端到端验收尚未完成。** 自动检查通过代表服务和配置就绪，不能代替游戏画面的验收。
 
 本方案保留 Steam 正常启动，只替换客户端 metadata 中三个网关 RSA 公钥片段，并把指定游戏服务请求导向本机。服务端以 `--skip-client-patches` 运行，避免上游其他自动客户端修改混入这套方案。

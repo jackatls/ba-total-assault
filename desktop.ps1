@@ -1,5 +1,5 @@
 ﻿[CmdletBinding()]
-param([switch]$SmokeTest,[switch]$NoActivate)
+param([switch]$SmokeTest,[switch]$NoActivate,[switch]$StartOnOpen)
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
@@ -10,7 +10,10 @@ $isRelease=Test-Path -LiteralPath (Join-Path $root 'release-manifest.json')
 if(-not $SmokeTest){
  $identity=[Security.Principal.WindowsIdentity]::GetCurrent()
  if(-not([Security.Principal.WindowsPrincipal]$identity).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)){
-  Start-Process powershell.exe -Verb RunAs -ArgumentList @('-NoProfile','-ExecutionPolicy','Bypass','-STA','-WindowStyle','Hidden','-File',('"'+$PSCommandPath+'"')) | Out-Null
+  $options=@('-NoProfile','-ExecutionPolicy','Bypass','-STA','-WindowStyle','Hidden','-File',('"'+$PSCommandPath+'"'))
+  if($StartOnOpen){$options+='-StartOnOpen'}
+  if($NoActivate){$options+='-NoActivate'}
+  Start-Process -FilePath (Join-Path $PSHOME 'powershell.exe') -Verb RunAs -WindowStyle Hidden -ArgumentList $options | Out-Null
   return
  }
  [void](New-Item -ItemType Directory -Force -Path $work)
@@ -132,4 +135,8 @@ $timer.Add_Tick({
 })
 $form.Add_FormClosing({param($sender,$e) if($script:job){$e.Cancel=$true;$status.Text='操作仍在执行，请完成后再关闭控制台。'}})
 if($SmokeTest){@{controls=$form.Controls.Count;buttons=$buttons.Count;windowed=$true;canSelectDirectory=$true;showsWindow=$false;setupStage=$initialState.stage;primaryButton=$start.Text;nextAction=$initialState.action}|ConvertTo-Json;$timer.Dispose();$form.Dispose();return}
+if($StartOnOpen -and $initialState.stage -eq 'Ready' -and $game.Text -and
+    (Test-Path -LiteralPath (Join-Path $game.Text 'BlueArchive.exe') -PathType Leaf)){
+ $form.Add_Shown({Begin-Action 'Start'})
+}
 $timer.Start();try{if($NoActivate){[Windows.Forms.Application]::Run($form)}else{[void]$form.ShowDialog()}}finally{$timer.Stop();$timer.Dispose();$form.Dispose()}

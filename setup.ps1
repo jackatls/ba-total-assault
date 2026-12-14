@@ -8,6 +8,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
+. (Join-Path $root 'tools\client-version.ps1')
 $work = Join-Path $root '.local'
 $private = Join-Path $work 'private'
 $logs = Join-Path $work 'logs'
@@ -259,7 +260,7 @@ switch ($Phase) {
                 if (-not (Get-Tracked 'server')) { throw 'Server exited. Inspect .local/logs/server.stderr.log and server.stdout.log.' }
                 try { $status = Admin-Api 'status'; break } catch { Start-Sleep -Seconds 1 }
             }
-            if (-not $status -or $status.gameVersion -ne '1.96.480345') { throw 'Server did not become ready for 480345. Inspect server logs.' }
+            Assert-LocalClientVersion $work $status
             $selected = Admin-Api 'account/selected'
             if (-not $selected.selectedAccountId) {
                 $accounts = @(Admin-Api 'accounts')
@@ -281,7 +282,8 @@ switch ($Phase) {
         $status = Admin-Api 'status'
         $selected = Admin-Api 'account/selected'
         $detail = Admin-Api "account/$($selected.selectedAccountId)/detail"
-        if ($status.gameVersion -ne '1.96.480345' -or $detail.characterCount -lt 1) { throw 'Version/account validation failed.' }
+        Assert-LocalClientVersion $work $status
+        if ($detail.characterCount -lt 1) { throw 'Account validation failed.' }
         $report = @{ checkedAt=(Get-Date).ToUniversalTime().ToString('o'); serverReady=$true; gameVersion=$status.gameVersion; accountId=$selected.selectedAccountId; nickname=$detail.nickname; characterCount=$detail.characterCount; clientPublicKeyMatches=$true; certificateTrusted=$true; proxyExceptionPresent=$true; actualLobby='Requires visual confirmation by user'; battleAndSettlement='Not verified' }
         Write-Json $report (Join-Path $work 'check.json')
         $report | ConvertTo-Json
