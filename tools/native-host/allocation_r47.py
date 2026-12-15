@@ -35,13 +35,31 @@ class AllocationProbe:
             self.iteration=getattr(self,'iteration',0)+1
             self.dll.ba_paths_begin.argtypes,self.dll.ba_paths_begin.restype=[C.c_uint32,P],None
             self.dll.ba_paths_begin(0x48711603+self.iteration,self.runtime.dll._handle)
+        self.frame_set=getattr(self.dll,'ba_frame56',None)
+        if self.frame_set:
+            self.frame_set.argtypes,self.frame_set.restype=[C.c_uint],None
+            self.frames=0
         self.dll.ba_alloc_begin(C.cast(self.size,P))
         self.events(0x80)
 
     def advance(self,batch,n):
         self.dll.ba_alloc_watch(1)
         try:
-            return batch.advance(n)
+            if not self.frame_set:
+                return batch.advance(n)
+            # Keep the original outer observation, control and GC boundaries.
+            # Split only the profiler's call into individual native updates.
+            if n<1: raise ValueError('Empty diagnostic batch')
+            completed=0
+            for _ in range(n):
+                self.frame_set(self.frames+1)
+                result=batch.advance(1)
+                if result.advanced!=1 or result.finished:
+                    raise ValueError('Frame census requires the full fixed replay')
+                self.frames+=1
+                completed+=1
+            result.advanced=completed
+            return result
         finally:
             self.dll.ba_alloc_watch(0)
 
@@ -63,6 +81,19 @@ class AllocationProbe:
             label=re.sub(r'O[0-9a-f]{50,}', '?', full)[:200]
             labels[row.klass]=tag
             records.append(dict(tag=tag,label=label,count=row.objects,bytes=row.size))
+        if self.frame_set:
+            import gzip
+            slots={i:labels[r.klass] for i,r in enumerate(table) if r.klass}
+            if len(slots)!=len(set(slots.values())):
+                raise ValueError('Ambiguous class tag')
+            ptr=P()
+            self.dll.ba_read56.argtypes,self.dll.ba_read56.restype=[C.POINTER(P)],C.c_uint
+            count=self.dll.ba_read56(C.byref(ptr))
+            if count!=sum(r.objects for r in table) or self.frames!=7200:
+                raise ValueError('Incomplete frame census')
+            (output/'frames56.json').write_text(json.dumps(dict(frames=self.frames,slots=slots)),'utf8')
+            with gzip.open(output/'events56.bin.gz','wb',compresslevel=1) as stream:
+                stream.write(C.string_at(ptr,count*8))
         if getattr(self.dll,'ba_paths_read',None):
             class Sample(C.Structure):
                 _fields_=[('klass',P),('frames',C.c_uint32*48)]

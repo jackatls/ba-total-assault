@@ -29,8 +29,11 @@ def main():
     p.add_argument('--cpu',type=int,default=8)
     p.add_argument('--arm',choices=('both','hash47','joint51','templates52','steps54','marks55'),default='both')
     p.add_argument('--paths',action='store_true',help='R48 sampled allocation paths')
+    p.add_argument('--frames',action='store_true',help='R56 class, size and update for each allocation')
     args=p.parse_args()
     if not __debug__: p.error('Assertions required')
+    if args.frames and (args.paths or args.arm not in ('steps54','marks55')):
+        p.error('Use --frames on steps54 or marks55 without --paths')
     root=args.out.resolve()
     root.mkdir()
     for source in HERE.glob('*.py'):
@@ -53,6 +56,7 @@ def main():
     text=replace(text,'    controls.finish()','    probe.finish(args.output)\n    controls.finish()')
     path.write_bytes(text.encode())
     subprocess.run([args.zig,'cc','-O3','-Wall','-Wextra','-Werror','-shared','-target','x86_64-windows-gnu',
+                    *(['-DBA_FRAME_COUNTS56'] if args.frames else []),
                     HERE/('allocation-r48.c' if args.paths else 'allocation-r47.c'),'-o',root/'alloc.dll'],check=True)
     B['pin'](args.cpu)
     matrix=B['read'](args.baseline/'series.json')

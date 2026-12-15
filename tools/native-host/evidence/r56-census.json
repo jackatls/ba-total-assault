@@ -1,0 +1,1057 @@
+{
+ "ref": "78595c02c00d7c6a1b573f0bde36fef64f5686fd496153a8af811c907b11249d",
+ "runs": {
+  "steps54": {
+   "text": "6a2c68ca302921e049997588cec15e310991074bcb1be227017fa53bee17f696",
+   "rows": [
+    {
+     "report": "803952e17d6d1b2dd8c888fc7538c95292a28d054d12c9edee8ac8b6439377f7",
+     "token": [
+      "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+      "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+      "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69"
+     ],
+     "query": {
+      "sha256": "37fa2888df80c50905d488ef60942cdc36ca12a23549717f0f638dc8fe44ed27",
+      "shadow": false
+     },
+     "steps": {
+      "sha256": "4004a211e589abb52f97cb1bd6dd4a92bd4752334a136316d14f3280ff80a6a4",
+      "diagnostic": false
+     },
+     "marks": null,
+     "frames": 7200,
+     "warm": false,
+     "raw_sha256": "b0c11f7e09211c21e76255be523f87406837077c58a523f901ba47ad18058603",
+     "table_sha256": "43903cbc5e7205af9bd32e15e35a4c453f6da05bd9462f5c38956ac6ecb18a5e",
+     "class_sha256": "ec4182a57c0cd1842138c8b8b8a88c77a0ccbd21e255ad420df69d4d77235270",
+     "sequence": "1bca46f37edf7f648c2ac52c09b8267bbce5200c3d405079838bea0ad54de145"
+    },
+    {
+     "report": "ca5592c7e9179e2c7f6ac0e1cefb1a4459fb39d4a74da509af0ec7e0bcc2a7b7",
+     "token": [
+      "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+      "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+      "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69"
+     ],
+     "query": {
+      "sha256": "37fa2888df80c50905d488ef60942cdc36ca12a23549717f0f638dc8fe44ed27",
+      "shadow": false
+     },
+     "steps": {
+      "sha256": "4004a211e589abb52f97cb1bd6dd4a92bd4752334a136316d14f3280ff80a6a4",
+      "diagnostic": false
+     },
+     "marks": null,
+     "frames": 7200,
+     "warm": true,
+     "raw_sha256": "c9d7c4a842b958e7f57ab94de4b78fdc3720b427acb41f16ee556dbd0e14e91c",
+     "table_sha256": "a1c4522436387439ab902545e47a70f0ca4219e59c1fd9c06879ff6774d91747",
+     "class_sha256": "17c0fb2e03c8f9c01b6ab7a78e3daf2a7686f2de489c0f3daffa7ea19e960837",
+     "sequence": "5db0abbd4d5834449a88a58176230911bd4ace34aa4fd85fda152e44c907fe99"
+    },
+    {
+     "report": "c73e73e8bf8a40c185799d235c3fea36c42dd36a4ec1639e926ab04b7f1c88b8",
+     "token": [
+      "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+      "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+      "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69"
+     ],
+     "query": {
+      "sha256": "37fa2888df80c50905d488ef60942cdc36ca12a23549717f0f638dc8fe44ed27",
+      "shadow": false
+     },
+     "steps": {
+      "sha256": "4004a211e589abb52f97cb1bd6dd4a92bd4752334a136316d14f3280ff80a6a4",
+      "diagnostic": false
+     },
+     "marks": null,
+     "frames": 7200,
+     "warm": true,
+     "raw_sha256": "c9d7c4a842b958e7f57ab94de4b78fdc3720b427acb41f16ee556dbd0e14e91c",
+     "table_sha256": "a1c4522436387439ab902545e47a70f0ca4219e59c1fd9c06879ff6774d91747",
+     "class_sha256": "17c0fb2e03c8f9c01b6ab7a78e3daf2a7686f2de489c0f3daffa7ea19e960837",
+     "sequence": "5db0abbd4d5834449a88a58176230911bd4ace34aa4fd85fda152e44c907fe99"
+    }
+   ]
+  },
+  "marks55": {
+   "text": "6a2c68ca302921e049997588cec15e310991074bcb1be227017fa53bee17f696",
+   "rows": [
+    {
+     "report": "36a8f1ed7fe3158848fd14589479039cac6bf43d029bc0143b2637f4c3ae26d2",
+     "token": [
+      "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+      "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+      "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69"
+     ],
+     "query": {
+      "sha256": "37fa2888df80c50905d488ef60942cdc36ca12a23549717f0f638dc8fe44ed27",
+      "shadow": false
+     },
+     "steps": {
+      "sha256": "4004a211e589abb52f97cb1bd6dd4a92bd4752334a136316d14f3280ff80a6a4",
+      "diagnostic": false
+     },
+     "marks": {
+      "sites": [
+       "0x46e0b3",
+       "0x466082"
+      ],
+      "batches": 148,
+      "diagnostic": false,
+      "deferred": true
+     },
+     "frames": 7200,
+     "warm": false,
+     "raw_sha256": "09f61f73615dac27544d8763c25f43d29854248608ebf719421df7aeddd4190a",
+     "table_sha256": "1ee0d17a7b3359b54d6f5819670c8ef0e7340ab2c3cdd251a5382fc80e785281",
+     "class_sha256": "ec4182a57c0cd1842138c8b8b8a88c77a0ccbd21e255ad420df69d4d77235270",
+     "sequence": "1bca46f37edf7f648c2ac52c09b8267bbce5200c3d405079838bea0ad54de145"
+    },
+    {
+     "report": "c740ab5a0fb4b6a141272a9fde3d6c1d93aa6add11dae3b932acbd929221b1dc",
+     "token": [
+      "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+      "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+      "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69"
+     ],
+     "query": {
+      "sha256": "37fa2888df80c50905d488ef60942cdc36ca12a23549717f0f638dc8fe44ed27",
+      "shadow": false
+     },
+     "steps": {
+      "sha256": "4004a211e589abb52f97cb1bd6dd4a92bd4752334a136316d14f3280ff80a6a4",
+      "diagnostic": false
+     },
+     "marks": {
+      "sites": [
+       "0x46e0b3",
+       "0x466082"
+      ],
+      "batches": 148,
+      "diagnostic": false,
+      "deferred": true
+     },
+     "frames": 7200,
+     "warm": true,
+     "raw_sha256": "75627b121a8fc66bd0f6cb9fa2015bf263de6b4289e34437923436e564949eda",
+     "table_sha256": "5ba569b24a9699d733dadc7052f535a24045624c72b4d2c8c7518220d913c618",
+     "class_sha256": "17c0fb2e03c8f9c01b6ab7a78e3daf2a7686f2de489c0f3daffa7ea19e960837",
+     "sequence": "5db0abbd4d5834449a88a58176230911bd4ace34aa4fd85fda152e44c907fe99"
+    },
+    {
+     "report": "08c8fcc67da0c30beb494cb68f6fb9e69d2764a4fddbaae7b3b4a69870e532cf",
+     "token": [
+      "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+      "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+      "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69"
+     ],
+     "query": {
+      "sha256": "37fa2888df80c50905d488ef60942cdc36ca12a23549717f0f638dc8fe44ed27",
+      "shadow": false
+     },
+     "steps": {
+      "sha256": "4004a211e589abb52f97cb1bd6dd4a92bd4752334a136316d14f3280ff80a6a4",
+      "diagnostic": false
+     },
+     "marks": {
+      "sites": [
+       "0x46e0b3",
+       "0x466082"
+      ],
+      "batches": 148,
+      "diagnostic": false,
+      "deferred": true
+     },
+     "frames": 7200,
+     "warm": true,
+     "raw_sha256": "75627b121a8fc66bd0f6cb9fa2015bf263de6b4289e34437923436e564949eda",
+     "table_sha256": "5ba569b24a9699d733dadc7052f535a24045624c72b4d2c8c7518220d913c618",
+     "class_sha256": "17c0fb2e03c8f9c01b6ab7a78e3daf2a7686f2de489c0f3daffa7ea19e960837",
+     "sequence": "5db0abbd4d5834449a88a58176230911bd4ace34aa4fd85fda152e44c907fe99"
+    }
+   ]
+  }
+ },
+ "sequences": {
+  "1bca46f37edf7f648c2ac52c09b8267bbce5200c3d405079838bea0ad54de145": {
+   "sequence": "1bca46f37edf7f648c2ac52c09b8267bbce5200c3d405079838bea0ad54de145",
+   "groups": {
+    "other_array": {
+     "count": 249258,
+     "payload": 24951982,
+     "active_updates": 56112,
+     "repeat_type": 193146,
+     "repeat_exact": 154431,
+     "adjacent_exact": 93
+    },
+    "other": {
+     "count": 682152,
+     "payload": 59276678,
+     "active_updates": 156959,
+     "repeat_type": 525193,
+     "repeat_exact": 524154,
+     "adjacent_exact": 94861
+    },
+    "closure": {
+     "count": 588162,
+     "payload": 19066440,
+     "active_updates": 143399,
+     "repeat_type": 444763,
+     "repeat_exact": 444763,
+     "adjacent_exact": 20612
+    },
+    "enumerator": {
+     "count": 183102,
+     "payload": 7326816,
+     "active_updates": 37471,
+     "repeat_type": 145631,
+     "repeat_exact": 145631,
+     "adjacent_exact": 41811
+    },
+    "list": {
+     "count": 261349,
+     "payload": 11253952,
+     "active_updates": 58010,
+     "repeat_type": 203339,
+     "repeat_exact": 203337,
+     "adjacent_exact": 12074
+    },
+    "predicate": {
+     "count": 317503,
+     "payload": 40640384,
+     "active_updates": 80378,
+     "repeat_type": 237125,
+     "repeat_exact": 237125,
+     "adjacent_exact": 7930
+    },
+    "expression": {
+     "count": 188927,
+     "payload": 7472064,
+     "active_updates": 21619,
+     "repeat_type": 167308,
+     "repeat_exact": 167308,
+     "adjacent_exact": 48560
+    },
+    "stopwatch": {
+     "count": 72966,
+     "payload": 2918640,
+     "active_updates": 7200,
+     "repeat_type": 65766,
+     "repeat_exact": 65766,
+     "adjacent_exact": 47949
+    },
+    "byte_array": {
+     "count": 195273,
+     "payload": 9025102,
+     "active_updates": 4703,
+     "repeat_type": 190570,
+     "repeat_exact": 172541,
+     "adjacent_exact": 76583
+    }
+   },
+   "events": {
+    "total": 2738692,
+    "minimum": 109,
+    "median": 271.0,
+    "p90": 825,
+    "p99": 1609,
+    "peak": 23322,
+    "peak_update": 5
+   },
+   "bytes": {
+    "total": 181932058,
+    "minimum": 5355,
+    "median": 16439.0,
+    "p90": 61370,
+    "p99": 118698,
+    "peak": 1318812,
+    "peak_update": 5
+   },
+   "sizes": [
+    [
+     40,
+     765319
+    ],
+    [
+     128,
+     456077
+    ],
+    [
+     32,
+     432624
+    ],
+    [
+     24,
+     321179
+    ],
+    [
+     64,
+     120573
+    ],
+    [
+     48,
+     82010
+    ],
+    [
+     56,
+     73687
+    ],
+    [
+     96,
+     64651
+    ],
+    [
+     17,
+     55756
+    ],
+    [
+     120,
+     49140
+    ],
+    [
+     80,
+     34602
+    ],
+    [
+     88,
+     30097
+    ]
+   ],
+   "top": [
+    {
+     "tag": "f731b51747bb7d72",
+     "label": "System.Byte[]",
+     "count": 195273,
+     "payload": 9025102,
+     "active_updates": 4703,
+     "repeat_type": 190570,
+     "repeat_exact": 172541,
+     "adjacent_exact": 76583
+    },
+    {
+     "tag": "c77fea83e0e27d82",
+     "label": "MX.Core.Expressions.Expression[]",
+     "count": 97118,
+     "payload": 3107776,
+     "active_updates": 7199,
+     "repeat_type": 89919,
+     "repeat_exact": 89919,
+     "adjacent_exact": 48559
+    },
+    {
+     "tag": "22e6d190e38d4aae",
+     "label": "MX.Logic.Data.PersonalityIdConstraint.<>c__DisplayClass4_0",
+     "count": 73891,
+     "payload": 2364512,
+     "active_updates": 7199,
+     "repeat_type": 66692,
+     "repeat_exact": 66692,
+     "adjacent_exact": 0
+    },
+    {
+     "tag": "964dd11b71679651",
+     "label": "MX.Logic.Data.TagConstraint.<>c__DisplayClass4_0",
+     "count": 73891,
+     "payload": 2364512,
+     "active_updates": 7199,
+     "repeat_type": 66692,
+     "repeat_exact": 66692,
+     "adjacent_exact": 0
+    },
+    {
+     "tag": "9b0998760562c906",
+     "label": "System.Diagnostics.Stopwatch",
+     "count": 72966,
+     "payload": 2918640,
+     "active_updates": 7200,
+     "repeat_type": 65766,
+     "repeat_exact": 65766,
+     "adjacent_exact": 47949
+    },
+    {
+     "tag": "3f1eae74545cce56",
+     "label": "System.Collections.Generic.List<MX.Logic.BattleEntities.BattleEntity>",
+     "count": 72583,
+     "payload": 2903320,
+     "active_updates": 7200,
+     "repeat_type": 65383,
+     "repeat_exact": 65383,
+     "adjacent_exact": 563
+    },
+    {
+     "tag": "b532026b04067675",
+     "label": "MX.Logic.BattleEntities.BattleEntity[]",
+     "count": 73065,
+     "payload": 4692184,
+     "active_updates": 7199,
+     "repeat_type": 65866,
+     "repeat_exact": 65380,
+     "adjacent_exact": 6
+    },
+    {
+     "tag": "022fe1dbbb83254e",
+     "label": "MX.Data.CharacterSkillListKey",
+     "count": 63922,
+     "payload": 2045504,
+     "active_updates": 7200,
+     "repeat_type": 56722,
+     "repeat_exact": 56722,
+     "adjacent_exact": 35916
+    },
+    {
+     "tag": "5a0c2631bf09f7b0",
+     "label": "System.Boolean",
+     "count": 55756,
+     "payload": 947852,
+     "active_updates": 7199,
+     "repeat_type": 48557,
+     "repeat_exact": 48557,
+     "adjacent_exact": 7197
+    },
+    {
+     "tag": "210a3991d3e5ffef",
+     "label": "YYProject.XXHash.XXHash64",
+     "count": 47808,
+     "payload": 5736960,
+     "active_updates": 4491,
+     "repeat_type": 43317,
+     "repeat_exact": 43317,
+     "adjacent_exact": 0
+    },
+    {
+     "tag": "4c5d2e4b798bb18f",
+     "label": "MX.Core.Expressions.FunctionArgs",
+     "count": 48559,
+     "payload": 1942360,
+     "active_updates": 7199,
+     "repeat_type": 41360,
+     "repeat_exact": 41360,
+     "adjacent_exact": 0
+    },
+    {
+     "tag": "0c8b7bd102fa54c9",
+     "label": "System.Collections.Generic.List<MX.Logic.BattleEntities.ExpirableObjectHolder<MX.Logic.BattleEntities.DotAbility>>",
+     "count": 47808,
+     "payload": 1912320,
+     "active_updates": 7198,
+     "repeat_type": 40610,
+     "repeat_exact": 40610,
+     "adjacent_exact": 0
+    },
+    {
+     "tag": "4a6f0ccc80d8a9e7",
+     "label": "System.Collections.Generic.List.Enumerator<MX.Logic.Data.LogicEffectValue>",
+     "count": 43960,
+     "payload": 1758400,
+     "active_updates": 6320,
+     "repeat_type": 37640,
+     "repeat_exact": 37640,
+     "adjacent_exact": 0
+    },
+    {
+     "tag": "519bf2f5b6f28a4b",
+     "label": "System.Collections.Generic.List.Enumerator<MX.Logic.BattleEntities.EntityId>",
+     "count": 43200,
+     "payload": 1728000,
+     "active_updates": 7200,
+     "repeat_type": 36000,
+     "repeat_exact": 36000,
+     "adjacent_exact": 36000
+    },
+    {
+     "tag": "91f390165cc7ed31",
+     "label": "MX.Core.Expressions.Domain.EvaluationVisitor",
+     "count": 43193,
+     "payload": 2418808,
+     "active_updates": 7199,
+     "repeat_type": 35994,
+     "repeat_exact": 35994,
+     "adjacent_exact": 0
+    },
+    {
+     "tag": "a41dcfdbf19cbeb0",
+     "label": "MX.Logic.Skills.LogicEffects.LogicEffectHitSpecification",
+     "count": 40425,
+     "payload": 3880800,
+     "active_updates": 4596,
+     "repeat_type": 35829,
+     "repeat_exact": 35829,
+     "adjacent_exact": 68
+    },
+    {
+     "tag": "0ad0717715c52d6d",
+     "label": "System.Int64",
+     "count": 41362,
+     "payload": 992688,
+     "active_updates": 7199,
+     "repeat_type": 34163,
+     "repeat_exact": 34163,
+     "adjacent_exact": 0
+    },
+    {
+     "tag": "37d016210a012e57",
+     "label": "System.Predicate<MX.Logic.Skills.LogicEffects.StatChangeEffect>",
+     "count": 37604,
+     "payload": 4813312,
+     "active_updates": 7195,
+     "repeat_type": 30409,
+     "repeat_exact": 30409,
+     "adjacent_exact": 0
+    },
+    {
+     "tag": "58cf58c2d7c326cc",
+     "label": "System.Predicate<MX.Logic.BattleEntities.DotAbility>",
+     "count": 37600,
+     "payload": 4812800,
+     "active_updates": 7194,
+     "repeat_type": 30406,
+     "repeat_exact": 30406,
+     "adjacent_exact": 0
+    },
+    {
+     "tag": "3d2652dd05083730",
+     "label": "System.Int32[]",
+     "count": 33318,
+     "payload": 2445060,
+     "active_updates": 3099,
+     "repeat_type": 30219,
+     "repeat_exact": 27382,
+     "adjacent_exact": 11
+    }
+   ]
+  },
+  "5db0abbd4d5834449a88a58176230911bd4ace34aa4fd85fda152e44c907fe99": {
+   "sequence": "5db0abbd4d5834449a88a58176230911bd4ace34aa4fd85fda152e44c907fe99",
+   "groups": {
+    "other_array": {
+     "count": 248856,
+     "payload": 24702344,
+     "active_updates": 56047,
+     "repeat_type": 192809,
+     "repeat_exact": 154178,
+     "adjacent_exact": 49
+    },
+    "other": {
+     "count": 658628,
+     "payload": 58148672,
+     "active_updates": 156752,
+     "repeat_type": 501876,
+     "repeat_exact": 500871,
+     "adjacent_exact": 72317
+    },
+    "closure": {
+     "count": 588155,
+     "payload": 19066184,
+     "active_updates": 143392,
+     "repeat_type": 444763,
+     "repeat_exact": 444763,
+     "adjacent_exact": 20612
+    },
+    "enumerator": {
+     "count": 183101,
+     "payload": 7326776,
+     "active_updates": 37470,
+     "repeat_type": 145631,
+     "repeat_exact": 145631,
+     "adjacent_exact": 41811
+    },
+    "list": {
+     "count": 261333,
+     "payload": 11253320,
+     "active_updates": 58005,
+     "repeat_type": 203328,
+     "repeat_exact": 203327,
+     "adjacent_exact": 12074
+    },
+    "predicate": {
+     "count": 317489,
+     "payload": 40638592,
+     "active_updates": 80369,
+     "repeat_type": 237120,
+     "repeat_exact": 237120,
+     "adjacent_exact": 7933
+    },
+    "expression": {
+     "count": 188884,
+     "payload": 7470456,
+     "active_updates": 21601,
+     "repeat_type": 167283,
+     "repeat_exact": 167283,
+     "adjacent_exact": 48559
+    },
+    "stopwatch": {
+     "count": 72966,
+     "payload": 2918640,
+     "active_updates": 7200,
+     "repeat_type": 65766,
+     "repeat_exact": 65766,
+     "adjacent_exact": 47949
+    },
+    "byte_array": {
+     "count": 195273,
+     "payload": 9025102,
+     "active_updates": 4703,
+     "repeat_type": 190570,
+     "repeat_exact": 172541,
+     "adjacent_exact": 76583
+    }
+   },
+   "events": {
+    "total": 2714685,
+    "minimum": 109,
+    "median": 271.0,
+    "p90": 825,
+    "p99": 1594,
+    "peak": 8521,
+    "peak_update": 4
+   },
+   "bytes": {
+    "total": 180550086,
+    "minimum": 5355,
+    "median": 16439.0,
+    "p90": 61370,
+    "p99": 118674,
+    "peak": 592236,
+    "peak_update": 4
+   },
+   "sizes": [
+    [
+     40,
+     765031
+    ],
+    [
+     128,
+     456050
+    ],
+    [
+     32,
+     432439
+    ],
+    [
+     24,
+     321099
+    ],
+    [
+     64,
+     120432
+    ],
+    [
+     56,
+     73480
+    ],
+    [
+     96,
+     64616
+    ],
+    [
+     48,
+     59312
+    ],
+    [
+     17,
+     55756
+    ],
+    [
+     120,
+     49140
+    ],
+    [
+     80,
+     34595
+    ],
+    [
+     88,
+     30093
+    ]
+   ],
+   "top": [
+    {
+     "tag": "f731b51747bb7d72",
+     "label": "System.Byte[]",
+     "count": 195273,
+     "payload": 9025102,
+     "active_updates": 4703,
+     "repeat_type": 190570,
+     "repeat_exact": 172541,
+     "adjacent_exact": 76583
+    },
+    {
+     "tag": "c77fea83e0e27d82",
+     "label": "MX.Core.Expressions.Expression[]",
+     "count": 97118,
+     "payload": 3107776,
+     "active_updates": 7199,
+     "repeat_type": 89919,
+     "repeat_exact": 89919,
+     "adjacent_exact": 48559
+    },
+    {
+     "tag": "22e6d190e38d4aae",
+     "label": "MX.Logic.Data.PersonalityIdConstraint.<>c__DisplayClass4_0",
+     "count": 73891,
+     "payload": 2364512,
+     "active_updates": 7199,
+     "repeat_type": 66692,
+     "repeat_exact": 66692,
+     "adjacent_exact": 0
+    },
+    {
+     "tag": "964dd11b71679651",
+     "label": "MX.Logic.Data.TagConstraint.<>c__DisplayClass4_0",
+     "count": 73891,
+     "payload": 2364512,
+     "active_updates": 7199,
+     "repeat_type": 66692,
+     "repeat_exact": 66692,
+     "adjacent_exact": 0
+    },
+    {
+     "tag": "9b0998760562c906",
+     "label": "System.Diagnostics.Stopwatch",
+     "count": 72966,
+     "payload": 2918640,
+     "active_updates": 7200,
+     "repeat_type": 65766,
+     "repeat_exact": 65766,
+     "adjacent_exact": 47949
+    },
+    {
+     "tag": "3f1eae74545cce56",
+     "label": "System.Collections.Generic.List<MX.Logic.BattleEntities.BattleEntity>",
+     "count": 72583,
+     "payload": 2903320,
+     "active_updates": 7200,
+     "repeat_type": 65383,
+     "repeat_exact": 65383,
+     "adjacent_exact": 563
+    },
+    {
+     "tag": "b532026b04067675",
+     "label": "MX.Logic.BattleEntities.BattleEntity[]",
+     "count": 73065,
+     "payload": 4692184,
+     "active_updates": 7199,
+     "repeat_type": 65866,
+     "repeat_exact": 65380,
+     "adjacent_exact": 6
+    },
+    {
+     "tag": "022fe1dbbb83254e",
+     "label": "MX.Data.CharacterSkillListKey",
+     "count": 63921,
+     "payload": 2045472,
+     "active_updates": 7200,
+     "repeat_type": 56721,
+     "repeat_exact": 56721,
+     "adjacent_exact": 35917
+    },
+    {
+     "tag": "5a0c2631bf09f7b0",
+     "label": "System.Boolean",
+     "count": 55756,
+     "payload": 947852,
+     "active_updates": 7199,
+     "repeat_type": 48557,
+     "repeat_exact": 48557,
+     "adjacent_exact": 7197
+    },
+    {
+     "tag": "210a3991d3e5ffef",
+     "label": "YYProject.XXHash.XXHash64",
+     "count": 47808,
+     "payload": 5736960,
+     "active_updates": 4491,
+     "repeat_type": 43317,
+     "repeat_exact": 43317,
+     "adjacent_exact": 0
+    },
+    {
+     "tag": "4c5d2e4b798bb18f",
+     "label": "MX.Core.Expressions.FunctionArgs",
+     "count": 48559,
+     "payload": 1942360,
+     "active_updates": 7199,
+     "repeat_type": 41360,
+     "repeat_exact": 41360,
+     "adjacent_exact": 0
+    },
+    {
+     "tag": "0c8b7bd102fa54c9",
+     "label": "System.Collections.Generic.List<MX.Logic.BattleEntities.ExpirableObjectHolder<MX.Logic.BattleEntities.DotAbility>>",
+     "count": 47807,
+     "payload": 1912280,
+     "active_updates": 7197,
+     "repeat_type": 40610,
+     "repeat_exact": 40610,
+     "adjacent_exact": 0
+    },
+    {
+     "tag": "4a6f0ccc80d8a9e7",
+     "label": "System.Collections.Generic.List.Enumerator<MX.Logic.Data.LogicEffectValue>",
+     "count": 43960,
+     "payload": 1758400,
+     "active_updates": 6320,
+     "repeat_type": 37640,
+     "repeat_exact": 37640,
+     "adjacent_exact": 0
+    },
+    {
+     "tag": "519bf2f5b6f28a4b",
+     "label": "System.Collections.Generic.List.Enumerator<MX.Logic.BattleEntities.EntityId>",
+     "count": 43200,
+     "payload": 1728000,
+     "active_updates": 7200,
+     "repeat_type": 36000,
+     "repeat_exact": 36000,
+     "adjacent_exact": 36000
+    },
+    {
+     "tag": "91f390165cc7ed31",
+     "label": "MX.Core.Expressions.Domain.EvaluationVisitor",
+     "count": 43193,
+     "payload": 2418808,
+     "active_updates": 7199,
+     "repeat_type": 35994,
+     "repeat_exact": 35994,
+     "adjacent_exact": 0
+    },
+    {
+     "tag": "a41dcfdbf19cbeb0",
+     "label": "MX.Logic.Skills.LogicEffects.LogicEffectHitSpecification",
+     "count": 40425,
+     "payload": 3880800,
+     "active_updates": 4596,
+     "repeat_type": 35829,
+     "repeat_exact": 35829,
+     "adjacent_exact": 68
+    },
+    {
+     "tag": "0ad0717715c52d6d",
+     "label": "System.Int64",
+     "count": 41362,
+     "payload": 992688,
+     "active_updates": 7199,
+     "repeat_type": 34163,
+     "repeat_exact": 34163,
+     "adjacent_exact": 0
+    },
+    {
+     "tag": "37d016210a012e57",
+     "label": "System.Predicate<MX.Logic.Skills.LogicEffects.StatChangeEffect>",
+     "count": 37604,
+     "payload": 4813312,
+     "active_updates": 7195,
+     "repeat_type": 30409,
+     "repeat_exact": 30409,
+     "adjacent_exact": 0
+    },
+    {
+     "tag": "58cf58c2d7c326cc",
+     "label": "System.Predicate<MX.Logic.BattleEntities.DotAbility>",
+     "count": 37600,
+     "payload": 4812800,
+     "active_updates": 7194,
+     "repeat_type": 30406,
+     "repeat_exact": 30406,
+     "adjacent_exact": 0
+    },
+    {
+     "tag": "3d2652dd05083730",
+     "label": "System.Int32[]",
+     "count": 33308,
+     "payload": 2443908,
+     "active_updates": 3099,
+     "repeat_type": 30209,
+     "repeat_exact": 27373,
+     "adjacent_exact": 9
+    }
+   ]
+  }
+ },
+ "sources": [
+  {
+   "sha256": "b244bacfb3012bec19eaa800348367ca734412451d08ed50724ea617d94f8f71",
+   "classes": "17c0fb2e03c8f9c01b6ab7a78e3daf2a7686f2de489c0f3daffa7ea19e960837",
+   "samples": 10563,
+   "groups": {
+    "other": 1667,
+    "constraints": 605,
+    "templates": 774,
+    "aura": 525
+   }
+  },
+  {
+   "sha256": "806cffd47f1c7a5b86add69b119299ad86d567a06231a169c3cc725879861716",
+   "classes": "17c0fb2e03c8f9c01b6ab7a78e3daf2a7686f2de489c0f3daffa7ea19e960837",
+   "samples": 10525,
+   "groups": {
+    "constraints": 586,
+    "other": 1600,
+    "aura": 496,
+    "templates": 826
+   }
+  }
+ ],
+ "computed": {
+  "cold": "1bca46f37edf7f648c2ac52c09b8267bbce5200c3d405079838bea0ad54de145",
+  "warm": "5db0abbd4d5834449a88a58176230911bd4ace34aa4fd85fda152e44c907fe99",
+  "events": {
+   "total": 2714685,
+   "minimum": 109,
+   "median": 271.0,
+   "p90": 825,
+   "p99": 1594,
+   "peak": 8521,
+   "peak_update": 4
+  },
+  "bytes": {
+   "total": 180550086,
+   "minimum": 5355,
+   "median": 16439.0,
+   "p90": 61370,
+   "p99": 118674,
+   "peak": 592236,
+   "peak_update": 4
+  },
+  "total": {
+   "count": 2714685,
+   "payload": 180550086,
+   "active_updates": 565539,
+   "repeat_type": 2149146,
+   "repeat_exact": 2091480,
+   "adjacent_exact": 327887
+  },
+  "sizes": [
+   [
+    40,
+    765031
+   ],
+   [
+    128,
+    456050
+   ],
+   [
+    32,
+    432439
+   ],
+   [
+    24,
+    321099
+   ],
+   [
+    64,
+    120432
+   ],
+   [
+    56,
+    73480
+   ],
+   [
+    96,
+    64616
+   ],
+   [
+    48,
+    59312
+   ],
+   [
+    17,
+    55756
+   ],
+   [
+    120,
+    49140
+   ],
+   [
+    80,
+    34595
+   ],
+   [
+    88,
+    30093
+   ]
+  ],
+  "groups": {
+   "other_array": {
+    "count": 248856,
+    "payload": 24702344,
+    "active_updates": 56047,
+    "repeat_type": 192809,
+    "repeat_exact": 154178,
+    "adjacent_exact": 49
+   },
+   "other": {
+    "count": 658628,
+    "payload": 58148672,
+    "active_updates": 156752,
+    "repeat_type": 501876,
+    "repeat_exact": 500871,
+    "adjacent_exact": 72317
+   },
+   "closure": {
+    "count": 588155,
+    "payload": 19066184,
+    "active_updates": 143392,
+    "repeat_type": 444763,
+    "repeat_exact": 444763,
+    "adjacent_exact": 20612
+   },
+   "enumerator": {
+    "count": 183101,
+    "payload": 7326776,
+    "active_updates": 37470,
+    "repeat_type": 145631,
+    "repeat_exact": 145631,
+    "adjacent_exact": 41811
+   },
+   "list": {
+    "count": 261333,
+    "payload": 11253320,
+    "active_updates": 58005,
+    "repeat_type": 203328,
+    "repeat_exact": 203327,
+    "adjacent_exact": 12074
+   },
+   "predicate": {
+    "count": 317489,
+    "payload": 40638592,
+    "active_updates": 80369,
+    "repeat_type": 237120,
+    "repeat_exact": 237120,
+    "adjacent_exact": 7933
+   },
+   "expression": {
+    "count": 188884,
+    "payload": 7470456,
+    "active_updates": 21601,
+    "repeat_type": 167283,
+    "repeat_exact": 167283,
+    "adjacent_exact": 48559
+   },
+   "stopwatch": {
+    "count": 72966,
+    "payload": 2918640,
+    "active_updates": 7200,
+    "repeat_type": 65766,
+    "repeat_exact": 65766,
+    "adjacent_exact": 47949
+   },
+   "byte_array": {
+    "count": 195273,
+    "payload": 9025102,
+    "active_updates": 4703,
+    "repeat_type": 190570,
+    "repeat_exact": 172541,
+    "adjacent_exact": 76583
+   }
+  },
+  "sampled_sources": {
+   "other": 3267,
+   "constraints": 1191,
+   "templates": 1600,
+   "aura": 1021
+  }
+ }
+}
