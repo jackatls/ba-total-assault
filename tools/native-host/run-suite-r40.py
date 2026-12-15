@@ -69,7 +69,7 @@ def parse(argv=None):
     p.add_argument('--seeds', type=int, choices=tuple(SCENARIOS), nargs='+', default=list(SCENARIOS))
     p.add_argument('--dry-run', action='store_true', help='validate paths and write commands only')
     p.add_argument('--candidate', choices=('host', 'custom', 'both'))
-    for name in (*LIBRARIES, 'dirty-r45', 'hash-r47', 'reader-r49', 'templates-r52', 'steps-r54', 'reserve-r57', 'filters-r58', 'pools-r59', 'stats-r61', 'aura-r62', 'layout-r63'):
+    for name in (*LIBRARIES, 'dirty-r45', 'hash-r47', 'reader-r49', 'templates-r52', 'steps-r54', 'reserve-r57', 'filters-r58', 'pools-r59', 'stats-r61', 'aura-r62', 'layout-r63', 'iter-r64'):
         p.add_argument('--experimental-' + name, type=Path, metavar='DLL')
     p.add_argument('--experimental-support-effect-snapshot', action='store_true')
     p.add_argument('--experimental-fast-observation', action='store_true')
@@ -89,6 +89,8 @@ def parse(argv=None):
         p.error('R62 requires control60 without R61')
     if a.experimental_layout_r63 and (not a.experimental_control_r60 or a.experimental_stats_r61 or a.experimental_aura_r62):
         p.error('R63 requires control60 without R61/R62')
+    if a.experimental_iter_r64 and (not a.experimental_control_r60 or a.experimental_stats_r61 or a.experimental_aura_r62 or a.experimental_layout_r63):
+        p.error('R64 requires control60 without R61/R62/R63')
     if a.experimental_reserve_r57 and not a.experimental_marks_r55:
         p.error('R57 requires scoped R55 marks')
     if a.experimental_marks_r55 and not a.experimental_fast_observation:

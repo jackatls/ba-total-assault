@@ -835,6 +835,17 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
         layout63 = runtime.layout63
     elif getattr(runtime, 'layout63', None):
         raise ValueError('Restart worker before changing R63 profile')
+    iter64 = None
+    iter64_path = getattr(args, 'experimental_iter_r64', None)
+    if iter64_path:
+        if not getattr(args, 'experimental_control_r60', False) or not pools or pools.trace or stats61 or aura62 or layout63:
+            raise ValueError('R64 requires control60 without additional R61/R62/R63 helpers or pool counters')
+        if not reuse_data:
+            from native_iter_r64 import Iter
+            runtime.iter64 = Iter(runtime, args.game, iter64_path)
+        iter64 = runtime.iter64
+    elif getattr(runtime, 'iter64', None):
+        raise ValueError('Restart worker before changing R64 profile')
     effect_constraints = getattr(args, 'experimental_effect_constraints', None)
     if effect_constraints and not reuse_data:
         from native_effect_constraints import install_effect_constraints
@@ -1135,6 +1146,7 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
                                        or bool(filters and filters.trace) or bool(pools and pools.trace)
                                        or bool(stats61 and stats61.trace)
                                        or bool(aura62 and aura62.trace)
+                                       or bool(iter64 and iter64.trace)
                                        or bool(layout63 and layout63.trace)
                                        or bool(steps_trace) or bool(steps_report and steps_report['diagnostic']),
                   reserve_r57=reserve.report() if reserve else None,
@@ -1142,6 +1154,7 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
                   pools_r59=pools.report() if pools else None,
                   stats_r61=stats61.report() if stats61 else None,
                   aura_r62=aura62.report() if aura62 else None,
+                  iter_r64=iter64.report() if iter64 else None,
                   layout_r63=layout63.report() if layout63 else None,
                   control_r60=control_reads.report() if control_reads else None,
                   marks_r55=marks.report(gc_window is not None) if marks else None,
@@ -1206,6 +1219,8 @@ if __name__ == '__main__':
                         help='Reuse R49 read methods during pre-Update controls on R59')
     parser.add_argument('--experimental-aura-r62', type=Path, metavar='DLL',
                         help='Elide duplicate-only aura walks for the offline control60 worker')
+    parser.add_argument('--experimental-iter-r64', type=Path, metavar='DLL',
+                        help='Read reference lists in the standalone R60 window')
     parser.add_argument('--experimental-layout-r63', type=Path, metavar='PLAN',
                         help='Bulk fixed table setup for the offline control60 worker')
     parser.add_argument('--experimental-stats-r61', type=Path, metavar='DLL',
@@ -1312,7 +1327,7 @@ if __name__ == '__main__':
                                      args.experimental_templates_r52, args.experimental_steps_r54,
                                      args.experimental_reserve_r57, args.experimental_filters_r58,
                                      args.experimental_pools_r59, args.experimental_stats_r61, args.experimental_aura_r62,
-                                     args.experimental_layout_r63) if path),
+                                     args.experimental_layout_r63, args.experimental_iter_r64) if path),
                  *data_files(args),
                  *sorted(args.game.rglob('*')), *sorted(Path(__file__).parent.glob('*.py'))]
         manifest = [{'path': str(path.resolve()), 'bytes': path.stat().st_size,

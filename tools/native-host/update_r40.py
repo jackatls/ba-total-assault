@@ -102,13 +102,30 @@ def aura_library(path):
     return lib
 
 
+def iter_library(path):
+    lib = Path(path).resolve(strict=True) if path else None
+    binary = lib.read_bytes() if lib else b''
+    if (b'ba_bind_iter64' not in binary or not all(name in binary for name in
+            (b'ba_item64', b'ba_begin64', b'ba_next64')) or b'ba_iter_counts64' in binary):
+        raise ValueError('R64 requires the non-diagnostic reference-list library')
+    return lib
+
+
 def layout_library(path):
     from native_layout_r63 import read_plan
     read_plan(path,timed=True)
     return Path(path).resolve(strict=True)
 
 
-def search_options(group, helpers=None, batch=None, passive=None, query=None, reader=None, templates=None, steps=None, reserve=None, filters=None, pools=None, stats=None, aura=None, layout=None):
+def search_options(group, helpers=None, batch=None, passive=None, query=None, reader=None, templates=None, steps=None, reserve=None, filters=None, pools=None, stats=None, aura=None, layout=None, iter_helper=None):
+    if group == 'iter64':
+        if stats or aura or layout:
+            raise ValueError('Use control60 without R61/R62/R63 for iter64')
+        selected = search_options('control60', helpers, batch, passive, query, reader, templates, steps, reserve, filters, pools)
+        selected['experimental_iter_r64'] = iter_library(iter_helper)
+        return selected
+    if iter_helper:
+        raise ValueError('Use iter64 for the reference-list helper')
     if group == 'layout63':
         if stats or aura:
             raise ValueError('Use control60 without R61/R62 for layout63')
@@ -191,6 +208,9 @@ def series_flags(group, args):
         group = 'control60'
     if group == 'aura62':
         argv += ['--experimental-aura-r62', str(aura_library(args.aura_r62))]
+        group = 'control60'
+    if group == 'iter64':
+        argv += ['--experimental-iter-r64', str(iter_library(args.iter_r64))]
         group = 'control60'
     if group == 'layout63':
         argv += ['--experimental-layout-r63', str(layout_library(args.layout_r63))]
