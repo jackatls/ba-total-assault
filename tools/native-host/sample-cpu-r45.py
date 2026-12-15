@@ -21,6 +21,20 @@ END="""
     freq45=collections.Counter((r.phase,r.name.decode('ascii','replace'),hex(r.rva)) for r in start45[:count45])
     (args.output/'samples.json').write_text(json.dumps([[*k,n] for k,n in freq45.most_common()]),'utf-8')
 """
+PATHS50="""
+    probe45.ba_paths_read50.restype=C.POINTER(C.c_uint32*56)
+    paths50=probe45.ba_paths_read50()
+    data50=collections.Counter()
+    for i in range(count45):
+        pc=start45[i]
+        if pc.phase!=2: continue
+        path=[]
+        for frame in paths50[i]:
+            if not frame: break
+            path.append(hex(frame))
+        data50[pc.name.decode('ascii','replace'),hex(pc.rva),tuple(path)]+=1
+    (args.output/'cpu-paths.json').write_text(json.dumps([[*k,n] for k,n in data50.most_common()]),'utf-8')
+"""
 def once(t,a,b):
     if t.count(a)!=1:raise ValueError(a)
     return t.replace(a,b)
@@ -31,7 +45,9 @@ def main():
     p.add_argument('--out',type=Path,required=True)
     p.add_argument('--cpu',type=int,default=8)
     p.add_argument('--repeat',type=int,default=7)
+    p.add_argument('--paths',action='store_true',help='Also collect R50 native CPU call paths')
     args=p.parse_args()
+    if not __debug__ or args.repeat<2: p.error('Run with checks enabled and at least one warm round')
     root=args.out.resolve()
     root.mkdir()
     for src in HERE.glob('*.py'):shutil.copyfile(src,root/src.name)
@@ -40,12 +56,18 @@ def main():
     text=once(text,'    ready = time.perf_counter()',BEGIN+'\n    ready = time.perf_counter()')
     text=once(text,'                        advanced = batch.advance(advance_count)',
         '                        probe45.ba_sample_area(2)\n                        advanced = batch.advance(advance_count)\n                        probe45.ba_sample_area(1)')
-    text=once(text,'    controls.finish()',END+'\n    controls.finish()')
+    text=once(text,'    controls.finish()',END+(PATHS50 if args.paths else '')+'\n    controls.finish()')
     path.write_bytes(text.encode())
-    subprocess.run([args.zig,'cc','-O3','-Wall','-Wextra','-Werror','-shared','-target','x86_64-windows-gnu',HERE/'sample-cpu-r45.c','-o',root/'sample.dll'],check=True)
+    extra=['-DBA_PATHS50','-lpsapi'] if args.paths else []
+    subprocess.run([args.zig,'cc','-O3','-Wall','-Wextra','-Werror','-shared','-target','x86_64-windows-gnu',
+                    HERE/'sample-cpu-r45.c',*extra,'-o',root/'sample.dll'],check=True)
     B['pin'](args.cpu)
-    cmd=B['read'](args.baseline/'01-both.command.json')
-    ref=B['read'](args.baseline/'series.json')['jobs'][0]['rows'][0]
+    source=B['read'](args.baseline/'series.json')['jobs'][0]
+    arm=source['group']
+    if arm not in ('both','reader49') or (not args.paths and arm!='both'):
+        raise ValueError('Use R40 both, or reader49 with --paths')
+    cmd=B['read'](args.baseline/f'01-{arm}.command.json')
+    ref=source['rows'][0]
     cmd[:3]=[sys.executable,'-B',str(path)]
     for flag,value in [('--repeat',str(args.repeat)),('--output',str(root/'diag')),('--engine','native-profile')]:
         cmd[cmd.index(flag)+1]=value
@@ -64,10 +86,26 @@ def main():
         rows=B['read'](out/'samples.json')
         totals=[sum(n for a,_,_,n in rows if a==x)for x in (1,2)]
         per_run.append(dict(warm=j>0,host=totals[0],native=totals[1],state=digest))
+        if args.paths:
+            assert r['completed'] and r['updates']==7200 and r['accepted_steps']==52
+            assert not r['original_exe_loaded'] and not r['unity_player_loaded']
+            layer=r['update_optimization']
+            while layer and layer['name']!='direct_native_passive_entry_scan':
+                layer=layer.get('other_optimizations')
+            assert layer and layer['helper_sha256']==source['libraries']['passive2.dll']
+            compiled=(r.get('borrowed_checkpoint') or {}).get('compiled')
+            assert bool(compiled)==(arm=='reader49')
+            if compiled: assert compiled==ref['borrow']['compiled']
+            traces=B['read'](out/'cpu-paths.json')
+            assert sum(n for *_,n in traces)==totals[1]
+            per_run[-1].update(paths_sha256=B['digest']((out/'cpu-paths.json').read_bytes()),
+                               input_sha256=ref['inputs_sha256'],casts_sha256=ref['casts_sha256'])
         if j:
             for area,name,rva,n in rows:
                 by_area[area][name,rva]+=n
     summary=dict(diagnostic=True,cpu=args.cpu,per_run=per_run)
+    if args.paths:
+        summary.update(arm=arm,probe_sha256=B['digest']((root/'sample.dll').read_bytes()))
     for i,key in ((1,'host'),(2,'native')):
         c=by_area[i]
         modules=collections.Counter()

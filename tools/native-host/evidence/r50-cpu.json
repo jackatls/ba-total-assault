@@ -1,0 +1,3136 @@
+{
+ "callers": {
+  "0x3918b0": 16798,
+  "0x41db30": 18,
+  "0x390fc0": 3752,
+  "0x390c30": 437,
+  "0x41d940": 83
+ },
+ "batches": {
+  "both": {
+   "diagnostic": true,
+   "cpu": 8,
+   "per_run": [
+    {
+     "warm": false,
+     "host": 78,
+     "native": 890,
+     "state": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+     "paths_sha256": "3524b5fa4685d225aa06ae6238a5bcff45fd66429d84ed77882aa7ccadc00c3f",
+     "input_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+     "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+     "report_sha256": "87eed2fb4f00b3aa157591c028f26095805b80d304b39d9686b664cee3e6e8bf",
+     "counters": {
+      "samples": 890,
+      "phase.coroutine": 86,
+      "path.battle": 860,
+      "phase.effects": 95,
+      "phase.passive": 69,
+      "path.passive_update": 67,
+      "phase.entity": 430,
+      "phase.unassigned": 110,
+      "path.aura": 131,
+      "path.find_targets": 151,
+      "aura_and_find": 77,
+      "phase.character": 82,
+      "dirty_bucket": 61,
+      "path.content_hash": 19,
+      "phase.summary": 18,
+      "allocation_parent": 176,
+      "allocation.entity": 123,
+      "within.aura": 47,
+      "within.battle": 176,
+      "within.find_targets": 42,
+      "path.projectile": 59,
+      "allocation.unassigned": 9,
+      "allocation.passive": 14,
+      "within.passive_update": 14,
+      "path.expression": 26,
+      "path.function": 16,
+      "allocation.effects": 14,
+      "within.projectile": 21,
+      "allocation.character": 11,
+      "dirty_in_parent": 1,
+      "within.expression": 8,
+      "within.function": 7,
+      "within.content_hash": 14,
+      "allocation.coroutine": 4,
+      "allocation.summary": 1,
+      "empty": 2
+     }
+    },
+    {
+     "warm": true,
+     "host": 76,
+     "native": 878,
+     "state": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+     "paths_sha256": "7fd98ea1e32e8c301db0ec3f77f14c01ce1ee6f10f7512987cfedc169f2b75e2",
+     "input_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+     "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+     "report_sha256": "62c4cb1a88e0f474d3211cf58fb225dcc466c6b6ed9a179e08f6158c0a7c8f6e",
+     "counters": {
+      "samples": 878,
+      "phase.coroutine": 93,
+      "path.battle": 845,
+      "phase.passive": 82,
+      "path.passive_update": 81,
+      "phase.effects": 110,
+      "phase.unassigned": 119,
+      "phase.summary": 14,
+      "phase.entity": 384,
+      "path.aura": 117,
+      "path.find_targets": 142,
+      "aura_and_find": 75,
+      "dirty_bucket": 65,
+      "phase.character": 76,
+      "path.expression": 36,
+      "path.function": 17,
+      "allocation_parent": 163,
+      "allocation.passive": 25,
+      "within.passive_update": 25,
+      "within.expression": 19,
+      "within.function": 12,
+      "within.battle": 163,
+      "path.projectile": 55,
+      "allocation.entity": 93,
+      "within.aura": 30,
+      "within.find_targets": 35,
+      "allocation.character": 8,
+      "allocation.effects": 24,
+      "allocation.unassigned": 7,
+      "allocation.coroutine": 6,
+      "within.projectile": 18,
+      "path.content_hash": 13,
+      "within.content_hash": 3,
+      "empty": 3
+     }
+    },
+    {
+     "warm": true,
+     "host": 77,
+     "native": 873,
+     "state": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+     "paths_sha256": "74e54b8dd08581d7e9ca3c28a41994741ed3bf7cd688ced167eb0acb9f16ba24",
+     "input_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+     "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+     "report_sha256": "0e528b3a6eca183f864852cac2e7db64221c5180defa30900d0cec11a094e730",
+     "counters": {
+      "samples": 873,
+      "phase.coroutine": 67,
+      "path.battle": 839,
+      "phase.effects": 129,
+      "phase.passive": 76,
+      "path.passive_update": 72,
+      "phase.entity": 410,
+      "dirty_bucket": 69,
+      "path.aura": 112,
+      "path.find_targets": 141,
+      "aura_and_find": 70,
+      "phase.summary": 17,
+      "phase.unassigned": 111,
+      "empty": 6,
+      "allocation_parent": 156,
+      "allocation.entity": 96,
+      "within.battle": 156,
+      "path.projectile": 61,
+      "path.expression": 30,
+      "phase.character": 63,
+      "path.content_hash": 28,
+      "allocation.effects": 27,
+      "within.content_hash": 18,
+      "path.function": 20,
+      "allocation.passive": 14,
+      "within.passive_update": 14,
+      "within.expression": 12,
+      "within.function": 12,
+      "within.projectile": 24,
+      "within.aura": 27,
+      "allocation.coroutine": 3,
+      "within.find_targets": 28,
+      "allocation.unassigned": 11,
+      "allocation.character": 4,
+      "allocation.summary": 1
+     }
+    },
+    {
+     "warm": true,
+     "host": 70,
+     "native": 755,
+     "state": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+     "paths_sha256": "89eb58c597bcaaf15575e624ce0a3c60d20dec3e8c78716aca34b3fe40235d7f",
+     "input_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+     "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+     "report_sha256": "cfa574cc551b810fc6c8b31fdd7a812a871bebfaafbbc5e6bc52ba16b98ac7f0",
+     "counters": {
+      "samples": 755,
+      "phase.coroutine": 74,
+      "path.battle": 726,
+      "phase.effects": 99,
+      "phase.passive": 65,
+      "path.passive_update": 61,
+      "phase.entity": 354,
+      "path.aura": 102,
+      "path.find_targets": 131,
+      "aura_and_find": 66,
+      "phase.unassigned": 85,
+      "dirty_bucket": 52,
+      "phase.character": 61,
+      "phase.summary": 17,
+      "path.projectile": 49,
+      "path.expression": 21,
+      "allocation_parent": 126,
+      "allocation.entity": 74,
+      "within.aura": 26,
+      "within.battle": 126,
+      "allocation.coroutine": 4,
+      "path.content_hash": 24,
+      "allocation.effects": 26,
+      "within.content_hash": 13,
+      "within.projectile": 15,
+      "allocation.summary": 1,
+      "path.function": 10,
+      "allocation.passive": 12,
+      "within.passive_update": 12,
+      "within.expression": 9,
+      "within.function": 6,
+      "within.find_targets": 22,
+      "empty": 2,
+      "allocation.unassigned": 5,
+      "allocation.character": 4
+     }
+    },
+    {
+     "warm": true,
+     "host": 54,
+     "native": 526,
+     "state": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+     "paths_sha256": "899055d170f75ac4c90251b4eaf47bb6b00614721b55a62bcbcb2cf7f3ed64e1",
+     "input_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+     "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+     "report_sha256": "1da56b9156f27f079af9e34ad7c2bcf75fb63b75b4bd851d739441f4bf8ce26b",
+     "counters": {
+      "samples": 526,
+      "phase.coroutine": 43,
+      "path.battle": 507,
+      "phase.entity": 229,
+      "dirty_bucket": 38,
+      "phase.passive": 45,
+      "path.passive_update": 40,
+      "path.find_targets": 76,
+      "phase.summary": 7,
+      "phase.effects": 80,
+      "phase.unassigned": 62,
+      "path.aura": 69,
+      "allocation_parent": 89,
+      "allocation.entity": 51,
+      "within.aura": 24,
+      "within.battle": 89,
+      "phase.character": 60,
+      "path.projectile": 34,
+      "path.expression": 17,
+      "path.function": 10,
+      "allocation.passive": 12,
+      "within.passive_update": 12,
+      "within.expression": 9,
+      "within.function": 6,
+      "aura_and_find": 38,
+      "empty": 4,
+      "allocation.effects": 17,
+      "allocation.unassigned": 2,
+      "allocation.character": 5,
+      "path.content_hash": 15,
+      "within.content_hash": 10,
+      "within.projectile": 10,
+      "within.find_targets": 13,
+      "allocation.coroutine": 2,
+      "dirty_in_parent": 1
+     }
+    },
+    {
+     "warm": true,
+     "host": 61,
+     "native": 712,
+     "state": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+     "paths_sha256": "03e66aacfc7d0b45e2a4891e818bbd0a54660c5b587e0dc6d9bfc525f516e2c8",
+     "input_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+     "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+     "report_sha256": "1af56a6bea360584e59ff8af144ccbc03e4affab1159dd706341684a3670e783",
+     "counters": {
+      "samples": 712,
+      "phase.coroutine": 60,
+      "path.battle": 678,
+      "phase.passive": 64,
+      "path.passive_update": 62,
+      "phase.entity": 324,
+      "phase.unassigned": 93,
+      "path.aura": 83,
+      "dirty_bucket": 42,
+      "phase.effects": 79,
+      "phase.character": 83,
+      "path.find_targets": 110,
+      "allocation_parent": 111,
+      "allocation.entity": 74,
+      "within.battle": 111,
+      "allocation.coroutine": 5,
+      "aura_and_find": 44,
+      "within.aura": 19,
+      "path.expression": 29,
+      "path.function": 17,
+      "path.projectile": 45,
+      "within.projectile": 13,
+      "empty": 6,
+      "phase.summary": 9,
+      "path.content_hash": 14,
+      "within.content_hash": 6,
+      "allocation.passive": 13,
+      "within.passive_update": 13,
+      "within.expression": 9,
+      "within.find_targets": 18,
+      "allocation.unassigned": 4,
+      "allocation.effects": 10,
+      "allocation.character": 5,
+      "within.function": 7
+     }
+    },
+    {
+     "warm": true,
+     "host": 78,
+     "native": 815,
+     "state": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+     "paths_sha256": "021fc87870b1c1f6e20d6b3915a96e2ce24999a041bcfb23e3f6925bdbceb50b",
+     "input_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+     "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+     "report_sha256": "6f66f8bb8d908a0657fc19587de2e6da9f42ff556e9e18fe4006677ef5d9b2f8",
+     "counters": {
+      "samples": 815,
+      "phase.coroutine": 76,
+      "path.battle": 780,
+      "phase.passive": 68,
+      "path.passive_update": 65,
+      "phase.unassigned": 100,
+      "phase.effects": 104,
+      "phase.entity": 368,
+      "path.aura": 97,
+      "allocation_parent": 132,
+      "allocation.entity": 86,
+      "within.aura": 28,
+      "within.battle": 132,
+      "dirty_bucket": 66,
+      "phase.character": 84,
+      "path.find_targets": 118,
+      "path.expression": 25,
+      "allocation.passive": 14,
+      "within.passive_update": 14,
+      "within.expression": 8,
+      "path.projectile": 48,
+      "within.projectile": 14,
+      "aura_and_find": 50,
+      "allocation.unassigned": 6,
+      "path.content_hash": 15,
+      "phase.summary": 15,
+      "within.find_targets": 28,
+      "allocation.effects": 14,
+      "within.content_hash": 7,
+      "allocation.character": 9,
+      "allocation.coroutine": 2,
+      "path.function": 9,
+      "allocation.summary": 1,
+      "empty": 6,
+      "within.function": 3
+     }
+    },
+    {
+     "warm": true,
+     "host": 76,
+     "native": 788,
+     "state": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+     "paths_sha256": "a5b60a8980eb2416382664e7da187d4c5417163f62894472fec8d89cb2abac22",
+     "input_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+     "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+     "report_sha256": "e50526e0ff3941f045ba74417c379a609d7e5d8b582420f22e854aad5f269a98",
+     "counters": {
+      "samples": 788,
+      "phase.coroutine": 76,
+      "path.battle": 757,
+      "phase.effects": 109,
+      "phase.passive": 58,
+      "path.passive_update": 54,
+      "dirty_bucket": 55,
+      "phase.entity": 373,
+      "path.aura": 94,
+      "path.find_targets": 139,
+      "phase.unassigned": 98,
+      "phase.character": 68,
+      "aura_and_find": 56,
+      "allocation_parent": 129,
+      "allocation.entity": 77,
+      "within.aura": 24,
+      "within.find_targets": 26,
+      "within.battle": 129,
+      "path.projectile": 51,
+      "within.projectile": 16,
+      "allocation.effects": 20,
+      "path.expression": 25,
+      "allocation.passive": 15,
+      "within.passive_update": 15,
+      "within.expression": 14,
+      "path.content_hash": 21,
+      "empty": 5,
+      "path.function": 13,
+      "within.function": 8,
+      "allocation.coroutine": 3,
+      "allocation.character": 11,
+      "within.content_hash": 9,
+      "phase.summary": 6,
+      "allocation.unassigned": 3
+     }
+    },
+    {
+     "warm": true,
+     "host": 72,
+     "native": 775,
+     "state": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+     "paths_sha256": "af04a61d6255d1db60fa1217bd120ce29aee282d6003068d0c73877dce4d9100",
+     "input_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+     "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+     "report_sha256": "6475c79e05f5213de92460e37b19bc93e573819f979b3a56cc5251e041290e4a",
+     "counters": {
+      "samples": 775,
+      "phase.passive": 76,
+      "path.passive_update": 74,
+      "path.battle": 738,
+      "phase.effects": 91,
+      "phase.coroutine": 58,
+      "phase.unassigned": 120,
+      "phase.entity": 356,
+      "path.aura": 96,
+      "path.find_targets": 134,
+      "aura_and_find": 62,
+      "path.projectile": 51,
+      "dirty_bucket": 57,
+      "allocation_parent": 130,
+      "allocation.entity": 75,
+      "within.aura": 22,
+      "within.battle": 130,
+      "within.find_targets": 23,
+      "phase.character": 62,
+      "phase.summary": 12,
+      "path.expression": 34,
+      "path.function": 16,
+      "empty": 5,
+      "allocation.passive": 19,
+      "within.passive_update": 19,
+      "within.expression": 16,
+      "within.function": 9,
+      "allocation.unassigned": 5,
+      "allocation.character": 7,
+      "allocation.effects": 18,
+      "allocation.coroutine": 5,
+      "path.content_hash": 16,
+      "within.content_hash": 10,
+      "within.projectile": 18,
+      "allocation.summary": 1
+     }
+    },
+    {
+     "warm": true,
+     "host": 65,
+     "native": 750,
+     "state": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+     "paths_sha256": "34c3c13d02372aa05aa8d06f9e55909dd60637d1307c369636b07b816e84876e",
+     "input_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+     "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+     "report_sha256": "c5eb5e15c2585e7145f9b8ce82775795d1a5b56eef7942c6dd0b94707a6a420a",
+     "counters": {
+      "samples": 750,
+      "phase.coroutine": 73,
+      "path.battle": 727,
+      "phase.passive": 74,
+      "path.passive_update": 73,
+      "phase.effects": 112,
+      "phase.entity": 338,
+      "phase.unassigned": 76,
+      "dirty_bucket": 46,
+      "phase.character": 72,
+      "path.aura": 90,
+      "path.find_targets": 115,
+      "aura_and_find": 56,
+      "path.expression": 28,
+      "allocation_parent": 125,
+      "allocation.entity": 71,
+      "within.aura": 22,
+      "within.find_targets": 22,
+      "within.battle": 125,
+      "path.content_hash": 18,
+      "allocation.effects": 23,
+      "within.content_hash": 9,
+      "path.projectile": 42,
+      "allocation.passive": 18,
+      "within.passive_update": 18,
+      "within.expression": 14,
+      "within.projectile": 14,
+      "allocation.unassigned": 7,
+      "path.function": 8,
+      "phase.summary": 5,
+      "within.function": 5,
+      "allocation.character": 4,
+      "empty": 1,
+      "allocation.coroutine": 2
+     }
+    },
+    {
+     "warm": true,
+     "host": 63,
+     "native": 741,
+     "state": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+     "paths_sha256": "0f020f9d2f4dc0d437f4b9c9663a7fdd9b514033137f0d3dd3136bff34e5a7bc",
+     "input_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+     "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+     "report_sha256": "533b3311bef24be70456544409cb868e2687bffd10f05b0b83563d02b9a8c5b4",
+     "counters": {
+      "samples": 741,
+      "phase.coroutine": 72,
+      "path.battle": 707,
+      "phase.passive": 61,
+      "path.passive_update": 59,
+      "phase.unassigned": 91,
+      "phase.effects": 95,
+      "phase.entity": 337,
+      "path.aura": 108,
+      "allocation_parent": 129,
+      "allocation.entity": 82,
+      "within.aura": 29,
+      "within.battle": 129,
+      "phase.character": 64,
+      "path.find_targets": 125,
+      "dirty_bucket": 57,
+      "aura_and_find": 56,
+      "path.content_hash": 22,
+      "path.projectile": 40,
+      "phase.summary": 21,
+      "path.expression": 29,
+      "empty": 6,
+      "within.find_targets": 26,
+      "within.projectile": 9,
+      "within.content_hash": 11,
+      "allocation.effects": 17,
+      "path.function": 16,
+      "allocation.character": 6,
+      "allocation.passive": 14,
+      "within.passive_update": 14,
+      "allocation.unassigned": 3,
+      "within.expression": 9,
+      "within.function": 8,
+      "allocation.coroutine": 6,
+      "allocation.summary": 1
+     }
+    },
+    {
+     "warm": true,
+     "host": 69,
+     "native": 851,
+     "state": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+     "paths_sha256": "0649e7d884619bd5986199738fead3e95ad3c3e3c048d6384fb219dc69ff46eb",
+     "input_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+     "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+     "report_sha256": "8acad82ab10ce92e7b243dc2f0d8929482770e236f3734cf7f4c3a1aadffe7a5",
+     "counters": {
+      "samples": 851,
+      "phase.coroutine": 97,
+      "path.battle": 815,
+      "phase.effects": 107,
+      "phase.passive": 78,
+      "path.passive_update": 75,
+      "phase.unassigned": 103,
+      "dirty_bucket": 64,
+      "phase.entity": 392,
+      "phase.character": 64,
+      "path.aura": 117,
+      "path.find_targets": 144,
+      "aura_and_find": 69,
+      "allocation_parent": 145,
+      "allocation.entity": 81,
+      "within.aura": 27,
+      "within.find_targets": 32,
+      "within.battle": 145,
+      "path.projectile": 55,
+      "within.projectile": 21,
+      "path.expression": 35,
+      "path.content_hash": 17,
+      "phase.summary": 10,
+      "allocation.effects": 22,
+      "within.content_hash": 9,
+      "allocation.unassigned": 9,
+      "allocation.character": 7,
+      "allocation.summary": 2,
+      "allocation.coroutine": 6,
+      "path.function": 17,
+      "allocation.passive": 18,
+      "within.passive_update": 18,
+      "within.expression": 13,
+      "within.function": 9,
+      "empty": 3
+     }
+    },
+    {
+     "warm": true,
+     "host": 75,
+     "native": 826,
+     "state": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+     "paths_sha256": "5121361aa3b416886ccf0573be8a7fc91554404b96b0a9bec253e3b9ac998579",
+     "input_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+     "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+     "report_sha256": "33da2507c6a6a38c91c99f799c57b7e26c99307f6271ae96ed1c939de6677c6a",
+     "counters": {
+      "samples": 826,
+      "phase.coroutine": 63,
+      "path.battle": 793,
+      "phase.passive": 88,
+      "path.passive_update": 83,
+      "phase.effects": 112,
+      "phase.entity": 381,
+      "path.find_targets": 124,
+      "phase.unassigned": 99,
+      "dirty_bucket": 57,
+      "path.projectile": 61,
+      "allocation_parent": 157,
+      "allocation.entity": 94,
+      "within.battle": 157,
+      "phase.character": 64,
+      "path.content_hash": 31,
+      "allocation.effects": 19,
+      "within.content_hash": 14,
+      "phase.summary": 19,
+      "path.aura": 94,
+      "aura_and_find": 52,
+      "path.expression": 42,
+      "path.function": 23,
+      "empty": 4,
+      "allocation.passive": 21,
+      "within.passive_update": 21,
+      "within.expression": 17,
+      "within.function": 13,
+      "within.projectile": 19,
+      "within.aura": 24,
+      "within.find_targets": 28,
+      "allocation.character": 9,
+      "allocation.summary": 2,
+      "dirty_in_parent": 1,
+      "allocation.unassigned": 9,
+      "allocation.coroutine": 3
+     }
+    },
+    {
+     "warm": true,
+     "host": 73,
+     "native": 804,
+     "state": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+     "paths_sha256": "41a25a533f35774d0805d73f81338a83498cf8cfce4912abf49200d511701ecd",
+     "input_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+     "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+     "report_sha256": "f2b83b61e92ef76fd6de241f0fbe49c897735cbbd113f7f912a36822ea19d436",
+     "counters": {
+      "samples": 804,
+      "phase.coroutine": 84,
+      "path.battle": 770,
+      "phase.passive": 87,
+      "path.passive_update": 84,
+      "phase.entity": 350,
+      "path.aura": 104,
+      "path.find_targets": 110,
+      "aura_and_find": 60,
+      "dirty_bucket": 60,
+      "phase.effects": 93,
+      "phase.unassigned": 102,
+      "phase.character": 80,
+      "allocation_parent": 128,
+      "allocation.entity": 80,
+      "within.aura": 24,
+      "within.battle": 128,
+      "phase.summary": 8,
+      "allocation.character": 7,
+      "within.find_targets": 18,
+      "path.expression": 32,
+      "path.function": 11,
+      "path.projectile": 52,
+      "within.projectile": 19,
+      "allocation.passive": 19,
+      "within.passive_update": 19,
+      "within.expression": 15,
+      "allocation.effects": 14,
+      "path.content_hash": 14,
+      "within.content_hash": 5,
+      "allocation.unassigned": 4,
+      "empty": 3,
+      "within.function": 5,
+      "allocation.summary": 1,
+      "allocation.coroutine": 3
+     }
+    },
+    {
+     "warm": true,
+     "host": 75,
+     "native": 824,
+     "state": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+     "paths_sha256": "ca5fe395e06b7e99b012ec29c2040bec78ad97d5582b3f50ec90683f8e4d3bc6",
+     "input_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+     "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+     "report_sha256": "927742d86133fb6eef50b321e93d9bc8913f152bf46232d4824b4ff10dff18e1",
+     "counters": {
+      "samples": 824,
+      "phase.coroutine": 75,
+      "path.battle": 774,
+      "phase.unassigned": 113,
+      "phase.passive": 74,
+      "path.passive_update": 72,
+      "phase.effects": 100,
+      "phase.entity": 377,
+      "path.aura": 118,
+      "dirty_bucket": 47,
+      "empty": 6,
+      "path.find_targets": 135,
+      "aura_and_find": 61,
+      "phase.character": 73,
+      "allocation_parent": 132,
+      "allocation.entity": 88,
+      "within.aura": 29,
+      "within.battle": 132,
+      "phase.summary": 12,
+      "path.projectile": 54,
+      "path.expression": 35,
+      "path.function": 17,
+      "within.projectile": 17,
+      "allocation.passive": 19,
+      "within.passive_update": 19,
+      "within.expression": 14,
+      "within.find_targets": 28,
+      "allocation.effects": 17,
+      "within.function": 9,
+      "allocation.character": 2,
+      "path.content_hash": 20,
+      "within.content_hash": 9,
+      "allocation.coroutine": 3,
+      "allocation.summary": 1,
+      "allocation.unassigned": 2
+     }
+    }
+   ],
+   "arm": "both",
+   "probe_sha256": "2860e091ae64d999b37ee0528edf46145e1d3729e65f692e569c01eaeae77447",
+   "host": {
+    "count": 984,
+    "modules": [
+     [
+      "python313.dll",
+      670
+     ],
+     [
+      "ntdll.dll",
+      103
+     ],
+     [
+      "_ctypes.pyd",
+      99
+     ],
+     [
+      "GameAssembly.dll",
+      62
+     ],
+     [
+      "libffi-8.dll",
+      25
+     ],
+     [
+      "KERNELBASE.dll",
+      11
+     ],
+     [
+      "VCRUNTIME140.dll",
+      7
+     ],
+     [
+      "ucrtbase.dll",
+      7
+     ]
+    ],
+    "functions": [
+     [
+      "python313.dll",
+      "0x96450",
+      145
+     ],
+     [
+      "python313.dll",
+      "0x2ef30",
+      43
+     ],
+     [
+      "ntdll.dll",
+      "0x9fa80",
+      30
+     ],
+     [
+      "_ctypes.pyd",
+      "0x2d50",
+      20
+     ],
+     [
+      "python313.dll",
+      "0x2b310",
+      19
+     ],
+     [
+      "ntdll.dll",
+      "0xff00",
+      18
+     ],
+     [
+      "python313.dll",
+      "0x6cdcd",
+      16
+     ],
+     [
+      "python313.dll",
+      "0x3a5ea",
+      16
+     ],
+     [
+      "python313.dll",
+      "0x3a474",
+      16
+     ],
+     [
+      "ntdll.dll",
+      "0xe1b0",
+      15
+     ],
+     [
+      "libffi-8.dll",
+      "0x42e0",
+      13
+     ],
+     [
+      "python313.dll",
+      "0x8ff96",
+      13
+     ],
+     [
+      "python313.dll",
+      "0x93f31",
+      12
+     ],
+     [
+      "_ctypes.pyd",
+      "0x3270",
+      12
+     ],
+     [
+      "python313.dll",
+      "0x96252",
+      11
+     ],
+     [
+      "python313.dll",
+      "0x32378",
+      10
+     ],
+     [
+      "ntdll.dll",
+      "0x58340",
+      10
+     ],
+     [
+      "python313.dll",
+      "0x92690",
+      10
+     ],
+     [
+      "python313.dll",
+      "0x2f1b0",
+      10
+     ],
+     [
+      "python313.dll",
+      "0x8f128",
+      9
+     ],
+     [
+      "python313.dll",
+      "0x597ec",
+      9
+     ],
+     [
+      "python313.dll",
+      "0x30cb4",
+      9
+     ],
+     [
+      "libffi-8.dll",
+      "0x107f",
+      8
+     ],
+     [
+      "python313.dll",
+      "0x93eaa",
+      8
+     ],
+     [
+      "python313.dll",
+      "0x2d0b8",
+      8
+     ],
+     [
+      "python313.dll",
+      "0x242a80",
+      7
+     ],
+     [
+      "python313.dll",
+      "0x8ec70",
+      7
+     ],
+     [
+      "python313.dll",
+      "0x31fe0",
+      7
+     ],
+     [
+      "KERNELBASE.dll",
+      "0x3f3c0",
+      7
+     ],
+     [
+      "_ctypes.pyd",
+      "0x2a60",
+      7
+     ],
+     [
+      "ntdll.dll",
+      "0x9fba0",
+      7
+     ],
+     [
+      "python313.dll",
+      "0x322e0",
+      6
+     ],
+     [
+      "python313.dll",
+      "0x18475c",
+      6
+     ],
+     [
+      "python313.dll",
+      "0x2d260",
+      6
+     ],
+     [
+      "python313.dll",
+      "0x90f50",
+      6
+     ],
+     [
+      "_ctypes.pyd",
+      "0x31c0",
+      6
+     ],
+     [
+      "python313.dll",
+      "0x3a400",
+      6
+     ],
+     [
+      "python313.dll",
+      "0x59130",
+      5
+     ],
+     [
+      "python313.dll",
+      "0x184e70",
+      5
+     ],
+     [
+      "python313.dll",
+      "0x36c40",
+      5
+     ],
+     [
+      "_ctypes.pyd",
+      "0x3820",
+      5
+     ],
+     [
+      "_ctypes.pyd",
+      "0xe008",
+      5
+     ],
+     [
+      "python313.dll",
+      "0x90fb2",
+      5
+     ],
+     [
+      "python313.dll",
+      "0x26d00",
+      4
+     ],
+     [
+      "python313.dll",
+      "0x954b0",
+      4
+     ],
+     [
+      "KERNELBASE.dll",
+      "0x54250",
+      4
+     ],
+     [
+      "GameAssembly.dll",
+      "0x471490",
+      4
+     ],
+     [
+      "ntdll.dll",
+      "0x58300",
+      4
+     ],
+     [
+      "_ctypes.pyd",
+      "0x77b0",
+      4
+     ],
+     [
+      "GameAssembly.dll",
+      "0x459b30",
+      4
+     ],
+     [
+      "python313.dll",
+      "0x26d46",
+      4
+     ],
+     [
+      "python313.dll",
+      "0x1a2e00",
+      4
+     ],
+     [
+      "_ctypes.pyd",
+      "0x5ac0",
+      4
+     ],
+     [
+      "python313.dll",
+      "0x329d7",
+      3
+     ],
+     [
+      "VCRUNTIME140.dll",
+      "0x1db00",
+      3
+     ],
+     [
+      "python313.dll",
+      "0x2d136",
+      3
+     ],
+     [
+      "GameAssembly.dll",
+      "0x43ca40",
+      3
+     ],
+     [
+      "python313.dll",
+      "0x56ae8",
+      3
+     ],
+     [
+      "_ctypes.pyd",
+      "0x11240",
+      3
+     ],
+     [
+      "python313.dll",
+      "0x3a440",
+      3
+     ],
+     [
+      "GameAssembly.dll",
+      "0x375a80",
+      3
+     ],
+     [
+      "python313.dll",
+      "0x23b20",
+      3
+     ],
+     [
+      "python313.dll",
+      "0x1c134",
+      3
+     ],
+     [
+      "python313.dll",
+      "0x59760",
+      3
+     ]
+    ]
+   },
+   "native": {
+    "count": 10918,
+    "modules": [
+     [
+      "GameAssembly.dll",
+      9626
+     ],
+     [
+      "ntdll.dll",
+      620
+     ],
+     [
+      "passive2.dll",
+      284
+     ],
+     [
+      "ba-status-query.dll",
+      87
+     ],
+     [
+      "ba-coroutine-cleanup.dll",
+      57
+     ],
+     [
+      "ba-entity-traversal.dll",
+      53
+     ],
+     [
+      "ba-aura-effect-scan.dll",
+      38
+     ],
+     [
+      "ba-passive-schedule.dll",
+      27
+     ],
+     [
+      "python313.dll",
+      27
+     ],
+     [
+      "ba-skill-miss.dll",
+      25
+     ],
+     [
+      "ba-expiry.dll",
+      18
+     ],
+     [
+      "",
+      16
+     ],
+     [
+      "ba-binary-expression.dll",
+      12
+     ],
+     [
+      "ba-loop.dll",
+      12
+     ],
+     [
+      "ba-effect-constraints.dll",
+      6
+     ],
+     [
+      "ba-position-center.dll",
+      4
+     ],
+     [
+      "_ctypes.pyd",
+      3
+     ],
+     [
+      "KERNEL32.DLL",
+      2
+     ],
+     [
+      "libffi-8.dll",
+      1
+     ]
+    ],
+    "functions": [
+     [
+      "GameAssembly.dll",
+      "0x46e0c0",
+      775
+     ],
+     [
+      "ntdll.dll",
+      "0x200a0",
+      378
+     ],
+     [
+      "GameAssembly.dll",
+      "0x15ec420",
+      294
+     ],
+     [
+      "GameAssembly.dll",
+      "0x465f10",
+      271
+     ],
+     [
+      "passive2.dll",
+      "0x1210",
+      262
+     ],
+     [
+      "GameAssembly.dll",
+      "0x386fc0",
+      244
+     ],
+     [
+      "GameAssembly.dll",
+      "0x3918b0",
+      207
+     ],
+     [
+      "GameAssembly.dll",
+      "0x5327970",
+      202
+     ],
+     [
+      "ntdll.dll",
+      "0x17480",
+      190
+     ],
+     [
+      "GameAssembly.dll",
+      "0x15eb930",
+      176
+     ],
+     [
+      "GameAssembly.dll",
+      "0x471490",
+      167
+     ],
+     [
+      "GameAssembly.dll",
+      "0x466cb0",
+      138
+     ],
+     [
+      "GameAssembly.dll",
+      "0x1431e40",
+      127
+     ],
+     [
+      "GameAssembly.dll",
+      "0x4c05b20",
+      124
+     ],
+     [
+      "GameAssembly.dll",
+      "0x2d2d800",
+      122
+     ],
+     [
+      "GameAssembly.dll",
+      "0x36d8c0",
+      121
+     ],
+     [
+      "GameAssembly.dll",
+      "0x6dc88f0",
+      105
+     ],
+     [
+      "GameAssembly.dll",
+      "0x4dfd8c0",
+      96
+     ],
+     [
+      "ba-status-query.dll",
+      "0x1000",
+      87
+     ],
+     [
+      "GameAssembly.dll",
+      "0x12afcf0",
+      87
+     ],
+     [
+      "GameAssembly.dll",
+      "0x45fd920",
+      83
+     ],
+     [
+      "GameAssembly.dll",
+      "0x995ad60",
+      80
+     ],
+     [
+      "GameAssembly.dll",
+      "0x45f9ff0",
+      78
+     ],
+     [
+      "GameAssembly.dll",
+      "0x2cf4f60",
+      76
+     ],
+     [
+      "GameAssembly.dll",
+      "0x126fbd0",
+      73
+     ],
+     [
+      "GameAssembly.dll",
+      "0x36f590",
+      66
+     ],
+     [
+      "GameAssembly.dll",
+      "0x390fc0",
+      66
+     ],
+     [
+      "GameAssembly.dll",
+      "0x483390",
+      63
+     ],
+     [
+      "GameAssembly.dll",
+      "0x4688e0",
+      61
+     ],
+     [
+      "GameAssembly.dll",
+      "0x2cf3560",
+      61
+     ],
+     [
+      "GameAssembly.dll",
+      "0x995af00",
+      61
+     ],
+     [
+      "GameAssembly.dll",
+      "0x53a6e00",
+      57
+     ],
+     [
+      "GameAssembly.dll",
+      "0x46e080",
+      57
+     ],
+     [
+      "GameAssembly.dll",
+      "0x1321170",
+      55
+     ],
+     [
+      "GameAssembly.dll",
+      "0x47b620",
+      53
+     ],
+     [
+      "ba-entity-traversal.dll",
+      "0x1070",
+      53
+     ],
+     [
+      "GameAssembly.dll",
+      "0x31a8db0",
+      52
+     ],
+     [
+      "GameAssembly.dll",
+      "0x1400440",
+      50
+     ],
+     [
+      "GameAssembly.dll",
+      "0x41c7f0",
+      49
+     ],
+     [
+      "GameAssembly.dll",
+      "0x5a92e80",
+      47
+     ],
+     [
+      "GameAssembly.dll",
+      "0x5ab1d70",
+      46
+     ],
+     [
+      "GameAssembly.dll",
+      "0x6dc99d0",
+      41
+     ],
+     [
+      "GameAssembly.dll",
+      "0x36fec0",
+      41
+     ],
+     [
+      "GameAssembly.dll",
+      "0x1302c30",
+      41
+     ],
+     [
+      "GameAssembly.dll",
+      "0x56be1c0",
+      41
+     ],
+     [
+      "GameAssembly.dll",
+      "0x159f380",
+      40
+     ],
+     [
+      "GameAssembly.dll",
+      "0x461d40",
+      39
+     ],
+     [
+      "GameAssembly.dll",
+      "0x466780",
+      39
+     ],
+     [
+      "ba-aura-effect-scan.dll",
+      "0x1010",
+      38
+     ],
+     [
+      "GameAssembly.dll",
+      "0x141d9e0",
+      38
+     ],
+     [
+      "GameAssembly.dll",
+      "0x59bac40",
+      36
+     ],
+     [
+      "GameAssembly.dll",
+      "0x4518a10",
+      35
+     ],
+     [
+      "GameAssembly.dll",
+      "0x6dc9a10",
+      35
+     ],
+     [
+      "ba-coroutine-cleanup.dll",
+      "0x1190",
+      34
+     ],
+     [
+      "GameAssembly.dll",
+      "0x36d3a0",
+      32
+     ],
+     [
+      "GameAssembly.dll",
+      "0x4916550",
+      32
+     ],
+     [
+      "GameAssembly.dll",
+      "0x6b79e90",
+      31
+     ],
+     [
+      "GameAssembly.dll",
+      "0x792ddc0",
+      31
+     ],
+     [
+      "GameAssembly.dll",
+      "0x13226e0",
+      31
+     ],
+     [
+      "GameAssembly.dll",
+      "0x47b800",
+      31
+     ],
+     [
+      "GameAssembly.dll",
+      "0x56c07a0",
+      30
+     ],
+     [
+      "GameAssembly.dll",
+      "0x3128be0",
+      28
+     ],
+     [
+      "GameAssembly.dll",
+      "0x5a96420",
+      27
+     ],
+     [
+      "GameAssembly.dll",
+      "0x6dca6d0",
+      27
+     ]
+    ]
+   }
+  },
+  "reader49": {
+   "diagnostic": true,
+   "cpu": 8,
+   "per_run": [
+    {
+     "warm": false,
+     "host": 60,
+     "native": 856,
+     "state": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+     "paths_sha256": "d596c69001c5fd5c0632657ee977a2dadae6dbe93e374533daea0ff91e3708d1",
+     "input_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+     "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+     "report_sha256": "3fd68b072bb6ab4143b670c15f2166bd207c71cfb857c98b5eff2044453cf8f6",
+     "counters": {
+      "samples": 856,
+      "phase.coroutine": 86,
+      "path.battle": 821,
+      "phase.passive": 73,
+      "path.passive_update": 71,
+      "phase.effects": 113,
+      "phase.character": 78,
+      "phase.unassigned": 104,
+      "phase.entity": 377,
+      "path.aura": 106,
+      "path.find_targets": 127,
+      "aura_and_find": 68,
+      "phase.summary": 25,
+      "dirty_bucket": 62,
+      "allocation_parent": 156,
+      "allocation.entity": 88,
+      "within.aura": 30,
+      "within.battle": 156,
+      "allocation.effects": 24,
+      "path.projectile": 51,
+      "path.expression": 31,
+      "path.function": 18,
+      "within.find_targets": 32,
+      "allocation.character": 11,
+      "empty": 4,
+      "within.projectile": 15,
+      "path.content_hash": 20,
+      "allocation.passive": 16,
+      "within.passive_update": 16,
+      "within.expression": 13,
+      "within.function": 9,
+      "within.content_hash": 7,
+      "allocation.coroutine": 7,
+      "allocation.unassigned": 10
+     }
+    },
+    {
+     "warm": true,
+     "host": 48,
+     "native": 810,
+     "state": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+     "paths_sha256": "c3fc65d9da1890b5b70e3afe6c4e7fa7403798ff51c8b469a5959d02ede44cd4",
+     "input_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+     "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+     "report_sha256": "d7f80a8ea2d8061978dd43c9a9888d6bcb325b60c972fb501cf558ba7176601a",
+     "counters": {
+      "samples": 810,
+      "phase.coroutine": 78,
+      "path.battle": 780,
+      "phase.effects": 104,
+      "phase.passive": 64,
+      "path.passive_update": 60,
+      "phase.entity": 373,
+      "dirty_bucket": 51,
+      "phase.unassigned": 100,
+      "path.aura": 114,
+      "path.find_targets": 136,
+      "aura_and_find": 71,
+      "empty": 3,
+      "phase.character": 74,
+      "phase.summary": 17,
+      "path.content_hash": 23,
+      "allocation_parent": 140,
+      "allocation.entity": 83,
+      "within.battle": 140,
+      "path.expression": 24,
+      "path.function": 16,
+      "allocation.passive": 14,
+      "within.passive_update": 14,
+      "within.expression": 11,
+      "within.function": 7,
+      "path.projectile": 47,
+      "within.projectile": 18,
+      "allocation.effects": 21,
+      "within.content_hash": 10,
+      "within.aura": 26,
+      "within.find_targets": 25,
+      "allocation.unassigned": 6,
+      "allocation.summary": 4,
+      "allocation.coroutine": 4,
+      "allocation.character": 8
+     }
+    },
+    {
+     "warm": true,
+     "host": 32,
+     "native": 762,
+     "state": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+     "paths_sha256": "0b2a8949e8c027ab7b62c24754cc0d931e2e54d287f6931590a5798b734cfa7c",
+     "input_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+     "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+     "report_sha256": "96698a74593fb1ec44764ab20049f5c410d277b756153353e03b1a2cc2d949c0",
+     "counters": {
+      "samples": 762,
+      "phase.coroutine": 75,
+      "path.battle": 736,
+      "phase.passive": 71,
+      "path.passive_update": 68,
+      "phase.effects": 94,
+      "phase.entity": 342,
+      "path.aura": 98,
+      "phase.unassigned": 87,
+      "path.find_targets": 121,
+      "aura_and_find": 52,
+      "dirty_bucket": 54,
+      "phase.summary": 14,
+      "phase.character": 79,
+      "allocation_parent": 126,
+      "allocation.entity": 81,
+      "within.find_targets": 29,
+      "within.battle": 126,
+      "path.content_hash": 20,
+      "path.expression": 21,
+      "path.function": 16,
+      "path.projectile": 47,
+      "within.projectile": 15,
+      "allocation.effects": 16,
+      "within.content_hash": 9,
+      "within.aura": 18,
+      "allocation.passive": 14,
+      "within.passive_update": 14,
+      "within.expression": 9,
+      "within.function": 9,
+      "empty": 6,
+      "allocation.unassigned": 9,
+      "allocation.character": 4,
+      "allocation.coroutine": 2
+     }
+    },
+    {
+     "warm": true,
+     "host": 51,
+     "native": 786,
+     "state": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+     "paths_sha256": "572811a8b282798b9f122edbd6fdd4f373d758f102bc5bca2a152a076eec9c22",
+     "input_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+     "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+     "report_sha256": "d57fde483877d457886ee90552ac942df6c8336dd088a7331047d24b2eb5a6df",
+     "counters": {
+      "samples": 786,
+      "phase.coroutine": 71,
+      "path.battle": 753,
+      "phase.passive": 69,
+      "path.passive_update": 64,
+      "phase.effects": 112,
+      "phase.unassigned": 100,
+      "phase.entity": 343,
+      "path.aura": 102,
+      "dirty_bucket": 56,
+      "allocation_parent": 130,
+      "allocation.entity": 76,
+      "within.battle": 130,
+      "phase.character": 81,
+      "path.find_targets": 106,
+      "aura_and_find": 52,
+      "phase.summary": 10,
+      "within.aura": 25,
+      "path.expression": 27,
+      "path.function": 15,
+      "allocation.passive": 16,
+      "within.passive_update": 16,
+      "within.expression": 13,
+      "within.function": 7,
+      "path.projectile": 45,
+      "within.projectile": 11,
+      "within.find_targets": 22,
+      "path.content_hash": 21,
+      "allocation.effects": 23,
+      "within.content_hash": 9,
+      "allocation.character": 6,
+      "allocation.coroutine": 4,
+      "allocation.unassigned": 3,
+      "allocation.summary": 2,
+      "empty": 1
+     }
+    },
+    {
+     "warm": true,
+     "host": 48,
+     "native": 796,
+     "state": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+     "paths_sha256": "b0c24f548d70a96e2c0ab9fbb99aff5828e98b20eb760f420edf7074a61279ae",
+     "input_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+     "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+     "report_sha256": "3305461efc80b836ce86422b0f708e87cb941e39fa97bf504f05c7743b3e6edf",
+     "counters": {
+      "samples": 796,
+      "phase.coroutine": 64,
+      "path.battle": 761,
+      "phase.effects": 101,
+      "phase.unassigned": 113,
+      "phase.entity": 355,
+      "phase.passive": 62,
+      "path.passive_update": 61,
+      "dirty_bucket": 60,
+      "path.aura": 101,
+      "allocation_parent": 144,
+      "allocation.entity": 89,
+      "within.battle": 144,
+      "path.find_targets": 135,
+      "aura_and_find": 62,
+      "phase.character": 87,
+      "within.find_targets": 28,
+      "phase.summary": 14,
+      "empty": 4,
+      "path.content_hash": 25,
+      "allocation.effects": 20,
+      "within.content_hash": 11,
+      "allocation.passive": 16,
+      "within.passive_update": 16,
+      "within.aura": 29,
+      "path.expression": 27,
+      "path.function": 16,
+      "within.expression": 12,
+      "within.function": 9,
+      "path.projectile": 45,
+      "within.projectile": 18,
+      "allocation.character": 9,
+      "allocation.unassigned": 8,
+      "allocation.summary": 1,
+      "allocation.coroutine": 1
+     }
+    },
+    {
+     "warm": true,
+     "host": 35,
+     "native": 735,
+     "state": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+     "paths_sha256": "aaec45d772a9b50cf29899a88f1c8daeadc1c7d07ac34fad9d94a3e591d251ed",
+     "input_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+     "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+     "report_sha256": "bfd334bd7a774666e7178680dc3e7f9698cb890802eba22cc32b17250ba742cd",
+     "counters": {
+      "samples": 735,
+      "phase.coroutine": 73,
+      "path.battle": 717,
+      "phase.passive": 66,
+      "path.passive_update": 64,
+      "phase.entity": 346,
+      "path.aura": 94,
+      "path.find_targets": 118,
+      "aura_and_find": 53,
+      "dirty_bucket": 60,
+      "phase.effects": 90,
+      "phase.unassigned": 85,
+      "phase.character": 58,
+      "allocation_parent": 139,
+      "allocation.entity": 76,
+      "within.aura": 21,
+      "within.battle": 139,
+      "phase.summary": 17,
+      "path.expression": 34,
+      "within.find_targets": 22,
+      "path.content_hash": 22,
+      "allocation.effects": 24,
+      "within.content_hash": 13,
+      "path.function": 22,
+      "allocation.passive": 22,
+      "within.passive_update": 22,
+      "within.expression": 16,
+      "within.function": 13,
+      "path.projectile": 47,
+      "within.projectile": 17,
+      "allocation.coroutine": 3,
+      "allocation.character": 6,
+      "empty": 4,
+      "allocation.summary": 2,
+      "allocation.unassigned": 6
+     }
+    },
+    {
+     "warm": true,
+     "host": 44,
+     "native": 859,
+     "state": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+     "paths_sha256": "5e25b7f7fc2b55fdfea038af3cce91bd1db1d88364fbeeed105fc90c6b9f0bce",
+     "input_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+     "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+     "report_sha256": "7f141b0062d6ebc5e5c3919c2f012fd586c03776aeb9d87e41fe971c715bef16",
+     "counters": {
+      "samples": 859,
+      "phase.coroutine": 85,
+      "path.battle": 827,
+      "phase.passive": 66,
+      "path.passive_update": 65,
+      "phase.effects": 111,
+      "phase.entity": 400,
+      "dirty_bucket": 60,
+      "phase.unassigned": 92,
+      "phase.character": 94,
+      "path.find_targets": 134,
+      "path.aura": 111,
+      "allocation_parent": 129,
+      "allocation.entity": 79,
+      "within.aura": 32,
+      "within.battle": 129,
+      "path.projectile": 54,
+      "within.projectile": 19,
+      "path.expression": 26,
+      "phase.summary": 11,
+      "aura_and_find": 61,
+      "path.content_hash": 19,
+      "within.content_hash": 10,
+      "within.find_targets": 24,
+      "allocation.unassigned": 6,
+      "path.function": 6,
+      "allocation.passive": 13,
+      "within.passive_update": 13,
+      "within.expression": 12,
+      "within.function": 4,
+      "allocation.coroutine": 6,
+      "allocation.effects": 18,
+      "empty": 2,
+      "allocation.character": 6,
+      "allocation.summary": 1
+     }
+    },
+    {
+     "warm": true,
+     "host": 45,
+     "native": 817,
+     "state": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+     "paths_sha256": "a947b750d63c3130f391ec5302d8bd85beac4314880d2868ea8669a4b718181c",
+     "input_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+     "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+     "report_sha256": "84f517331d74192e997cb77af1003657df091adb1e8dda0fb8c0dd1adbdf4274",
+     "counters": {
+      "samples": 817,
+      "phase.coroutine": 75,
+      "path.battle": 788,
+      "dirty_bucket": 59,
+      "phase.passive": 81,
+      "path.passive_update": 73,
+      "phase.effects": 104,
+      "phase.unassigned": 99,
+      "phase.entity": 369,
+      "path.aura": 97,
+      "path.find_targets": 128,
+      "aura_and_find": 58,
+      "path.projectile": 55,
+      "allocation_parent": 142,
+      "allocation.entity": 85,
+      "within.projectile": 15,
+      "within.battle": 142,
+      "phase.character": 77,
+      "path.expression": 34,
+      "allocation.effects": 22,
+      "within.find_targets": 26,
+      "path.function": 17,
+      "within.aura": 26,
+      "phase.summary": 12,
+      "empty": 3,
+      "path.content_hash": 20,
+      "within.content_hash": 11,
+      "allocation.passive": 20,
+      "within.passive_update": 20,
+      "within.expression": 15,
+      "within.function": 11,
+      "allocation.coroutine": 3,
+      "allocation.character": 5,
+      "allocation.summary": 2,
+      "allocation.unassigned": 5
+     }
+    },
+    {
+     "warm": true,
+     "host": 42,
+     "native": 768,
+     "state": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+     "paths_sha256": "7f4c48ef3974f05d01904d807c863c98328bac68c27a63f0b7a859ac95b3ceaf",
+     "input_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+     "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+     "report_sha256": "51de96708943b3141d4da08cef811ce628d70651e391f7208949460394033635",
+     "counters": {
+      "samples": 768,
+      "phase.coroutine": 65,
+      "path.battle": 733,
+      "phase.passive": 76,
+      "path.passive_update": 73,
+      "phase.effects": 91,
+      "phase.unassigned": 101,
+      "phase.entity": 346,
+      "path.aura": 105,
+      "path.find_targets": 121,
+      "aura_and_find": 62,
+      "dirty_bucket": 55,
+      "phase.character": 79,
+      "phase.summary": 10,
+      "path.projectile": 62,
+      "allocation_parent": 141,
+      "allocation.entity": 81,
+      "within.battle": 141,
+      "path.expression": 25,
+      "path.function": 18,
+      "allocation.passive": 17,
+      "within.passive_update": 17,
+      "within.expression": 12,
+      "within.function": 10,
+      "within.aura": 28,
+      "path.content_hash": 13,
+      "allocation.effects": 20,
+      "within.content_hash": 8,
+      "empty": 6,
+      "within.find_targets": 24,
+      "allocation.unassigned": 7,
+      "allocation.coroutine": 4,
+      "within.projectile": 18,
+      "allocation.character": 11,
+      "allocation.summary": 1
+     }
+    },
+    {
+     "warm": true,
+     "host": 43,
+     "native": 712,
+     "state": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+     "paths_sha256": "5a54da4296b9b0d7f768e954e15e3a7b051042eb6626d06ccf7353ba5e46cdc3",
+     "input_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+     "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+     "report_sha256": "53b869f3aa4a1f3f526a39f8f5ac6d34abc1cfd08ecd60fdea9398118fbb9dca",
+     "counters": {
+      "samples": 712,
+      "phase.coroutine": 75,
+      "path.battle": 687,
+      "phase.passive": 72,
+      "path.passive_update": 70,
+      "dirty_bucket": 62,
+      "phase.effects": 83,
+      "phase.unassigned": 75,
+      "phase.character": 61,
+      "phase.entity": 332,
+      "path.projectile": 61,
+      "path.aura": 88,
+      "path.find_targets": 103,
+      "aura_and_find": 48,
+      "allocation_parent": 128,
+      "allocation.entity": 80,
+      "within.projectile": 23,
+      "within.battle": 127,
+      "phase.summary": 14,
+      "within.aura": 23,
+      "path.expression": 29,
+      "within.find_targets": 18,
+      "path.content_hash": 17,
+      "allocation.effects": 14,
+      "allocation.passive": 13,
+      "within.passive_update": 13,
+      "allocation.character": 7,
+      "allocation.unassigned": 8,
+      "allocation.coroutine": 6,
+      "within.expression": 9,
+      "path.function": 10,
+      "within.function": 4,
+      "dirty_in_parent": 1,
+      "empty": 3,
+      "within.content_hash": 7
+     }
+    },
+    {
+     "warm": true,
+     "host": 54,
+     "native": 819,
+     "state": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+     "paths_sha256": "67a78d43c96a81ceceedf8fb999f9a22e1b2d41ceecc29dbef5e233c0e81aaff",
+     "input_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+     "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+     "report_sha256": "206a555c7e6a6c8873207a891382d30f60136d2e88e92eab879af934428a2cac",
+     "counters": {
+      "samples": 819,
+      "phase.passive": 78,
+      "path.passive_update": 75,
+      "path.battle": 777,
+      "phase.coroutine": 73,
+      "dirty_bucket": 67,
+      "phase.effects": 109,
+      "phase.unassigned": 104,
+      "phase.entity": 365,
+      "path.projectile": 58,
+      "path.aura": 92,
+      "path.find_targets": 136,
+      "aura_and_find": 60,
+      "phase.summary": 15,
+      "allocation_parent": 127,
+      "allocation.entity": 76,
+      "within.battle": 127,
+      "within.find_targets": 34,
+      "within.projectile": 18,
+      "phase.character": 75,
+      "empty": 6,
+      "within.aura": 23,
+      "path.expression": 30,
+      "allocation.effects": 22,
+      "path.content_hash": 19,
+      "allocation.character": 9,
+      "within.content_hash": 9,
+      "allocation.passive": 16,
+      "within.passive_update": 16,
+      "within.expression": 14,
+      "path.function": 10,
+      "within.function": 6,
+      "allocation.summary": 1,
+      "allocation.unassigned": 2,
+      "allocation.coroutine": 1
+     }
+    },
+    {
+     "warm": true,
+     "host": 47,
+     "native": 776,
+     "state": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+     "paths_sha256": "47fe422b1bcc1d43f815590126ed5b148d77ef267ddffa7f1ca1ce2bee24876f",
+     "input_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+     "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+     "report_sha256": "c70ab346e62e99145ab056bcbcd1baa5b22f49006cc2ec4f85c16126a2055084",
+     "counters": {
+      "samples": 776,
+      "phase.coroutine": 85,
+      "path.battle": 750,
+      "phase.passive": 78,
+      "path.passive_update": 76,
+      "phase.effects": 94,
+      "dirty_bucket": 58,
+      "phase.entity": 344,
+      "path.find_targets": 124,
+      "phase.unassigned": 85,
+      "phase.summary": 12,
+      "path.aura": 88,
+      "allocation_parent": 113,
+      "allocation.entity": 64,
+      "within.aura": 24,
+      "within.battle": 113,
+      "phase.character": 78,
+      "within.find_targets": 22,
+      "path.expression": 30,
+      "path.function": 14,
+      "aura_and_find": 56,
+      "allocation.coroutine": 9,
+      "path.content_hash": 18,
+      "allocation.effects": 21,
+      "path.projectile": 39,
+      "allocation.passive": 11,
+      "within.passive_update": 11,
+      "within.expression": 7,
+      "within.projectile": 10,
+      "within.content_hash": 9,
+      "empty": 2,
+      "allocation.unassigned": 3,
+      "allocation.character": 5,
+      "within.function": 2
+     }
+    },
+    {
+     "warm": true,
+     "host": 38,
+     "native": 748,
+     "state": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+     "paths_sha256": "ac4103209da60668e06e4322096eab27fac36503abd8386904fbad89479dc086",
+     "input_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+     "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+     "report_sha256": "36986a87250aa1e1b1fd2e4b15395ca8999a9d8b28cd104160a46654a1d89e68",
+     "counters": {
+      "samples": 748,
+      "phase.coroutine": 71,
+      "path.battle": 723,
+      "phase.effects": 106,
+      "phase.entity": 347,
+      "path.aura": 94,
+      "path.find_targets": 123,
+      "aura_and_find": 61,
+      "phase.passive": 52,
+      "path.passive_update": 51,
+      "phase.unassigned": 88,
+      "dirty_bucket": 56,
+      "path.expression": 22,
+      "phase.character": 76,
+      "allocation_parent": 117,
+      "allocation.entity": 71,
+      "within.aura": 17,
+      "within.battle": 117,
+      "allocation.unassigned": 9,
+      "path.projectile": 52,
+      "within.find_targets": 17,
+      "allocation.passive": 7,
+      "within.passive_update": 7,
+      "allocation.effects": 20,
+      "within.projectile": 13,
+      "path.function": 11,
+      "within.expression": 4,
+      "within.function": 4,
+      "allocation.character": 8,
+      "phase.summary": 8,
+      "path.content_hash": 12,
+      "allocation.coroutine": 2,
+      "within.content_hash": 6,
+      "empty": 1
+     }
+    },
+    {
+     "warm": true,
+     "host": 56,
+     "native": 826,
+     "state": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+     "paths_sha256": "782550d8b8757105cc2b65df276a1cb3bcc099ec490fa453e1e37c0c2c187831",
+     "input_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+     "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+     "report_sha256": "a69df0e85189e332c019935b434d3d7f5772ed88c4595e3cc4d503d4f983536f",
+     "counters": {
+      "samples": 826,
+      "phase.passive": 89,
+      "path.passive_update": 85,
+      "path.battle": 781,
+      "phase.coroutine": 81,
+      "dirty_bucket": 71,
+      "phase.effects": 97,
+      "phase.unassigned": 104,
+      "phase.character": 80,
+      "phase.entity": 362,
+      "path.aura": 103,
+      "empty": 4,
+      "path.find_targets": 129,
+      "aura_and_find": 58,
+      "path.projectile": 47,
+      "path.content_hash": 22,
+      "allocation_parent": 122,
+      "allocation.entity": 69,
+      "within.find_targets": 25,
+      "within.battle": 122,
+      "allocation.effects": 19,
+      "phase.summary": 13,
+      "allocation.passive": 19,
+      "within.passive_update": 19,
+      "within.aura": 22,
+      "path.expression": 21,
+      "path.function": 14,
+      "within.content_hash": 12,
+      "within.projectile": 11,
+      "within.expression": 10,
+      "within.function": 8,
+      "allocation.character": 6,
+      "allocation.coroutine": 6,
+      "allocation.unassigned": 3
+     }
+    },
+    {
+     "warm": true,
+     "host": 47,
+     "native": 797,
+     "state": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+     "paths_sha256": "81ca969f0c468bd95ce6a85d63cc3d50543f428ed3261f5ab5bcc7f94cbc0423",
+     "input_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+     "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+     "report_sha256": "4fbf1d62508909771a807e6899fd1737ab3f3b4c1f1d855f9b237011be77fe3e",
+     "counters": {
+      "samples": 797,
+      "phase.coroutine": 66,
+      "path.battle": 767,
+      "phase.passive": 69,
+      "path.passive_update": 64,
+      "phase.effects": 95,
+      "phase.entity": 370,
+      "dirty_bucket": 53,
+      "phase.unassigned": 102,
+      "path.aura": 96,
+      "path.find_targets": 126,
+      "aura_and_find": 60,
+      "phase.character": 81,
+      "path.projectile": 55,
+      "path.expression": 29,
+      "path.function": 12,
+      "allocation_parent": 124,
+      "allocation.passive": 17,
+      "within.passive_update": 17,
+      "within.expression": 15,
+      "within.function": 8,
+      "within.battle": 124,
+      "empty": 6,
+      "allocation.effects": 16,
+      "allocation.entity": 72,
+      "within.aura": 23,
+      "within.find_targets": 24,
+      "path.content_hash": 16,
+      "within.projectile": 15,
+      "within.content_hash": 7,
+      "allocation.character": 5,
+      "allocation.unassigned": 10,
+      "allocation.coroutine": 3,
+      "phase.summary": 14,
+      "allocation.summary": 1
+     }
+    }
+   ],
+   "arm": "reader49",
+   "probe_sha256": "1900e20d3b71a5ec48b9860fa4d063ab6d95768e3b7823b6f34819b35699b024",
+   "host": {
+    "count": 630,
+    "modules": [
+     [
+      "python313.dll",
+      442
+     ],
+     [
+      "ntdll.dll",
+      61
+     ],
+     [
+      "GameAssembly.dll",
+      49
+     ],
+     [
+      "_ctypes.pyd",
+      46
+     ],
+     [
+      "KERNELBASE.dll",
+      11
+     ],
+     [
+      "checkpoint49.dll",
+      5
+     ],
+     [
+      "VCRUNTIME140.dll",
+      5
+     ],
+     [
+      "ucrtbase.dll",
+      5
+     ],
+     [
+      "libffi-8.dll",
+      5
+     ],
+     [
+      "baselib.dll",
+      1
+     ]
+    ],
+    "functions": [
+     [
+      "python313.dll",
+      "0x96450",
+      89
+     ],
+     [
+      "python313.dll",
+      "0x2ef30",
+      41
+     ],
+     [
+      "ntdll.dll",
+      "0x9fa80",
+      30
+     ],
+     [
+      "ntdll.dll",
+      "0xe1b0",
+      11
+     ],
+     [
+      "python313.dll",
+      "0x8f128",
+      11
+     ],
+     [
+      "KERNELBASE.dll",
+      "0x3f3c0",
+      10
+     ],
+     [
+      "python313.dll",
+      "0x2b310",
+      10
+     ],
+     [
+      "python313.dll",
+      "0x8ec70",
+      9
+     ],
+     [
+      "_ctypes.pyd",
+      "0x2d50",
+      9
+     ],
+     [
+      "python313.dll",
+      "0x18475c",
+      8
+     ],
+     [
+      "python313.dll",
+      "0x6cdcd",
+      8
+     ],
+     [
+      "python313.dll",
+      "0x31fe0",
+      8
+     ],
+     [
+      "python313.dll",
+      "0x3a474",
+      8
+     ],
+     [
+      "python313.dll",
+      "0x90fb2",
+      7
+     ],
+     [
+      "python313.dll",
+      "0x26d46",
+      6
+     ],
+     [
+      "python313.dll",
+      "0x15684",
+      6
+     ],
+     [
+      "python313.dll",
+      "0x242a80",
+      6
+     ],
+     [
+      "python313.dll",
+      "0x96252",
+      6
+     ],
+     [
+      "python313.dll",
+      "0x92690",
+      6
+     ],
+     [
+      "python313.dll",
+      "0x184e70",
+      6
+     ],
+     [
+      "python313.dll",
+      "0x2f1b0",
+      5
+     ],
+     [
+      "python313.dll",
+      "0x30cb4",
+      5
+     ],
+     [
+      "python313.dll",
+      "0x3a5ea",
+      5
+     ],
+     [
+      "_ctypes.pyd",
+      "0x3270",
+      5
+     ],
+     [
+      "python313.dll",
+      "0x8ff96",
+      5
+     ],
+     [
+      "python313.dll",
+      "0x2d260",
+      5
+     ],
+     [
+      "python313.dll",
+      "0x3fa94",
+      5
+     ],
+     [
+      "python313.dll",
+      "0x90f00",
+      5
+     ],
+     [
+      "_ctypes.pyd",
+      "0x3820",
+      4
+     ],
+     [
+      "python313.dll",
+      "0x322e0",
+      4
+     ],
+     [
+      "python313.dll",
+      "0x91eeb",
+      4
+     ],
+     [
+      "python313.dll",
+      "0x32378",
+      4
+     ],
+     [
+      "python313.dll",
+      "0x93f31",
+      4
+     ],
+     [
+      "VCRUNTIME140.dll",
+      "0x1db00",
+      4
+     ],
+     [
+      "python313.dll",
+      "0x59130",
+      4
+     ],
+     [
+      "python313.dll",
+      "0x329d7",
+      3
+     ],
+     [
+      "python313.dll",
+      "0x91740",
+      3
+     ],
+     [
+      "GameAssembly.dll",
+      "0x459b30",
+      3
+     ],
+     [
+      "python313.dll",
+      "0x3a400",
+      3
+     ],
+     [
+      "ntdll.dll",
+      "0xff00",
+      3
+     ],
+     [
+      "GameAssembly.dll",
+      "0x3918b0",
+      3
+     ],
+     [
+      "_ctypes.pyd",
+      "0x1fc0",
+      3
+     ],
+     [
+      "python313.dll",
+      "0x2d0b8",
+      3
+     ],
+     [
+      "python313.dll",
+      "0x2d136",
+      3
+     ],
+     [
+      "python313.dll",
+      "0xf9ba0",
+      3
+     ],
+     [
+      "python313.dll",
+      "0x11c0e6",
+      3
+     ],
+     [
+      "_ctypes.pyd",
+      "0x77b0",
+      3
+     ],
+     [
+      "python313.dll",
+      "0x597ec",
+      3
+     ],
+     [
+      "GameAssembly.dll",
+      "0x46e0c0",
+      3
+     ],
+     [
+      "python313.dll",
+      "0xcba36",
+      3
+     ],
+     [
+      "python313.dll",
+      "0x2b2d0",
+      3
+     ],
+     [
+      "python313.dll",
+      "0x3a440",
+      3
+     ],
+     [
+      "ntdll.dll",
+      "0xa0420",
+      2
+     ],
+     [
+      "python313.dll",
+      "0xc96b0",
+      2
+     ],
+     [
+      "GameAssembly.dll",
+      "0x3aeec0",
+      2
+     ],
+     [
+      "ucrtbase.dll",
+      "0x2abc0",
+      2
+     ],
+     [
+      "python313.dll",
+      "0x1a2e00",
+      2
+     ],
+     [
+      "_ctypes.pyd",
+      "0x2a60",
+      2
+     ],
+     [
+      "python313.dll",
+      "0x94423",
+      2
+     ],
+     [
+      "python313.dll",
+      "0x90f50",
+      2
+     ],
+     [
+      "python313.dll",
+      "0x1c134",
+      2
+     ],
+     [
+      "python313.dll",
+      "0x32d4d",
+      2
+     ],
+     [
+      "python313.dll",
+      "0x276f1",
+      2
+     ],
+     [
+      "python313.dll",
+      "0x954b0",
+      2
+     ]
+    ]
+   },
+   "native": {
+    "count": 11011,
+    "modules": [
+     [
+      "GameAssembly.dll",
+      9726
+     ],
+     [
+      "ntdll.dll",
+      636
+     ],
+     [
+      "passive2.dll",
+      277
+     ],
+     [
+      "ba-status-query.dll",
+      86
+     ],
+     [
+      "ba-entity-traversal.dll",
+      62
+     ],
+     [
+      "ba-coroutine-cleanup.dll",
+      53
+     ],
+     [
+      "ba-aura-effect-scan.dll",
+      35
+     ],
+     [
+      "ba-skill-miss.dll",
+      26
+     ],
+     [
+      "ba-passive-schedule.dll",
+      20
+     ],
+     [
+      "ba-loop.dll",
+      15
+     ],
+     [
+      "",
+      15
+     ],
+     [
+      "ba-binary-expression.dll",
+      14
+     ],
+     [
+      "python313.dll",
+      12
+     ],
+     [
+      "ba-expiry.dll",
+      11
+     ],
+     [
+      "ba-position-center.dll",
+      7
+     ],
+     [
+      "KERNEL32.DLL",
+      5
+     ],
+     [
+      "ba-effect-constraints.dll",
+      4
+     ],
+     [
+      "libffi-8.dll",
+      2
+     ],
+     [
+      "_ctypes.pyd",
+      2
+     ],
+     [
+      "sample.dll",
+      2
+     ]
+    ],
+    "functions": [
+     [
+      "GameAssembly.dll",
+      "0x46e0c0",
+      822
+     ],
+     [
+      "ntdll.dll",
+      "0x200a0",
+      410
+     ],
+     [
+      "GameAssembly.dll",
+      "0x15ec420",
+      297
+     ],
+     [
+      "GameAssembly.dll",
+      "0x465f10",
+      267
+     ],
+     [
+      "passive2.dll",
+      "0x1210",
+      260
+     ],
+     [
+      "GameAssembly.dll",
+      "0x386fc0",
+      241
+     ],
+     [
+      "GameAssembly.dll",
+      "0x5327970",
+      211
+     ],
+     [
+      "GameAssembly.dll",
+      "0x3918b0",
+      198
+     ],
+     [
+      "ntdll.dll",
+      "0x17480",
+      178
+     ],
+     [
+      "GameAssembly.dll",
+      "0x15eb930",
+      146
+     ],
+     [
+      "GameAssembly.dll",
+      "0x471490",
+      141
+     ],
+     [
+      "GameAssembly.dll",
+      "0x466cb0",
+      137
+     ],
+     [
+      "GameAssembly.dll",
+      "0x1431e40",
+      135
+     ],
+     [
+      "GameAssembly.dll",
+      "0x36d8c0",
+      122
+     ],
+     [
+      "GameAssembly.dll",
+      "0x6dc88f0",
+      118
+     ],
+     [
+      "GameAssembly.dll",
+      "0x2d2d800",
+      112
+     ],
+     [
+      "GameAssembly.dll",
+      "0x4dfd8c0",
+      108
+     ],
+     [
+      "GameAssembly.dll",
+      "0x45f9ff0",
+      104
+     ],
+     [
+      "GameAssembly.dll",
+      "0x4c05b20",
+      101
+     ],
+     [
+      "GameAssembly.dll",
+      "0x995ad60",
+      96
+     ],
+     [
+      "ba-status-query.dll",
+      "0x1000",
+      86
+     ],
+     [
+      "GameAssembly.dll",
+      "0x4688e0",
+      76
+     ],
+     [
+      "GameAssembly.dll",
+      "0x45fd920",
+      76
+     ],
+     [
+      "GameAssembly.dll",
+      "0x12afcf0",
+      72
+     ],
+     [
+      "GameAssembly.dll",
+      "0x2cf3560",
+      72
+     ],
+     [
+      "GameAssembly.dll",
+      "0x483390",
+      64
+     ],
+     [
+      "GameAssembly.dll",
+      "0x53a6e00",
+      63
+     ],
+     [
+      "ba-entity-traversal.dll",
+      "0x1070",
+      62
+     ],
+     [
+      "GameAssembly.dll",
+      "0x1400440",
+      62
+     ],
+     [
+      "GameAssembly.dll",
+      "0x995af00",
+      57
+     ],
+     [
+      "GameAssembly.dll",
+      "0x126fbd0",
+      57
+     ],
+     [
+      "GameAssembly.dll",
+      "0x2cf4f60",
+      56
+     ],
+     [
+      "GameAssembly.dll",
+      "0x56c07a0",
+      54
+     ],
+     [
+      "GameAssembly.dll",
+      "0x5a92e80",
+      54
+     ],
+     [
+      "GameAssembly.dll",
+      "0x46e080",
+      53
+     ],
+     [
+      "GameAssembly.dll",
+      "0x36f590",
+      53
+     ],
+     [
+      "GameAssembly.dll",
+      "0x4916550",
+      51
+     ],
+     [
+      "GameAssembly.dll",
+      "0x41c7f0",
+      50
+     ],
+     [
+      "GameAssembly.dll",
+      "0x6dc99d0",
+      49
+     ],
+     [
+      "GameAssembly.dll",
+      "0x47b620",
+      48
+     ],
+     [
+      "GameAssembly.dll",
+      "0x5a96420",
+      47
+     ],
+     [
+      "GameAssembly.dll",
+      "0x31a8db0",
+      47
+     ],
+     [
+      "GameAssembly.dll",
+      "0x390fc0",
+      47
+     ],
+     [
+      "GameAssembly.dll",
+      "0x56be1c0",
+      46
+     ],
+     [
+      "GameAssembly.dll",
+      "0x141d9e0",
+      44
+     ],
+     [
+      "GameAssembly.dll",
+      "0x13226e0",
+      40
+     ],
+     [
+      "GameAssembly.dll",
+      "0x1321170",
+      38
+     ],
+     [
+      "ba-aura-effect-scan.dll",
+      "0x1010",
+      35
+     ],
+     [
+      "GameAssembly.dll",
+      "0x4518a10",
+      34
+     ],
+     [
+      "GameAssembly.dll",
+      "0x5ab1d70",
+      33
+     ],
+     [
+      "GameAssembly.dll",
+      "0x36fec0",
+      32
+     ],
+     [
+      "GameAssembly.dll",
+      "0x47b800",
+      31
+     ],
+     [
+      "GameAssembly.dll",
+      "0x461d40",
+      29
+     ],
+     [
+      "GameAssembly.dll",
+      "0x159df30",
+      29
+     ],
+     [
+      "GameAssembly.dll",
+      "0x59bac40",
+      29
+     ],
+     [
+      "GameAssembly.dll",
+      "0x85113a0",
+      28
+     ],
+     [
+      "ba-coroutine-cleanup.dll",
+      "0x1190",
+      28
+     ],
+     [
+      "GameAssembly.dll",
+      "0x466780",
+      28
+     ],
+     [
+      "GameAssembly.dll",
+      "0x156beb0",
+      28
+     ],
+     [
+      "GameAssembly.dll",
+      "0x159f380",
+      27
+     ],
+     [
+      "GameAssembly.dll",
+      "0x6dc95f0",
+      27
+     ],
+     [
+      "GameAssembly.dll",
+      "0x36d3a0",
+      26
+     ],
+     [
+      "GameAssembly.dll",
+      "0x4499750",
+      26
+     ],
+     [
+      "GameAssembly.dll",
+      "0x482718",
+      26
+     ]
+    ]
+   }
+  }
+ },
+ "refs": [
+  "4716b70b12b98e8de9416baeeb5ab1ad9392c0a65692da22739b0c06124cdabf",
+  "01304f0871cfbde211a6d2b1535875217115446ec4e35861ef625c19786e9e3b"
+ ],
+ "computed": {
+  "both": {
+   "counts": {
+    "samples": 10918,
+    "phase.coroutine": 1011,
+    "path.battle": 10456,
+    "phase.passive": 996,
+    "path.passive_update": 955,
+    "phase.effects": 1420,
+    "phase.unassigned": 1372,
+    "phase.summary": 172,
+    "phase.entity": 4973,
+    "path.aura": 1401,
+    "path.find_targets": 1744,
+    "aura_and_find": 815,
+    "dirty_bucket": 775,
+    "phase.character": 974,
+    "path.expression": 418,
+    "path.function": 204,
+    "allocation_parent": 1852,
+    "allocation.passive": 233,
+    "within.passive_update": 233,
+    "within.expression": 178,
+    "within.function": 112,
+    "within.battle": 1852,
+    "path.projectile": 698,
+    "allocation.entity": 1122,
+    "within.aura": 355,
+    "within.find_targets": 347,
+    "allocation.character": 88,
+    "allocation.effects": 268,
+    "allocation.unassigned": 77,
+    "allocation.coroutine": 53,
+    "within.projectile": 227,
+    "path.content_hash": 268,
+    "within.content_hash": 133,
+    "empty": 60,
+    "allocation.summary": 11,
+    "dirty_in_parent": 2,
+    "aura_or_find": 2330,
+    "allocation_or_dirty": 2625
+   },
+   "pct": {
+    "samples": 100.0,
+    "phase.coroutine": 9.26,
+    "path.battle": 95.768,
+    "phase.passive": 9.123,
+    "path.passive_update": 8.747,
+    "phase.effects": 13.006,
+    "phase.unassigned": 12.566,
+    "phase.summary": 1.575,
+    "phase.entity": 45.549,
+    "path.aura": 12.832,
+    "path.find_targets": 15.974,
+    "aura_and_find": 7.465,
+    "dirty_bucket": 7.098,
+    "phase.character": 8.921,
+    "path.expression": 3.829,
+    "path.function": 1.868,
+    "allocation_parent": 16.963,
+    "allocation.passive": 2.134,
+    "within.passive_update": 2.134,
+    "within.expression": 1.63,
+    "within.function": 1.026,
+    "within.battle": 16.963,
+    "path.projectile": 6.393,
+    "allocation.entity": 10.277,
+    "within.aura": 3.252,
+    "within.find_targets": 3.178,
+    "allocation.character": 0.806,
+    "allocation.effects": 2.455,
+    "allocation.unassigned": 0.705,
+    "allocation.coroutine": 0.485,
+    "within.projectile": 2.079,
+    "path.content_hash": 2.455,
+    "within.content_hash": 1.218,
+    "empty": 0.55,
+    "allocation.summary": 0.101,
+    "dirty_in_parent": 0.018,
+    "aura_or_find": 21.341,
+    "allocation_or_dirty": 24.043
+   }
+  },
+  "reader49": {
+   "counts": {
+    "samples": 11011,
+    "phase.coroutine": 1037,
+    "path.battle": 10580,
+    "phase.effects": 1391,
+    "phase.passive": 993,
+    "path.passive_update": 949,
+    "phase.entity": 4994,
+    "dirty_bucket": 822,
+    "phase.unassigned": 1335,
+    "path.aura": 1383,
+    "path.find_targets": 1740,
+    "aura_and_find": 814,
+    "empty": 51,
+    "phase.character": 1080,
+    "phase.summary": 181,
+    "path.content_hash": 267,
+    "allocation_parent": 1822,
+    "allocation.entity": 1082,
+    "within.battle": 1821,
+    "path.expression": 379,
+    "path.function": 197,
+    "allocation.passive": 215,
+    "within.passive_update": 215,
+    "within.expression": 159,
+    "within.function": 102,
+    "path.projectile": 714,
+    "within.projectile": 221,
+    "allocation.effects": 276,
+    "within.content_hash": 131,
+    "within.aura": 337,
+    "within.find_targets": 340,
+    "allocation.unassigned": 85,
+    "allocation.summary": 15,
+    "allocation.coroutine": 54,
+    "allocation.character": 95,
+    "dirty_in_parent": 1,
+    "aura_or_find": 2309,
+    "allocation_or_dirty": 2643
+   },
+   "pct": {
+    "samples": 100.0,
+    "phase.coroutine": 9.418,
+    "path.battle": 96.086,
+    "phase.effects": 12.633,
+    "phase.passive": 9.018,
+    "path.passive_update": 8.619,
+    "phase.entity": 45.355,
+    "dirty_bucket": 7.465,
+    "phase.unassigned": 12.124,
+    "path.aura": 12.56,
+    "path.find_targets": 15.802,
+    "aura_and_find": 7.393,
+    "empty": 0.463,
+    "phase.character": 9.808,
+    "phase.summary": 1.644,
+    "path.content_hash": 2.425,
+    "allocation_parent": 16.547,
+    "allocation.entity": 9.827,
+    "within.battle": 16.538,
+    "path.expression": 3.442,
+    "path.function": 1.789,
+    "allocation.passive": 1.953,
+    "within.passive_update": 1.953,
+    "within.expression": 1.444,
+    "within.function": 0.926,
+    "path.projectile": 6.484,
+    "within.projectile": 2.007,
+    "allocation.effects": 2.507,
+    "within.content_hash": 1.19,
+    "within.aura": 3.061,
+    "within.find_targets": 3.088,
+    "allocation.unassigned": 0.772,
+    "allocation.summary": 0.136,
+    "allocation.coroutine": 0.49,
+    "allocation.character": 0.863,
+    "dirty_in_parent": 0.009,
+    "aura_or_find": 20.97,
+    "allocation_or_dirty": 24.003
+   }
+  }
+ }
+}
