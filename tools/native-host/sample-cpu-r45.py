@@ -64,8 +64,8 @@ def main():
     B['pin'](args.cpu)
     source=B['read'](args.baseline/'series.json')['jobs'][0]
     arm=source['group']
-    if arm not in ('both','reader49') or (not args.paths and arm!='both'):
-        raise ValueError('Use R40 both, or reader49 with --paths')
+    if arm not in ('both','reader49','joint51','templates52') or (not args.paths and arm!='both'):
+        raise ValueError('Use R40 both, or reader49/joint51/templates52 with --paths')
     cmd=B['read'](args.baseline/f'01-{arm}.command.json')
     ref=source['rows'][0]
     cmd[:3]=[sys.executable,'-B',str(path)]
@@ -94,8 +94,14 @@ def main():
                 layer=layer.get('other_optimizations')
             assert layer and layer['helper_sha256']==source['libraries']['passive2.dll']
             compiled=(r.get('borrowed_checkpoint') or {}).get('compiled')
-            assert bool(compiled)==(arm=='reader49')
+            assert bool(compiled)==(arm!='both')
             if compiled: assert compiled==ref['borrow']['compiled']
+            for key,lib,enabled in [('query_r51','query51.dll',arm in ('joint51','templates52')),
+                                    ('templates_r52','templates52.dll',arm=='templates52')]:
+                value=r.get(key)
+                assert value==ref.get(key) and bool(value)==enabled
+                if enabled:
+                    assert not value['shadow'] and value['sha256']==source['libraries'][lib]
             traces=B['read'](out/'cpu-paths.json')
             assert sum(n for *_,n in traces)==totals[1]
             per_run[-1].update(paths_sha256=B['digest']((out/'cpu-paths.json').read_bytes()),

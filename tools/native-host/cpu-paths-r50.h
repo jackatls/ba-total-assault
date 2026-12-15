@@ -18,7 +18,8 @@ static const wchar_t *const modules50[] = {
     L"passive2.dll", L"ba-binary-expression.dll", L"ba-position-center.dll",
     L"ba-aura-effect-scan.dll", L"ba-late-expiry.dll", L"ba-effect-constraints.dll",
     L"ba-entity-traversal.dll", L"ba-skill-miss.dll", L"ba-expiry.dll",
-    L"ba-passive-schedule.dll", L"ba-coroutine-cleanup.dll", L"ba-status-query.dll"
+    L"ba-passive-schedule.dll", L"ba-coroutine-cleanup.dll", L"ba-status-query.dll",
+    L"query51.dll", L"templates52.dll"
 };
 static code_image50 images50[sizeof(modules50)/sizeof(*modules50)];
 static size_t count50;
