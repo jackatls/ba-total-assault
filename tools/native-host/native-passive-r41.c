@@ -37,6 +37,11 @@ typedef struct {
     __m128 center, delta;
     float threshold;
     bool direct;
+#ifdef BA_R78_INTERIOR
+    /* Scalar values only, with the same lifetime as owner. */
+    uint64_t prior_bits, result_bits;
+    bool valid, displaced;
+#endif
 } Movement;
 
 static __m128 pair_at(const Bytes *p, size_t offset) {
@@ -160,6 +165,13 @@ static bool support_position(Bytes *owner, Bytes *battle, __m128 zero, __m128 *c
  * float32 differences in the same order. Their counter, position and
  * activation rules differ. A trigger or cancellation is left to the
  * original method, before any fields have been written. */
+#ifdef BA_R78_INTERIOR
+#include "native-geometry-r78.h"
+static bool advance_interior(Bytes *handler, Movement *sample, bool moving) {
+    if (!geometry78(handler, sample))
+        return false;
+    bool displaced = sample->displaced;
+#else
 static bool advance_interior(Bytes *handler, const Movement *sample, bool moving) {
     __m128 previous = pair_at(handler, 0x68);
     if (!finite_pair(previous))
@@ -168,6 +180,7 @@ static bool advance_interior(Bytes *handler, const Movement *sample, bool moving
     __m128 squares = _mm_mul_ps(diff, diff);
     __m128 distance = _mm_add_ss(squares, _mm_shuffle_ps(squares, squares, 0x55));
     bool displaced = _mm_ucomigt_ss(distance, _mm_set_ss(sample->threshold)) != 0;
+#endif
     uint32_t frames = word_at(handler, 0x54);
     bool write_position = true;
     if (displaced != moving) {
@@ -193,9 +206,14 @@ static bool advance_interior(Bytes *handler, const Movement *sample, bool moving
         return false;
     }
     if (write_position) {
+#ifdef BA_R78_INTERIOR
+        memcpy(handler + 0x54, &frames, sizeof(frames));
+        memcpy(handler + 0x68, &sample->result_bits, sizeof(sample->result_bits));
+#else
         __m128 position = displaced ? sample->center : _mm_add_ps(sample->delta, previous);
         memcpy(handler + 0x54, &frames, sizeof(frames));
         _mm_storel_epi64((__m128i *)(handler + 0x68), _mm_castps_si128(position));
+#endif
     }
     return true;
 }
@@ -244,6 +262,9 @@ static bool read_movement(Movement *sample, Bytes *owner, Bytes *battle) {
     sample->delta = delta;
     memcpy(&sample->threshold, limits, sizeof(sample->threshold));
     sample->direct = direct;
+#ifdef BA_R78_INTERIOR
+    sample->valid = false;
+#endif
     sample->owner = owner;
     return true;
 }
