@@ -206,5 +206,8 @@ API int ba_bind_filters58(Ref base) {
 #include "native-rosters-r70.h"
 #ifdef BA_DUE71
 #include "native-due-r71.h"
+#ifdef BA_ROUTE72
+#include "native-dispatch-r72.h"
+#endif
 #endif
 #endif

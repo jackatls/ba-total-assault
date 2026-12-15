@@ -724,6 +724,8 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
             from native_filters_r58 import Filters
             runtime.filters58 = Filters(runtime, args.game, filter_path)
         filters = runtime.filters58
+        if hasattr(filters.lib, 'ba_only_census72') and args.engine != 'native-profile':
+            raise ValueError('The R72 allocation observer requires a separate diagnostic process')
     pools = None
     pools_path = getattr(args, 'experimental_pools_r59', None)
     if pools_path:
@@ -917,6 +919,9 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
         if previous_update := getattr(runtime, 'update_optimization', None):
             compaction_report['other_optimizations'] = previous_update
         runtime.update_optimization = compaction_report
+    if filters and not reuse_data and hasattr(filters.lib,'ba_start72'):
+        from native_dispatch_r72 import install as install_dispatch
+        install_dispatch(runtime,runtime.dll._handle)
     round_root_mark = len(runtime.handles)
     if args.trace:
         host.emit(check='trace_ready', pid=os.getpid())
@@ -1180,7 +1185,8 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
                                        or bool(query_report and query_report['shadow'])
                                        or bool(template_report and template_report['shadow'])
                                        or count_marks or bool(reserve and reserve.trace)
-                                       or bool(filters and (filters.trace or filters.rosters or filters.due)) or bool(pools and pools.trace)
+                                       or bool(filters and (filters.trace or filters.rosters or filters.due or filters.route))
+                                       or bool(pools and pools.trace)
                                        or bool(stats61 and stats61.trace)
                                        or bool(aura62 and aura62.trace)
                                        or bool(iter64 and iter64.trace)

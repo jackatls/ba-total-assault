@@ -1,0 +1,34 @@
+"""Compare R71 with R72 in a single worker. Keep DLLs fixed, switch four sites."""
+import argparse
+from pathlib import Path
+import runpy
+
+P=runpy.run_path(str(Path(__file__).resolve().with_name('pair-rosters-r70.py')))
+
+
+def prepare(source,order):
+    anchor='        install_dispatch(runtime,runtime.dll._handle)'
+    assert source.count(anchor)==1
+    return source.replace(anchor,anchor+f"""
+        from native_dispatch_r72 import SITES
+        regions=[(runtime.dll._handle+start,end-start) for start,end,*_ in SITES]
+        before=filters.original72
+        after=tuple(C.string_at(a,n) for a,n in regions)
+        assert not filters.route and all(a!=b for a,b in zip(before,after,strict=True))
+        runtime.pair72=iter({order!r}),regions,{{'A':before,'B':after}}
+    modes,regions,variants=runtime.pair72
+    mode70=next(modes)
+    from native_update import write_code
+    for (addr,n),value in zip(regions,variants[mode70],strict=True):
+        write_code(addr,value)
+        assert C.string_at(addr,n)==value""")
+
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--out',type=Path,required=True)
+    p.add_argument('--baseline',type=Path,required=True)
+    p.add_argument('--collect',action='store_true',help='Check and summarize both existing raw workers without launching')
+    args=p.parse_args()
+    if not __debug__: p.error('Assertions required')
+    P['run'](args.out.resolve(),args.baseline.resolve(),args.collect,prepare=prepare)
