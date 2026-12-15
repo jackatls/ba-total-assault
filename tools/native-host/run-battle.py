@@ -922,10 +922,11 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
     if filters and not reuse_data and hasattr(filters.lib,'ba_start72'):
         from native_dispatch_r72 import install as install_dispatch
         install_dispatch(runtime,runtime.dll._handle)
-    if filters and not reuse_data and hasattr(filters.lib,'ba_interface73'):
+    interface_sites=filters and (hasattr(filters.lib,'ba_interface73') or hasattr(filters.lib,'ba_center74'))
+    if interface_sites and not reuse_data:
         from native_interface_r73 import install as install_interface
         install_interface(runtime,runtime.dll._handle)
-    if filters and hasattr(filters.lib,'ba_interface73'):
+    if interface_sites:
         filters.lib.ba_reset73()
     round_root_mark = len(runtime.handles)
     if args.trace:

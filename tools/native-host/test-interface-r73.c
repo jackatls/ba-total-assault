@@ -52,10 +52,22 @@ int main(void) {
     }
     unsigned last=SITES73-1;
     assert(counters73[last][REPLACE73]>100);
+#ifdef BA_CENTER74
+    _Static_assert(SITES73==4 && WAYS73==1, "Center must keep one slot per site");
+    assert(!counters73[last][ALT73]);
+    for (unsigned n=0;n<80;++n) {
+        unsigned index=n%2;
+        assert(lookup73(objects[index],iface[0],last,1)==pair_at(index,0));
+        assert(records73[last][0].type==types[index]);
+    }
+    assert(!counters73[last][ALT73]);
+    assert(ba_counts73(&counters73[0][0],29*NF73)==-1);
+#else
     for (unsigned n=0;n<8;++n) lookup73(objects[n],iface[0],last,1);
     uint64_t replacements=counters73[last][REPLACE73];
     for (unsigned n=0;n<80;++n) lookup73(objects[n%8],iface[0],last,1);
     assert(counters73[last][REPLACE73]==replacements && counters73[last][ALT73]>=80);
+#endif
     assert(!counters73[last][WRONG73]);
     ba_reset73();
     assert(lookup73(objects[0],iface[0],0,1)==pair_at(0,0));
@@ -80,6 +92,6 @@ int main(void) {
     for(unsigned i=0;i<SITES73;++i) {
         assert(!trace[i][WRONG73] && !counters73[i][CALL73]);
     }
-    puts("R73 class, interface, live pair, eviction and table rebinding passed");
+    printf("%d sites, %d ways: class, interface, live pair, eviction and table rebinding passed\n", SITES73, WAYS73);
     return 0;
 }

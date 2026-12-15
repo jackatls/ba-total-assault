@@ -90,7 +90,7 @@ def gather(root):
     return rows
 
 
-def verify(rows,helpers,timer):
+def verify(rows,helpers,timer,site_count=29):
     assert set(rows)==set(CASES)
     results={}
     for stage,arms in rows.items():
@@ -107,7 +107,7 @@ def verify(rows,helpers,timer):
             assert row['timer']==timer and row['lib']['sha256']==helpers[arm]
             assert row['lib']['diagnostic']==(arm=='shadow')
         probe=arms['shadow']['lib']['interface']
-        assert probe['shadow'] and len(probe['sites'])==29
+        assert probe['shadow'] and len(probe['sites'])==site_count
         sites=[check(s,True) for s in probe['sites']]
         results[stage]=dict(points=ref['points'],frames=ref['frames'],
                             checked=sum(r['checked'] for r in sites),

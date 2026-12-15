@@ -64,9 +64,17 @@ def dispatch(base,i,original,target):
     return bytes(b).ljust(end-site,b'\x90')
 
 
+def select(lib):
+    center=getattr(lib,'ba_center74',None)
+    all_sites=getattr(lib,'ba_interface73',None)
+    if (center is None)==(all_sites is None):
+        raise RuntimeError('Expected one interface implementation')
+    return (SITES,all_sites) if center is None else (SITES[:4],center)
+
+
 def install(runtime,base):
     f=runtime.filters58
-    if not hasattr(f.lib,'ba_interface73'): return
+    sites,entry=select(f.lib)
     if (f.route or f.trace or f.rosters or f.due or not getattr(runtime,'position_center',None)
             or hasattr(f.lib,'ba_only_census72') or runtime.mark_window.diagnostic):
         raise RuntimeError('R73 requires the R72 stack and no earlier probes')
@@ -76,10 +84,16 @@ def install(runtime,base):
     f.interface=getattr(f.lib,'ba_counts73',None)
     if f.interface:
         f.interface.argtypes,f.interface.restype=[C.POINTER(C.c_uint64),C.c_uint],C.c_int
-    f.original73=tuple(C.string_at(base+s,e-s) for s,e,_,_ in SITES)
-    target=C.cast(f.lib.ba_interface73,P).value
-    edits=[(base+s,dispatch(base,i,f.original73[i],target)) for i,(s,*_) in enumerate(SITES)]
+    original=tuple(C.string_at(base+s,e-s) for s,e,_,_ in SITES)
+    f.original73=original[:len(sites)]
+    target=C.cast(entry,P).value
+    edits=[(base+s,dispatch(base,i,f.original73[i],target)) for i,(s,*_) in enumerate(sites)]
     for addr,code in edits: write_code(addr,code)
+    # Also check the untouched sites. Reject any accidental wider activation.
+    for i,(s,e,_,_) in enumerate(SITES):
+        expected=edits[i][1] if i<len(sites) else original[i]
+        if C.string_at(base+s,e-s)!=expected:
+            raise RuntimeError(f'Interface region {i} does not match selected variant')
 
 
 def check(row,shadow):
@@ -93,8 +107,9 @@ def check(row,shadow):
     return row
 
 
-def report(fn):
-    data=(C.c_uint64*(len(SITES)*len(FIELDS)))()
+def report(fn,count=len(SITES)):
+    if count not in (4,len(SITES)): raise ValueError('Unexpected interface site count')
+    data=(C.c_uint64*(count*len(FIELDS)))()
     mode=fn(data,len(data))
     if mode not in (0,1): raise RuntimeError('R73 trace mode')
     sites=[]

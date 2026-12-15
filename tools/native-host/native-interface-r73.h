@@ -4,7 +4,13 @@
 #if defined(BA_IFACE_SHADOW) && !defined(BA_IFACE_TRACE)
 #error Shadow mode needs counters
 #endif
+#ifdef BA_CENTER74
+/* The four CalcPositionCenter sites are monomorphic in the recorded
+ * workloads. A new receiver type still takes the original lookup. */
+enum { SITES73=4, WAYS73=1 };
+#else
 enum { SITES73=29, WAYS73=8 };
+#endif
 typedef B (*Slow73)(B,B,uint16_t);
 typedef struct { B type,iface,table,pair; } Entry73;
 static Entry73 records73[SITES73][WAYS73];
@@ -103,6 +109,11 @@ static inline B lookup73(B receiver,B iface,unsigned lane,int active) {
 #endif
     return pair;
 }
+#ifdef BA_CENTER74
+/* A distinct symbol prevents older 29-site workers from using this table. */
+API B ba_center74(B receiver,B iface,unsigned lane) {
+#else
 API B ba_interface73(B receiver,B iface,unsigned lane) {
+#endif
     return lookup73(receiver,iface,lane,in71());
 }

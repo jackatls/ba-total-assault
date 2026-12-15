@@ -1,4 +1,4 @@
-"""Compare R72 with R73 in a single worker. Keep DLLs fixed, switch 29 sites."""
+"""Compare R72 against R73 (29 sites) or R74 (4 sites) with fixed DLLs."""
 import argparse
 from pathlib import Path
 import runpy
@@ -10,8 +10,9 @@ def prepare(source,order):
     anchor='        install_interface(runtime,runtime.dll._handle)'
     assert source.count(anchor)==1
     return source.replace(anchor,anchor+f"""
-        from native_interface_r73 import SITES
-        regions=[(runtime.dll._handle+start,end-start) for start,end,*_ in SITES]
+        from native_interface_r73 import select
+        active,_=select(filters.lib)
+        regions=[(runtime.dll._handle+start,end-start) for start,end,*_ in active]
         before=filters.original73
         after=tuple(C.string_at(a,n) for a,n in regions)
         assert not filters.interface and all(a!=b for a,b in zip(before,after,strict=True))

@@ -53,7 +53,7 @@ def check_delta(delta,a,b,run):
     return delta
 
 
-def verify_calls(data,previous,timer):
+def verify_calls(data,previous,timer,site_count=len(SITES)):
     result=[]
     fast=dict(sha256=data['helpers']['fast'],diagnostic=False)
     for i,(row,diag) in enumerate(zip(data['post'],data['runs'],strict=True)):
@@ -66,7 +66,7 @@ def verify_calls(data,previous,timer):
         assert a['frames']==ref['frames'] and a['casts']==ref['casts']
         assert len(bytes.fromhex(a['sha256']))==32
         sites=diag['shadow']['filters_r58']['interface']['sites']
-        assert a['counts']==[s['calls'] for s in sites]
+        assert len(sites)==site_count and a['counts'][:site_count]==[s['calls'] for s in sites]
         tally=[0]*len(SITES)
         distinct=set()
         for lane,method,offset,n in a['methods']:
