@@ -66,6 +66,17 @@ class QueryProfiles(TestCase):
                               series_flags('filters58',a))
         self.assertRaises(ValueError,search_options,'marks55',filters=a.filters_r58)
         self.assertRaises(ValueError,search_options,'filters58',filters=a.filters_r58,reserve=a.filters_r58)
+        a.pools_r59=a.helpers/'pools59.dll'
+        a.pools_r59.write_bytes(b'ba_bind_pools59 ba_open59 ba_close59 ba_atomic59 ba_scanned59 ba_object59')
+        options=search_options('pools59',a.helpers,None,a.passive_r40,a.query_r51,a.reader_r49,
+                               steps=a.steps_r54,filters=a.filters_r58,pools=a.pools_r59)
+        self.assertEqual(options,dict(filtered,experimental_pools_r59=a.pools_r59.resolve()))
+        self.assertCountEqual(series_flags('filters58',a)+['--experimental-pools-r59',str(a.pools_r59.resolve())],
+                              series_flags('pools59',a))
+        self.assertRaises(ValueError,search_options,'filters58',pools=a.pools_r59)
+        self.assertRaises(ValueError,search_options,'pools59',pools=a.pools_r59,reserve=a.pools_r59)
+        a.pools_r59.write_bytes(a.pools_r59.read_bytes()+b' ba_trace59')
+        self.assertRaises(ValueError,series_flags,'pools59',a)
         a.filters_r58.write_bytes(a.filters_r58.read_bytes()+b' ba_trace58')
         self.assertRaises(ValueError,series_flags,'filters58',a)
         a.reserve_r57=a.helpers/'reserve57.dll'

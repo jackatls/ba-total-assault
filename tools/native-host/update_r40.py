@@ -74,7 +74,22 @@ def filters_library(path):
     return lib
 
 
-def search_options(group, helpers=None, batch=None, passive=None, query=None, reader=None, templates=None, steps=None, reserve=None, filters=None):
+def pools_library(path):
+    lib = Path(path).resolve(strict=True) if path else None
+    data = lib.read_bytes() if lib else b''
+    exports=(b'ba_bind_pools59',b'ba_open59',b'ba_close59',b'ba_object59',b'ba_atomic59',b'ba_scanned59')
+    if any(k not in data for k in exports) or b'ba_trace59' in data:
+        raise ValueError('R59 requires the non-diagnostic pool library')
+    return lib
+
+
+def search_options(group, helpers=None, batch=None, passive=None, query=None, reader=None, templates=None, steps=None, reserve=None, filters=None, pools=None):
+    if group == 'pools59':
+        selected = search_options('filters58', helpers, batch, passive, query, reader, templates, steps, reserve, filters)
+        selected['experimental_pools_r59'] = pools_library(pools)
+        return selected
+    if pools:
+        raise ValueError('Choose pools59 to use worker-local free lists')
     if group == 'filters58':
         selected = search_options('marks55', helpers, batch, passive, query, reader, templates, steps, reserve)
         selected['experimental_filters_r58'] = filters_library(filters)
@@ -96,7 +111,7 @@ def search_options(group, helpers=None, batch=None, passive=None, query=None, re
         selected['experimental_steps_r54'] = steps_library(steps)
         return selected
     if steps:
-        raise ValueError('Choose steps54, marks55, reserve57 or filters58 to use the coroutine helper')
+        raise ValueError('Choose steps54, marks55, reserve57, filters58 or pools59 to use the coroutine helper')
     if group == 'templates52':
         selected = search_options('joint51', helpers, batch, passive, query, reader)
         selected['experimental_templates_r52'] = template_library(templates)
@@ -120,6 +135,9 @@ def search_options(group, helpers=None, batch=None, passive=None, query=None, re
 def series_flags(group, args):
     argv = []
     passive = args.passive_r40
+    if group == 'pools59':
+        argv += ['--experimental-pools-r59', str(pools_library(args.pools_r59))]
+        group = 'filters58'
     if group == 'filters58':
         argv += ['--experimental-filters-r58', str(filters_library(args.filters_r58))]
         group = 'marks55'

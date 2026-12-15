@@ -706,6 +706,15 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
             from native_filters_r58 import Filters
             runtime.filters58 = Filters(runtime, args.game, filter_path)
         filters = runtime.filters58
+    pools = None
+    pools_path = getattr(args, 'experimental_pools_r59', None)
+    if pools_path:
+        if not marks or reserve or count_marks or not filters or filters.trace:
+            raise ValueError('R59 requires R58 without counters or R57')
+        if not reuse_data:
+            from native_pools_r59 import Pools
+            marks.reserve = Pools(runtime, args.game, pools_path)
+        pools = marks.reserve
     dirty = None
     dirty_batches = 0
     if dirty_path:
@@ -1074,10 +1083,11 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
                                        or bool(query_report and query_report['shadow'])
                                        or bool(template_report and template_report['shadow'])
                                        or count_marks or bool(reserve and reserve.trace)
-                                       or bool(filters and filters.trace)
+                                       or bool(filters and filters.trace) or bool(pools and pools.trace)
                                        or bool(steps_trace) or bool(steps_report and steps_report['diagnostic']),
                   reserve_r57=reserve.report() if reserve else None,
                   filters_r58=filters.report() if filters else None,
+                  pools_r59=pools.report() if pools else None,
                   marks_r55=marks.report(gc_window is not None) if marks else None,
                   steps_r54=steps_report, steps_trace_r54=steps_trace,
                   templates_r52=template_report,
@@ -1136,6 +1146,8 @@ if __name__ == '__main__':
                         help='Use a CPython 3.13 native checkpoint reader inside an R46 scope')
     parser.add_argument('--experimental-borrow-r46', action='store_true',
                         help='Borrow temporary objects only during each collection-free observation')
+    parser.add_argument('--experimental-pools-r59', type=Path, metavar='DLL',
+                        help='Scope worker-local pools to each R58 batch')
     parser.add_argument('--experimental-filters-r58', type=Path, metavar='DLL',
                         help='Fuse default candidate predicates in the offline worker')
     parser.add_argument('--experimental-reserve-r57', type=Path, metavar='DLL',
@@ -1234,7 +1246,8 @@ if __name__ == '__main__':
                                      args.experimental_effect_compaction, args.experimental_dirty_r45,
                                      args.experimental_hash_r47, args.experimental_reader_r49,
                                      args.experimental_templates_r52, args.experimental_steps_r54,
-                                     args.experimental_reserve_r57, args.experimental_filters_r58) if path),
+                                     args.experimental_reserve_r57, args.experimental_filters_r58,
+                                     args.experimental_pools_r59) if path),
                  *data_files(args),
                  *sorted(args.game.rglob('*')), *sorted(Path(__file__).parent.glob('*.py'))]
         manifest = [{'path': str(path.resolve()), 'bytes': path.stat().st_size,

@@ -7,6 +7,8 @@ from native_reserve_r57 import Reservation, check_counts
 
 
 class ReservationTests(unittest.TestCase):
+    pool_type=Reservation
+
     def setUp(self):
         m=self.marks=MarkWindow.__new__(MarkWindow)
         self.events=[]
@@ -23,7 +25,7 @@ class ReservationTests(unittest.TestCase):
             self.active=x
         m.disable=lambda:set_state(True)
         m.enable=lambda:set_state(False)
-        r=m.reserve=Reservation.__new__(Reservation)
+        r=m.reserve=self.pool_type.__new__(self.pool_type)
         def action(name):
             self.assertTrue(m.disabled())
             self.assertEqual(m.data[:2],[8,16])
