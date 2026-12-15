@@ -126,7 +126,24 @@ def layout_library(path):
     return Path(path).resolve(strict=True)
 
 
-def search_options(group, helpers=None, batch=None, passive=None, query=None, reader=None, templates=None, steps=None, reserve=None, filters=None, pools=None, stats=None, aura=None, layout=None, iter_helper=None, keys_helper=None, hash_helper=None):
+def conditions_library(path):
+    lib = Path(path).resolve(strict=True) if path else None
+    binary = lib.read_bytes() if lib else b''
+    if (b'ba_bind_condition68' not in binary or b'ba_condition68' not in binary or
+            b'ba_condition_counts68' in binary or b'ba_condition_tap68' in binary):
+        raise ValueError('R68 requires a non-diagnostic condition helper')
+    return lib
+
+
+def search_options(group, helpers=None, batch=None, passive=None, query=None, reader=None, templates=None, steps=None, reserve=None, filters=None, pools=None, stats=None, aura=None, layout=None, iter_helper=None, keys_helper=None, hash_helper=None, condition_helper=None):
+    if group == 'conditions68':
+        cond = conditions_library(condition_helper)
+        selected = search_options('combined67', helpers, batch, passive, query, reader, templates, steps,
+                                  reserve, filters, pools, stats, aura, layout, iter_helper, keys_helper, hash_helper)
+        selected['experimental_conditions_r68'] = cond
+        return selected
+    if condition_helper:
+        raise ValueError('Use conditions68 for the condition helper')
     if group == 'combined67':
         if iter_helper or not all((hash_helper, stats, aura, layout, keys_helper)):
             raise ValueError('R67 requires R47, R61, R62, R63 and R66 on control60 without R64')

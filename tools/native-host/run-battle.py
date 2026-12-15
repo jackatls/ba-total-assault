@@ -672,7 +672,7 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
     combined67 = getattr(args, 'experimental_combined_r67', False)
     if combined67:
         from update_r40 import stats_library, aura_library, layout_library, keys_library
-        if (args.engine != 'native-direct' or not args.experimental_control_r60
+        if (args.engine not in ('native-direct', 'native-profile') or not args.experimental_control_r60
                 or not args.experimental_hash_r47 or args.experimental_hash_shadow
                 or args.experimental_iter_r64 or args.experimental_templates_r52):
             raise ValueError('R67 requires the complete standalone combined profile')
@@ -733,6 +733,17 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
             from native_pools_r59 import Pools
             marks.reserve = Pools(runtime, args.game, pools_path)
         pools = marks.reserve
+    conditions68 = None
+    cond_path = getattr(args, 'experimental_conditions_r68', None)
+    if cond_path:
+        if not combined67 or not pools or pools.trace:
+            raise ValueError('R68 requires the combined67 profile')
+        if not reuse_data:
+            from native_conditions_r68 import Conditions
+            runtime.conditions68 = Conditions(runtime, args.game, cond_path)
+        conditions68 = runtime.conditions68
+    elif getattr(runtime, 'conditions68', None):
+        raise ValueError('Restart worker before changing R68 profile')
     stats61 = None
     stats_path = getattr(args, 'experimental_stats_r61', None)
     if stats_path:
@@ -1170,6 +1181,7 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
                                        or bool(stats61 and stats61.trace)
                                        or bool(aura62 and aura62.trace)
                                        or bool(iter64 and iter64.trace)
+                                       or bool(conditions68 and conditions68.trace)
                                        or bool(keys66 and keys66.trace)
                                        or bool(layout63 and layout63.trace)
                                        or bool(steps_trace) or bool(steps_report and steps_report['diagnostic']),
@@ -1179,6 +1191,7 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
                   stats_r61=stats61.report() if stats61 else None,
                   aura_r62=aura62.report() if aura62 else None,
                   iter_r64=iter64.report() if iter64 else None,
+                  conditions_r68=conditions68.report() if conditions68 else None,
                   keys_r66=keys66.report() if keys66 else None,
                   layout_r63=layout63.report() if layout63 else None,
                   control_r60=control_reads.report() if control_reads else None,
@@ -1246,6 +1259,8 @@ if __name__ == '__main__':
                         help='Elide duplicate-only aura walks for the offline control60 worker')
     parser.add_argument('--experimental-iter-r64', type=Path, metavar='DLL',
                         help='Read reference lists in the standalone R60 window')
+    parser.add_argument('--experimental-conditions-r68', type=Path, metavar='DLL',
+                        help='Use checked live integer conditions with the standalone R67 profile')
     parser.add_argument('--experimental-combined-r67', action='store_true',
                         help='Joint standalone experiment with R47, R61, R62, R63 and R66 on control60')
     parser.add_argument('--experimental-keys-r66', type=Path, metavar='DLL',
@@ -1356,6 +1371,7 @@ if __name__ == '__main__':
                                      args.experimental_templates_r52, args.experimental_steps_r54,
                                      args.experimental_reserve_r57, args.experimental_filters_r58,
                                      args.experimental_pools_r59, args.experimental_stats_r61, args.experimental_aura_r62,
+                                     args.experimental_conditions_r68,
                                      args.experimental_layout_r63, args.experimental_iter_r64, args.experimental_keys_r66) if path),
                  *data_files(args),
                  *sorted(args.game.rglob('*')), *sorted(Path(__file__).parent.glob('*.py'))]

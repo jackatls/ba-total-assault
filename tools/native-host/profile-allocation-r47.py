@@ -27,13 +27,13 @@ def main():
     p.add_argument('--out',type=Path,required=True)
     p.add_argument('--zig',type=Path,required=True)
     p.add_argument('--cpu',type=int,default=8)
-    p.add_argument('--arm',choices=('both','hash47','joint51','templates52','steps54','marks55','reserve57','filters58','pools59','control60','stats61','aura62','layout63','iter64','keys66'),default='both')
+    p.add_argument('--arm',choices=('both','hash47','joint51','templates52','steps54','marks55','reserve57','filters58','pools59','control60','stats61','aura62','layout63','iter64','keys66','combined67','conditions68'),default='both')
     p.add_argument('--paths',action='store_true',help='R48 sampled allocation paths')
     p.add_argument('--frames',action='store_true',help='R56 class, size and update for each allocation')
     args=p.parse_args()
     if not __debug__: p.error('Assertions required')
-    if args.frames and (args.paths or args.arm not in ('steps54','marks55','reserve57','filters58','pools59','control60','stats61','aura62','layout63','iter64','keys66')):
-        p.error('Use --frames on steps54, marks55, reserve57, filters58, pools59, control60, stats61, aura62, layout63, iter64 or keys66 without --paths')
+    if args.frames and (args.paths or args.arm not in ('steps54','marks55','reserve57','filters58','pools59','control60','stats61','aura62','layout63','iter64','keys66','combined67','conditions68')):
+        p.error('Use --frames on steps54, marks55, reserve57, filters58, pools59, control60, stats61, aura62, layout63, iter64, keys66, combined67 or conditions68 without --paths')
     root=args.out.resolve()
     root.mkdir()
     for source in HERE.glob('*.py'):
@@ -84,40 +84,45 @@ def main():
                   classes=len(records),total=sum(r['count'] for r in records),
                   payload=sum(r['bytes'] for r in records),groups=kinds.most_common(15),
                   top=records[:25],sha256=B['digest']((out/'allocation.json').read_bytes()))
-        if args.arm in ('joint51','templates52','steps54','marks55','reserve57','filters58','pools59','control60','stats61','aura62','layout63','iter64','keys66'):
+        if args.arm in ('joint51','templates52','steps54','marks55','reserve57','filters58','pools59','control60','stats61','aura62','layout63','iter64','keys66','combined67','conditions68'):
             assert r['completed'] and r['updates']==7200 and r['accepted_steps']==52
             assert not r['original_exe_loaded'] and not r['unity_player_loaded']
             assert r['query_r51']==ref['query_r51'] and r['borrowed_checkpoint']==ref['borrow']
             assert r['templates_r52']==ref.get('templates_r52')
             assert bool(r['templates_r52'])==(args.arm=='templates52')
             assert r.get('steps_r54')==ref.get('steps_r54')
-            assert bool(r.get('steps_r54'))==(args.arm in ('steps54','marks55','reserve57','filters58','pools59','control60','stats61','aura62','layout63','iter64','keys66'))
+            assert bool(r.get('steps_r54'))==(args.arm in ('steps54','marks55','reserve57','filters58','pools59','control60','stats61','aura62','layout63','iter64','keys66','combined67','conditions68'))
             item.update(query=r['query_r51'],reader=r['borrowed_checkpoint']['compiled'],
                         templates=r['templates_r52'],arm=args.arm)
-            if args.arm in ('steps54','marks55','reserve57','filters58','pools59','control60','stats61','aura62','layout63','iter64','keys66'): item.update(steps=r['steps_r54'])
-            if args.arm=='stats61':
+            if args.arm in ('steps54','marks55','reserve57','filters58','pools59','control60','stats61','aura62','layout63','iter64','keys66','combined67','conditions68'): item.update(steps=r['steps_r54'])
+            if args.arm=='conditions68':
+                assert r['conditions_r68']==ref['conditions_r68'] and not r['conditions_r68']['diagnostic']
+            else: assert r.get('conditions_r68') is None
+            if args.arm in ('combined67','conditions68'):
+                assert r['hash_r47']==ref['hash_r47'] and not r['hash_r47']['shadow']
+            if args.arm in ('stats61','combined67','conditions68'):
                 assert r['stats_r61']==ref['stats_r61'] and not r['stats_r61']['diagnostic']
             else: assert r.get('stats_r61') is None
-            if args.arm=='aura62':
+            if args.arm in ('aura62','combined67','conditions68'):
                 assert r['aura_r62']==ref['aura_r62'] and not r['aura_r62']['diagnostic']
             else: assert r.get('aura_r62') is None
             if args.arm=='iter64':
                 assert r['iter_r64']==ref['iter_r64'] and not r['iter_r64']['diagnostic']
             else: assert r.get('iter_r64') is None
-            if args.arm=='keys66':
+            if args.arm in ('keys66','combined67','conditions68'):
                 assert r['keys_r66']==ref['keys_r66'] and not r['keys_r66']['diagnostic']
             else: assert r.get('keys_r66') is None
-            if args.arm=='layout63':
+            if args.arm in ('layout63','combined67','conditions68'):
                 assert r['layout_r63']==ref['layout_r63'] and not r['layout_r63']['diagnostic']
             else: assert r.get('layout_r63') is None
-            if args.arm in ('control60','stats61','aura62','layout63','iter64','keys66'):
+            if args.arm in ('control60','stats61','aura62','layout63','iter64','keys66','combined67','conditions68'):
                 assert r['control_r60']==ref['control_r60']
             else: assert r.get('control_r60') is None
-            if args.arm in ('pools59','control60','stats61','aura62','layout63','iter64','keys66'):
+            if args.arm in ('pools59','control60','stats61','aura62','layout63','iter64','keys66','combined67','conditions68'):
                 assert r['pools_r59']==ref['pools_r59'] and not r['pools_r59']['diagnostic']
                 item['pools']=r['pools_r59']
             else: assert r.get('pools_r59') is None
-            if args.arm in ('filters58','pools59','control60','stats61','aura62','layout63','iter64','keys66'):
+            if args.arm in ('filters58','pools59','control60','stats61','aura62','layout63','iter64','keys66','combined67','conditions68'):
                 assert r['filters_r58']==ref['filters_r58'] and not r['filters_r58']['diagnostic']
                 item['filters']=r['filters_r58']
             else: assert r.get('filters_r58') is None
@@ -125,7 +130,7 @@ def main():
                 assert r['reserve_r57']==ref['reserve_r57'] and not r['reserve_r57']['diagnostic']
                 item['reserve']=r['reserve_r57']
             else: assert r.get('reserve_r57') is None
-            if args.arm in ('marks55','reserve57','filters58','pools59','control60','stats61','aura62','layout63','iter64','keys66'):
+            if args.arm in ('marks55','reserve57','filters58','pools59','control60','stats61','aura62','layout63','iter64','keys66','combined67','conditions68'):
                 from native_marks_r55 import check_report
                 item['marks']=check_report(r.get('marks_r55'),True)
                 assert item['marks']==ref['marks_r55']

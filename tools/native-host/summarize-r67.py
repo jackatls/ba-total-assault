@@ -70,11 +70,11 @@ def gather_trace(folder,ref):
     return fields
 
 
-def gather_search(folder,ref):
+def gather_search(folder,ref,profile='combined67'):
     r,fields=report_fields(folder,1024)
     req=read(folder/'request.json')
     assert req['seed']==ref['seed'] and req['id']==ref['id'] and req['checkpoint']==600
-    assert req['objective']=='raid-progress' and req['update_profile']=='combined67'
+    assert req['objective']=='raid-progress' and req['update_profile']==profile
     prog=r['search_program']
     checks=dict(events=digest(folder/'program-events.jsonl'),states=digest(folder/'checkpoints.jsonl'),
                 casts=signature(r['casts']),inputs=signature(r['inputs']),program=signature(prog),
@@ -148,7 +148,7 @@ def validate_job(job,i,j,arm,prev,pinned):
         assert r['updates']==7200 and r['frames_logged']==13 and r['accepted']==52
         for k in (*TOKEN,'query_r51','borrow','control_r60','steps_r54','filters_r58','marks_r55','released_roots'):
             assert r.get(k)==ref.get(k),k
-        if arm=='C':
+        if arm in ('C','D'):
             check_stack(r,pinned,ref['pools_r59'])
             assert r['hash_r47']['text_hits']>0
         else:
