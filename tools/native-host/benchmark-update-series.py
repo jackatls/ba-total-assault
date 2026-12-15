@@ -88,7 +88,7 @@ def sample(path, args, index):
                 peak_private_bytes=gc['sampled_peak_private_bytes'],
                 polling=r['skill_polling'], metadata=r['observation_metadata'],
                 entity_batch=r.get('entity_batch'), released_roots=r['native_roots']['released_observations'],
-                borrow=r.get('borrowed_checkpoint'))
+                borrow=r.get('borrowed_checkpoint'), hash_r47=r.get('hash_r47'))
 
 
 def run(args):
@@ -130,16 +130,23 @@ def run(args):
         if group == 'stream44':
             lib = args.entity_r44.resolve()
             require(libraries.get(lib.name) == digest(lib.read_bytes()), 'Live schedule library mismatch')
-        if group in R40 or group in ('host', 'stream44', 'dirty45', 'borrow46', 'r41', 'history', 'enums'):
+        if group in R40 or group in ('host', 'stream44', 'dirty45', 'borrow46', 'hash47', 'combined48', 'r41', 'history', 'enums'):
             path_used = Path(flags[flags.index('--experimental-passive-scan') + 1])
             require(libraries.get(path_used.name) == digest(path_used.read_bytes()), 'Passive library mismatch')
         rows = [sample(path if args.repeat == 1 else path / f'run-{i+1:03}', args, i)
                 for i in range(args.repeat)]
         for row in rows:
-            require(row['metadata'].get('fast', False) == (group in ('observe', 'both', 'stream44', 'dirty45', 'borrow46', 'r41', 'history', 'enums')),
+            require(row['metadata'].get('fast', False) == (group in ('observe', 'both', 'stream44', 'dirty45', 'borrow46', 'hash47', 'combined48', 'r41', 'history', 'enums')),
                     'Fast observation mismatch')
+            memo = row.get('hash_r47')
+            require(bool(memo) == (group in ('hash47', 'combined48')), 'Wrong hash path')
+            if memo:
+                lib = args.hash_r47.resolve()
+                require(memo['sha256'] == libraries[lib.name] == digest(lib.read_bytes())
+                        and not memo['shadow'] and not memo['mismatches'] and not memo['checked']
+                        and memo['text_hits'] + memo['bytes_hits'] > 0, 'Inactive R47 hash path')
             borrow = row.get('borrow')
-            require(bool(borrow) == (group == 'borrow46'), 'Wrong checkpoint scope')
+            require(bool(borrow) == (group in ('borrow46', 'combined48')), 'Wrong checkpoint scope')
             if borrow:
                 require(borrow['borrowed'] > 0 and borrow['deferred'] and
                         borrow['checkpoints'] == row['frames_logged'], 'Missing borrowed checkpoints')
@@ -181,6 +188,7 @@ if __name__ == '__main__':
     p.add_argument('--passive-r41', type=Path, help='Non-diagnostic R41 candidate for comparisons with both')
     p.add_argument('--plan', type=Path, default=HERE / 'examples/geburah-torment-best-axis.json')
     p.add_argument('--dirty-r45', type=Path, help='R45 collector mark optimization')
+    p.add_argument('--hash-r47', type=Path, help='R47 round-local content hash helper')
     p.add_argument('--seed', type=int, default=371)
     p.add_argument('--frames', type=int, default=7200)
     p.add_argument('--casts', type=int)
@@ -188,5 +196,5 @@ if __name__ == '__main__':
     p.add_argument('--repeat', type=int, default=4)
     p.add_argument('--checkpoint', type=int, default=600)
     p.add_argument('--rich', action='store_true')
-    p.add_argument('--order', nargs='+', choices=(*GROUPS, 'stream44', 'dirty45', 'borrow46', 'r41', 'history', 'enums'), default=['legacy', 'host', 'host', 'legacy'])
+    p.add_argument('--order', nargs='+', choices=(*GROUPS, 'stream44', 'dirty45', 'borrow46', 'hash47', 'combined48', 'r41', 'history', 'enums'), default=['legacy', 'host', 'host', 'legacy'])
     run(p.parse_args())

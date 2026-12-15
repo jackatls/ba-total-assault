@@ -34,7 +34,11 @@ __declspec(dllexport) void ba_dirty_mark_r45(const void *slot) {
 }
 
 #ifdef BA_TEST_DIRTY
+#undef NDEBUG
 #include <assert.h>
+#ifdef NDEBUG
+#error "Tests require active assertions"
+#endif
 static _Atomic(uint64_t) test_pages[32768];
 static uint64_t expected_pages[32768];
 static bool disabled;

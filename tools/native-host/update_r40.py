@@ -42,6 +42,15 @@ def series_flags(group, args):
         if args.passive_r40 and passive.read_bytes() == args.passive_r40.read_bytes():
             raise ValueError('R41 and R40 library images must differ')
         group = 'both'
+    if group == 'combined48':
+        argv.append('--experimental-borrow-r46')
+        group = 'hash47'
+    if group == 'hash47':
+        lib = args.hash_r47
+        if not lib or b'ba_hash_text47' not in lib.read_bytes():
+            raise ValueError('Supply --hash-r47 for this candidate')
+        argv += ['--experimental-hash-r47', str(lib.resolve(strict=True))]
+        group = 'both'
     if group == 'borrow46':
         argv.append('--experimental-borrow-r46')
         group = 'both'

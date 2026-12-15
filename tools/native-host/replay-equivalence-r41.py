@@ -64,6 +64,11 @@ def prepare(args):
         require(b'ba_live_schedule_revision' in data and b'ba_read_phase_ticks' not in data,
                 'expected non-diagnostic R44 live schedule')
         extra.extend(['--experimental-entity-traversal', str(traversal)])
+    if args.hash_r47:
+        lib = args.hash_r47.resolve(strict=True)
+        require(digest(lib) == args.hash_sha256 and b'ba_hash_text47' in lib.read_bytes(),
+                'wrong R47 hash library')
+        extra.extend(['--experimental-hash-r47', str(lib)])
     if args.borrow_r46:
         extra.append('--experimental-borrow-r46')
     config = R40['parse'](['--local-root', str(root), '--cpu', str(args.cpu), *extra,
@@ -79,6 +84,8 @@ def prepare(args):
         expected['--experimental-entity-traversal'] = args.entity_sha256
     if args.dirty_r45:
         expected['--experimental-dirty-r45'] = args.dirty_sha256
+    if args.hash_r47:
+        expected['--experimental-hash-r47'] = args.hash_sha256
     for case in matrix['cases']:
         seed = case['seed']
         ref = refs[seed]
@@ -143,6 +150,14 @@ def check_case(out, matrix, case, ref, audit_only, expected_sha256, entity_sha25
         optimization = optimization.get('other_optimizations')
     require(optimization and optimization['helper_sha256'] == expected_sha256, 'wrong passive helper active')
     reports = [read(Path(side['path']) / 'report.json') for side in (a, b)]
+    memo = reports[1].get('hash_r47')
+    if '--experimental-hash-r47' in case['commands']['custom']:
+        lib = case['commands']['custom'][case['commands']['custom'].index('--experimental-hash-r47') + 1]
+        require(memo and memo['sha256'] == matrix['helpers']['custom'][lib] and not memo['shadow']
+                and not memo['checked'] and not memo['mismatches']
+                and memo['text_hits'] + memo['bytes_hits'] > 0, 'inactive hash service')
+    else:
+        require(not memo, 'unexpected R47 optimization')
     borrow = reports[1].get('borrowed_checkpoint')
     if '--experimental-borrow-r46' in case['commands']['custom']:
         require(borrow and borrow['checkpoints'] == ref['states'] and borrow['borrowed'] > 0
@@ -171,7 +186,8 @@ def check_case(out, matrix, case, ref, audit_only, expected_sha256, entity_sha25
                 observation_metadata=b['observation_metadata'], accepted_casts_sha256=hashes[1],
                 decompressed_sha256=b['decompressed_sha256'], native_raw_sha256=a['raw_sha256'],
                 candidate_raw_sha256=b['raw_sha256'], **({'dirty_r45': dirty} if dirty else {}),
-                **({'borrowed_checkpoint': borrow} if borrow else {}))
+                **({'borrowed_checkpoint': borrow} if borrow else {}),
+                **({'hash_r47': memo} if memo else {}))
 
 
 def main():
@@ -185,6 +201,8 @@ def main():
     p.add_argument('--dirty-r45', type=Path)
     p.add_argument('--dirty-sha256', type=str.lower)
     p.add_argument('--borrow-r46', action='store_true')
+    p.add_argument('--hash-r47', type=Path)
+    p.add_argument('--hash-sha256', type=str.lower)
     p.add_argument('--expected-sha256', type=str.lower, default=EXPECTED_DLL,
                    help='exact digest of an explicit --passive build, defaults to the published R41 digest')
     p.add_argument('--cpu', type=int, default=6)
@@ -198,6 +216,10 @@ def main():
         p.error('a non-default digest requires an explicit --passive path')
     if (args.entity_r44 is None) != (args.entity_sha256 is None):
         p.error('--entity-r44 and --entity-sha256 must be provided together')
+    if args.hash_r47 or args.hash_sha256:
+        if not (args.hash_r47 and args.hash_sha256 and args.output) or any(
+                (args.entity_r44, args.dirty_r45)):
+            p.error('R47 needs --hash-r47, --hash-sha256 and --output as an isolated experiment')
     if args.borrow_r46 and (not args.output or args.dirty_r45 or args.entity_r44):
         p.error('Provide --output and verify R46 separately from R44/R45')
     if args.dirty_r45 or args.dirty_sha256:
@@ -215,7 +237,11 @@ def main():
         args.output.mkdir(parents=True, exist_ok=False)
         write(args.output / 'matrix.json', matrix)
     evidence = dict(matched=False, cpu=args.cpu, reference_index_sha256=digest(INDEX),
-                    protocol=('Pinned R40 native logs vs R46 borrowed checkpoints, passive and fast observations'
+                    protocol=('Pinned R40 native logs vs R48 content hashes and borrowed checkpoints'
+                              if args.hash_r47 and args.borrow_r46 else
+                              'Pinned R40 native logs vs R47 content hashes, passive and fast observations'
+                              if args.hash_r47 else
+                              'Pinned R40 native logs vs R46 borrowed checkpoints, passive and fast observations'
                               if args.borrow_r46 else
                               'Pinned R40 native logs vs R45 dirty marks, passive and fast observations'
                               if args.dirty_r45 else

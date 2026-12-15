@@ -663,6 +663,18 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
     started = time.perf_counter()
     reuse_data = runtime is not None
     runtime = runtime or host.Runtime(args.game.resolve(), cache_api=args.api_cache)
+    hash_path = getattr(args, 'experimental_hash_r47', None)
+    hash_shadow = getattr(args, 'experimental_hash_shadow', False)
+    memo = None
+    if hash_path:
+        if args.engine not in ('native-direct', 'native-profile'):
+            raise ValueError('R47 requires the standalone native loop')
+        if not reuse_data:
+            from native_hash_r47 import HashWindow
+            runtime.hash_window = HashWindow(runtime, args.game, hash_path)
+        memo = runtime.hash_window
+    elif hash_shadow:
+        raise ValueError('R47 shadow requires --experimental-hash-r47')
     dirty_path = getattr(args, 'experimental_dirty_r45', None)
     dirty = None
     dirty_batches = 0
@@ -858,6 +870,8 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
         if sys.stdin.readline().strip() != 'continue':
             raise RuntimeError('Profile handshake missing')
     ready = time.perf_counter()
+    if memo:
+        memo.begin(hash_shadow)
     observation_mark, released_roots = len(runtime.handles), 0
     reader = obs
     if getattr(args, 'experimental_borrow_r46', False):
@@ -962,6 +976,7 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
             host.emit(check='native_checkpoint', frame=state['battle']['CurrentFrame'], updates=updates)
             if gc_window:
                 gc_window.check()
+    hash_report = memo.end() if memo else None
     controls.finish()
     program_result = controller.finish(state) if controller is not None else None
     if controller is not None:
@@ -997,7 +1012,8 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
                   reused_data=reuse_data,
                   profile_tsc_buckets=batch.profile if batch else None,
                   timing_is_diagnostic=args.engine == 'native-profile' or args.profile_wait or args.trace or batch_counts is not None
-                                       or getattr(obs, 'history_shadow', False),
+                                       or getattr(obs, 'history_shadow', False) or hash_shadow,
+                  hash_r47=hash_report,
                   entity_batch=batch_counts,
                   dirty_r45=(dict(sha256=dirty.sha, batches=dirty_batches, deferred=gc_window is not None)
                              if dirty else None),
@@ -1039,6 +1055,10 @@ if __name__ == '__main__':
                         help='Read live native List count and accepted tail between full checkpoints')
     parser.add_argument('--experimental-observation-metadata', action='store_true',
                         help='Cache only IL2CPP class metadata for the current battle')
+    parser.add_argument('--experimental-hash-r47', type=Path, metavar='DLL',
+                        help='Memoize the exact pure hash service by content for one standalone round')
+    parser.add_argument('--experimental-hash-shadow', action='store_true',
+                        help='Recompute all R47 hits using the original service and compare')
     parser.add_argument('--experimental-borrow-r46', action='store_true',
                         help='Borrow temporary objects only during each collection-free observation')
     parser.add_argument('--experimental-dirty-r45', type=Path, metavar='DLL',
@@ -1128,7 +1148,8 @@ if __name__ == '__main__':
                                      args.experimental_passive_scan, args.experimental_aura_effect_scan,
                                      args.experimental_effect_constraints, args.experimental_late_expiry,
                                      args.experimental_skill_miss, args.experimental_coroutine_cleanup,
-                                     args.experimental_effect_compaction, args.experimental_dirty_r45) if path),
+                                     args.experimental_effect_compaction, args.experimental_dirty_r45,
+                                     args.experimental_hash_r47) if path),
                  *data_files(args),
                  *sorted(args.game.rglob('*')), *sorted(Path(__file__).parent.glob('*.py'))]
         manifest = [{'path': str(path.resolve()), 'bytes': path.stat().st_size,
