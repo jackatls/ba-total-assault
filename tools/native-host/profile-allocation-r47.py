@@ -28,6 +28,7 @@ def main():
     p.add_argument('--zig',type=Path,required=True)
     p.add_argument('--cpu',type=int,default=8)
     p.add_argument('--arm',choices=('both','hash47'),default='both')
+    p.add_argument('--paths',action='store_true',help='R48 sampled allocation paths')
     args=p.parse_args()
     root=args.out.resolve()
     root.mkdir()
@@ -47,7 +48,7 @@ def main():
     text=replace(text,'    controls.finish()','    probe.finish(args.output)\n    controls.finish()')
     path.write_bytes(text.encode())
     subprocess.run([args.zig,'cc','-O3','-Wall','-Wextra','-Werror','-shared','-target','x86_64-windows-gnu',
-                    HERE/'allocation-r47.c','-o',root/'alloc.dll'],check=True)
+                    HERE/('allocation-r48.c' if args.paths else 'allocation-r47.c'),'-o',root/'alloc.dll'],check=True)
     B['pin'](args.cpu)
     matrix=B['read'](args.baseline/'series.json')
     i=matrix['order'].index(args.arm)

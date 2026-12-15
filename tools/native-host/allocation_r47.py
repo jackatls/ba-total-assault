@@ -31,6 +31,10 @@ class AllocationProbe:
         api('profiler_install_allocation',None,P)(C.cast(dll.ba_alloc_event,P))
 
     def begin(self):
+        if getattr(self.dll,'ba_paths_begin',None):
+            self.iteration=getattr(self,'iteration',0)+1
+            self.dll.ba_paths_begin.argtypes,self.dll.ba_paths_begin.restype=[C.c_uint32,P],None
+            self.dll.ba_paths_begin(0x48711603+self.iteration,self.runtime.dll._handle)
         self.dll.ba_alloc_begin(C.cast(self.size,P))
         self.events(0x80)
 
@@ -47,6 +51,7 @@ class AllocationProbe:
         if self.dll.ba_alloc_read(table):
             raise ValueError('Allocation profiler overflow or unknown objects')
         records=[]
+        labels={}
         for row in table:
             if not row.klass:continue
             text=self.type_name(self.class_type(row.klass))
@@ -56,7 +61,23 @@ class AllocationProbe:
                 self.free(text)
             tag=hashlib.sha256(full.encode()).hexdigest()[:16]
             label=re.sub(r'O[0-9a-f]{50,}', '?', full)[:200]
+            labels[row.klass]=tag
             records.append(dict(tag=tag,label=label,count=row.objects,bytes=row.size))
+        if getattr(self.dll,'ba_paths_read',None):
+            class Sample(C.Structure):
+                _fields_=[('klass',P),('frames',C.c_uint32*48)]
+            ptr=C.POINTER(Sample)()
+            self.dll.ba_paths_read.argtypes=[C.POINTER(C.POINTER(Sample))]
+            self.dll.ba_paths_read.restype=C.c_uint32
+            count=self.dll.ba_paths_read(C.byref(ptr))
+            entries=[]
+            for i in range(count):
+                frames=[]
+                for f in ptr[i].frames:
+                    if not f:break
+                    frames.append(hex(f))
+                entries.append([labels[ptr[i].klass],frames])
+            (output/'allocation-paths.json').write_text(json.dumps(entries),'utf8')
         if not records:raise ValueError('Empty allocation trace')
         records.sort(key=lambda r:(-r['count'],r['tag']))
         (output/'allocation.json').write_text(json.dumps(records,indent=1),'utf-8')
