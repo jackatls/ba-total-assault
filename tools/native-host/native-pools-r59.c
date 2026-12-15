@@ -104,6 +104,11 @@ static inline Block *take(unsigned kind,unsigned units) {
     Block *p=heads[kind][units];
     if (!p && !(p=exchange(kind,units))) return NULL;
     heads[kind][units]=p->next;
+#ifdef BA_PREFETCH_R65
+    /* Hint for the next pop of this already detached chain. The head, size,
+     * accounting, native marks and allocation callbacks are unchanged. */
+    if (heads[kind][units]) __builtin_prefetch(heads[kind][units],0,3);
+#endif
     pending+=units<<4;
     ADD(taken,1);
     ADD(bytes,units<<4);

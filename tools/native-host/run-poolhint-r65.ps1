@@ -1,0 +1,72 @@
+# Offline prefetch experiment with R40, control60 and unchanged native traces.
+[CmdletBinding()]
+param(
+    [Parameter(Mandatory=$true)][string]$LocalRoot,
+    [string]$Python='python.exe',
+    [string]$Directory='r65-repeat'
+)
+$ErrorActionPreference='Stop'
+$local=(Resolve-Path -LiteralPath $LocalRoot).Path
+if ($Directory -notmatch '^[a-zA-Z0-9][a-zA-Z0-9._-]*$') { throw 'Use a new directory name' }
+$out=Join-Path $local $Directory
+if (Test-Path -LiteralPath $out) { throw 'Destination exists' }
+$py=(Get-Command $Python -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source
+Push-Location -LiteralPath $PSScriptRoot
+try {
+    $zig="$local/native-build-tools/ziglang/zig.exe"
+    $old="$local/r41-main/passive2.dll"
+    $common=@('--game',"$local/all-raid-runtime-01",'--data-dir',"$local/geburah-tm-data-02",'--fixture',"$local/geburah-tm-fixture-01.json",'--helpers',"$local/geburah-effect-compaction-01/offline-release/runtime",'--cpu','10','--casts','52','--passive-r40',$old)
+    New-Item -ItemType Directory -Path $out -ErrorAction Stop
+    New-Item -ItemType Directory -Path "$out/hint" -ErrorAction Stop | Out-Null
+    $cc=@('cc','-O3','-Wall','-Wextra','-Werror','-fno-strict-aliasing','-target','x86_64-windows-gnu')
+    New-Item -ItemType Directory -Path "$out/base" -ErrorAction Stop | Out-Null
+    & $zig @cc -shared native-pools-r59.c -o "$out/base/pools59.dll"
+    if($LASTEXITCODE){throw 'build control check'}
+    & $zig @cc -shared -DBA_PREFETCH_R65 native-pools-r59.c -o "$out/hint/pools59.dll"
+    if($LASTEXITCODE){throw 'build prefetch'}
+    & $zig @cc -UNDEBUG -DBA_PREFETCH_R65 test-pools-r59.c -o "$out/test-pools.exe"
+    if($LASTEXITCODE){throw 'build edge test'}
+    & "$out/test-pools.exe" | Out-File -Encoding ascii "$out/edges.json"
+    if($LASTEXITCODE){throw 'R65 edge test'}
+    Get-Content -LiteralPath "$out/edges.json"
+    & $py -B replay-equivalence-r41.py --local-root $local --cpu 6 --output "$out/eq" --passive $old --expected-sha256 ((Get-FileHash -LiteralPath $old).Hash) --query-r51 "$local/r51-main/query51.dll" --query-sha256 ((Get-FileHash -LiteralPath "$local/r51-main/query51.dll").Hash) --borrow-r46 --reader-r49 "$local/r49-main/bin/checkpoint49.dll" --reader-sha256 ((Get-FileHash -LiteralPath "$local/r49-main/bin/checkpoint49.dll").Hash) --steps-r54 "$local/r54-v2/steps54.dll" --steps-sha256 ((Get-FileHash -LiteralPath "$local/r54-v2/steps54.dll").Hash) --marks-r55 --filters-r58 "$local/r58-main/live/filters58.dll" --filters-sha256 ((Get-FileHash -LiteralPath "$local/r58-main/live/filters58.dll").Hash) --pools-r59 "$out/hint/pools59.dll" --pools-sha256 ((Get-FileHash -LiteralPath "$out/hint/pools59.dll").Hash) --control-r60
+    if($LASTEXITCODE){throw 'equivalence'}
+    if(!(Get-Content "$out/eq/evidence.json" -Raw|ConvertFrom-Json).matched){throw 'bad eq'}
+    $variant=@('--query-r51',"$local/r51-main/query51.dll",
+              '--reader-r49',"$local/r49-main/bin/checkpoint49.dll",
+              '--steps-r54',"$local/r54-v2/steps54.dll",
+              '--filters-r58',"$local/r58-main/live/filters58.dll",
+              '--pools-r59',"$out/hint/pools59.dll")
+    # A=both, B=control60, C=control60 + prefetch. Pairwise ABBA, then BAAB.
+    $i=0
+    foreach ($arm in 'A','B','C','C','B','A','C','B','A','A','B','C') {
+        $i++
+        $folder="$out/"+('{0:00}-{1}' -f $i,$arm)
+        $sel=$variant.Clone()
+        if ($arm -eq 'B') { $sel[-1]="$local/r59-main/pools59.dll" }
+        $armName='control60'
+        if ($arm -eq 'A') { $sel=@(); $armName='both' }
+        & $py -B benchmark-update-series.py @common @sel --repeat 7 --output $folder --order $armName
+        if($LASTEXITCODE){throw "benchmark $arm $i"}
+    }
+    $sargs=@('--game',"$local/all-raid-runtime-01",'--data',"$local/geburah-tm-data-02",'--fixture',"$local/geburah-tm-fixture-01.json",'--workers','1','--seeds','1709','20261215','82703','--count','4','--checkpoint','600','--objective','raid-progress','--method','batch','--search-seed','6503','--defer-native-gc')
+    $opts=@('--helpers',"$local/geburah-effect-compaction-01/offline-release/runtime",'--passive-r40',$old,'--query-r51',"$local/r51-main/query51.dll",'--reader-r49',"$local/r49-main/bin/checkpoint49.dll",'--steps-r54',"$local/r54-v2/steps54.dll",'--filters-r58',"$local/r58-main/live/filters58.dll",'--pools-r59',"$out/hint/pools59.dll")
+    $current = Get-Process -Id $PID
+    $prev=$current.ProcessorAffinity
+    try {
+        $current.ProcessorAffinity=[IntPtr]1024
+        & $py -B search-native.py @sargs --update-profile control60 @opts --output "$out/search-hint"
+        if($LASTEXITCODE){throw "hint"}
+        & $py -B search-native.py @sargs --update-profile native --output "$out/search-native"
+        if($LASTEXITCODE){throw "native"}
+        $opts[-1]="$local/r59-main/pools59.dll"
+        & $py -B search-native.py @sargs --update-profile control60 @opts --output "$out/search-control"
+        if($LASTEXITCODE){throw "control60"}
+    } finally { $current.ProcessorAffinity=$prev }
+    & $py -B profile-allocation-r47.py --frames --zig $zig --baseline "$out/03-C" --arm control60 --out "$out/census"
+    if($LASTEXITCODE){throw 'R65 census'}
+    & $py -B summarize-r65.py --results $out --write "$out/r65-hint.json"
+    if($LASTEXITCODE){throw 'audit'}
+} finally {
+    Pop-Location
+}

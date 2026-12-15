@@ -50,10 +50,12 @@ class Experiment:
         return verify(self,data)
 
 
-def search_pair(exp,root,index,seed):
+def search_pair(exp,root,index,seed,folders=None):
     reports=[]
-    for profile in ('native',exp.baseline,exp.candidate):
-        arm=profile.rstrip('0123456789')
+    profiles=('native',exp.baseline,exp.candidate)
+    if folders is None:
+        folders=tuple(p.rstrip('0123456789') for p in profiles)
+    for profile,arm in zip(profiles,folders,strict=True):
         directory=root/('search-'+arm)/f'candidate-{index:06}-seed-{seed}'
         report=read(directory/'report.json')
         req=read(directory/'request.json')
