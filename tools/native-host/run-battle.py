@@ -859,6 +859,12 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
             raise RuntimeError('Profile handshake missing')
     ready = time.perf_counter()
     observation_mark, released_roots = len(runtime.handles), 0
+    reader = obs
+    if getattr(args, 'experimental_borrow_r46', False):
+        if not args.release_observation_roots or not obs.fast:
+            raise ValueError('Borrowed checkpoints require fast observation and temporary root release')
+        from borrow_r46 import BorrowedCheckpoint
+        reader = BorrowedCheckpoint(obs, gc_window is not None)
     batch = NativeBatch(runtime, battle, args.game / 'ba-loop.dll', args.engine == 'native-direct', args.engine == 'native-profile') if args.engine != 'python' else None
     if gc_window:
         gc_window.begin(runtime)
@@ -869,7 +875,7 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
     else:
         checkpoint_log = (args.output / 'checkpoints.jsonl').open('x', encoding='utf-8')
     with checkpoint_log as log, InputLog(args.output / 'inputs.jsonl', obs.fast) as input_log:
-        state = obs.state(wrapper, battle)
+        state = reader.state(wrapper, battle)
         if args.release_observation_roots:
             released_roots += runtime.release_since(observation_mark)
         log.write(json.dumps(state) + '\n')
@@ -947,7 +953,7 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
                     updates += 1
                     remaining -= 1
             compute_seconds += time.perf_counter() - batch_start
-            state = obs.state(wrapper, battle)
+            state = reader.state(wrapper, battle)
             if args.release_observation_roots:
                 released_roots += runtime.release_since(observation_mark)
             log.write(json.dumps(state) + '\n')
@@ -1002,6 +1008,7 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
                   api_cache=dict(enabled=runtime.cache_api, signatures=len(runtime.api_cache)),
                   skill_polling=dict(enabled=obs.indexed_uses, **obs.use_polls),
                   observation_metadata=obs.metadata_report(),
+                  borrowed_checkpoint=reader.report() if reader is not obs else None,
                   timings_ms=dict(load=(loaded-started)*1000, initialize=(ready-loaded)*1000,
                                   compute_with_host_calls=compute_seconds*1000,
                                   battle_with_observation=(time.perf_counter()-ready)*1000))
@@ -1032,6 +1039,8 @@ if __name__ == '__main__':
                         help='Read live native List count and accepted tail between full checkpoints')
     parser.add_argument('--experimental-observation-metadata', action='store_true',
                         help='Cache only IL2CPP class metadata for the current battle')
+    parser.add_argument('--experimental-borrow-r46', action='store_true',
+                        help='Borrow temporary objects only during each collection-free observation')
     parser.add_argument('--experimental-dirty-r45', type=Path, metavar='DLL',
                         help='Offline experiment reusing already set page marks inside collection-free batches')
     parser.add_argument('--experimental-enum-labels', choices=('shadow', 'live'),

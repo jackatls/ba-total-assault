@@ -42,6 +42,9 @@ def series_flags(group, args):
         if args.passive_r40 and passive.read_bytes() == args.passive_r40.read_bytes():
             raise ValueError('R41 and R40 library images must differ')
         group = 'both'
+    if group == 'borrow46':
+        argv.append('--experimental-borrow-r46')
+        group = 'both'
     if group == 'dirty45':
         lib = args.dirty_r45
         if not lib or b'ba_dirty_mark_r45' not in lib.read_bytes():

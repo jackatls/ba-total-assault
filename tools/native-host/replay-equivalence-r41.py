@@ -64,6 +64,8 @@ def prepare(args):
         require(b'ba_live_schedule_revision' in data and b'ba_read_phase_ticks' not in data,
                 'expected non-diagnostic R44 live schedule')
         extra.extend(['--experimental-entity-traversal', str(traversal)])
+    if args.borrow_r46:
+        extra.append('--experimental-borrow-r46')
     config = R40['parse'](['--local-root', str(root), '--cpu', str(args.cpu), *extra,
                            '--output', str(args.output), '--candidate', 'custom',
                            '--experimental-passive-scan', str(library), '--experimental-fast-observation'])
@@ -141,6 +143,12 @@ def check_case(out, matrix, case, ref, audit_only, expected_sha256, entity_sha25
         optimization = optimization.get('other_optimizations')
     require(optimization and optimization['helper_sha256'] == expected_sha256, 'wrong passive helper active')
     reports = [read(Path(side['path']) / 'report.json') for side in (a, b)]
+    borrow = reports[1].get('borrowed_checkpoint')
+    if '--experimental-borrow-r46' in case['commands']['custom']:
+        require(borrow and borrow['checkpoints'] == ref['states'] and borrow['borrowed'] > 0
+                and borrow['deferred'] == case['defer_native_gc'], 'borrowed checkpoint verification failed')
+    else:
+        require(not borrow, 'unexpected borrowed checkpoint reader')
     dirty = reports[1].get('dirty_r45')
     if '--experimental-dirty-r45' in case['commands']['custom']:
         lib = case['commands']['custom'][case['commands']['custom'].index('--experimental-dirty-r45') + 1]
@@ -162,7 +170,8 @@ def check_case(out, matrix, case, ref, audit_only, expected_sha256, entity_sha25
                 observations=b['observations'], boss_final=b['boss_final'], skill_polling=b['skill_polling'],
                 observation_metadata=b['observation_metadata'], accepted_casts_sha256=hashes[1],
                 decompressed_sha256=b['decompressed_sha256'], native_raw_sha256=a['raw_sha256'],
-                candidate_raw_sha256=b['raw_sha256'], **({'dirty_r45': dirty} if dirty else {}))
+                candidate_raw_sha256=b['raw_sha256'], **({'dirty_r45': dirty} if dirty else {}),
+                **({'borrowed_checkpoint': borrow} if borrow else {}))
 
 
 def main():
@@ -175,6 +184,7 @@ def main():
     p.add_argument('--entity-sha256', type=str.lower)
     p.add_argument('--dirty-r45', type=Path)
     p.add_argument('--dirty-sha256', type=str.lower)
+    p.add_argument('--borrow-r46', action='store_true')
     p.add_argument('--expected-sha256', type=str.lower, default=EXPECTED_DLL,
                    help='exact digest of an explicit --passive build, defaults to the published R41 digest')
     p.add_argument('--cpu', type=int, default=6)
@@ -188,6 +198,8 @@ def main():
         p.error('a non-default digest requires an explicit --passive path')
     if (args.entity_r44 is None) != (args.entity_sha256 is None):
         p.error('--entity-r44 and --entity-sha256 must be provided together')
+    if args.borrow_r46 and (not args.output or args.dirty_r45 or args.entity_r44):
+        p.error('Provide --output and verify R46 separately from R44/R45')
     if args.dirty_r45 or args.dirty_sha256:
         if not (args.dirty_r45 and args.dirty_sha256 and args.output) or args.entity_r44:
             p.error('Provide --dirty-r45, --dirty-sha256 and --output separately from R44')
@@ -203,7 +215,9 @@ def main():
         args.output.mkdir(parents=True, exist_ok=False)
         write(args.output / 'matrix.json', matrix)
     evidence = dict(matched=False, cpu=args.cpu, reference_index_sha256=digest(INDEX),
-                    protocol=('Pinned R40 native logs vs R45 dirty marks, passive and fast observations'
+                    protocol=('Pinned R40 native logs vs R46 borrowed checkpoints, passive and fast observations'
+                              if args.borrow_r46 else
+                              'Pinned R40 native logs vs R45 dirty marks, passive and fast observations'
                               if args.dirty_r45 else
                               'Standalone native-direct, pinned R40 native logs vs live schedule, passive and fast observations'
                               if args.entity_r44 else 'Standalone native-direct, pinned R40 native logs vs passive41 and fast observations'),

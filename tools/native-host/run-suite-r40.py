@@ -73,7 +73,10 @@ def parse(argv=None):
         p.add_argument('--experimental-' + name, type=Path, metavar='DLL')
     p.add_argument('--experimental-support-effect-snapshot', action='store_true')
     p.add_argument('--experimental-fast-observation', action='store_true')
+    p.add_argument('--experimental-borrow-r46', action='store_true')
     a = p.parse_args(argv)
+    if a.experimental_borrow_r46 and not a.experimental_fast_observation:
+        p.error('borrowed checkpoints require --experimental-fast-observation')
     root = a.local_root.resolve()
     a.game = (a.game or root / 'all-raid-runtime-01').resolve()
     a.helpers = (a.helpers or root / 'geburah-effect-compaction-01/offline-release/runtime').resolve()
@@ -110,6 +113,8 @@ def profiles(a):
             custom['experimental_support_effect_snapshot'] = True
         if a.experimental_fast_observation:
             custom['experimental_fast_observation'] = True
+        if getattr(a, 'experimental_borrow_r46', False):
+            custom['experimental_borrow_r46'] = True
         result['custom'] = custom
     return result
 
