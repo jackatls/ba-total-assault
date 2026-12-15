@@ -986,6 +986,8 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
             if gc_window:
                 gc_window.check()
     hash_report = memo.end() if memo else None
+    queries = getattr(runtime, 'live_queries', None)
+    query_report = queries.report() if queries else None
     controls.finish()
     program_result = controller.finish(state) if controller is not None else None
     if controller is not None:
@@ -1021,7 +1023,9 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
                   reused_data=reuse_data,
                   profile_tsc_buckets=batch.profile if batch else None,
                   timing_is_diagnostic=args.engine == 'native-profile' or args.profile_wait or args.trace or batch_counts is not None
-                                       or getattr(obs, 'history_shadow', False) or hash_shadow,
+                                       or getattr(obs, 'history_shadow', False) or hash_shadow
+                                       or bool(query_report and query_report['shadow']),
+                  query_r51=query_report,
                   hash_r47=hash_report,
                   entity_batch=batch_counts,
                   dirty_r45=(dict(sha256=dirty.sha, batches=dirty_batches, deferred=gc_window is not None)

@@ -26,6 +26,36 @@ def options(group, helpers=None, batch=None, passive=None):
     return flags
 
 
+def live_query_library(path):
+    lib = Path(path).resolve(strict=True) if path else None
+    binary = lib.read_bytes() if lib else b''
+    if b'ba_bind_query51' not in binary or b'ba_query_shadow51' in binary:
+        raise ValueError('R51 requires the non-diagnostic query library')
+    return lib
+
+
+def checkpoint_extension(path):
+    lib = Path(path).resolve(strict=True) if path else None
+    if not lib or b'PyInit_checkpoint49' not in lib.read_bytes():
+        raise ValueError('Supply the compiled checkpoint extension via --reader-r49')
+    return lib
+
+
+def search_options(group, helpers=None, batch=None, passive=None, query=None, reader=None):
+    if group not in ('query51', 'joint51'):
+        if query or reader:
+            raise ValueError('Select query51 or joint51 to use the additional search helpers')
+        return options(group, helpers, batch, passive)
+    selected = options('both', helpers, batch, passive)
+    selected['experimental_status_query'] = live_query_library(query)
+    if group == 'joint51':
+        selected['experimental_reader_r49'] = checkpoint_extension(reader)
+        selected['experimental_borrow_r46'] = True
+    elif reader:
+        raise ValueError('Select joint51 for the compiled reader')
+    return selected
+
+
 def series_flags(group, args):
     argv = []
     passive = args.passive_r40
@@ -42,11 +72,11 @@ def series_flags(group, args):
         if args.passive_r40 and passive.read_bytes() == args.passive_r40.read_bytes():
             raise ValueError('R41 and R40 library images must differ')
         group = 'both'
+    live = group in ('query51', 'joint51')
+    if live:
+        group = 'reader49' if group == 'joint51' else 'both'
     if group == 'reader49':
-        lib = args.reader_r49
-        if not lib or b'PyInit_checkpoint49' not in lib.read_bytes():
-            raise ValueError('Supply the compiled checkpoint extension via --reader-r49')
-        argv += ['--experimental-reader-r49', str(lib.resolve(strict=True))]
+        argv += ['--experimental-reader-r49', str(checkpoint_extension(args.reader_r49))]
         group = 'borrow46'
     if group == 'combined48':
         argv.append('--experimental-borrow-r46')
@@ -74,6 +104,8 @@ def series_flags(group, args):
         if b'ba_live_schedule_revision' not in data or b'ba_read_phase_ticks' in data:
             raise ValueError('Supply a non-diagnostic R44 live schedule library with --entity-r44')
         selected['experimental_entity_traversal'] = library.resolve(strict=True)
+    if live:
+        selected['experimental_status_query'] = live_query_library(args.query_r51)
     for name, value in selected.items():
         argv.append('--' + name.replace('_', '-'))
         if isinstance(value, Path):

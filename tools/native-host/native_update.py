@@ -112,6 +112,10 @@ def install_status_query(runtime, game, library):
         bind_contains(base + STATUS_CONTAINS_RVA, base + STATUS_CONTAINS_METHOD_SLOT_RVA,
                       base + RAISE_NULL_RVA, base + RAISE_ARRAY_BOUNDS_RVA)
         name = 'direct_status_query'
+        if hasattr(helper, 'ba_bind_query51'):
+            from native_query_r51 import LiveQueries
+            runtime.live_queries = LiveQueries(runtime, base, helper, Path(library))
+            name = 'live_status_and_side_queries'
 
     write_code(entry, jump(target).ljust(len(HAS_STATUS_PROLOGUE), b'\x90'))
 
