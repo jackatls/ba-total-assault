@@ -47,6 +47,9 @@ static int32_t read_int(Bytes *object, size_t offset) {
 
 __declspec(dllexport) void ba_bind_entity_traversal(Bytes *base) {
     image = base;
+#ifdef BA_ENTITY_SCHEDULE
+    spawn_skill_initialized = base + 0xe19e41c;
+#endif
 }
 
 __declspec(dllexport) Bytes *ba_entity_values(Bytes *dictionary, Bytes *method) {
@@ -119,6 +122,10 @@ __declspec(dllexport) Bytes *ba_live_entity_values(Bytes *dictionary, Bytes *met
             } else {
                 const Bytes *type = read_pointer(entity, 0);
                 Update update = (Update)read_pointer(type, phase.virtual_slot);
+#ifdef BA_ENTITY_SCHEDULE
+                if ((Bytes *)update == image + 0x1350d80 && advance_schedule_miss((uint8_t *)entity))
+                    continue; // The next iteration checks the tree version before MoveNext.
+#endif
                 update(entity, battle, read_pointer(type, phase.virtual_slot + 8));
             }
         }

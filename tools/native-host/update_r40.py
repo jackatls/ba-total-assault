@@ -42,7 +42,15 @@ def series_flags(group, args):
         if args.passive_r40 and passive.read_bytes() == args.passive_r40.read_bytes():
             raise ValueError('R41 and R40 library images must differ')
         group = 'both'
-    for name, value in options(group, args.helpers, args.entity_batch, passive).items():
+    streaming = group == 'stream44'
+    selected = options('both' if streaming else group, args.helpers, args.entity_batch, passive)
+    if streaming:
+        library = args.entity_r44
+        data = library.read_bytes() if library else b''
+        if b'ba_live_schedule_revision' not in data or b'ba_read_phase_ticks' in data:
+            raise ValueError('Supply a non-diagnostic R44 live schedule library with --entity-r44')
+        selected['experimental_entity_traversal'] = library.resolve(strict=True)
+    for name, value in selected.items():
         argv.append('--' + name.replace('_', '-'))
         if isinstance(value, Path):
             argv.append(str(value))

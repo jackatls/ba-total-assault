@@ -2,10 +2,15 @@
  * These are local layout and branch tests. No engine is loaded or simulated. */
 #include <stdio.h>
 #include <stdlib.h>
+#ifdef TEST_LIVE_R44
+#include "native-entity-r44.c"
+#define passive_miss advance_schedule_miss
+#else
 #include "native-entity-batch.c"
 
 _Static_assert(sizeof(void *) == 8, "Requires the worker's 64-bit layouts");
 _Static_assert(CAPACITY <= UINT8_MAX, "Absent child index must fit in a Step");
+#endif
 
 #define CHECK(expr) do { if (!(expr)) { \
     fprintf(stderr, "line %d failed: %s\n", __LINE__, #expr); exit(EXIT_FAILURE); \
@@ -19,6 +24,7 @@ static void put_i32(uint8_t *obj, size_t offset, int32_t value) {
     memcpy(obj + offset, &value, sizeof(value));
 }
 
+#ifndef TEST_LIVE_R44
 typedef uint8_t Node[0x30];
 
 /* Consecutive array positions are the independent in-order oracle. */
@@ -63,6 +69,8 @@ static void test_plans(void) {
     for (size_t i = 0; i < PHASES; ++i)
         CHECK(!batches[i].count && !batches[i].version && !batches[i].busy);
 }
+
+#endif
 
 static void check_frame(uint8_t *entity, int32_t frame, int32_t duration, bool skip) {
     uint8_t expected[0x90];
@@ -116,8 +124,14 @@ static void test_schedule(void) {
 }
 
 int main(void) {
+#ifdef TEST_LIVE_R44
+    CHECK(ba_live_schedule_revision() == 44);
+    test_schedule();
+    puts("PASS live schedule boundary checks");
+#else
     test_plans();
     test_schedule();
     printf("PASS entity plans 1..%d, round reset, passive boundaries\n", CAPACITY);
+#endif
     return 0;
 }

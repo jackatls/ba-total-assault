@@ -5,7 +5,9 @@
 
 typedef void (*spawn_skill_fn)(void *, void *, int32_t, const void *);
 
+#ifndef BA_QUERY_ONLY
 static spawn_skill_fn spawn_skill;
+#endif
 static const uint8_t *spawn_skill_initialized;
 
 static const uint8_t *reference_at(const uint8_t *object, size_t offset) {
@@ -47,6 +49,7 @@ static bool definitely_no_spawn(const uint8_t *spawner, int32_t frame) {
     return true;
 }
 
+#ifndef BA_QUERY_ONLY
 __declspec(dllexport) void ba_passive_schedule(void *spawner, void *battle, int32_t frame,
                                               const void *method) {
     if (!definitely_no_spawn(spawner, frame))
@@ -57,3 +60,4 @@ __declspec(dllexport) void ba_bind_passive_schedule(spawn_skill_fn original, con
     spawn_skill = original;
     spawn_skill_initialized = initialized;
 }
+#endif

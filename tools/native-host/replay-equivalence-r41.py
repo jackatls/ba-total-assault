@@ -51,7 +51,15 @@ def prepare(args):
     require(b'ba_passive_scan' in image and b'ba_reference_passive_scan' in image
             and b'ba_passive_r41_counts' not in image and b'ba_passive_r40_counts' not in image,
             'expected a non-diagnostic passive helper')
-    config = R40['parse'](['--local-root', str(root), '--cpu', str(args.cpu),
+    extra = []
+    if args.entity_r44:
+        traversal = args.entity_r44.resolve(strict=True)
+        require(digest(traversal) == args.entity_sha256, 'wrong R44 entity library')
+        data = traversal.read_bytes()
+        require(b'ba_live_schedule_revision' in data and b'ba_read_phase_ticks' not in data,
+                'expected non-diagnostic R44 live schedule')
+        extra = ['--experimental-entity-traversal', str(traversal)]
+    config = R40['parse'](['--local-root', str(root), '--cpu', str(args.cpu), *extra,
                            '--output', str(args.output), '--candidate', 'custom',
                            '--experimental-passive-scan', str(library), '--experimental-fast-observation'])
     matrix = R40['build'](config)
@@ -60,6 +68,8 @@ def prepare(args):
     refs = {x['seed']: x for x in index['comparisons'] if x['group'] == 'custom'}
     require(set(refs) == set(R40['SCENARIOS']), 'unexpected reference cases')
     expected = {**index['helper_sha256']['custom'], '--experimental-passive-scan': args.expected_sha256}
+    if args.entity_r44:
+        expected['--experimental-entity-traversal'] = args.entity_sha256
     for case in matrix['cases']:
         seed = case['seed']
         ref = refs[seed]
@@ -89,11 +99,11 @@ def prepare(args):
         flags = case['commands']['custom']
         helpers = matrix['helpers']['custom']
         actual = {flags[i - 1]: helpers[x] for i, x in enumerate(flags) if x in helpers}
-        require(actual == expected, 'helper set differs from the requested single R41 replacement')
+        require(actual == expected, 'helper set differs from the requested replacements')
     return matrix, refs, expected
 
 
-def check_case(out, matrix, case, ref, audit_only, expected_sha256):
+def check_case(out, matrix, case, ref, audit_only, expected_sha256, entity_sha256=None):
     directory = out / str(case['seed'])
     if not audit_only:
         directory.mkdir()
@@ -114,6 +124,11 @@ def check_case(out, matrix, case, ref, audit_only, expected_sha256):
     require(a['raw_sha256']['inputs.jsonl'] == b['raw_sha256']['inputs.jsonl']
             and a['raw_native'] == b['raw_native'] == case['casts'], 'input bytes changed')
     require(b['runtime_tables_sha256'] == ref['runtime_tables_sha256'], 'wrong runtime or tables')
+    if entity_sha256:
+        node = b['optimization']
+        while node and node.get('helper_sha256') != entity_sha256:
+            node = node.get('other_optimizations')
+        require(node, 'R44 entity library is not active')
     optimization = b['optimization']
     while optimization and optimization['name'] != 'direct_native_passive_entry_scan':
         optimization = optimization.get('other_optimizations')
@@ -142,6 +157,8 @@ def main():
     p.add_argument('--local-root', type=Path, required=True)
     p.add_argument('--output', type=Path)
     p.add_argument('--passive', type=Path)
+    p.add_argument('--entity-r44', type=Path, help='Additionally replace the live entity iterator')
+    p.add_argument('--entity-sha256', type=str.lower)
     p.add_argument('--expected-sha256', type=str.lower, default=EXPECTED_DLL,
                    help='exact digest of an explicit --passive build, defaults to the published R41 digest')
     p.add_argument('--cpu', type=int, default=6)
@@ -153,6 +170,10 @@ def main():
         p.error('--expected-sha256 must be a 64-digit hexadecimal SHA-256')
     if args.expected_sha256 != EXPECTED_DLL and args.passive is None:
         p.error('a non-default digest requires an explicit --passive path')
+    if (args.entity_r44 is None) != (args.entity_sha256 is None):
+        p.error('--entity-r44 and --entity-sha256 must be provided together')
+    if args.entity_r44 and not args.output:
+        p.error('R44 requires an explicit --output directory')
     args.output = (args.output or args.local_root / 'r41-eq').resolve()
     R40['BENCH']['pin'](args.cpu)
     matrix, refs, helpers = prepare(args)
@@ -163,7 +184,8 @@ def main():
         args.output.mkdir(parents=True, exist_ok=False)
         write(args.output / 'matrix.json', matrix)
     evidence = dict(matched=False, cpu=args.cpu, reference_index_sha256=digest(INDEX),
-                    protocol='Standalone native-direct, pinned R40 native logs vs passive41 and fast observations',
+                    protocol=('Standalone native-direct, pinned R40 native logs vs live schedule, passive and fast observations'
+                              if args.entity_r44 else 'Standalone native-direct, pinned R40 native logs vs passive41 and fast observations'),
                     original_exe_loaded=False, unity_player_loaded=False,
                     runner_sha256=matrix['pinned'][str(R40['RUNNER'])],
                     verifier_sha256=matrix['pinned'][str(R40['VERIFY'])],
@@ -172,7 +194,8 @@ def main():
         seed = case['seed']
         print(f'Checking {seed}', flush=True)
         try:
-            row = check_case(args.output, matrix, case, refs[seed], args.audit_only, args.expected_sha256)
+            row = check_case(args.output, matrix, case, refs[seed], args.audit_only, args.expected_sha256,
+                             args.entity_sha256)
             evidence['cases'].append(row)
             print(seed, row['states'], row['coverage'], row['decompressed_sha256'], flush=True)
         except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as exc:
