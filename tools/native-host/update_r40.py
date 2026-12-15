@@ -42,6 +42,12 @@ def series_flags(group, args):
         if args.passive_r40 and passive.read_bytes() == args.passive_r40.read_bytes():
             raise ValueError('R41 and R40 library images must differ')
         group = 'both'
+    if group == 'dirty45':
+        lib = args.dirty_r45
+        if not lib or b'ba_dirty_mark_r45' not in lib.read_bytes():
+            raise ValueError('Supply --dirty-r45 with the matching offline library')
+        argv += ['--experimental-dirty-r45', str(lib.resolve(strict=True))]
+        group = 'both'
     streaming = group == 'stream44'
     selected = options('both' if streaming else group, args.helpers, args.entity_batch, passive)
     if streaming:

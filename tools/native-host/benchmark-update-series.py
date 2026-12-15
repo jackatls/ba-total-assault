@@ -117,16 +117,25 @@ def run(args):
         manifest = read(path / 'manifest.json')
         files = sorted((Path(f['path']).name, f['sha256']) for f in manifest)
         libraries = {name: sha for name, sha in files if name.endswith(('.dll', '.dat'))}
+        if group == 'dirty45':
+            lib = args.dirty_r45.resolve()
+            expected = digest(lib.read_bytes())
+            require(libraries.get(lib.name) == expected, 'Dirty-mark library mismatch')
+            for i in range(args.repeat):
+                worker = path if args.repeat == 1 else path / f'run-{i+1:03}'
+                mark = read(worker / 'report.json')['dirty_r45']
+                require(mark['batches'] > 0 and mark['sha256'] == expected and mark['deferred'],
+                        'Missing dirty-mark optimization or incorrect collector mode')
         if group == 'stream44':
             lib = args.entity_r44.resolve()
             require(libraries.get(lib.name) == digest(lib.read_bytes()), 'Live schedule library mismatch')
-        if group in R40 or group in ('host', 'stream44', 'r41', 'history', 'enums'):
+        if group in R40 or group in ('host', 'stream44', 'dirty45', 'r41', 'history', 'enums'):
             path_used = Path(flags[flags.index('--experimental-passive-scan') + 1])
             require(libraries.get(path_used.name) == digest(path_used.read_bytes()), 'Passive library mismatch')
         rows = [sample(path if args.repeat == 1 else path / f'run-{i+1:03}', args, i)
                 for i in range(args.repeat)]
         for row in rows:
-            require(row['metadata'].get('fast', False) == (group in ('observe', 'both', 'stream44', 'r41', 'history', 'enums')),
+            require(row['metadata'].get('fast', False) == (group in ('observe', 'both', 'stream44', 'dirty45', 'r41', 'history', 'enums')),
                     'Fast observation mismatch')
             history = row['metadata'].get('history')
             enums = row['metadata'].get('enums')
@@ -165,6 +174,7 @@ if __name__ == '__main__':
     p.add_argument('--entity-r44', type=Path, help='R44 streaming entity traversal with fresh schedule reads')
     p.add_argument('--passive-r41', type=Path, help='Non-diagnostic R41 candidate for comparisons with both')
     p.add_argument('--plan', type=Path, default=HERE / 'examples/geburah-torment-best-axis.json')
+    p.add_argument('--dirty-r45', type=Path, help='R45 collector mark optimization')
     p.add_argument('--seed', type=int, default=371)
     p.add_argument('--frames', type=int, default=7200)
     p.add_argument('--casts', type=int)
@@ -172,5 +182,5 @@ if __name__ == '__main__':
     p.add_argument('--repeat', type=int, default=4)
     p.add_argument('--checkpoint', type=int, default=600)
     p.add_argument('--rich', action='store_true')
-    p.add_argument('--order', nargs='+', choices=(*GROUPS, 'stream44', 'r41', 'history', 'enums'), default=['legacy', 'host', 'host', 'legacy'])
+    p.add_argument('--order', nargs='+', choices=(*GROUPS, 'stream44', 'dirty45', 'r41', 'history', 'enums'), default=['legacy', 'host', 'host', 'legacy'])
     run(p.parse_args())

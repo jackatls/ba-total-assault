@@ -663,6 +663,16 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
     started = time.perf_counter()
     reuse_data = runtime is not None
     runtime = runtime or host.Runtime(args.game.resolve(), cache_api=args.api_cache)
+    dirty_path = getattr(args, 'experimental_dirty_r45', None)
+    dirty = None
+    dirty_batches = 0
+    if dirty_path:
+        if args.engine not in ('native-direct', 'native-profile') or args.checkpoint_frames > 600:
+            raise ValueError('Dirty R45 requires direct offline batches of at most 600 frames')
+        if not reuse_data:
+            from native_dirty_r45 import DirtyWindow
+            runtime.dirty_window = DirtyWindow(runtime, args.game, dirty_path)
+        dirty = runtime.dirty_window
     status_query = getattr(args, 'experimental_status_query', None)
     if status_query and not reuse_data:
         from native_update import install_status_query
@@ -920,7 +930,11 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
                 if controls.next_frame is not None:
                     advance_count = min(advance_count, max(1, controls.next_frame - frame))
                 if batch:
-                    advanced = batch.advance(advance_count)
+                    if dirty:
+                        advanced = dirty.advance(batch, advance_count, gc_window is not None)
+                        dirty_batches += 1
+                    else:
+                        advanced = batch.advance(advance_count)
                     updates += advanced.advanced
                     remaining -= advanced.advanced
                     if advanced.finished:
@@ -979,6 +993,8 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
                   timing_is_diagnostic=args.engine == 'native-profile' or args.profile_wait or args.trace or batch_counts is not None
                                        or getattr(obs, 'history_shadow', False),
                   entity_batch=batch_counts,
+                  dirty_r45=(dict(sha256=dirty.sha, batches=dirty_batches, deferred=gc_window is not None)
+                             if dirty else None),
                   native_roots=dict(retained=len(runtime.handles), released_observations=released_roots,
                                     round_baseline=round_root_mark, before_battle_release=roots_before_release,
                                     released_battle=released_battle_roots, release_battle_roots=args.release_battle_roots,
@@ -1016,6 +1032,8 @@ if __name__ == '__main__':
                         help='Read live native List count and accepted tail between full checkpoints')
     parser.add_argument('--experimental-observation-metadata', action='store_true',
                         help='Cache only IL2CPP class metadata for the current battle')
+    parser.add_argument('--experimental-dirty-r45', type=Path, metavar='DLL',
+                        help='Offline experiment reusing already set page marks inside collection-free batches')
     parser.add_argument('--experimental-enum-labels', choices=('shadow', 'live'),
                         help='Reuse enum names for repeated class/value pairs under fast observation')
     parser.add_argument('--experimental-history', choices=('shadow', 'live'),
@@ -1101,7 +1119,7 @@ if __name__ == '__main__':
                                      args.experimental_passive_scan, args.experimental_aura_effect_scan,
                                      args.experimental_effect_constraints, args.experimental_late_expiry,
                                      args.experimental_skill_miss, args.experimental_coroutine_cleanup,
-                                     args.experimental_effect_compaction) if path),
+                                     args.experimental_effect_compaction, args.experimental_dirty_r45) if path),
                  *data_files(args),
                  *sorted(args.game.rglob('*')), *sorted(Path(__file__).parent.glob('*.py'))]
         manifest = [{'path': str(path.resolve()), 'bytes': path.stat().st_size,

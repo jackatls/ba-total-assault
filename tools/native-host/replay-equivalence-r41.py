@@ -52,13 +52,18 @@ def prepare(args):
             and b'ba_passive_r41_counts' not in image and b'ba_passive_r40_counts' not in image,
             'expected a non-diagnostic passive helper')
     extra = []
+    if args.dirty_r45:
+        lib = args.dirty_r45.resolve(strict=True)
+        require(digest(lib) == args.dirty_sha256 and b'ba_dirty_mark_r45' in lib.read_bytes(),
+                'wrong R45 dirty library')
+        extra.extend(['--experimental-dirty-r45', str(lib)])
     if args.entity_r44:
         traversal = args.entity_r44.resolve(strict=True)
         require(digest(traversal) == args.entity_sha256, 'wrong R44 entity library')
         data = traversal.read_bytes()
         require(b'ba_live_schedule_revision' in data and b'ba_read_phase_ticks' not in data,
                 'expected non-diagnostic R44 live schedule')
-        extra = ['--experimental-entity-traversal', str(traversal)]
+        extra.extend(['--experimental-entity-traversal', str(traversal)])
     config = R40['parse'](['--local-root', str(root), '--cpu', str(args.cpu), *extra,
                            '--output', str(args.output), '--candidate', 'custom',
                            '--experimental-passive-scan', str(library), '--experimental-fast-observation'])
@@ -70,6 +75,8 @@ def prepare(args):
     expected = {**index['helper_sha256']['custom'], '--experimental-passive-scan': args.expected_sha256}
     if args.entity_r44:
         expected['--experimental-entity-traversal'] = args.entity_sha256
+    if args.dirty_r45:
+        expected['--experimental-dirty-r45'] = args.dirty_sha256
     for case in matrix['cases']:
         seed = case['seed']
         ref = refs[seed]
@@ -134,6 +141,13 @@ def check_case(out, matrix, case, ref, audit_only, expected_sha256, entity_sha25
         optimization = optimization.get('other_optimizations')
     require(optimization and optimization['helper_sha256'] == expected_sha256, 'wrong passive helper active')
     reports = [read(Path(side['path']) / 'report.json') for side in (a, b)]
+    dirty = reports[1].get('dirty_r45')
+    if '--experimental-dirty-r45' in case['commands']['custom']:
+        lib = case['commands']['custom'][case['commands']['custom'].index('--experimental-dirty-r45') + 1]
+        require(dirty and dirty['batches'] > 0 and dirty['sha256'] == matrix['helpers']['custom'][lib]
+                and dirty['deferred'] == case['defer_native_gc'], 'R45 page-mark helper is inactive')
+    else:
+        require(not dirty, 'unexpected R45 optimization')
     hashes = [hashlib.sha256(json.dumps(r['casts'], sort_keys=True, allow_nan=False).encode()).hexdigest()
               for r in reports]
     require(hashes[0] == hashes[1], 'accepted cast trace changed')
@@ -148,7 +162,7 @@ def check_case(out, matrix, case, ref, audit_only, expected_sha256, entity_sha25
                 observations=b['observations'], boss_final=b['boss_final'], skill_polling=b['skill_polling'],
                 observation_metadata=b['observation_metadata'], accepted_casts_sha256=hashes[1],
                 decompressed_sha256=b['decompressed_sha256'], native_raw_sha256=a['raw_sha256'],
-                candidate_raw_sha256=b['raw_sha256'])
+                candidate_raw_sha256=b['raw_sha256'], **({'dirty_r45': dirty} if dirty else {}))
 
 
 def main():
@@ -159,6 +173,8 @@ def main():
     p.add_argument('--passive', type=Path)
     p.add_argument('--entity-r44', type=Path, help='Additionally replace the live entity iterator')
     p.add_argument('--entity-sha256', type=str.lower)
+    p.add_argument('--dirty-r45', type=Path)
+    p.add_argument('--dirty-sha256', type=str.lower)
     p.add_argument('--expected-sha256', type=str.lower, default=EXPECTED_DLL,
                    help='exact digest of an explicit --passive build, defaults to the published R41 digest')
     p.add_argument('--cpu', type=int, default=6)
@@ -172,6 +188,9 @@ def main():
         p.error('a non-default digest requires an explicit --passive path')
     if (args.entity_r44 is None) != (args.entity_sha256 is None):
         p.error('--entity-r44 and --entity-sha256 must be provided together')
+    if args.dirty_r45 or args.dirty_sha256:
+        if not (args.dirty_r45 and args.dirty_sha256 and args.output) or args.entity_r44:
+            p.error('Provide --dirty-r45, --dirty-sha256 and --output separately from R44')
     if args.entity_r44 and not args.output:
         p.error('R44 requires an explicit --output directory')
     args.output = (args.output or args.local_root / 'r41-eq').resolve()
@@ -184,7 +203,9 @@ def main():
         args.output.mkdir(parents=True, exist_ok=False)
         write(args.output / 'matrix.json', matrix)
     evidence = dict(matched=False, cpu=args.cpu, reference_index_sha256=digest(INDEX),
-                    protocol=('Standalone native-direct, pinned R40 native logs vs live schedule, passive and fast observations'
+                    protocol=('Pinned R40 native logs vs R45 dirty marks, passive and fast observations'
+                              if args.dirty_r45 else
+                              'Standalone native-direct, pinned R40 native logs vs live schedule, passive and fast observations'
                               if args.entity_r44 else 'Standalone native-direct, pinned R40 native logs vs passive41 and fast observations'),
                     original_exe_loaded=False, unity_player_loaded=False,
                     runner_sha256=matrix['pinned'][str(R40['RUNNER'])],
