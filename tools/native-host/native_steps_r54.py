@@ -37,6 +37,9 @@ def install(runtime,game,path):
                 C.string_at(base+site+WINDOW-5,5)!=relative_call(site+WINDOW-5,0x6dc88f0)):
             raise RuntimeError('Unexpected coroutine loop, image or unwind metadata')
     lib=C.CDLL(str(path.resolve(strict=True)))
+    if hasattr(lib,'ba_bind_timers69'):
+        from native_timers_r69 import verify_bind
+        verify_bind(lib,base)
     bind=lib.ba_bind_steps54_v2
     bind.argtypes,bind.restype=[P,P,P],C.c_int
     if not bind(base,base+0x4a9000,base+0x4a9000+0xab8f295):

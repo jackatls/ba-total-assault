@@ -1134,6 +1134,9 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
     templates = getattr(runtime, 'templates_r52', None)
     template_report = templates.report() if templates else None
     steps_report = getattr(runtime, 'steps54_report', None)
+    if hasattr(getattr(runtime, 'steps54_lib', None), 'ba_read_timers69'):
+        from native_timers_r69 import report as timer_report
+        steps_report = dict(steps_report, timers=timer_report(runtime.steps54_lib))
     steps_trace = None
     if getattr(getattr(runtime, 'coroutine_cleanup', None), 'ba_trace54', None):
         from native_steps_r54 import trace as trace_steps

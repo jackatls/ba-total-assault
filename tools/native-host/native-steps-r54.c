@@ -131,6 +131,9 @@ static inline Byte *resume(Result *result,int32_t i, Byte *entry,size_t next) {
     return entry;  /* Both RAX and RBX carry this on native resumption. */
 }
 
+#ifdef BA_STEP_TIMERS
+#include "native-timers-r69.h"
+#endif
 static inline Byte *step(Result *result,Byte *manager,int32_t i,bool late) {
     Byte *phase=pointer_at(image,LATE);
     Byte *wait=pointer_at(image,WAIT);
@@ -173,6 +176,9 @@ static inline Byte *step(Result *result,Byte *manager,int32_t i,bool late) {
 #ifdef BA_STEP_TRACE
         count_move(methods,late);
 #endif
+#ifdef BA_STEP_TIMERS
+        if (late && timer69(entry,iter,methods,value)) { INC(ASSIGNED); continue; }
+#endif
         if (!((Move)pointer_at(methods,0))(iter,pointer_at(methods,8))) {
             INC(COMPLETE);
             return resume(result,i,entry,late?0x15ec835:0x15ebe85);
@@ -208,6 +214,9 @@ __declspec(dllexport) Byte *ba_late54(Result *result,Byte *manager,int32_t index
 }
 __declspec(dllexport) int ba_bind_steps54_v2(Byte *base,Byte *lo,Byte *hi) {
     if (!base || !lo || (uintptr_t)hi<=(uintptr_t)lo+5 || text_lo) return 0;
+#ifdef BA_STEP_TIMERS
+    if (checked69!=base) return 0;
+#endif
     image=base;
     text_lo=lo;
     text_hi=hi;
