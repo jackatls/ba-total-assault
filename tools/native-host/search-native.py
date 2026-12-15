@@ -34,7 +34,7 @@ def evaluate(job):
     global RUNTIME, RUNNER, RUNTIME_KEY
     settings = search_options(job.get('update_profile', 'native'), job.get('helpers'),
                               job.get('entity_batch'), job.get('passive_r40'),
-                              job.get('query_r51'), job.get('reader_r49'), job.get('templates_r52'))
+                              job.get('query_r51'), job.get('reader_r49'), job.get('templates_r52'), job.get('steps_r54'))
     key = (str(Path(job['game']).resolve()), str(Path(job['data']).resolve()), tuple(settings.items()))
     if RUNTIME_KEY is not None and key != RUNTIME_KEY:
         raise RuntimeError('A persistent worker cannot change runtime, data or Update profile')
@@ -107,11 +107,12 @@ def main():
     parser.add_argument('--defer-native-gc', action='store_true', help='Defer collection during battle and include collection time in candidate timing')
     parser.add_argument('--experimental-indexed-uses', action='store_true', help='Poll native cost-use count and tail between checkpoints')
     parser.add_argument('--experimental-observation-metadata', action='store_true', help='Cache observation metadata within each battle')
-    parser.add_argument('--update-profile', choices=(*GROUPS, 'query51', 'joint51', 'templates52'), default='native',
+    parser.add_argument('--update-profile', choices=(*GROUPS, 'query51', 'joint51', 'templates52', 'steps54'), default='native',
                         help='Opt into a benchmarked set of offline helpers')
-    parser.add_argument('--query-r51', type=Path, help='Live queries for query51, joint51 and templates52')
-    parser.add_argument('--reader-r49', type=Path, help='Compiled reader for joint51 and templates52')
+    parser.add_argument('--query-r51', type=Path, help='Live queries for query51, joint51, templates52 and steps54')
+    parser.add_argument('--reader-r49', type=Path, help='Compiled reader for joint51, templates52 and steps54')
     parser.add_argument('--templates-r52', type=Path, help='R52 effect templates on top of joint51')
+    parser.add_argument('--steps-r54', type=Path, help='R54 live coroutine iteration on joint51')
     parser.add_argument('--helpers', type=Path, help='Directory with compiled ba-*.dll helpers')
     parser.add_argument('--passive-r40', type=Path, help='Non-diagnostic DLL for passive/both profiles')
     parser.add_argument('--entity-batch', type=Path, help='Versioned entity helper DLL for the batch Update profile')
@@ -127,7 +128,7 @@ def main():
     if args.defer_native_gc and args.checkpoint > 600:
         parser.error('Deferred native GC requires checkpoints at most 600 frames apart')
     settings = search_options(args.update_profile, args.helpers, args.entity_batch, args.passive_r40,
-                              args.query_r51, args.reader_r49, args.templates_r52)
+                              args.query_r51, args.reader_r49, args.templates_r52, args.steps_r54)
     if settings and args.engine != 'native-direct':
         parser.error('Update profiles require native-direct')
     if args.method != 'batch' and (args.genomes or args.count < 256 or not 0 <= args.refine_budget <= args.count-256):
@@ -164,6 +165,7 @@ def main():
             query_r51=str(args.query_r51.resolve()) if args.query_r51 else None,
             reader_r49=str(args.reader_r49.resolve()) if args.reader_r49 else None,
             templates_r52=str(args.templates_r52.resolve()) if args.templates_r52 else None,
+            steps_r54=str(args.steps_r54.resolve()) if args.steps_r54 else None,
             output=str((args.output / folder).resolve()), seed=seed, genome=genome,
             full=args.full, checkpoint=args.checkpoint, engine=args.engine, objective=args.objective,
             defer_native_gc=args.defer_native_gc, experimental_indexed_uses=args.experimental_indexed_uses,

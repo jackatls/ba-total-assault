@@ -39,6 +39,34 @@ class QueryProfiles(TestCase):
                     result.append(str(value))
             self.assertCountEqual(result,series_flags(profile,a))
 
+    def test_steps_flags(self):
+        a=self.args
+        a.steps_r54=a.helpers/'steps54.dll'
+        a.steps_r54.write_bytes(b'ba_update54 ba_late54 ba_bind_steps54_v2')
+        opts=search_options('steps54',a.helpers,None,a.passive_r40,a.query_r51,
+                            a.reader_r49,steps=a.steps_r54)
+        self.assertEqual(opts['experimental_steps_r54'],a.steps_r54.resolve())
+        self.assertNotIn('experimental_templates_r52',opts)
+        expected=[]
+        for key,value in opts.items():
+            expected.append('--'+key.replace('_','-'))
+            if isinstance(value,Path):
+                expected.append(str(value))
+        self.assertCountEqual(expected,series_flags('steps54',a))
+        self.assertRaises(ValueError,search_options,'joint51',a.helpers,None,a.passive_r40,
+                          a.query_r51,a.reader_r49,steps=a.steps_r54)
+        self.assertRaises(ValueError,search_options,'steps54',a.helpers,None,a.passive_r40,
+                          a.query_r51,a.reader_r49,a.helpers/'templates52.dll',a.steps_r54)
+
+    def test_steps_reject_incompatible_or_diagnostic(self):
+        a=self.args
+        a.steps_r54=a.helpers/'test.dll'
+        for extra in (b'', b'_v2 ba_trace54'):
+            a.steps_r54.write_bytes(b'ba_update54 ba_late54 ba_bind_steps54'+extra)
+            self.assertRaises(ValueError,series_flags,'steps54',a)
+            self.assertRaises(ValueError,search_options,'steps54',a.helpers,None,a.passive_r40,
+                              a.query_r51,a.reader_r49,steps=a.steps_r54)
+
     def test_template_flags(self):
         a=self.args
         a.templates_r52=a.helpers/'templates52.dll'

@@ -50,7 +50,21 @@ def template_library(path):
     return lib
 
 
-def search_options(group, helpers=None, batch=None, passive=None, query=None, reader=None, templates=None):
+def steps_library(path):
+    lib = Path(path).resolve(strict=True) if path else None
+    data = lib.read_bytes() if lib else b''
+    if any(marker not in data for marker in (b'ba_update54', b'ba_late54', b'ba_bind_steps54_v2')) or b'ba_trace54' in data:
+        raise ValueError('R54 requires the non-diagnostic coroutine iteration library')
+    return lib
+
+
+def search_options(group, helpers=None, batch=None, passive=None, query=None, reader=None, templates=None, steps=None):
+    if group == 'steps54':
+        selected = search_options('joint51', helpers, batch, passive, query, reader, templates)
+        selected['experimental_steps_r54'] = steps_library(steps)
+        return selected
+    if steps:
+        raise ValueError('Choose steps54 to use the coroutine helper')
     if group == 'templates52':
         selected = search_options('joint51', helpers, batch, passive, query, reader)
         selected['experimental_templates_r52'] = template_library(templates)
@@ -89,6 +103,9 @@ def series_flags(group, args):
         group = 'both'
     if group == 'templates52':
         argv += ['--experimental-templates-r52', str(template_library(args.templates_r52))]
+        group = 'joint51'
+    if group == 'steps54':
+        argv += ['--experimental-steps-r54', str(steps_library(args.steps_r54))]
         group = 'joint51'
     live = group in ('query51', 'joint51')
     if live:

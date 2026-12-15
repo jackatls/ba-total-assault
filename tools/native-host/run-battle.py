@@ -685,6 +685,10 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
             from native_dirty_r45 import DirtyWindow
             runtime.dirty_window = DirtyWindow(runtime, args.game, dirty_path)
         dirty = runtime.dirty_window
+    steps_path = getattr(args, 'experimental_steps_r54', None)
+    if steps_path and not reuse_data:
+        from native_steps_r54 import install
+        install(runtime, args.game, steps_path)
     templates_path = getattr(args, 'experimental_templates_r52', None)
     if templates_path and not reuse_data:
         from native_templates_r52 import TemplateQueries
@@ -994,6 +998,11 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
     query_report = queries.report() if queries else None
     templates = getattr(runtime, 'templates_r52', None)
     template_report = templates.report() if templates else None
+    steps_report = getattr(runtime, 'steps54_report', None)
+    steps_trace = None
+    if getattr(getattr(runtime, 'coroutine_cleanup', None), 'ba_trace54', None):
+        from native_steps_r54 import trace as trace_steps
+        steps_trace = trace_steps(runtime.coroutine_cleanup, args.output)
     controls.finish()
     program_result = controller.finish(state) if controller is not None else None
     if controller is not None:
@@ -1031,7 +1040,9 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
                   timing_is_diagnostic=args.engine == 'native-profile' or args.profile_wait or args.trace or batch_counts is not None
                                        or getattr(obs, 'history_shadow', False) or hash_shadow
                                        or bool(query_report and query_report['shadow'])
-                                       or bool(template_report and template_report['shadow']),
+                                       or bool(template_report and template_report['shadow'])
+                                       or bool(steps_trace) or bool(steps_report and steps_report['diagnostic']),
+                  steps_r54=steps_report, steps_trace_r54=steps_trace,
                   templates_r52=template_report,
                   query_r51=query_report,
                   hash_r47=hash_report,
@@ -1080,6 +1091,8 @@ if __name__ == '__main__':
                         help='Memoize the exact pure hash service by content for one standalone round')
     parser.add_argument('--experimental-hash-shadow', action='store_true',
                         help='Recompute all R47 hits using the original service and compare')
+    parser.add_argument('--experimental-steps-r54', type=Path, metavar='DLL',
+                        help='R54 live reverse coroutine iteration')
     parser.add_argument('--experimental-templates-r52', type=Path, metavar='DLL',
                         help='R52 typed effect template lookups in the standalone worker')
     parser.add_argument('--experimental-reader-r49', type=Path, metavar='DLL',
@@ -1175,7 +1188,7 @@ if __name__ == '__main__':
                                      args.experimental_skill_miss, args.experimental_coroutine_cleanup,
                                      args.experimental_effect_compaction, args.experimental_dirty_r45,
                                      args.experimental_hash_r47, args.experimental_reader_r49,
-                                     args.experimental_templates_r52) if path),
+                                     args.experimental_templates_r52, args.experimental_steps_r54) if path),
                  *data_files(args),
                  *sorted(args.game.rglob('*')), *sorted(Path(__file__).parent.glob('*.py'))]
         manifest = [{'path': str(path.resolve()), 'bytes': path.stat().st_size,

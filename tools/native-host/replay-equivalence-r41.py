@@ -86,6 +86,11 @@ def prepare(args):
         lib = template_library(args.templates_r52)
         require(digest(lib) == args.templates_sha256, 'wrong R52 template helper')
         extra.extend(['--experimental-templates-r52', str(lib)])
+    if args.steps_r54:
+        from update_r40 import steps_library
+        lib = steps_library(args.steps_r54)
+        require(digest(lib) == args.steps_sha256, 'wrong R54 coroutine helper')
+        extra.extend(['--experimental-steps-r54', str(lib)])
     config = R40['parse'](['--local-root', str(root), '--cpu', str(args.cpu), *extra,
                            '--output', str(args.output), '--candidate', 'custom',
                            '--experimental-passive-scan', str(library), '--experimental-fast-observation'])
@@ -107,6 +112,8 @@ def prepare(args):
         expected['--experimental-status-query'] = args.query_sha256
     if args.templates_r52:
         expected['--experimental-templates-r52'] = args.templates_sha256
+    if args.steps_r54:
+        expected['--experimental-steps-r54'] = args.steps_sha256
     for case in matrix['cases']:
         seed = case['seed']
         ref = refs[seed]
@@ -187,6 +194,13 @@ def check_case(out, matrix, case, ref, audit_only, expected_sha256, entity_sha25
         require(not borrow, 'unexpected borrowed checkpoint reader')
     compiled = (borrow or {}).get('compiled')
     flags = case['commands']['custom']
+    steps = reports[1].get('steps_r54')
+    if '--experimental-steps-r54' in flags:
+        path = flags[flags.index('--experimental-steps-r54')+1]
+        require(steps==dict(sha256=matrix['helpers']['custom'][path],diagnostic=False)
+                and not reports[1].get('steps_trace_r54'), 'R54 coroutine helper inactive or diagnostic')
+    else:
+        require(not steps, 'unexpected coroutine step helper')
     templates = reports[1].get('templates_r52')
     if '--experimental-templates-r52' in flags:
         path = flags[flags.index('--experimental-templates-r52')+1]
@@ -229,6 +243,7 @@ def check_case(out, matrix, case, ref, audit_only, expected_sha256, entity_sha25
                 observation_metadata=b['observation_metadata'], accepted_casts_sha256=hashes[1],
                 decompressed_sha256=b['decompressed_sha256'], native_raw_sha256=a['raw_sha256'],
                 candidate_raw_sha256=b['raw_sha256'], **({'dirty_r45': dirty} if dirty else {}),
+                **({'steps_r54': steps} if steps else {}),
                 **({'templates_r52': templates} if templates else {}),
                 **({'query_r51': query} if query else {}),
                 **({'borrowed_checkpoint': borrow} if borrow else {}),
@@ -254,6 +269,8 @@ def main():
     p.add_argument('--query-sha256', type=str.lower)
     p.add_argument('--templates-r52', type=Path)
     p.add_argument('--templates-sha256', type=str.lower)
+    p.add_argument('--steps-r54', type=Path)
+    p.add_argument('--steps-sha256', type=str.lower)
     p.add_argument('--expected-sha256', type=str.lower, default=EXPECTED_DLL,
                    help='exact digest of an explicit --passive build, defaults to the published R41 digest')
     p.add_argument('--cpu', type=int, default=6)
@@ -267,6 +284,9 @@ def main():
         p.error('a non-default digest requires an explicit --passive path')
     if (args.entity_r44 is None) != (args.entity_sha256 is None):
         p.error('--entity-r44 and --entity-sha256 must be provided together')
+    if args.steps_r54 or args.steps_sha256:
+        if not (args.steps_r54 and args.steps_sha256 and args.query_r51 and args.reader_r49) or args.templates_r52:
+            p.error('R54 requires --steps-r54 and --steps-sha256 on joint51 alone')
     if args.templates_r52 or args.templates_sha256:
         if not (args.templates_r52 and args.templates_sha256 and args.query_r51 and args.reader_r49):
             p.error('R52 requires --templates-r52 and --templates-sha256 plus the joint51 configuration')
@@ -298,7 +318,9 @@ def main():
         args.output.mkdir(parents=True, exist_ok=False)
         write(args.output / 'matrix.json', matrix)
     evidence = dict(matched=False, cpu=args.cpu, reference_index_sha256=digest(INDEX),
-                    protocol=('Pinned R40 native logs vs R52 live template queries on joint51'
+                    protocol=('Pinned R40 native logs vs R54 live coroutine iteration on joint51'
+                              if args.steps_r54 else
+                              'Pinned R40 native logs vs R52 live template queries on joint51'
                               if args.templates_r52 else
                               'Pinned R40 native logs vs R51 live queries and R49 compiled reader'
                               if args.query_r51 and args.reader_r49 else
