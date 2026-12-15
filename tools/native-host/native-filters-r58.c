@@ -210,6 +210,9 @@ API int ba_bind_filters58(Ref base) {
 #include "native-dispatch-r72.h"
 #ifdef BA_IFACE73
 #include "native-interface-r73.h"
+#ifdef BA_TARGET76
+#include "native-target-r76.h"
+#endif
 #endif
 #endif
 #endif

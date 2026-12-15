@@ -745,6 +745,12 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
         if not reuse_data:
             from native_passive_r75 import install as install_passive75
             install_passive75(runtime,args.game)
+    if filters and hasattr(filters.lib,'ba_target76'):
+        if hasattr(filters.lib,'ba_only_census76') and args.engine!='native-profile':
+            raise ValueError('R76 allocation observer is diagnostic only')
+        if not reuse_data:
+            from native_target_r76 import install as install_target76
+            install_target76(runtime,args.game)
     if cond_path:
         if not combined67 or not pools or pools.trace:
             raise ValueError('R68 requires the combined67 profile')
@@ -1199,7 +1205,7 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
                                        or bool(query_report and query_report['shadow'])
                                        or bool(template_report and template_report['shadow'])
                                        or count_marks or bool(reserve and reserve.trace)
-                                       or bool(filters and (filters.trace or filters.rosters or filters.due or filters.route or filters.interface or filters.passive))
+                                       or bool(filters and (filters.trace or filters.rosters or filters.due or filters.route or filters.interface or filters.passive or filters.target))
                                        or bool(pools and pools.trace)
                                        or bool(stats61 and stats61.trace)
                                        or bool(aura62 and aura62.trace)
