@@ -48,6 +48,10 @@ class Filters:
             raise RuntimeError('R58 bind failed')
         self.trace=getattr(lib,'ba_trace58',None)
         self.rosters=None
+        self.due=None
+        if hasattr(lib,'ba_dots71'):
+            from native_due_r71 import setup
+            self.due=setup(lib,base,runtime.mark_window)
         if hasattr(lib,'ba_bind_rosters70'):
             from native_rosters_r70 import install
             self.rosters=install(lib,base,runtime.mark_window)
@@ -57,6 +61,9 @@ class Filters:
 
     def report(self):
         report=dict(sha256=self.sha,diagnostic=bool(self.trace))
+        if self.due:
+            from native_due_r71 import report as due_report
+            report.update(diagnostic=True,due=due_report(self.due))
         if self.rosters:
             from native_rosters_r70 import report as roster_report
             report.update(diagnostic=True,rosters=roster_report(self.rosters))

@@ -70,8 +70,8 @@ def check_pilot(root):
         same_counts(*summaries)
 
 
-def run(root,timer):
-    check_pilot(root)
+def run(root,timer,*,previous=None):
+    if previous is None: check_pilot(root)
     base=root.parent/'r67-combined'
     dest=root/'live'
     dest.mkdir()
@@ -96,7 +96,7 @@ def run(root,timer):
             worker=root/f'{i}-{j}-{arm}'
             src='0-1-A' if arm=='A' else '0-0-C'
             launch(base/(src+'.command.json'),worker,steps if arm!='A' else None,
-                   library if arm=='D' else None)
+                   library if arm=='D' else previous if arm=='C' else None)
             rows=[]
             for n in range(7):
                 d=worker/f'run-{n+1:03}'
@@ -104,8 +104,9 @@ def run(root,timer):
                 assert all(sample[k]==first[k] for k in ('checkpoints_sha256','inputs_sha256','casts_sha256'))
                 if arm!='A':
                     assert sample['steps_r54']==dict(diagnostic=False,sha256=digest(steps))
-                if arm=='D':
-                    assert sample['filters_r58']==dict(diagnostic=False,sha256=digest(library))
+                if arm=='D' or (arm=='C' and previous is not None):
+                    expected=library if arm=='D' else previous
+                    assert sample['filters_r58']==dict(diagnostic=False,sha256=digest(expected))
                 rows.append(sample)
             B['save'](worker/'samples.json',rows)
             print(i,j,arm,[round(r['total_ms'],3) for r in rows],flush=True)

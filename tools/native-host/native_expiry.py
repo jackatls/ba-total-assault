@@ -26,13 +26,16 @@ def install_expiry(runtime, game, library):
     bind(base)
     kernel = C.WinDLL('kernel32', use_last_error=True)
     page = allocate_near_image(kernel, base)
+    from native_due_r71 import library as due_library
+    due=due_library(runtime)
     stubs = {}
     # These leaf jumps preserve the original return address. The helper
     # DLL supplies unwind information for its own stack frames.
     for _, _, name in CALLS:
         if name not in stubs:
             stub = page + len(stubs) * 16
-            code = jump(C.cast(getattr(helper, name), P).value)
+            target = due.ba_dots71 if due and name=='ba_remove_expired_dots' else getattr(helper,name)
+            code = jump(C.cast(target, P).value)
             C.memmove(stub, code, len(code))
             stubs[name] = stub
 

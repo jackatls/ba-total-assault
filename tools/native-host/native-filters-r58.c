@@ -204,4 +204,7 @@ API int ba_bind_filters58(Ref base) {
 
 #ifdef BA_ROSTERS
 #include "native-rosters-r70.h"
+#ifdef BA_DUE71
+#include "native-due-r71.h"
+#endif
 #endif

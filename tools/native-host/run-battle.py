@@ -1180,7 +1180,7 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
                                        or bool(query_report and query_report['shadow'])
                                        or bool(template_report and template_report['shadow'])
                                        or count_marks or bool(reserve and reserve.trace)
-                                       or bool(filters and (filters.trace or filters.rosters)) or bool(pools and pools.trace)
+                                       or bool(filters and (filters.trace or filters.rosters or filters.due)) or bool(pools and pools.trace)
                                        or bool(stats61 and stats61.trace)
                                        or bool(aura62 and aura62.trace)
                                        or bool(iter64 and iter64.trace)

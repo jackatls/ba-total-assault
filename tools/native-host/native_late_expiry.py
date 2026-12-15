@@ -45,7 +45,12 @@ def install_late_expiry(runtime, game, library):
 
     # Preserve the original address local and capture the same reference on the stack.
     capture = bytes.fromhex('488975a0 488d45a0 488945e8')
-    capture += relative_branch(b'\xe9', capture_site + len(capture), base + CAPTURE_RESUME)
+    from native_due_r71 import library as due_library, capture71
+    due=due_library(runtime)
+    if due:
+        capture=capture71(capture_site,base+CAPTURE_RESUME,base,C.cast(due.ba_first71,P).value,capture)
+    else:
+        capture += relative_branch(b'\xe9', capture_site + len(capture), base + CAPTURE_RESUME)
     create = b'\x48\x8b\x4d\xa0' + relative_call(create_site + 4, page) + b'\x48\x85\xc0'
     create += relative_branch(b'\x0f\x84', create_site + len(create), base + RAISE_NULL)
     create += b'\x48\x89\xc6'

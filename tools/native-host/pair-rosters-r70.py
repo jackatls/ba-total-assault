@@ -15,7 +15,29 @@ S=runpy.run_path(str(HERE/'summarize-r52.py'))
 ORDERS=('A'+'ABBA'*4,'B'+'BAAB'*4)
 
 
-def run(root,baseline,collect=False):
+def prepare_worker(source,order):
+    anchor="""            runtime.filters58 = Filters(runtime, args.game, filter_path)
+        filters = runtime.filters58"""
+    assert source.count(anchor)==1
+    source=source.replace(anchor,f"""            from native_rosters_r70 import SITES
+            regions=[(runtime.dll._handle+site,end-site) for site,end,*_ in SITES]
+            before=[C.string_at(a,n) for a,n in regions]
+            runtime.filters58 = Filters(runtime, args.game, filter_path)
+            after=[C.string_at(a,n) for a,n in regions]
+            assert all(a!=b for a,b in zip(before,after,strict=True))
+            assert not runtime.filters58.trace and not runtime.filters58.rosters
+            runtime.pair70=iter({order!r}),regions,{{'A':before,'B':after}}
+        modes,regions,variants=runtime.pair70
+        mode70=next(modes)
+        from native_update import write_code
+        for (addr,n),value in zip(regions,variants[mode70],strict=True):
+            write_code(addr,value)
+            assert C.string_at(addr,n)==value
+        filters=runtime.filters58""")
+    return source
+
+
+def run(root,baseline,collect=False,*,prepare=prepare_worker):
     if not collect:
         B['pin'](10)
         root.mkdir()
@@ -33,24 +55,7 @@ def run(root,baseline,collect=False):
                 shutil.copyfile(f,folder/f.name)
         script=folder/'run-battle.py'
         source=(HERE/'run-battle.py').read_text('utf8')
-        anchor="""            runtime.filters58 = Filters(runtime, args.game, filter_path)
-        filters = runtime.filters58"""
-        assert source.count(anchor)==1
-        source=source.replace(anchor,f"""            from native_rosters_r70 import SITES
-            regions=[(runtime.dll._handle+site,end-site) for site,end,*_ in SITES]
-            before=[C.string_at(a,n) for a,n in regions]
-            runtime.filters58 = Filters(runtime, args.game, filter_path)
-            after=[C.string_at(a,n) for a,n in regions]
-            assert all(a!=b for a,b in zip(before,after,strict=True))
-            assert not runtime.filters58.trace and not runtime.filters58.rosters
-            runtime.pair70=iter({order!r}),regions,{{'A':before,'B':after}}
-        modes,regions,variants=runtime.pair70
-        mode70=next(modes)
-        from native_update import write_code
-        for (addr,n),value in zip(regions,variants[mode70],strict=True):
-            write_code(addr,value)
-            assert C.string_at(addr,n)==value
-        filters=runtime.filters58""")
+        source=prepare(source,order)
         anchor='                  filters_r58=filters.report() if filters else None,'
         assert source.count(anchor)==1
         source=source.replace(anchor,anchor+' pair_mode70=mode70,')
