@@ -1162,6 +1162,9 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
     if hasattr(getattr(runtime, 'steps54_lib', None), 'ba_read_timers69'):
         from native_timers_r69 import report as timer_report
         steps_report = dict(steps_report, timers=timer_report(runtime.steps54_lib))
+        if hasattr(runtime.steps54_lib, 'ba_counts77'):
+            from native_chains_r77 import report as report77
+            steps_report = dict(steps_report, chains=report77(runtime.steps54_lib))
     steps_trace = None
     if getattr(getattr(runtime, 'coroutine_cleanup', None), 'ba_trace54', None):
         from native_steps_r54 import trace as trace_steps

@@ -40,6 +40,9 @@ def install(runtime,game,path):
     if hasattr(lib,'ba_bind_timers69'):
         from native_timers_r69 import verify_bind
         verify_bind(lib,base)
+    if hasattr(lib,'ba_bind_chains77'):
+        from native_chains_r77 import bind_chains
+        bind_chains(lib,runtime)
     bind=lib.ba_bind_steps54_v2
     bind.argtypes,bind.restype=[P,P,P],C.c_int
     if not bind(base,base+0x4a9000,base+0x4a9000+0xab8f295):

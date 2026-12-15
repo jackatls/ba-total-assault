@@ -16,7 +16,7 @@ CASES={'10124':('all-multifloor-highest-reference-02','all-mode-observed-data-09
 ARMS=('native','shadow','fast')
 
 
-def command(root,stage,arm,dest):
+def command(root,stage,arm,dest,*,timer_probe=False):
     local=root.parent
     source,data=CASES[stage]
     case=local/source/stage
@@ -29,8 +29,14 @@ def command(root,stage,arm,dest):
                    '--queues','--boss-state']
     else:
         cmd.remove('--ground-visual-directions')
-        cmd[cmd.index('--experimental-filters-r58')+1]=str(root/'pilot'/(arm+'.dll'))
-        cmd[cmd.index('--experimental-steps-r54')+1]=str(root/'live/steps54.dll')
+        if timer_probe:
+            dll=str(root/'pilot'/(arm+'.dll'))
+            cmd[cmd.index('--experimental-filters-r58')+1]=str(root/'live/filters58.dll')
+            cmd[cmd.index('--experimental-steps-r54')+1]=dll
+            if arm=='shadow': cmd[cmd.index('--experimental-coroutine-cleanup')+1]=dll
+        else:
+            cmd[cmd.index('--experimental-filters-r58')+1]=str(root/'pilot'/(arm+'.dll'))
+            cmd[cmd.index('--experimental-steps-r54')+1]=str(root/'live/steps54.dll')
     for key,val in [('game',local/'all-mode-runtime-01'),('data-dir',local/data),
                     ('fixture',case/'fixture.json'),('plan',case/'plan.json'),
                     ('seed',371),('output',dest)]:
@@ -39,7 +45,7 @@ def command(root,stage,arm,dest):
     return cmd
 
 
-def run(root,stages):
+def run(root,stages,*,timer_probe=False):
     b=runpy.run_path(str(HERE/'benchmark-update-series.py'))
     b['pin'](8)
     for stage in stages:
@@ -47,7 +53,7 @@ def run(root,stages):
         directory.mkdir(parents=True,exist_ok=True)
         for arm in ARMS:
             dest=directory/arm
-            cmd=command(root,stage,arm,dest)
+            cmd=command(root,stage,arm,dest,timer_probe=timer_probe)
             if dest.exists():
                 assert read(dest.with_suffix('.command.json'))==cmd and read(dest/'report.json')['completed']
                 continue
@@ -57,14 +63,14 @@ def run(root,stages):
             print(stage,arm,read(dest/'report.json')['updates'],flush=True)
 
 
-def gather(root):
+def gather(root,*,timer_probe=False):
     rows={}
     for stage in CASES:
         rows[stage]={}
         for arm in ARMS:
             path=root/'modes'/stage/arm
             cmd=read(path.with_suffix('.command.json'))
-            assert cmd[3:]==command(root,stage,arm,path)[3:]
+            assert cmd[3:]==command(root,stage,arm,path,timer_probe=timer_probe)[3:]
             r=read(path/'report.json')
             assert r['worker_affinity_mask']==256 and r['completed'] and r['updates']>0
             assert not r['original_exe_loaded'] and not r['unity_player_loaded']
@@ -90,7 +96,7 @@ def gather(root):
     return rows
 
 
-def verify(rows,helpers,timer,site_count=29,*,check_probe=None):
+def verify(rows,helpers,timer,site_count=29,*,check_probe=None,timer_probe=False):
     assert set(rows)==set(CASES)
     results={}
     for stage,arms in rows.items():
@@ -102,13 +108,14 @@ def verify(rows,helpers,timer,site_count=29,*,check_probe=None):
         assert str(ref['initial']['StageId'])==stage and ref['initial']['RandomSeed']==371
         assert ref['points']==1+(ref['frames']+29)//30
         assert arms['native']['lib'] is None and arms['native']['timer'] is None
+        fixed,test=('lib','timer') if timer_probe else ('timer','lib')
         for arm in ARMS[1:]:
             row=arms[arm]
-            assert row['timer']==timer and row['lib']['sha256']==helpers[arm]
-            assert row['lib']['diagnostic']==(arm=='shadow')
+            assert row[fixed]==timer and row[test]['sha256']==helpers[arm]
+            assert row[test]['diagnostic']==(arm=='shadow')
         if check_probe:
             results[stage]=dict(points=ref['points'],frames=ref['frames'],
-                                **check_probe(arms['shadow']['lib']))
+                                **check_probe(arms['shadow'][test]))
             continue
         probe=arms['shadow']['lib']['interface']
         assert probe['shadow'] and len(probe['sites'])==site_count
@@ -123,6 +130,7 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('root',type=Path)
     p.add_argument('--stage',choices=tuple(CASES))
+    p.add_argument('--timer-probe',action='store_true')
     if not __debug__: p.error('Assertions required')
     args=p.parse_args()
-    run(args.root.resolve(strict=True),[args.stage] if args.stage else CASES)
+    run(args.root.resolve(strict=True),[args.stage] if args.stage else CASES,timer_probe=args.timer_probe)

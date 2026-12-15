@@ -83,11 +83,12 @@ def collect_profiles(root,*,compare=difference):
     return out
 
 
-def check_profiles(data,prev,pinned,timer,enabled,work,previous,check_delta):
+def check_profiles(data,prev,pinned,timer,enabled,work,previous,check_delta,control_timer=None):
     fixed=prev['series']['compare']['jobs'][0]['constants']
     def check_row(i,row,name):
         assert row['warm']==bool(i) and row['profile'] and not row['condition']
-        assert row['steps_r54']==timer and row['token']==[fixed[k] for k in TOKEN]
+        selected=control_timer if name=='reference' and control_timer else timer
+        assert row['steps_r54']==selected and row['token']==[fixed[k] for k in TOKEN]
         for key in ('marks_r55','control_r60','query_r51'):
             assert row[key]==fixed[key]
         assert row['filters_r58']==(enabled if name=='rosters' else previous or fixed['filters_r58'])
@@ -158,7 +159,7 @@ def check_counts(row,mode):
     return result
 
 
-def gather(root,*,source=R69['EVIDENCE'],compare=difference):
+def gather(root,*,source=R69['EVIDENCE'],compare=difference,diagnostic=diagnostic):
     prev,pinned=R67['reference']()
     cases=prev['eq']['cases']
     data=dict(reference=digest(source),libraries=pinned,
@@ -256,7 +257,7 @@ def check_pairs(data,prev,pinned,timer,enabled):
 
 
 def verify(data,*,source=R69['EVIDENCE'],previous=None,classify=None,
-           check_delta=verify_difference):
+           check_delta=verify_difference,timer_study=None):
     prev,pinned=R67['reference']()
     assert data['reference']==digest(source) and data['libraries']==pinned
     helpers=data['helpers']
@@ -265,10 +266,18 @@ def verify(data,*,source=R69['EVIDENCE'],previous=None,classify=None,
     enabled=dict(sha256=helpers['fast'],diagnostic=False)
     timer=dict(sha256=read(R69['EVIDENCE'])['helpers']['fast'],diagnostic=False)
     assert timer['sha256'] not in helpers.values()
-    work=diagnostic_check(data,prev,pinned,timer,classify)
+    control_timer=timer
+    if timer_study:
+        # The filter stays fixed while the step library varies.
+        assert previous and previous['sha256'] not in helpers.values()
+        timer,enabled=enabled,previous
+        work=timer_study(data,prev,pinned,enabled)
+    else:
+        work=diagnostic_check(data,prev,pinned,timer,classify)
     result=dict(scores={},processes=[],blocks=[],runs=work,
                 pairs=check_pairs(data['pairs'],prev,pinned,timer,enabled),
-                profiles=check_profiles(data['profiles'],prev,pinned,timer,enabled,work,previous,check_delta))
+                profiles=check_profiles(data['profiles'],prev,pinned,timer,enabled,work,previous,
+                                        check_delta,control_timer))
     for row,ref in zip(data['eq'],prev['eq']['cases'],strict=True):
         score=R67['validate_trace'](row,dict(ref,steps_r54=timer,filters_r58=enabled),pinned)
         assert score==prev['computed'][str(row['seed'])]
@@ -281,7 +290,7 @@ def verify(data,*,source=R69['EVIDENCE'],previous=None,classify=None,
         group=defaultdict(list)
         for j,arm in enumerate(order):
             job=data['jobs'][i*4+j]
-            steps=timer if arm!='A' else None
+            steps=timer if arm=='D' else control_timer if arm=='C' else None
             filters=enabled if arm=='D' else previous if arm=='C' else None
             rows=R67['validate_job'](job,i,j,arm,prev,pinned,steps=steps,filters=filters)
             cold[arm].append(rows[0]['total_ms'])

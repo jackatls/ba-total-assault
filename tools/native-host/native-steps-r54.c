@@ -133,12 +133,24 @@ static inline Byte *resume(Result *result,int32_t i, Byte *entry,size_t next) {
 
 #ifdef BA_STEP_TIMERS
 #include "native-timers-r69.h"
+#ifdef BA_CHAINS77
+#include "native-chains-r77.h"
+#endif
 #endif
 static inline Byte *step(Result *result,Byte *manager,int32_t i,bool late) {
     Byte *phase=pointer_at(image,LATE);
     Byte *wait=pointer_at(image,WAIT);
     Byte *frames=pointer_at(image,FRAMES);
+#ifdef BA_CHAINS77
+    bool enabled=active77() && phase && wait && frames && phase[0x12c] && wait[0x12c] && frames[0x12c];
+#endif
     for (;i>=0;--i) {
+#ifdef BA_CHAINS77
+        if (enabled) {
+            i=chain77(manager,i,late,phase,wait);
+            if (i<0) break;
+        }
+#endif
         Byte *list=pointer_at(manager,0x10);
         Byte *entry=NULL;
         if (list) {
@@ -177,7 +189,13 @@ static inline Byte *step(Result *result,Byte *manager,int32_t i,bool late) {
         count_move(methods,late);
 #endif
 #ifdef BA_STEP_TIMERS
-        if (late && timer69(entry,iter,methods,value)) { INC(ASSIGNED); continue; }
+        if (late && timer69(entry,iter,methods,value)) {
+#ifdef BA_CHAINS77
+            if (enabled && !instance(value,wait)) learn77(iter,methods,value,phase,wait);
+#endif
+            INC(ASSIGNED);
+            continue;
+        }
 #endif
         if (!((Move)pointer_at(methods,0))(iter,pointer_at(methods,8))) {
             INC(COMPLETE);
