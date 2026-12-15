@@ -58,7 +58,21 @@ def steps_library(path):
     return lib
 
 
-def search_options(group, helpers=None, batch=None, passive=None, query=None, reader=None, templates=None, steps=None):
+def reserve_library(path):
+    lib = Path(path).resolve(strict=True) if path else None
+    data = lib.read_bytes() if lib else b''
+    if any(k not in data for k in (b'ba_bind_reserve57', b'ba_open57', b'ba_close57', b'ba_object57')) or b'ba_trace57' in data:
+        raise ValueError('R57 requires the non-diagnostic reservation library')
+    return lib
+
+
+def search_options(group, helpers=None, batch=None, passive=None, query=None, reader=None, templates=None, steps=None, reserve=None):
+    if group == 'reserve57':
+        selected = search_options('marks55', helpers, batch, passive, query, reader, templates, steps)
+        selected['experimental_reserve_r57'] = reserve_library(reserve)
+        return selected
+    if reserve:
+        raise ValueError('Choose reserve57 to use the reservation library')
     if group == 'marks55':
         selected = search_options('steps54', helpers, batch, passive, query, reader, templates, steps)
         selected['experimental_marks_r55'] = True
@@ -68,7 +82,7 @@ def search_options(group, helpers=None, batch=None, passive=None, query=None, re
         selected['experimental_steps_r54'] = steps_library(steps)
         return selected
     if steps:
-        raise ValueError('Choose steps54 or marks55 to use the coroutine helper')
+        raise ValueError('Choose steps54, marks55 or reserve57 to use the coroutine helper')
     if group == 'templates52':
         selected = search_options('joint51', helpers, batch, passive, query, reader)
         selected['experimental_templates_r52'] = template_library(templates)
@@ -92,6 +106,9 @@ def search_options(group, helpers=None, batch=None, passive=None, query=None, re
 def series_flags(group, args):
     argv = []
     passive = args.passive_r40
+    if group == 'reserve57':
+        argv += ['--experimental-reserve-r57', str(reserve_library(args.reserve_r57))]
+        group = 'marks55'
     if group == 'marks55':
         argv.append('--experimental-marks-r55')
         group = 'steps54'

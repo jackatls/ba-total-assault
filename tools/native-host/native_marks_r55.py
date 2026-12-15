@@ -121,6 +121,8 @@ class MarkWindow:
             self.data[0]=self.low
             self.data[1]=self.high
             self.batches+=1
+            reserve=getattr(self,'reserve',None)
+            if reserve: return reserve.advance(batch,count)
             return batch.advance(count)
         finally:
             self.data[1]=0
