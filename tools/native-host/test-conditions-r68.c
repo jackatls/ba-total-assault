@@ -1,5 +1,12 @@
 /* Only checks the compiled expression guards. No battle results or timings. */
+#ifdef TEST_PASSIVE75
+#include <stdlib.h>
+#define BA_PASSIVE_TRACE
+#include "native-passive-r75.c"
+#define execute eval75
+#else
 #include "native-conditions-r68.c"
+#endif
 #undef NDEBUG
 #include <assert.h>
 #include <stdio.h>
@@ -78,6 +85,41 @@ int main(void) {
         int truth[]={i!=0,i<=0,i>=0,i<0,i>0,i==0};
         for (int op=NE;op<=EQ;op++,comparisons++) assert(relation(op,i)==truth[op-NE]);
     }
+#ifdef TEST_PASSIVE75
+    uint8_t kind[320]={0};
+    base=calloc(0xe1d5ca1,1);
+    assert(base && live75() && !watch_ready75(NULL));
+    base[0xe1d5ca0]=0x80;
+    assert(!live75());
+    base[0xe1d5ca0]=0;
+    kind[0x132]=3;
+    put(kind,0xe0,1);
+    put(kind,0xf8,40);
+    assert(!watch_ready75(kind));
+    assign(base,0xdd5ccb0,kind);
+    assert(watch_ready75(kind));
+    kind[0x132]=1;
+    assert(!watch_ready75(kind));
+    kind[0x132]=3;
+    kind[0x133]=2;
+    assert(!watch_ready75(kind));
+    kind[0x133]=0;
+    put(kind,0xf8,48);
+    assert(!watch_ready75(kind));
+    put(kind,0xf8,40);
+    put(kind,0xe0,0);
+    assert(!watch_ready75(kind));
+    put(kind,0xe0,1);
+    first75=1;
+    assert(ba_watch75(kind)==1);
+    uint64_t counters[N75];
+    assert(ba_counts75(counters,N75-1)==-1 && ba_counts75(counters,N75)==0);
+    assert(counters[WATCH]==1 && counters[LOCAL]==1 && !counters[KEEP]);
+    assert(counters[READS]==6 && counters[SKIP]==2);
+    assert(ba_counts75(counters,N75)==0 && !counters[LOCAL] && !counters[READS]);
+    free(base);
+    puts("R75 passive counters, constructor layout and observer guard passed");
+#endif
     printf("{\"comparisons\":%d,\"calls\":%d,\"rejections\":6}\n",comparisons,visits);
     return 0;
 }

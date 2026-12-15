@@ -70,7 +70,8 @@ def filters_library(path):
     lib = Path(path).resolve(strict=True) if path else None
     data = lib.read_bytes() if lib else b''
     if (any(k not in data for k in (b'ba_bind_filters58', b'ba_filters58'))
-            or any(k in data for k in (b'ba_trace58',b'ba_roster_counts70',b'ba_due_counts71',b'ba_route_counts72',b'ba_only_census72',b'ba_counts73'))):
+            or any(k in data for k in (b'ba_trace58',b'ba_roster_counts70',b'ba_due_counts71',b'ba_route_counts72',b'ba_only_census72',b'ba_counts73',
+                                        b'ba_counts75',b'ba_only_census75',b'ba_condition_counts68'))):
         raise ValueError('R58 requires non-diagnostic candidate predicates')
     return lib
 

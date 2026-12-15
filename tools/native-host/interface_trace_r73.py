@@ -50,27 +50,31 @@ def instrument(i,base,place,buffer,original):
     return branch(base+site,place).ljust(len(expected),b'\x90'),bytes(b)
 
 
+def attach(runtime,storage,locations,emit):
+    base=runtime.dll._handle
+    kernel=C.WinDLL('kernel32',use_last_error=True)
+    page=allocate_near_image(kernel,base)
+    assert len(locations)*STRIDE<=4096
+    edits=[]
+    for i,site in enumerate(locations):
+        target=page+i*STRIDE
+        edit,code=emit(i,base,target,C.addressof(storage),C.string_at(base+site,8))
+        C.memmove(target,code,len(code))
+        edits.append((base+site,edit))
+    protect=kernel.VirtualProtect
+    protect.argtypes,protect.restype=[P,C.c_size_t,C.c_uint32,C.POINTER(C.c_uint32)],C.c_int
+    flush=kernel.FlushInstructionCache
+    flush.argtypes,flush.restype=[P,P,C.c_size_t],C.c_int
+    prior=C.c_uint32()
+    if not protect(page,4096,0x20,C.byref(prior)) or not flush(P(-1),page,4096):
+        raise C.WinError(C.get_last_error())
+    for site,edit in edits: write_code(site,edit)
+
+
 class Recorder:
     def __init__(self,runtime):
         self.data=C.create_string_buffer(8+8*LIMIT)
-        base=runtime.dll._handle
-        kernel=C.WinDLL('kernel32',use_last_error=True)
-        page=allocate_near_image(kernel,base)
-        assert len(SITES)*STRIDE<=4096
-        edits=[]
-        for i,(_,_,site,_) in enumerate(SITES):
-            target=page+i*STRIDE
-            edit,code=instrument(i,base,target,C.addressof(self.data),C.string_at(base+site,8))
-            C.memmove(target,code,len(code))
-            edits.append((base+site,edit))
-        protect=kernel.VirtualProtect
-        protect.argtypes,protect.restype=[P,C.c_size_t,C.c_uint32,C.POINTER(C.c_uint32)],C.c_int
-        flush=kernel.FlushInstructionCache
-        flush.argtypes,flush.restype=[P,P,C.c_size_t],C.c_int
-        prior=C.c_uint32()
-        if not protect(page,4096,0x20,C.byref(prior)) or not flush(P(-1),page,4096):
-            raise C.WinError(C.get_last_error())
-        for site,edit in edits: write_code(site,edit)
+        attach(runtime,self.data,[row[2] for row in SITES],instrument)
 
     def begin(self):
         C.memset(self.data,0,8)
@@ -93,15 +97,15 @@ def prepare(source):
 """+start).replace(end,'    runtime.recorder73.finish(args.output)\n'+end)
 
 
-def run(root,previous):
-    assert digest(previous)==read(HERE/'evidence/r72-dispatch.json')['helpers']['fast']
+def run(root,previous,*,prior='r72-dispatch',folder='trace73',prepare_worker=prepare):
+    assert digest(previous)==read(HERE/'evidence'/(prior+'.json'))['helpers']['fast']
     b=runpy.run_path(str(HERE/'benchmark-update-series.py'))
     b['pin'](4)
-    stage=root/'trace73'
+    stage=root/folder
     stage.mkdir()
     for f in HERE.glob('*.py'): shutil.copyfile(f,stage/f.name)
     main=stage/'run-battle.py'
-    main.write_bytes(prepare(main.read_text(encoding='utf8')).encode())
+    main.write_bytes(prepare_worker(main.read_text(encoding='utf8')).encode())
     for label,lib in (('reference',previous),('candidate',root/'live/filters58.dll')):
         dest=stage/label
         dest.mkdir()

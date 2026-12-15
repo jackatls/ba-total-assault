@@ -209,7 +209,7 @@ def guarded(delta,a,b,run):
     return dict(total=0,bytes=0,frames=0)
 
 
-def observer(root):
+def observer(root,compare=difference):
     helper=R70['digest'](root/'observer/observer.dll')
     rows=[]
     for i in range(1,4):
@@ -218,12 +218,12 @@ def observer(root):
         after=root/'observer'/rel
         row=R70['R68']['details'](after,True)
         row['events']=R70['R66']['R60']['R59']['census'](after)
-        row['delta']=difference(*(R70['R66']['stream'](p) for p in (before,after)))
+        row['delta']=compare(*(R70['R66']['stream'](p) for p in (before,after)))
         rows.append(row)
     return dict(sha256=helper,rows=rows)
 
 
-def verify_observer(data,runs):
+def verify_observer(data,runs,check=check_delta):
     info=data['observer']
     assert len(bytes.fromhex(info['sha256']))==32 and info['sha256'] not in data['helpers'].values()
     expected=data['profiles']['census']['reference']
@@ -235,7 +235,7 @@ def verify_observer(data,runs):
         assert set(row)==set(ref)|{'delta'} and row['profile']
         for k in set(ref)-{'events','report','filters_r58'}:
             assert row[k]==ref[k],k
-        measured.append(check_delta(row['delta'],ref['events'],row['events'],runs[i]))
+        measured.append(check(row['delta'],ref['events'],row['events'],runs[i]))
     return measured
 
 

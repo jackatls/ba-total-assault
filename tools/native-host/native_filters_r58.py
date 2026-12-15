@@ -42,6 +42,7 @@ class Filters:
         if hashlib.sha256(C.string_at(base+METHOD,LENGTH)).hexdigest()!=EXPECTED:
             raise RuntimeError('IsMatch implementation changed')
         lib=self.lib=C.CDLL(str(path.resolve(strict=True)))
+        self.passive=None
         self.sha=sha256(path)
         lib.ba_bind_filters58.argtypes,lib.ba_bind_filters58.restype=[P],C.c_int
         if not lib.ba_bind_filters58(base):
@@ -66,6 +67,9 @@ class Filters:
 
     def report(self):
         report=dict(sha256=self.sha,diagnostic=bool(self.trace))
+        if self.passive:
+            from native_passive_r75 import report as passive_report
+            report.update(diagnostic=True,passive=passive_report(self.passive))
         if self.interface:
             from native_interface_r73 import report as interface_report
             report.update(diagnostic=True,interface=interface_report(self.interface,len(self.original73)))
