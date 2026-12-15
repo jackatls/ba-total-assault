@@ -69,8 +69,8 @@ def main():
     B['pin'](args.cpu)
     source=B['read'](args.baseline/'series.json')['jobs'][0]
     arm=source['group']
-    if arm not in ('both','reader49','joint51','templates52','steps54','marks55','reserve57','filters58','pools59','control60','stats61','aura62','layout63','iter64') or (not args.paths and arm!='both'):
-        raise ValueError('Use R40 both, or reader49/joint51/templates52/steps54/marks55/reserve57/filters58/pools59/control60/stats61/aura62/layout63/iter64 with --paths')
+    if arm not in ('both','reader49','joint51','templates52','steps54','marks55','reserve57','filters58','pools59','control60','stats61','aura62','layout63','iter64','keys66') or (not args.paths and arm!='both'):
+        raise ValueError('Use R40 both, or reader49/joint51/templates52/steps54/marks55/reserve57/filters58/pools59/control60/stats61/aura62/layout63/iter64/keys66 with --paths')
     cmd=B['read'](args.baseline/f'01-{arm}.command.json')
     ref=source['rows'][0]
     cmd[:3]=[sys.executable,'-B',str(path)]
@@ -110,29 +110,32 @@ def main():
             if arm=='iter64':
                 assert r['iter_r64']==ref['iter_r64'] and not r['iter_r64']['diagnostic']
             else: assert r.get('iter_r64') is None
+            if arm=='keys66':
+                assert r['keys_r66']==ref['keys_r66'] and not r['keys_r66']['diagnostic']
+            else: assert r.get('keys_r66') is None
             if arm=='layout63':
                 assert r['layout_r63']==ref['layout_r63'] and not r['layout_r63']['diagnostic']
             else: assert r.get('layout_r63') is None
-            if arm in ('control60','stats61','aura62','layout63','iter64'):
+            if arm in ('control60','stats61','aura62','layout63','iter64','keys66'):
                 assert r['control_r60']==ref['control_r60']
             else: assert r.get('control_r60') is None
-            if arm in ('pools59','control60','stats61','aura62','layout63','iter64'):
+            if arm in ('pools59','control60','stats61','aura62','layout63','iter64','keys66'):
                 assert r['pools_r59']==ref['pools_r59'] and not r['pools_r59']['diagnostic']
             else: assert r.get('pools_r59') is None
-            if arm in ('filters58','pools59','control60','stats61','aura62','layout63','iter64'):
+            if arm in ('filters58','pools59','control60','stats61','aura62','layout63','iter64','keys66'):
                 assert r['filters_r58']==ref['filters_r58'] and not r['filters_r58']['diagnostic']
             else: assert r.get('filters_r58') is None
             if arm=='reserve57':
                 assert r['reserve_r57']==ref['reserve_r57'] and not r['reserve_r57']['diagnostic']
             else: assert r.get('reserve_r57') is None
-            if arm in ('marks55','reserve57','filters58','pools59','control60','stats61','aura62','layout63','iter64'):
+            if arm in ('marks55','reserve57','filters58','pools59','control60','stats61','aura62','layout63','iter64','keys66'):
                 from native_marks_r55 import check_report
                 assert check_report(r.get('marks_r55'),True)==ref['marks_r55']
             else:
                 assert r.get('marks_r55') is None
-            for key,lib,enabled in [('query_r51','query51.dll',arm in ('joint51','templates52','steps54','marks55','reserve57','filters58','pools59','control60','stats61','aura62','layout63','iter64')),
+            for key,lib,enabled in [('query_r51','query51.dll',arm in ('joint51','templates52','steps54','marks55','reserve57','filters58','pools59','control60','stats61','aura62','layout63','iter64','keys66')),
                                     ('templates_r52','templates52.dll',arm=='templates52'),
-                                    ('steps_r54','steps54.dll',arm in ('steps54','marks55','reserve57','filters58','pools59','control60','stats61','aura62','layout63','iter64'))]:
+                                    ('steps_r54','steps54.dll',arm in ('steps54','marks55','reserve57','filters58','pools59','control60','stats61','aura62','layout63','iter64','keys66'))]:
                 value=r.get(key)
                 assert value==ref.get(key) and bool(value)==enabled
                 if enabled:

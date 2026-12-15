@@ -125,6 +125,11 @@ def prepare(args):
         lib=iter_library(args.iter_r64)
         require(digest(lib)==args.iter_sha256,'wrong R64 library')
         extra.extend(['--experimental-iter-r64',str(lib)])
+    if args.keys_r66:
+        from update_r40 import keys_library
+        lib=keys_library(args.keys_r66)
+        require(digest(lib)==args.keys_sha256,'wrong R66 library')
+        extra.extend(['--experimental-keys-r66',str(lib)])
     if args.layout_r63:
         from update_r40 import layout_library
         lib=layout_library(args.layout_r63)
@@ -165,6 +170,8 @@ def prepare(args):
         expected['--experimental-aura-r62']=args.aura_sha256
     if args.iter_r64:
         expected['--experimental-iter-r64']=args.iter_sha256
+    if args.keys_r66:
+        expected['--experimental-keys-r66']=args.keys_sha256
     if args.layout_r63:
         expected['--experimental-layout-r63']=args.layout_sha256
     for case in matrix['cases']:
@@ -325,6 +332,12 @@ def check_case(out, matrix, case, ref, audit_only, expected_sha256, entity_sha25
         require(cursor==dict(sha256=matrix['helpers']['custom'][path],diagnostic=False),'wrong iter helper')
     else:
         require(not cursor,'unexpected R64 helper')
+    scan66=reports[1].get('keys_r66')
+    if '--experimental-keys-r66' in flags:
+        path=flags[flags.index('--experimental-keys-r66')+1]
+        require(scan66==dict(sha256=matrix['helpers']['custom'][path],diagnostic=False),'wrong key scan helper')
+    else:
+        require(not scan66,'unexpected R66 helper')
     layout=reports[1].get('layout_r63')
     if '--experimental-layout-r63' in flags:
         path=flags[flags.index('--experimental-layout-r63')+1]
@@ -362,6 +375,7 @@ def check_case(out, matrix, case, ref, audit_only, expected_sha256, entity_sha25
                 **({'stats_r61':stats} if stats else {}),
                 **({'aura_r62':aura} if aura else {}),
                 **({'iter_r64':cursor} if cursor else {}),
+                **({'keys_r66':scan66} if scan66 else {}),
                 **({'layout_r63':layout} if layout else {}),
                 **({'templates_r52': templates} if templates else {}),
                 **({'query_r51': query} if query else {}),
@@ -403,6 +417,8 @@ def main():
     p.add_argument('--aura-sha256',type=str.lower)
     p.add_argument('--iter-r64',type=Path)
     p.add_argument('--iter-sha256',type=str.lower)
+    p.add_argument('--keys-r66',type=Path)
+    p.add_argument('--keys-sha256',type=str.lower)
     p.add_argument('--layout-r63',type=Path)
     p.add_argument('--layout-sha256',type=str.lower)
     p.add_argument('--pools-sha256',type=str.lower)
@@ -436,6 +452,9 @@ def main():
     if args.iter_r64 or args.iter_sha256:
         if not (args.iter_r64 and args.iter_sha256 and args.control_r60 and not (args.stats_r61 or args.aura_r62 or args.layout_r63)):
             p.error('R64 requires --iter-r64, --iter-sha256 and R60 without R61/R62/R63')
+    if args.keys_r66 or args.keys_sha256:
+        if not (args.keys_r66 and args.keys_sha256 and args.control_r60 and not (args.stats_r61 or args.aura_r62 or args.layout_r63 or args.iter_r64)):
+            p.error('R66 requires --keys-r66, --keys-sha256 and R60 without R61/R62/R63/R64')
     if args.layout_r63 or args.layout_sha256:
         if not (args.layout_r63 and args.layout_sha256 and args.control_r60 and not args.stats_r61 and not args.aura_r62):
             p.error('R63 requires --layout-r63, --layout-sha256 and R60 without R61/R62')
@@ -478,7 +497,8 @@ def main():
         args.output.mkdir(parents=True, exist_ok=False)
         write(args.output / 'matrix.json', matrix)
     evidence = dict(matched=False, cpu=args.cpu, reference_index_sha256=digest(INDEX),
-                    protocol=('Pinned R40 native logs vs R64 reference lists'
+                    protocol=('Pinned R40 native logs vs R66 local key arguments'
+                              if args.keys_r66 else 'Pinned R40 native logs vs R64 reference lists'
                               if args.iter_r64 else 'Pinned R40 native logs vs R63 bulk fixed setup'
                               if args.layout_r63 else 'Pinned R40 native logs vs R62 duplicate aura elimination'
                               if args.aura_r62 else 'Pinned R40 native logs vs R61 live StatType queries'

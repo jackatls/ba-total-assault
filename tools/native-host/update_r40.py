@@ -108,6 +108,15 @@ def iter_library(path):
     if (b'ba_bind_iter64' not in binary or not all(name in binary for name in
             (b'ba_item64', b'ba_begin64', b'ba_next64')) or b'ba_iter_counts64' in binary):
         raise ValueError('R64 requires the non-diagnostic reference-list library')
+
+
+def keys_library(path):
+    lib = Path(path).resolve(strict=True) if path else None
+    binary = lib.read_bytes() if lib else b''
+    if (b'ba_bind_keys66' not in binary or not all(name in binary for name in
+            (b'ba_keys_stat', b'ba_keys_dot', b'ba_keys_status', b'ba_keys_immune')) or
+            b'ba_keys_counts66' in binary):
+        raise ValueError('R66 requires the non-diagnostic effect-key library')
     return lib
 
 
@@ -117,7 +126,15 @@ def layout_library(path):
     return Path(path).resolve(strict=True)
 
 
-def search_options(group, helpers=None, batch=None, passive=None, query=None, reader=None, templates=None, steps=None, reserve=None, filters=None, pools=None, stats=None, aura=None, layout=None, iter_helper=None):
+def search_options(group, helpers=None, batch=None, passive=None, query=None, reader=None, templates=None, steps=None, reserve=None, filters=None, pools=None, stats=None, aura=None, layout=None, iter_helper=None, keys_helper=None):
+    if group == 'keys66':
+        if stats or aura or layout or iter_helper:
+            raise ValueError('Use control60 without R61/R62/R63/R64 for keys66')
+        selected = search_options('control60', helpers, batch, passive, query, reader, templates, steps, reserve, filters, pools)
+        selected['experimental_keys_r66'] = keys_library(keys_helper)
+        return selected
+    if keys_helper:
+        raise ValueError('Use keys66 for the effect-key helper')
     if group == 'iter64':
         if stats or aura or layout:
             raise ValueError('Use control60 without R61/R62/R63 for iter64')
@@ -211,6 +228,9 @@ def series_flags(group, args):
         group = 'control60'
     if group == 'iter64':
         argv += ['--experimental-iter-r64', str(iter_library(args.iter_r64))]
+        group = 'control60'
+    if group == 'keys66':
+        argv += ['--experimental-keys-r66', str(keys_library(args.keys_r66))]
         group = 'control60'
     if group == 'layout63':
         argv += ['--experimental-layout-r63', str(layout_library(args.layout_r63))]
