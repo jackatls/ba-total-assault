@@ -102,7 +102,21 @@ def aura_library(path):
     return lib
 
 
-def search_options(group, helpers=None, batch=None, passive=None, query=None, reader=None, templates=None, steps=None, reserve=None, filters=None, pools=None, stats=None, aura=None):
+def layout_library(path):
+    from native_layout_r63 import read_plan
+    read_plan(path,timed=True)
+    return Path(path).resolve(strict=True)
+
+
+def search_options(group, helpers=None, batch=None, passive=None, query=None, reader=None, templates=None, steps=None, reserve=None, filters=None, pools=None, stats=None, aura=None, layout=None):
+    if group == 'layout63':
+        if stats or aura:
+            raise ValueError('Use control60 without R61/R62 for layout63')
+        selected = search_options('control60', helpers, batch, passive, query, reader, templates, steps, reserve, filters, pools)
+        selected['experimental_layout_r63'] = layout_library(layout)
+        return selected
+    if layout:
+        raise ValueError('Use layout63 for the fixed setup plan')
     if group == 'aura62':
         if stats:
             raise ValueError('Use control60 without R61 for aura62')
@@ -177,6 +191,9 @@ def series_flags(group, args):
         group = 'control60'
     if group == 'aura62':
         argv += ['--experimental-aura-r62', str(aura_library(args.aura_r62))]
+        group = 'control60'
+    if group == 'layout63':
+        argv += ['--experimental-layout-r63', str(layout_library(args.layout_r63))]
         group = 'control60'
     if group == 'control60':
         argv.append('--experimental-control-r60')

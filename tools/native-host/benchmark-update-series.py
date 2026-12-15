@@ -94,6 +94,7 @@ def sample(path, args, index):
                 filters_r58=r.get('filters_r58'), pools_r59=r.get('pools_r59'),
                 **({'stats_r61':r['stats_r61']} if r.get('stats_r61') else {}),
                 **({'aura_r62':r['aura_r62']} if r.get('aura_r62') else {}),
+                **({'layout_r63':r['layout_r63']} if r.get('layout_r63') else {}),
                 **({'control_r60':r['control_r60']} if r.get('control_r60') else {}))
 
 
@@ -123,7 +124,8 @@ def run(args):
         elapsed = time.perf_counter() - start
         manifest = read(path / 'manifest.json')
         files = sorted((Path(f['path']).name, f['sha256']) for f in manifest)
-        libraries = {name: sha for name, sha in files if name.endswith(('.dll', '.dat'))}
+        libraries = {name: sha for name, sha in files if name.endswith(('.dll', '.dat')) or
+                     (group=='layout63' and name==args.layout_r63.name)}
         if group == 'dirty45':
             lib = args.dirty_r45.resolve()
             expected = digest(lib.read_bytes())
@@ -136,13 +138,13 @@ def run(args):
         if group == 'stream44':
             lib = args.entity_r44.resolve()
             require(libraries.get(lib.name) == digest(lib.read_bytes()), 'Live schedule library mismatch')
-        if group in R40 or group in ('host', 'stream44', 'dirty45', 'borrow46', 'hash47', 'combined48', 'reader49', 'query51', 'joint51', 'templates52', 'steps54', 'marks55', 'reserve57', 'filters58', 'pools59', 'control60', 'stats61', 'aura62', 'r41', 'history', 'enums'):
+        if group in R40 or group in ('host', 'stream44', 'dirty45', 'borrow46', 'hash47', 'combined48', 'reader49', 'query51', 'joint51', 'templates52', 'steps54', 'marks55', 'reserve57', 'filters58', 'pools59', 'control60', 'stats61', 'aura62', 'layout63', 'r41', 'history', 'enums'):
             path_used = Path(flags[flags.index('--experimental-passive-scan') + 1])
             require(libraries.get(path_used.name) == digest(path_used.read_bytes()), 'Passive library mismatch')
         rows = [sample(path if args.repeat == 1 else path / f'run-{i+1:03}', args, i)
                 for i in range(args.repeat)]
         for row in rows:
-            require(row['metadata'].get('fast', False) == (group in ('observe', 'both', 'stream44', 'dirty45', 'borrow46', 'hash47', 'combined48', 'reader49', 'query51', 'joint51', 'templates52', 'steps54', 'marks55', 'reserve57', 'filters58', 'pools59', 'control60', 'stats61', 'aura62', 'r41', 'history', 'enums')),
+            require(row['metadata'].get('fast', False) == (group in ('observe', 'both', 'stream44', 'dirty45', 'borrow46', 'hash47', 'combined48', 'reader49', 'query51', 'joint51', 'templates52', 'steps54', 'marks55', 'reserve57', 'filters58', 'pools59', 'control60', 'stats61', 'aura62', 'layout63', 'r41', 'history', 'enums')),
                     'Fast observation mismatch')
             memo = row.get('hash_r47')
             require(bool(memo) == (group in ('hash47', 'combined48')), 'Wrong hash path')
@@ -152,8 +154,8 @@ def run(args):
                         and not memo['shadow'] and not memo['mismatches'] and not memo['checked']
                         and memo['text_hits'] + memo['bytes_hits'] > 0, 'Inactive R47 hash path')
             borrow = row.get('borrow')
-            require(bool(borrow) == (group in ('borrow46', 'combined48', 'reader49', 'joint51', 'templates52', 'steps54', 'marks55', 'reserve57', 'filters58', 'pools59', 'control60', 'stats61', 'aura62')), 'Wrong checkpoint scope')
-            if group in ('marks55','reserve57','filters58','pools59','control60','stats61','aura62'):
+            require(bool(borrow) == (group in ('borrow46', 'combined48', 'reader49', 'joint51', 'templates52', 'steps54', 'marks55', 'reserve57', 'filters58', 'pools59', 'control60', 'stats61', 'aura62', 'layout63')), 'Wrong checkpoint scope')
+            if group in ('marks55','reserve57','filters58','pools59','control60','stats61','aura62','layout63'):
                 from native_marks_r55 import check_report
                 check_report(row.get('marks_r55'), True)
             else:
@@ -178,12 +180,18 @@ def run(args):
                         and libraries[lib.name] == digest(lib.read_bytes()), 'Wrong R62 aura helper')
             else:
                 require(row.get('aura_r62') is None, 'Unexpected R62 helper')
-            if group in ('control60','stats61','aura62'):
+            if group == 'layout63':
+                lib = args.layout_r63.resolve(strict=True)
+                require(row.get('layout_r63') == dict(sha256=libraries[lib.name], diagnostic=False)
+                        and libraries[lib.name] == digest(lib.read_bytes()), 'Wrong R63 layout helper')
+            else:
+                require(row.get('layout_r63') is None, 'Unexpected R63 helper')
+            if group in ('control60','stats61','aura62','layout63'):
                 from control_reads_r60 import check_report as check_control
                 check_control(row.get('control_r60'),borrow,row['marks_r55']['batches'])
             else:
                 require(row.get('control_r60') is None,'Unexpected R60 control reader')
-            if group in ('pools59','control60','stats61','aura62'):
+            if group in ('pools59','control60','stats61','aura62','layout63'):
                 lib = args.pools_r59.resolve(strict=True)
                 require(libraries[lib.name] == digest(lib.read_bytes()) and
                         row['pools_r59'] == dict(sha256=libraries[lib.name], diagnostic=False,
@@ -191,7 +199,7 @@ def run(args):
                         'R59 inactive or diagnostic')
             else:
                 require(row.get('pools_r59') is None,'Unexpected R59 allocation pools')
-            if group in ('filters58','pools59','control60','stats61','aura62'):
+            if group in ('filters58','pools59','control60','stats61','aura62','layout63'):
                 lib = args.filters_r58.resolve(strict=True)
                 require(libraries[lib.name] == digest(lib.read_bytes()) and
                         row['filters_r58'] == dict(sha256=libraries[lib.name], diagnostic=False),
@@ -199,7 +207,7 @@ def run(args):
             else:
                 require(row.get('filters_r58') is None,'Unexpected R58 candidate predicates')
             steps = row.get('steps_r54')
-            require(bool(steps)==(group in ('steps54','marks55','reserve57','filters58','pools59','control60','stats61','aura62')), 'Wrong coroutine iteration mode')
+            require(bool(steps)==(group in ('steps54','marks55','reserve57','filters58','pools59','control60','stats61','aura62','layout63')), 'Wrong coroutine iteration mode')
             if steps:
                 lib = args.steps_r54.resolve(strict=True)
                 require(not steps['diagnostic'] and steps['sha256']==libraries[lib.name]==digest(lib.read_bytes()),
@@ -211,13 +219,13 @@ def run(args):
                 require(not templates['shadow'] and templates['sha256'] == libraries[lib.name] ==
                         digest(lib.read_bytes()), 'R52 library mismatch')
             query = row.get('query_r51')
-            require(bool(query) == (group in ('query51', 'joint51', 'templates52', 'steps54', 'marks55', 'reserve57', 'filters58', 'pools59', 'control60', 'stats61', 'aura62')), 'Wrong live query mode')
+            require(bool(query) == (group in ('query51', 'joint51', 'templates52', 'steps54', 'marks55', 'reserve57', 'filters58', 'pools59', 'control60', 'stats61', 'aura62', 'layout63')), 'Wrong live query mode')
             if query:
                 lib = args.query_r51.resolve(strict=True)
                 require(not query['shadow'] and query['sha256'] == libraries[lib.name] ==
                         digest(lib.read_bytes()), 'R51 library mismatch')
             compiled = (borrow or {}).get('compiled')
-            require(bool(compiled) == (group in ('reader49', 'joint51', 'templates52', 'steps54', 'marks55', 'reserve57', 'filters58', 'pools59', 'control60', 'stats61', 'aura62')), 'Wrong compiled checkpoint mode')
+            require(bool(compiled) == (group in ('reader49', 'joint51', 'templates52', 'steps54', 'marks55', 'reserve57', 'filters58', 'pools59', 'control60', 'stats61', 'aura62', 'layout63')), 'Wrong compiled checkpoint mode')
             if compiled:
                 lib = args.reader_r49.resolve(strict=True)
                 require(compiled['reads'] > 0 and compiled['sha256'] == libraries[lib.name] ==
@@ -244,7 +252,7 @@ def run(args):
             if row['warm']:
                 warm.setdefault(group, []).append(row['total_ms'])
         jobs.append(dict(group=group, process_seconds=elapsed, libraries=libraries,
-                         options=[Path(f).name if f.endswith('.dll') else f for f in flags],
+                         options=[Path(f).name if f.endswith(('.dll', '.plan')) else f for f in flags],
                          files_sha256=digest(json.dumps(files).encode()), rows=rows))
         result['warm_ms'] = {name: dict(n=len(times), median=statistics.median(times),
                                        minimum=min(times), maximum=max(times)) for name, times in warm.items()}
@@ -273,6 +281,7 @@ if __name__ == '__main__':
     p.add_argument('--pools-r59',type=Path,help='R59 batch-local free lists on filters58')
     p.add_argument('--stats-r61',type=Path,help='Live StatType dictionary on control60')
     p.add_argument('--aura-r62',type=Path,help='Duplicate-only aura elimination on control60')
+    p.add_argument('--layout-r63',type=Path,help='Bulk constant table setup on control60')
     p.add_argument('--seed', type=int, default=371)
     p.add_argument('--frames', type=int, default=7200)
     p.add_argument('--casts', type=int)
@@ -280,5 +289,5 @@ if __name__ == '__main__':
     p.add_argument('--repeat', type=int, default=4)
     p.add_argument('--checkpoint', type=int, default=600)
     p.add_argument('--rich', action='store_true')
-    p.add_argument('--order', nargs='+', choices=(*GROUPS, 'stream44', 'dirty45', 'borrow46', 'hash47', 'combined48', 'reader49', 'query51', 'joint51', 'templates52', 'steps54', 'marks55', 'reserve57', 'filters58', 'pools59', 'control60', 'stats61', 'aura62', 'r41', 'history', 'enums'), default=['legacy', 'host', 'host', 'legacy'])
+    p.add_argument('--order', nargs='+', choices=(*GROUPS, 'stream44', 'dirty45', 'borrow46', 'hash47', 'combined48', 'reader49', 'query51', 'joint51', 'templates52', 'steps54', 'marks55', 'reserve57', 'filters58', 'pools59', 'control60', 'stats61', 'aura62', 'layout63', 'r41', 'history', 'enums'), default=['legacy', 'host', 'host', 'legacy'])
     run(p.parse_args())

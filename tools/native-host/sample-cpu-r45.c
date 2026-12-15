@@ -58,11 +58,17 @@ static DWORD WINAPI collect(void *unused) {
             const char *base = sep ? sep+1 : buffer;
             size_t n = strlen(base);
             if (n < sizeof(p->name)) memcpy(p->name,base,n+1);
+#ifdef BA_OFFSETS63
+            /* Attribute the interrupted instruction, not the function start.
+             * Paths still use the ordinary function-level unwind records. */
+            p->rva = (uint32_t)(ctx.Rip-(uintptr_t)mod);
+#else
             DWORD64 image=0;
             PRUNTIME_FUNCTION fn=RtlLookupFunctionEntry(ctx.Rip,&image,NULL);
             if (fn && image == (DWORD64)(uintptr_t)mod)
                 p->rva = fn->BeginAddress;
             else p->rva = (uint32_t)(ctx.Rip-(uintptr_t)mod) & ~63u;
+#endif
         }
     }
     return 0;

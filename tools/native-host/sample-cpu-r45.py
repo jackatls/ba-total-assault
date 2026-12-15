@@ -46,7 +46,9 @@ def main():
     p.add_argument('--cpu',type=int,default=8)
     p.add_argument('--repeat',type=int,default=7)
     p.add_argument('--paths',action='store_true',help='Also collect R50 native CPU call paths')
+    p.add_argument('--offsets',action='store_true',help='Use exact PC offsets instead of function starts in the leaf column')
     args=p.parse_args()
+    if args.offsets and not args.paths: p.error('--offsets requires --paths')
     if not __debug__ or args.repeat<2: p.error('Run with checks enabled and at least one warm round')
     root=args.out.resolve()
     root.mkdir()
@@ -61,13 +63,14 @@ def main():
     text=once(text,'    controls.finish()',END+(PATHS50 if args.paths else '')+'\n    controls.finish()')
     path.write_bytes(text.encode())
     extra=['-DBA_PATHS50','-lpsapi'] if args.paths else []
+    if args.offsets: extra.append('-DBA_OFFSETS63')
     subprocess.run([args.zig,'cc','-O3','-Wall','-Wextra','-Werror','-shared','-target','x86_64-windows-gnu',
                     HERE/'sample-cpu-r45.c',*extra,'-o',root/'sample.dll'],check=True)
     B['pin'](args.cpu)
     source=B['read'](args.baseline/'series.json')['jobs'][0]
     arm=source['group']
-    if arm not in ('both','reader49','joint51','templates52','steps54','marks55','reserve57','filters58','pools59','control60','stats61','aura62') or (not args.paths and arm!='both'):
-        raise ValueError('Use R40 both, or reader49/joint51/templates52/steps54/marks55/reserve57/filters58/pools59/control60/stats61/aura62 with --paths')
+    if arm not in ('both','reader49','joint51','templates52','steps54','marks55','reserve57','filters58','pools59','control60','stats61','aura62','layout63') or (not args.paths and arm!='both'):
+        raise ValueError('Use R40 both, or reader49/joint51/templates52/steps54/marks55/reserve57/filters58/pools59/control60/stats61/aura62/layout63 with --paths')
     cmd=B['read'](args.baseline/f'01-{arm}.command.json')
     ref=source['rows'][0]
     cmd[:3]=[sys.executable,'-B',str(path)]
@@ -104,26 +107,29 @@ def main():
             if arm=='aura62':
                 assert r['aura_r62']==ref['aura_r62'] and not r['aura_r62']['diagnostic']
             else: assert r.get('aura_r62') is None
-            if arm in ('control60','stats61','aura62'):
+            if arm=='layout63':
+                assert r['layout_r63']==ref['layout_r63'] and not r['layout_r63']['diagnostic']
+            else: assert r.get('layout_r63') is None
+            if arm in ('control60','stats61','aura62','layout63'):
                 assert r['control_r60']==ref['control_r60']
             else: assert r.get('control_r60') is None
-            if arm in ('pools59','control60','stats61','aura62'):
+            if arm in ('pools59','control60','stats61','aura62','layout63'):
                 assert r['pools_r59']==ref['pools_r59'] and not r['pools_r59']['diagnostic']
             else: assert r.get('pools_r59') is None
-            if arm in ('filters58','pools59','control60','stats61','aura62'):
+            if arm in ('filters58','pools59','control60','stats61','aura62','layout63'):
                 assert r['filters_r58']==ref['filters_r58'] and not r['filters_r58']['diagnostic']
             else: assert r.get('filters_r58') is None
             if arm=='reserve57':
                 assert r['reserve_r57']==ref['reserve_r57'] and not r['reserve_r57']['diagnostic']
             else: assert r.get('reserve_r57') is None
-            if arm in ('marks55','reserve57','filters58','pools59','control60','stats61','aura62'):
+            if arm in ('marks55','reserve57','filters58','pools59','control60','stats61','aura62','layout63'):
                 from native_marks_r55 import check_report
                 assert check_report(r.get('marks_r55'),True)==ref['marks_r55']
             else:
                 assert r.get('marks_r55') is None
-            for key,lib,enabled in [('query_r51','query51.dll',arm in ('joint51','templates52','steps54','marks55','reserve57','filters58','pools59','control60','stats61','aura62')),
+            for key,lib,enabled in [('query_r51','query51.dll',arm in ('joint51','templates52','steps54','marks55','reserve57','filters58','pools59','control60','stats61','aura62','layout63')),
                                     ('templates_r52','templates52.dll',arm=='templates52'),
-                                    ('steps_r54','steps54.dll',arm in ('steps54','marks55','reserve57','filters58','pools59','control60','stats61','aura62'))]:
+                                    ('steps_r54','steps54.dll',arm in ('steps54','marks55','reserve57','filters58','pools59','control60','stats61','aura62','layout63'))]:
                 value=r.get(key)
                 assert value==ref.get(key) and bool(value)==enabled
                 if enabled:
@@ -137,6 +143,7 @@ def main():
             for area,name,rva,n in rows:
                 by_area[area][name,rva]+=n
     summary=dict(diagnostic=True,cpu=args.cpu,per_run=per_run)
+    if args.offsets: summary['pc']='instruction'
     if args.paths:
         summary.update(arm=arm,probe_sha256=B['digest']((root/'sample.dll').read_bytes()))
     for i,key in ((1,'host'),(2,'native')):

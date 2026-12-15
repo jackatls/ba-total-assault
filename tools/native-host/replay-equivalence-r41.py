@@ -120,6 +120,11 @@ def prepare(args):
         lib=aura_library(args.aura_r62)
         require(digest(lib)==args.aura_sha256,'wrong R62 library')
         extra.extend(['--experimental-aura-r62',str(lib)])
+    if args.layout_r63:
+        from update_r40 import layout_library
+        lib=layout_library(args.layout_r63)
+        require(digest(lib)==args.layout_sha256,'wrong R63 library')
+        extra.extend(['--experimental-layout-r63',str(lib)])
     config = R40['parse'](['--local-root', str(root), '--cpu', str(args.cpu), *extra,
                            '--output', str(args.output), '--candidate', 'custom',
                            '--experimental-passive-scan', str(library), '--experimental-fast-observation'])
@@ -153,6 +158,8 @@ def prepare(args):
         expected['--experimental-stats-r61']=args.stats_sha256
     if args.aura_r62:
         expected['--experimental-aura-r62']=args.aura_sha256
+    if args.layout_r63:
+        expected['--experimental-layout-r63']=args.layout_sha256
     for case in matrix['cases']:
         seed = case['seed']
         ref = refs[seed]
@@ -305,6 +312,12 @@ def check_case(out, matrix, case, ref, audit_only, expected_sha256, entity_sha25
         require(aura==dict(sha256=matrix['helpers']['custom'][path],diagnostic=False),'wrong aura helper')
     else:
         require(not aura,'unexpected R62 helper')
+    layout=reports[1].get('layout_r63')
+    if '--experimental-layout-r63' in flags:
+        path=flags[flags.index('--experimental-layout-r63')+1]
+        require(layout==dict(sha256=matrix['helpers']['custom'][path],diagnostic=False),'wrong layout helper')
+    else:
+        require(not layout,'unexpected R63 helper')
     dirty = reports[1].get('dirty_r45')
     if '--experimental-dirty-r45' in case['commands']['custom']:
         lib = case['commands']['custom'][case['commands']['custom'].index('--experimental-dirty-r45') + 1]
@@ -335,6 +348,7 @@ def check_case(out, matrix, case, ref, audit_only, expected_sha256, entity_sha25
                 **({'control_r60':control} if control else {}),
                 **({'stats_r61':stats} if stats else {}),
                 **({'aura_r62':aura} if aura else {}),
+                **({'layout_r63':layout} if layout else {}),
                 **({'templates_r52': templates} if templates else {}),
                 **({'query_r51': query} if query else {}),
                 **({'borrowed_checkpoint': borrow} if borrow else {}),
@@ -373,6 +387,8 @@ def main():
     p.add_argument('--stats-sha256',type=str.lower)
     p.add_argument('--aura-r62',type=Path)
     p.add_argument('--aura-sha256',type=str.lower)
+    p.add_argument('--layout-r63',type=Path)
+    p.add_argument('--layout-sha256',type=str.lower)
     p.add_argument('--pools-sha256',type=str.lower)
     p.add_argument('--expected-sha256', type=str.lower, default=EXPECTED_DLL,
                    help='exact digest of an explicit --passive build, defaults to the published R41 digest')
@@ -401,6 +417,9 @@ def main():
     if args.aura_r62 or args.aura_sha256:
         if not (args.aura_r62 and args.aura_sha256 and args.control_r60 and not args.stats_r61):
             p.error('R62 requires --aura-r62, --aura-sha256 and R60 without R61')
+    if args.layout_r63 or args.layout_sha256:
+        if not (args.layout_r63 and args.layout_sha256 and args.control_r60 and not args.stats_r61 and not args.aura_r62):
+            p.error('R63 requires --layout-r63, --layout-sha256 and R60 without R61/R62')
     if args.reserve_r57 or args.reserve_sha256:
         if not (args.reserve_r57 and args.reserve_sha256 and args.marks_r55):
             p.error('R57 requires --reserve-r57, --reserve-sha256 and --marks-r55')
@@ -440,7 +459,8 @@ def main():
         args.output.mkdir(parents=True, exist_ok=False)
         write(args.output / 'matrix.json', matrix)
     evidence = dict(matched=False, cpu=args.cpu, reference_index_sha256=digest(INDEX),
-                    protocol=('Pinned R40 native logs vs R62 duplicate aura elimination'
+                    protocol=('Pinned R40 native logs vs R63 bulk fixed setup'
+                              if args.layout_r63 else 'Pinned R40 native logs vs R62 duplicate aura elimination'
                               if args.aura_r62 else 'Pinned R40 native logs vs R61 live StatType queries'
                               if args.stats_r61 else 'Pinned R40 native logs vs R60 compiled control reads'
                               if args.control_r60 else 'Pinned R40 native logs vs R59 batch-local free lists'
