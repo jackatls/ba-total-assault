@@ -50,6 +50,7 @@ class Filters:
         self.rosters=None
         self.due=None
         self.route=None
+        self.interface=None
         if hasattr(lib,'ba_start72'):
             from native_dispatch_r72 import bind
             bind(self,base,runtime.mark_window)
@@ -65,6 +66,9 @@ class Filters:
 
     def report(self):
         report=dict(sha256=self.sha,diagnostic=bool(self.trace))
+        if self.interface:
+            from native_interface_r73 import report as interface_report
+            report.update(diagnostic=True,interface=interface_report(self.interface))
         if self.route:
             from native_dispatch_r72 import report as route_report
             report.update(diagnostic=True,dispatch=route_report(self.route))

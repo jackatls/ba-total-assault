@@ -922,6 +922,11 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
     if filters and not reuse_data and hasattr(filters.lib,'ba_start72'):
         from native_dispatch_r72 import install as install_dispatch
         install_dispatch(runtime,runtime.dll._handle)
+    if filters and not reuse_data and hasattr(filters.lib,'ba_interface73'):
+        from native_interface_r73 import install as install_interface
+        install_interface(runtime,runtime.dll._handle)
+    if filters and hasattr(filters.lib,'ba_interface73'):
+        filters.lib.ba_reset73()
     round_root_mark = len(runtime.handles)
     if args.trace:
         host.emit(check='trace_ready', pid=os.getpid())
@@ -1185,7 +1190,7 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
                                        or bool(query_report and query_report['shadow'])
                                        or bool(template_report and template_report['shadow'])
                                        or count_marks or bool(reserve and reserve.trace)
-                                       or bool(filters and (filters.trace or filters.rosters or filters.due or filters.route))
+                                       or bool(filters and (filters.trace or filters.rosters or filters.due or filters.route or filters.interface))
                                        or bool(pools and pools.trace)
                                        or bool(stats61 and stats61.trace)
                                        or bool(aura62 and aura62.trace)
