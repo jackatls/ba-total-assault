@@ -66,7 +66,21 @@ def reserve_library(path):
     return lib
 
 
-def search_options(group, helpers=None, batch=None, passive=None, query=None, reader=None, templates=None, steps=None, reserve=None):
+def filters_library(path):
+    lib = Path(path).resolve(strict=True) if path else None
+    data = lib.read_bytes() if lib else b''
+    if any(k not in data for k in (b'ba_bind_filters58', b'ba_filters58')) or b'ba_trace58' in data:
+        raise ValueError('R58 requires non-diagnostic candidate predicates')
+    return lib
+
+
+def search_options(group, helpers=None, batch=None, passive=None, query=None, reader=None, templates=None, steps=None, reserve=None, filters=None):
+    if group == 'filters58':
+        selected = search_options('marks55', helpers, batch, passive, query, reader, templates, steps, reserve)
+        selected['experimental_filters_r58'] = filters_library(filters)
+        return selected
+    if filters:
+        raise ValueError('Choose filters58 to use candidate predicates')
     if group == 'reserve57':
         selected = search_options('marks55', helpers, batch, passive, query, reader, templates, steps)
         selected['experimental_reserve_r57'] = reserve_library(reserve)
@@ -82,7 +96,7 @@ def search_options(group, helpers=None, batch=None, passive=None, query=None, re
         selected['experimental_steps_r54'] = steps_library(steps)
         return selected
     if steps:
-        raise ValueError('Choose steps54, marks55 or reserve57 to use the coroutine helper')
+        raise ValueError('Choose steps54, marks55, reserve57 or filters58 to use the coroutine helper')
     if group == 'templates52':
         selected = search_options('joint51', helpers, batch, passive, query, reader)
         selected['experimental_templates_r52'] = template_library(templates)
@@ -106,6 +120,9 @@ def search_options(group, helpers=None, batch=None, passive=None, query=None, re
 def series_flags(group, args):
     argv = []
     passive = args.passive_r40
+    if group == 'filters58':
+        argv += ['--experimental-filters-r58', str(filters_library(args.filters_r58))]
+        group = 'marks55'
     if group == 'reserve57':
         argv += ['--experimental-reserve-r57', str(reserve_library(args.reserve_r57))]
         group = 'marks55'

@@ -57,6 +57,17 @@ class QueryProfiles(TestCase):
                               a.reader_r49,steps=a.steps_r54)
         self.assertEqual(marked,dict(opts,experimental_marks_r55=True))
         self.assertCountEqual(expected+['--experimental-marks-r55'],series_flags('marks55',a))
+        a.filters_r58=a.helpers/'filters58.dll'
+        a.filters_r58.write_bytes(b'ba_bind_filters58 ba_filters58')
+        filtered=search_options('filters58',a.helpers,None,a.passive_r40,a.query_r51,
+                                a.reader_r49,steps=a.steps_r54,filters=a.filters_r58)
+        self.assertEqual(filtered,dict(marked,experimental_filters_r58=a.filters_r58.resolve()))
+        self.assertCountEqual(series_flags('marks55',a)+['--experimental-filters-r58',str(a.filters_r58.resolve())],
+                              series_flags('filters58',a))
+        self.assertRaises(ValueError,search_options,'marks55',filters=a.filters_r58)
+        self.assertRaises(ValueError,search_options,'filters58',filters=a.filters_r58,reserve=a.filters_r58)
+        a.filters_r58.write_bytes(a.filters_r58.read_bytes()+b' ba_trace58')
+        self.assertRaises(ValueError,series_flags,'filters58',a)
         a.reserve_r57=a.helpers/'reserve57.dll'
         a.reserve_r57.write_bytes(b'ba_bind_reserve57 ba_open57 ba_close57 ba_object57')
         reserved=search_options('reserve57',a.helpers,None,a.passive_r40,a.query_r51,
