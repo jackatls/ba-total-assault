@@ -669,6 +669,18 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
     started = time.perf_counter()
     reuse_data = runtime is not None
     runtime = runtime or host.Runtime(args.game.resolve(), cache_api=args.api_cache)
+    combined67 = getattr(args, 'experimental_combined_r67', False)
+    if combined67:
+        from update_r40 import stats_library, aura_library, layout_library, keys_library
+        if (args.engine != 'native-direct' or not args.experimental_control_r60
+                or not args.experimental_hash_r47 or args.experimental_hash_shadow
+                or args.experimental_iter_r64 or args.experimental_templates_r52):
+            raise ValueError('R67 requires the complete standalone combined profile')
+        if not reuse_data:
+            stats_library(args.experimental_stats_r61)
+            aura_library(args.experimental_aura_r62)
+            layout_library(args.experimental_layout_r63)
+            keys_library(args.experimental_keys_r66)
     hash_path = getattr(args, 'experimental_hash_r47', None)
     hash_shadow = getattr(args, 'experimental_hash_shadow', False)
     memo = None
@@ -816,7 +828,7 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
     aura62 = None
     aura62_path = getattr(args, 'experimental_aura_r62', None)
     if aura62_path:
-        if not getattr(args, 'experimental_control_r60', False) or not pools or pools.trace or stats61 or not aura_effect_scan:
+        if not getattr(args, 'experimental_control_r60', False) or not pools or pools.trace or (stats61 and not combined67) or not aura_effect_scan:
             raise ValueError('R62 requires control60 with the R40 aura scan and no R61 or pool counters')
         if not reuse_data:
             from native_aura_r62 import Aura
@@ -827,7 +839,7 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
     layout63 = None
     layout63_path = getattr(args, 'experimental_layout_r63', None)
     if layout63_path:
-        if not getattr(args, 'experimental_control_r60', False) or not pools or pools.trace or stats61 or aura62:
+        if not getattr(args, 'experimental_control_r60', False) or not pools or pools.trace or ((stats61 or aura62) and not combined67):
             raise ValueError('R63 requires control60 without additional R61/R62 helpers or pool counters')
         if not reuse_data:
             from native_layout_r63 import Layout
@@ -849,7 +861,7 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
     keys66 = None
     keys66_path = getattr(args, 'experimental_keys_r66', None)
     if keys66_path:
-        if not getattr(args, 'experimental_control_r60', False) or not pools or pools.trace or stats61 or aura62 or layout63 or iter64:
+        if not getattr(args, 'experimental_control_r60', False) or not pools or pools.trace or ((stats61 or aura62 or layout63) and not combined67) or iter64:
             raise ValueError('R66 requires control60 without additional R61/R62/R63/R64 helpers or pool counters')
         if not reuse_data:
             from native_keys_r66 import Keys
@@ -1234,6 +1246,8 @@ if __name__ == '__main__':
                         help='Elide duplicate-only aura walks for the offline control60 worker')
     parser.add_argument('--experimental-iter-r64', type=Path, metavar='DLL',
                         help='Read reference lists in the standalone R60 window')
+    parser.add_argument('--experimental-combined-r67', action='store_true',
+                        help='Joint standalone experiment with R47, R61, R62, R63 and R66 on control60')
     parser.add_argument('--experimental-keys-r66', type=Path, metavar='DLL',
                         help='Use local key arguments for native scans in the standalone R60 window')
     parser.add_argument('--experimental-layout-r63', type=Path, metavar='PLAN',

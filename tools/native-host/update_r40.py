@@ -126,7 +126,22 @@ def layout_library(path):
     return Path(path).resolve(strict=True)
 
 
-def search_options(group, helpers=None, batch=None, passive=None, query=None, reader=None, templates=None, steps=None, reserve=None, filters=None, pools=None, stats=None, aura=None, layout=None, iter_helper=None, keys_helper=None):
+def search_options(group, helpers=None, batch=None, passive=None, query=None, reader=None, templates=None, steps=None, reserve=None, filters=None, pools=None, stats=None, aura=None, layout=None, iter_helper=None, keys_helper=None, hash_helper=None):
+    if group == 'combined67':
+        if iter_helper or not all((hash_helper, stats, aura, layout, keys_helper)):
+            raise ValueError('R67 requires R47, R61, R62, R63 and R66 on control60 without R64')
+        lib = Path(hash_helper).resolve(strict=True)
+        if b'ba_hash_text47' not in lib.read_bytes():
+            raise ValueError('Expected the R47 hash library')
+        selected = search_options('keys66', helpers, batch, passive, query, reader, templates,
+                                  steps, reserve, filters, pools, keys_helper=keys_helper)
+        selected.update(experimental_combined_r67=True, experimental_hash_r47=lib,
+                        experimental_stats_r61=stats_library(stats), experimental_aura_r62=aura_library(aura),
+                        experimental_layout_r63=layout_library(layout), experimental_hash_shadow=False,
+                        experimental_iter_r64=None, experimental_templates_r52=None)
+        return selected
+    if hash_helper:
+        raise ValueError('Use combined67 for the R47 search helper')
     if group == 'keys66':
         if stats or aura or layout or iter_helper:
             raise ValueError('Use control60 without R61/R62/R63/R64 for keys66')

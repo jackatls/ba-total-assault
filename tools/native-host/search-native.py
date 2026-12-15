@@ -35,7 +35,7 @@ def evaluate(job):
     settings = search_options(job.get('update_profile', 'native'), job.get('helpers'),
                               job.get('entity_batch'), job.get('passive_r40'),
                               job.get('query_r51'), job.get('reader_r49'), job.get('templates_r52'), job.get('steps_r54'), job.get('reserve_r57'),
-                              job.get('filters_r58'), job.get('pools_r59'), job.get('stats_r61'), job.get('aura_r62'), job.get('layout_r63'), job.get('iter_r64'), job.get('keys_r66'))
+                              job.get('filters_r58'), job.get('pools_r59'), job.get('stats_r61'), job.get('aura_r62'), job.get('layout_r63'), job.get('iter_r64'), job.get('keys_r66'), job.get('hash_r47'))
     key = (str(Path(job['game']).resolve()), str(Path(job['data']).resolve()), tuple(settings.items()))
     if RUNTIME_KEY is not None and key != RUNTIME_KEY:
         raise RuntimeError('A persistent worker cannot change runtime, data or Update profile')
@@ -108,7 +108,7 @@ def main():
     parser.add_argument('--defer-native-gc', action='store_true', help='Defer collection during battle and include collection time in candidate timing')
     parser.add_argument('--experimental-indexed-uses', action='store_true', help='Poll native cost-use count and tail between checkpoints')
     parser.add_argument('--experimental-observation-metadata', action='store_true', help='Cache observation metadata within each battle')
-    parser.add_argument('--update-profile', choices=(*GROUPS, 'query51', 'joint51', 'templates52', 'steps54', 'marks55', 'reserve57', 'filters58', 'pools59', 'control60', 'stats61', 'aura62', 'layout63', 'iter64', 'keys66'), default='native',
+    parser.add_argument('--update-profile', choices=(*GROUPS, 'query51', 'joint51', 'templates52', 'steps54', 'marks55', 'reserve57', 'filters58', 'pools59', 'control60', 'stats61', 'aura62', 'layout63', 'iter64', 'keys66', 'combined67'), default='native',
                         help='Opt into a benchmarked set of offline helpers')
     parser.add_argument('--query-r51', type=Path, help='Live queries for query51, joint51, templates52, steps54, marks55, reserve57, filters58, pools59, control60, stats61, aura62, layout63, iter64 and keys66')
     parser.add_argument('--reader-r49', type=Path, help='Compiled reader for joint51, templates52, steps54, marks55, reserve57, filters58, pools59, control60, stats61, aura62, layout63, iter64 and keys66')
@@ -121,6 +121,7 @@ def main():
     parser.add_argument('--aura-r62',type=Path,help='Duplicate-only aura elimination on control60')
     parser.add_argument('--iter-r64',type=Path,help='Reference-list reads on control60')
     parser.add_argument('--keys-r66',type=Path,help='Effect-key scans on control60')
+    parser.add_argument('--hash-r47',type=Path,help='Content hash library for combined67')
     parser.add_argument('--layout-r63',type=Path,help='Bulk constant table setup on control60')
     parser.add_argument('--helpers', type=Path, help='Directory with compiled ba-*.dll helpers')
     parser.add_argument('--passive-r40', type=Path, help='Non-diagnostic DLL for passive/both profiles')
@@ -138,7 +139,7 @@ def main():
         parser.error('Deferred native GC requires checkpoints at most 600 frames apart')
     settings = search_options(args.update_profile, args.helpers, args.entity_batch, args.passive_r40,
                               args.query_r51, args.reader_r49, args.templates_r52, args.steps_r54, args.reserve_r57,
-                              args.filters_r58, args.pools_r59, args.stats_r61, args.aura_r62, args.layout_r63, args.iter_r64, args.keys_r66)
+                              args.filters_r58, args.pools_r59, args.stats_r61, args.aura_r62, args.layout_r63, args.iter_r64, args.keys_r66, args.hash_r47)
     if settings and args.engine != 'native-direct':
         parser.error('Update profiles require native-direct')
     if args.method != 'batch' and (args.genomes or args.count < 256 or not 0 <= args.refine_budget <= args.count-256):
@@ -183,6 +184,7 @@ def main():
             aura_r62=str(args.aura_r62.resolve()) if args.aura_r62 else None,
             iter_r64=str(args.iter_r64.resolve()) if args.iter_r64 else None,
             keys_r66=str(args.keys_r66.resolve()) if args.keys_r66 else None,
+            hash_r47=str(args.hash_r47.resolve()) if args.hash_r47 else None,
             layout_r63=str(args.layout_r63.resolve()) if args.layout_r63 else None,
             output=str((args.output / folder).resolve()), seed=seed, genome=genome,
             full=args.full, checkpoint=args.checkpoint, engine=args.engine, objective=args.objective,
