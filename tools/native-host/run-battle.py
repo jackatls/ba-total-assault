@@ -721,6 +721,17 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
             from native_pools_r59 import Pools
             marks.reserve = Pools(runtime, args.game, pools_path)
         pools = marks.reserve
+    stats61 = None
+    stats_path = getattr(args, 'experimental_stats_r61', None)
+    if stats_path:
+        if not getattr(args, 'experimental_control_r60', False) or not pools or pools.trace:
+            raise ValueError('R61 requires control60 without pool counters')
+        if not reuse_data:
+            from native_stats_r61 import Stats
+            runtime.stats61 = Stats(runtime, args.game, stats_path)
+        stats61 = runtime.stats61
+    elif getattr(runtime, 'stats61', None):
+        raise ValueError('Restart worker before changing R61 profile')
     dirty = None
     dirty_batches = 0
     if dirty_path:
@@ -1100,10 +1111,12 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
                                        or bool(template_report and template_report['shadow'])
                                        or count_marks or bool(reserve and reserve.trace)
                                        or bool(filters and filters.trace) or bool(pools and pools.trace)
+                                       or bool(stats61 and stats61.trace)
                                        or bool(steps_trace) or bool(steps_report and steps_report['diagnostic']),
                   reserve_r57=reserve.report() if reserve else None,
                   filters_r58=filters.report() if filters else None,
                   pools_r59=pools.report() if pools else None,
+                  stats_r61=stats61.report() if stats61 else None,
                   control_r60=control_reads.report() if control_reads else None,
                   marks_r55=marks.report(gc_window is not None) if marks else None,
                   steps_r54=steps_report, steps_trace_r54=steps_trace,
@@ -1165,6 +1178,8 @@ if __name__ == '__main__':
                         help='Borrow temporary objects only during each collection-free observation')
     parser.add_argument('--experimental-control-r60', action='store_true',
                         help='Reuse R49 read methods during pre-Update controls on R59')
+    parser.add_argument('--experimental-stats-r61', type=Path, metavar='DLL',
+                        help='Live StatType lookups for the offline control60 worker')
     parser.add_argument('--experimental-pools-r59', type=Path, metavar='DLL',
                         help='Scope worker-local pools to each R58 batch')
     parser.add_argument('--experimental-filters-r58', type=Path, metavar='DLL',
@@ -1266,7 +1281,7 @@ if __name__ == '__main__':
                                      args.experimental_hash_r47, args.experimental_reader_r49,
                                      args.experimental_templates_r52, args.experimental_steps_r54,
                                      args.experimental_reserve_r57, args.experimental_filters_r58,
-                                     args.experimental_pools_r59) if path),
+                                     args.experimental_pools_r59, args.experimental_stats_r61) if path),
                  *data_files(args),
                  *sorted(args.game.rglob('*')), *sorted(Path(__file__).parent.glob('*.py'))]
         manifest = [{'path': str(path.resolve()), 'bytes': path.stat().st_size,

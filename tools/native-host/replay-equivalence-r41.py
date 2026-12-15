@@ -110,6 +110,11 @@ def prepare(args):
         extra.extend(['--experimental-pools-r59',str(lib)])
     if args.control_r60:
         extra.append('--experimental-control-r60')
+    if args.stats_r61:
+        from update_r40 import stats_library
+        lib=stats_library(args.stats_r61)
+        require(digest(lib)==args.stats_sha256,'wrong R61 library')
+        extra.extend(['--experimental-stats-r61',str(lib)])
     config = R40['parse'](['--local-root', str(root), '--cpu', str(args.cpu), *extra,
                            '--output', str(args.output), '--candidate', 'custom',
                            '--experimental-passive-scan', str(library), '--experimental-fast-observation'])
@@ -139,6 +144,8 @@ def prepare(args):
         expected['--experimental-filters-r58']=args.filters_sha256
     if args.pools_r59:
         expected['--experimental-pools-r59']=args.pools_sha256
+    if args.stats_r61:
+        expected['--experimental-stats-r61']=args.stats_sha256
     for case in matrix['cases']:
         seed = case['seed']
         ref = refs[seed]
@@ -279,6 +286,12 @@ def check_case(out, matrix, case, ref, audit_only, expected_sha256, entity_sha25
         check_control(control,borrow,marks['batches'])
     else:
         require(not control,'unexpected R60 controls')
+    stats=reports[1].get('stats_r61')
+    if '--experimental-stats-r61' in flags:
+        path=flags[flags.index('--experimental-stats-r61')+1]
+        require(stats==dict(sha256=matrix['helpers']['custom'][path],diagnostic=False),'wrong stat helper')
+    else:
+        require(not stats,'unexpected R61 helper')
     dirty = reports[1].get('dirty_r45')
     if '--experimental-dirty-r45' in case['commands']['custom']:
         lib = case['commands']['custom'][case['commands']['custom'].index('--experimental-dirty-r45') + 1]
@@ -307,6 +320,7 @@ def check_case(out, matrix, case, ref, audit_only, expected_sha256, entity_sha25
                 **({'filters_r58':filters} if filters else {}),
                 **({'pools_r59':pools} if pools else {}),
                 **({'control_r60':control} if control else {}),
+                **({'stats_r61':stats} if stats else {}),
                 **({'templates_r52': templates} if templates else {}),
                 **({'query_r51': query} if query else {}),
                 **({'borrowed_checkpoint': borrow} if borrow else {}),
@@ -341,6 +355,8 @@ def main():
     p.add_argument('--filters-sha256',type=str.lower)
     p.add_argument('--pools-r59',type=Path)
     p.add_argument('--control-r60',action='store_true')
+    p.add_argument('--stats-r61',type=Path)
+    p.add_argument('--stats-sha256',type=str.lower)
     p.add_argument('--pools-sha256',type=str.lower)
     p.add_argument('--expected-sha256', type=str.lower, default=EXPECTED_DLL,
                    help='exact digest of an explicit --passive build, defaults to the published R41 digest')
@@ -363,6 +379,9 @@ def main():
             p.error('R59 requires --pools-r59, --pools-sha256 and R58')
     if args.control_r60 and not args.pools_r59:
         p.error('R60 requires --pools-r59')
+    if args.stats_r61 or args.stats_sha256:
+        if not (args.stats_r61 and args.stats_sha256 and args.control_r60):
+            p.error('R61 requires --stats-r61, --stats-sha256 and R60')
     if args.reserve_r57 or args.reserve_sha256:
         if not (args.reserve_r57 and args.reserve_sha256 and args.marks_r55):
             p.error('R57 requires --reserve-r57, --reserve-sha256 and --marks-r55')
@@ -402,7 +421,8 @@ def main():
         args.output.mkdir(parents=True, exist_ok=False)
         write(args.output / 'matrix.json', matrix)
     evidence = dict(matched=False, cpu=args.cpu, reference_index_sha256=digest(INDEX),
-                    protocol=('Pinned R40 native logs vs R60 compiled control reads'
+                    protocol=('Pinned R40 native logs vs R61 live StatType queries'
+                              if args.stats_r61 else 'Pinned R40 native logs vs R60 compiled control reads'
                               if args.control_r60 else 'Pinned R40 native logs vs R59 batch-local free lists'
                               if args.pools_r59 else 'Pinned R40 native logs vs R58 fused candidate predicates'
                               if args.filters_r58 else 'Pinned R40 native logs vs R57 small block reservations'

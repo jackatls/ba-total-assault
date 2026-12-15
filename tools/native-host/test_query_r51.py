@@ -80,6 +80,16 @@ class QueryProfiles(TestCase):
                          dict(options,experimental_control_r60=True))
         self.assertCountEqual(series_flags('pools59',a)+['--experimental-control-r60'],
                               series_flags('control60',a))
+        a.stats_r61=a.helpers/'stats61.dll'
+        a.stats_r61.write_bytes(b'ba_bind_stats61 ba_lookup61')
+        stat=search_options('stats61',a.helpers,None,a.passive_r40,a.query_r51,a.reader_r49,
+                            steps=a.steps_r54,filters=a.filters_r58,pools=a.pools_r59,stats=a.stats_r61)
+        self.assertEqual(stat,dict(options,experimental_control_r60=True,experimental_stats_r61=a.stats_r61.resolve()))
+        self.assertCountEqual(series_flags('control60',a)+['--experimental-stats-r61',str(a.stats_r61.resolve())],
+                              series_flags('stats61',a))
+        self.assertRaises(ValueError,search_options,'control60',stats=a.stats_r61)
+        a.stats_r61.write_bytes(a.stats_r61.read_bytes()+b' ba_stat_counts61')
+        self.assertRaises(ValueError,series_flags,'stats61',a)
         a.pools_r59.write_bytes(a.pools_r59.read_bytes()+b' ba_trace59')
         self.assertRaises(ValueError,series_flags,'control60',a)
         self.assertRaises(ValueError,series_flags,'pools59',a)

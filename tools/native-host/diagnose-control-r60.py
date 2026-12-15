@@ -42,6 +42,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--baseline',type=Path,required=True)
     p.add_argument('--out',type=Path,required=True)
+    p.add_argument('--arms',nargs=2,default=('pools59','control60'),help='Baseline and candidate group in --baseline')
     args=p.parse_args()
     if not __debug__ or args.out.exists():
         p.error('Assertions and a fresh output are required')
@@ -53,7 +54,7 @@ def main():
         shutil.copyfile(f,args.out/f.name)
     script=args.out.resolve()/'run-battle.py'
     script.write_bytes(instrument(script.read_text('utf8')).encode())
-    for arm in ('pools59','control60'):
+    for arm in args.arms:
         index=order.index(arm)+1
         cmd=b['read'](args.baseline/f'{index:02}-{arm}.command.json')
         cmd[:3]=[sys.executable,'-B',str(script)]

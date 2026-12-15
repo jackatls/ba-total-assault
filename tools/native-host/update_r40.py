@@ -83,7 +83,22 @@ def pools_library(path):
     return lib
 
 
-def search_options(group, helpers=None, batch=None, passive=None, query=None, reader=None, templates=None, steps=None, reserve=None, filters=None, pools=None):
+def stats_library(path):
+    lib = Path(path).resolve(strict=True) if path else None
+    binary = lib.read_bytes() if lib else b''
+    if (b'ba_bind_stats61' not in binary or b'ba_lookup61' not in binary or
+            b'ba_stat_counts61' in binary):
+        raise ValueError('R61 requires the non-diagnostic stat lookup library')
+    return lib
+
+
+def search_options(group, helpers=None, batch=None, passive=None, query=None, reader=None, templates=None, steps=None, reserve=None, filters=None, pools=None, stats=None):
+    if group == 'stats61':
+        selected = search_options('control60', helpers, batch, passive, query, reader, templates, steps, reserve, filters, pools)
+        selected['experimental_stats_r61'] = stats_library(stats)
+        return selected
+    if stats:
+        raise ValueError('Use stats61 for the live stat lookup library')
     if group == 'control60':
         selected = search_options('pools59', helpers, batch, passive, query, reader, templates, steps, reserve, filters, pools)
         selected['experimental_control_r60'] = True
@@ -139,6 +154,9 @@ def search_options(group, helpers=None, batch=None, passive=None, query=None, re
 def series_flags(group, args):
     argv = []
     passive = args.passive_r40
+    if group == 'stats61':
+        argv += ['--experimental-stats-r61', str(stats_library(args.stats_r61))]
+        group = 'control60'
     if group == 'control60':
         argv.append('--experimental-control-r60')
         group = 'pools59'
