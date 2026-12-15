@@ -75,11 +75,14 @@ def parse(argv=None):
     p.add_argument('--experimental-fast-observation', action='store_true')
     p.add_argument('--experimental-borrow-r46', action='store_true')
     p.add_argument('--experimental-marks-r55', action='store_true')
+    p.add_argument('--experimental-control-r60', action='store_true')
     a = p.parse_args(argv)
     if a.experimental_filters_r58 and (a.experimental_reserve_r57 or not a.experimental_marks_r55):
         p.error('R58 requires marks55 without R57')
     if a.experimental_pools_r59 and not a.experimental_filters_r58:
         p.error('R59 requires filters58')
+    if a.experimental_control_r60 and not a.experimental_pools_r59:
+        p.error('R60 requires pools59')
     if a.experimental_reserve_r57 and not a.experimental_marks_r55:
         p.error('R57 requires scoped R55 marks')
     if a.experimental_marks_r55 and not a.experimental_fast_observation:
@@ -126,6 +129,8 @@ def profiles(a):
             custom['experimental_borrow_r46'] = True
         if getattr(a, 'experimental_marks_r55', False):
             custom['experimental_marks_r55'] = True
+        if getattr(a, 'experimental_control_r60', False):
+            custom['experimental_control_r60'] = True
         result['custom'] = custom
     return result
 

@@ -84,6 +84,10 @@ def pools_library(path):
 
 
 def search_options(group, helpers=None, batch=None, passive=None, query=None, reader=None, templates=None, steps=None, reserve=None, filters=None, pools=None):
+    if group == 'control60':
+        selected = search_options('pools59', helpers, batch, passive, query, reader, templates, steps, reserve, filters, pools)
+        selected['experimental_control_r60'] = True
+        return selected
     if group == 'pools59':
         selected = search_options('filters58', helpers, batch, passive, query, reader, templates, steps, reserve, filters)
         selected['experimental_pools_r59'] = pools_library(pools)
@@ -135,6 +139,9 @@ def search_options(group, helpers=None, batch=None, passive=None, query=None, re
 def series_flags(group, args):
     argv = []
     passive = args.passive_r40
+    if group == 'control60':
+        argv.append('--experimental-control-r60')
+        group = 'pools59'
     if group == 'pools59':
         argv += ['--experimental-pools-r59', str(pools_library(args.pools_r59))]
         group = 'filters58'

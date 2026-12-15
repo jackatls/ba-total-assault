@@ -4,7 +4,7 @@ All data and observations stay in the explicitly selected local output folder.
 The default path calls the untouched native battle methods.
 """
 import argparse
-from contextlib import ExitStack
+from contextlib import ExitStack, nullcontext
 import ctypes as C
 import gzip
 import hashlib
@@ -50,15 +50,20 @@ def process_affinity():
     return current.value
 
 
-def process_memory():
+def memory_query():
     class Counters(C.Structure):
         _fields_ = [('cb', C.c_uint32), ('page_faults', C.c_uint32)] + [(name, C.c_size_t) for name in
             ('peak_working_set', 'working_set', 'peak_paged_pool', 'paged_pool', 'peak_nonpaged_pool',
              'nonpaged_pool', 'pagefile', 'peak_pagefile', 'private_bytes')]
-    counters = Counters()
-    counters.cb = C.sizeof(counters)
     query = C.WinDLL('kernel32', use_last_error=True).K32GetProcessMemoryInfo
     query.argtypes, query.restype = [P, C.POINTER(Counters), C.c_uint32], C.c_int
+    return Counters, query
+
+
+def process_memory(binding=None):
+    Counters, query = binding or memory_query()
+    counters = Counters()
+    counters.cb = C.sizeof(counters)
     if not query(P(-1), C.byref(counters), counters.cb):
         raise C.WinError(C.get_last_error())
     return {name: getattr(counters, name) for name in ('working_set', 'peak_working_set', 'private_bytes')}
@@ -615,8 +620,9 @@ def data_files(args):
 class NativeGcWindow:
     limit_bytes = 1536 * 1024**2
 
-    def __init__(self, output):
+    def __init__(self, output, binding=None):
         self.output = output
+        self.memory_binding = binding
         self.runtime = None
         self.sampled_peak_bytes = 0
 
@@ -628,7 +634,7 @@ class NativeGcWindow:
         self.runtime = runtime
 
     def check(self):
-        size = process_memory()['private_bytes']
+        size = process_memory(self.memory_binding)['private_bytes']
         self.sampled_peak_bytes = max(size, self.sampled_peak_bytes)
         if size > self.limit_bytes:
             raise RuntimeError('Deferred native GC exceeded the private-memory limit at a checkpoint')
@@ -641,7 +647,7 @@ class NativeGcWindow:
         self.runtime.api('gc_collect', None, C.c_int)(2)
         result = dict(maintenance_ms=(time.perf_counter()-started)*1000,
                       sampled_peak_private_bytes=self.sampled_peak_bytes, private_memory_limit_bytes=self.limit_bytes,
-                      private_bytes_after_collection=process_memory()['private_bytes'])
+                      private_bytes_after_collection=process_memory(self.memory_binding)['private_bytes'])
         (self.output / 'native-gc.json').write_text(json.dumps(result, indent=2), encoding='utf-8')
 
 
@@ -936,6 +942,15 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
     elif getattr(args, 'experimental_reader_r49', None):
         raise ValueError('R49 requires the R46 borrowed observation scope')
     batch = NativeBatch(runtime, battle, args.game / 'ba-loop.dll', args.engine == 'native-direct', args.engine == 'native-profile') if args.engine != 'python' else None
+    control_reads = None
+    if getattr(args, 'experimental_control_r60', False):
+        if not pools or pools.trace or reader is obs or not getattr(reader, 'bridge', None):
+            raise ValueError('R60 requires pools59 and a compiled checkpoint reader')
+        from control_reads_r60 import ControlReads
+        control_reads = ControlReads(reader, STATE)
+        if gc_window:
+            gc_window.memory_binding = memory_query()
+    control_scope = control_reads or nullcontext()
     if gc_window:
         gc_window.begin(runtime)
     updates, compute_seconds, step_index, inputs, casts, pending = 0, 0.0, 0, [], [], None
@@ -955,56 +970,57 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
             batch_start = time.perf_counter()
             remaining = min(args.checkpoint_frames, max_updates - updates)
             while remaining:
-                if obs.scalar(obs.call(battle, STATE))['value'] == 3:
-                    break
-                advance_count = remaining if batch else 1
-                frame = obs.scalar(obs.call(battle, 'get_CurrentFrame'))
-                if controller is not None:
-                    controller.tick(frame)
-                    if controller.next_frame is not None:
-                        advance_count = min(advance_count, max(1, controller.next_frame - frame))
-                # A checkpoint describes the state after Update. External UI
-                # calls at that frame happen afterwards, before the next one.
-                if step_index < len(steps):
-                    step = steps[step_index]
+                with control_scope:
+                    if obs.scalar(obs.call(battle, STATE))['value'] == 3:
+                        break
+                    advance_count = remaining if batch else 1
                     frame = obs.scalar(obs.call(battle, 'get_CurrentFrame'))
-                    if pending:
-                        count, last = obs.poll_skills(wrapper, pending['before'])
-                        if count > pending['before']:
-                            if count != pending['before'] + 1 or last['characterId'] != str(step['card']['characterId']):
-                                raise RuntimeError('Unexpected native skill acceptance')
-                            if int(last['frame']) > step['latestFrame']:
-                                raise RuntimeError('Native skill accepted after deadline')
-                            casts.append(dict(step=step_index, plannedFrame=step['atFrame'], inputFrame=pending['inputFrame'], actual=last))
-                            step_index += 1
-                            pending = None
-                            # Next step may target this same frame, as in the
-                            # reference runner; do not force a gameplay delay.
-                            if step_index < len(steps):
-                                step = steps[step_index]
-                        elif frame >= step['latestFrame']:
-                            raise RuntimeError('Native skill acceptance timed out')
-                    if step_index < len(steps) and not pending and frame >= step['latestFrame']:
-                        raise RuntimeError('Native card missed legal input window')
-                    if step_index < len(steps) and not pending and frame >= step['atFrame']:
-                        if 'nativeInput' in step and frame != step['atFrame']:
-                            raise RuntimeError('Native replay input frame missed; refusing to move recorded input')
-                        controls.apply(frame, step.get('sequence'))
-                        before, _ = obs.poll_skills(wrapper)
-                        submitted = obs.submit_when_ready(battle, step)
-                        if 'nativeInput' in step and not submitted:
-                            raise RuntimeError('Native replay card not ready at recorded input frame')
-                        if submitted:
-                            inputs.append(submitted)
-                            input_log.append(submitted)
-                            pending = dict(before=before, inputFrame=frame)
-                    if pending:
-                        advance_count = 1
-                    elif step_index < len(steps):
-                        advance_count = min(advance_count, max(1, steps[step_index]['atFrame'] - frame))
-                controls.apply(frame)
-                if controls.next_frame is not None:
-                    advance_count = min(advance_count, max(1, controls.next_frame - frame))
+                    if controller is not None:
+                        controller.tick(frame)
+                        if controller.next_frame is not None:
+                            advance_count = min(advance_count, max(1, controller.next_frame - frame))
+                    # A checkpoint describes the state after Update. External UI
+                    # calls at that frame happen afterwards, before the next one.
+                    if step_index < len(steps):
+                        step = steps[step_index]
+                        frame = obs.scalar(obs.call(battle, 'get_CurrentFrame'))
+                        if pending:
+                            count, last = obs.poll_skills(wrapper, pending['before'])
+                            if count > pending['before']:
+                                if count != pending['before'] + 1 or last['characterId'] != str(step['card']['characterId']):
+                                    raise RuntimeError('Unexpected native skill acceptance')
+                                if int(last['frame']) > step['latestFrame']:
+                                    raise RuntimeError('Native skill accepted after deadline')
+                                casts.append(dict(step=step_index, plannedFrame=step['atFrame'], inputFrame=pending['inputFrame'], actual=last))
+                                step_index += 1
+                                pending = None
+                                # Next step may target this same frame, as in the
+                                # reference runner; do not force a gameplay delay.
+                                if step_index < len(steps):
+                                    step = steps[step_index]
+                            elif frame >= step['latestFrame']:
+                                raise RuntimeError('Native skill acceptance timed out')
+                        if step_index < len(steps) and not pending and frame >= step['latestFrame']:
+                            raise RuntimeError('Native card missed legal input window')
+                        if step_index < len(steps) and not pending and frame >= step['atFrame']:
+                            if 'nativeInput' in step and frame != step['atFrame']:
+                                raise RuntimeError('Native replay input frame missed; refusing to move recorded input')
+                            controls.apply(frame, step.get('sequence'))
+                            before, _ = obs.poll_skills(wrapper)
+                            submitted = obs.submit_when_ready(battle, step)
+                            if 'nativeInput' in step and not submitted:
+                                raise RuntimeError('Native replay card not ready at recorded input frame')
+                            if submitted:
+                                inputs.append(submitted)
+                                input_log.append(submitted)
+                                pending = dict(before=before, inputFrame=frame)
+                        if pending:
+                            advance_count = 1
+                        elif step_index < len(steps):
+                            advance_count = min(advance_count, max(1, steps[step_index]['atFrame'] - frame))
+                    controls.apply(frame)
+                    if controls.next_frame is not None:
+                        advance_count = min(advance_count, max(1, controls.next_frame - frame))
                 if batch:
                     if dirty:
                         advanced = dirty.advance(batch, advance_count, gc_window is not None)
@@ -1088,6 +1104,7 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
                   reserve_r57=reserve.report() if reserve else None,
                   filters_r58=filters.report() if filters else None,
                   pools_r59=pools.report() if pools else None,
+                  control_r60=control_reads.report() if control_reads else None,
                   marks_r55=marks.report(gc_window is not None) if marks else None,
                   steps_r54=steps_report, steps_trace_r54=steps_trace,
                   templates_r52=template_report,
@@ -1146,6 +1163,8 @@ if __name__ == '__main__':
                         help='Use a CPython 3.13 native checkpoint reader inside an R46 scope')
     parser.add_argument('--experimental-borrow-r46', action='store_true',
                         help='Borrow temporary objects only during each collection-free observation')
+    parser.add_argument('--experimental-control-r60', action='store_true',
+                        help='Reuse R49 read methods during pre-Update controls on R59')
     parser.add_argument('--experimental-pools-r59', type=Path, metavar='DLL',
                         help='Scope worker-local pools to each R58 batch')
     parser.add_argument('--experimental-filters-r58', type=Path, metavar='DLL',

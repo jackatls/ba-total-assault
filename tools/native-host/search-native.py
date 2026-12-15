@@ -108,10 +108,10 @@ def main():
     parser.add_argument('--defer-native-gc', action='store_true', help='Defer collection during battle and include collection time in candidate timing')
     parser.add_argument('--experimental-indexed-uses', action='store_true', help='Poll native cost-use count and tail between checkpoints')
     parser.add_argument('--experimental-observation-metadata', action='store_true', help='Cache observation metadata within each battle')
-    parser.add_argument('--update-profile', choices=(*GROUPS, 'query51', 'joint51', 'templates52', 'steps54', 'marks55', 'reserve57', 'filters58', 'pools59'), default='native',
+    parser.add_argument('--update-profile', choices=(*GROUPS, 'query51', 'joint51', 'templates52', 'steps54', 'marks55', 'reserve57', 'filters58', 'pools59', 'control60'), default='native',
                         help='Opt into a benchmarked set of offline helpers')
-    parser.add_argument('--query-r51', type=Path, help='Live queries for query51, joint51, templates52, steps54, marks55, reserve57, filters58 and pools59')
-    parser.add_argument('--reader-r49', type=Path, help='Compiled reader for joint51, templates52, steps54, marks55, reserve57, filters58 and pools59')
+    parser.add_argument('--query-r51', type=Path, help='Live queries for query51, joint51, templates52, steps54, marks55, reserve57, filters58, pools59 and control60')
+    parser.add_argument('--reader-r49', type=Path, help='Compiled reader for joint51, templates52, steps54, marks55, reserve57, filters58, pools59 and control60')
     parser.add_argument('--templates-r52', type=Path, help='R52 effect templates on top of joint51')
     parser.add_argument('--steps-r54', type=Path, help='R54 live coroutine iteration on joint51')
     parser.add_argument('--reserve-r57',type=Path,help='R57 small block reservations on marks55')

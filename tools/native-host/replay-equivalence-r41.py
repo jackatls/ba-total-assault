@@ -108,6 +108,8 @@ def prepare(args):
         lib=pools_library(args.pools_r59)
         require(digest(lib)==args.pools_sha256,'wrong R59 library')
         extra.extend(['--experimental-pools-r59',str(lib)])
+    if args.control_r60:
+        extra.append('--experimental-control-r60')
     config = R40['parse'](['--local-root', str(root), '--cpu', str(args.cpu), *extra,
                            '--output', str(args.output), '--candidate', 'custom',
                            '--experimental-passive-scan', str(library), '--experimental-fast-observation'])
@@ -271,6 +273,12 @@ def check_case(out, matrix, case, ref, audit_only, expected_sha256, entity_sha25
                             windows=marks['batches']), 'R59 inactive, wrong scope or diagnostic')
     else:
         require(not pools,'unexpected R59 pools')
+    control=reports[1].get('control_r60')
+    if '--experimental-control-r60' in flags:
+        from control_reads_r60 import check_report as check_control
+        check_control(control,borrow,marks['batches'])
+    else:
+        require(not control,'unexpected R60 controls')
     dirty = reports[1].get('dirty_r45')
     if '--experimental-dirty-r45' in case['commands']['custom']:
         lib = case['commands']['custom'][case['commands']['custom'].index('--experimental-dirty-r45') + 1]
@@ -298,6 +306,7 @@ def check_case(out, matrix, case, ref, audit_only, expected_sha256, entity_sha25
                 **({'reserve_r57': reserve} if reserve else {}),
                 **({'filters_r58':filters} if filters else {}),
                 **({'pools_r59':pools} if pools else {}),
+                **({'control_r60':control} if control else {}),
                 **({'templates_r52': templates} if templates else {}),
                 **({'query_r51': query} if query else {}),
                 **({'borrowed_checkpoint': borrow} if borrow else {}),
@@ -331,6 +340,7 @@ def main():
     p.add_argument('--filters-r58',type=Path)
     p.add_argument('--filters-sha256',type=str.lower)
     p.add_argument('--pools-r59',type=Path)
+    p.add_argument('--control-r60',action='store_true')
     p.add_argument('--pools-sha256',type=str.lower)
     p.add_argument('--expected-sha256', type=str.lower, default=EXPECTED_DLL,
                    help='exact digest of an explicit --passive build, defaults to the published R41 digest')
@@ -351,6 +361,8 @@ def main():
     if args.pools_r59 or args.pools_sha256:
         if not (args.pools_r59 and args.pools_sha256 and args.filters_r58):
             p.error('R59 requires --pools-r59, --pools-sha256 and R58')
+    if args.control_r60 and not args.pools_r59:
+        p.error('R60 requires --pools-r59')
     if args.reserve_r57 or args.reserve_sha256:
         if not (args.reserve_r57 and args.reserve_sha256 and args.marks_r55):
             p.error('R57 requires --reserve-r57, --reserve-sha256 and --marks-r55')
@@ -390,7 +402,8 @@ def main():
         args.output.mkdir(parents=True, exist_ok=False)
         write(args.output / 'matrix.json', matrix)
     evidence = dict(matched=False, cpu=args.cpu, reference_index_sha256=digest(INDEX),
-                    protocol=('Pinned R40 native logs vs R59 batch-local free lists'
+                    protocol=('Pinned R40 native logs vs R60 compiled control reads'
+                              if args.control_r60 else 'Pinned R40 native logs vs R59 batch-local free lists'
                               if args.pools_r59 else 'Pinned R40 native logs vs R58 fused candidate predicates'
                               if args.filters_r58 else 'Pinned R40 native logs vs R57 small block reservations'
                               if args.reserve_r57 else 'Pinned R40 native logs vs R55 scoped page marks on steps54'
