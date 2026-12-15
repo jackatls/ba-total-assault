@@ -1,0 +1,3920 @@
+{
+ "series": {
+  "frequent": {
+   "cpu_index": 10,
+   "processor": "Intel64 Family 6 Model 106 Stepping 6, GenuineIntel",
+   "python": "3.13.17",
+   "seed": 371,
+   "checkpoint": 30,
+   "rich": false,
+   "repeat": 4,
+   "fixture_sha256": "fbb39331a5b252f1cd570e27abbbb278c44e418c1f934199e412c18c08392660",
+   "plan_sha256": "58fb7b0a42d74ee85ba530336f0698b728d2e675abbf4a15611e697b034cd47c",
+   "order": [
+    "both",
+    "reader49",
+    "reader49",
+    "both"
+   ],
+   "jobs": [
+    {
+     "group": "both",
+     "process_seconds": 19.39012139999977,
+     "libraries": {
+      "GameAssembly.dll": "acbf539cc78af4652dbc08af0ec7db081c4aa50635fb0c3ab9f6cc3016b4ded9",
+      "ba-aura-effect-scan.dll": "a4d6ef7a66ee4c15bcbf76c7b062bc32c27cb8e89cde604d91da17e1ce5b4719",
+      "ba-binary-expression.dll": "4d7a7e24a69d3c4aea7c0c3311af6abd6f3d0a040a25b06130c12914f1210c30",
+      "ba-coroutine-cleanup.dll": "edec0a5d18e36aa39a28c5a6b36bdc88ab2f030a79f53702bb11d1354b2483f4",
+      "ba-effect-constraints.dll": "9ae262b09862ba480034a3009157593ec07c259c1cddc437fd768f28fcd7a461",
+      "ba-entity-traversal.dll": "5c9b6e6ebc79837c7ae8c25be1867bdc0b7581b4ed81f414a262ada7eb19d8be",
+      "ba-expiry.dll": "c128a75be6a1f98c47c9bc34c9fc830175f72395820ec94e5d7b06fc1e3d8581",
+      "ba-late-expiry.dll": "9c582908dabe63a0a378fc7a3cdcc7bc74ef9f7a3404642242d21d5dfc8b0e2f",
+      "ba-loop.dll": "002049877546f6343c838aaf5fe23bc158fd03bd3d9f181c5acc2e5081bf7c56",
+      "ba-passive-schedule.dll": "f21635553036b0d0c4fd9db9b0b8eb3580c766a5d33e2d43f4a1e41dcc65416f",
+      "ba-position-center.dll": "b52b4e7172d1bdc6fafdf84f4f805d3a1c9ec1efe45d815676f498381fe9423c",
+      "ba-skill-miss.dll": "02862c2b931af3f777c3ff53556c30909e8ce056c742388e14d2c3db505c8ed6",
+      "ba-status-query.dll": "95ebadf51047145dffd2c0030a4116c23506cf61611ed71e2911c5f6a2a555a2",
+      "baselib.dll": "6dadbb51f576523af2495b25c5b95fa4a901d0f7aa644e975fdef4fcd7eb4e35",
+      "global-metadata.dat": "dabc629e989728a8083ec9eac551e07aa41406d55facd535c071a4dd860ce3b0",
+      "passive2.dll": "423076d2ffc650f6d0b95e0f3a477873638e9272ac86741f2d03d47504587fb5"
+     },
+     "options": [
+      "--experimental-coroutine-closures",
+      "--experimental-status-query",
+      "ba-status-query.dll",
+      "--experimental-position-center",
+      "ba-position-center.dll",
+      "--experimental-passive-schedule",
+      "ba-passive-schedule.dll",
+      "--experimental-expiry",
+      "ba-expiry.dll",
+      "--experimental-binary-expression",
+      "ba-binary-expression.dll",
+      "--experimental-entity-traversal",
+      "ba-entity-traversal.dll",
+      "--experimental-passive-scan",
+      "passive2.dll",
+      "--experimental-aura-effect-scan",
+      "ba-aura-effect-scan.dll",
+      "--experimental-effect-constraints",
+      "ba-effect-constraints.dll",
+      "--experimental-late-expiry",
+      "ba-late-expiry.dll",
+      "--experimental-coroutine-cleanup",
+      "ba-coroutine-cleanup.dll",
+      "--experimental-skill-miss",
+      "ba-skill-miss.dll",
+      "--experimental-indexed-uses",
+      "--experimental-observation-metadata",
+      "--experimental-fast-observation"
+     ],
+     "files_sha256": "3b04e7d84428855be0ebe8f91b212cac777c48c67c7f2311b428e4c2be72c63f",
+     "rows": [
+      {
+       "warm": false,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 241,
+       "checkpoints_sha256": "5e467141313587212a54cfc8d4da281477ada5029ded1057685897f7163b7aab",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "7d684bd31d8da4d26409d29b79b7d1332df9e9d4bb0e685d729e041ae3226478",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1453.7549000160652,
+       "observed_ms": 2397.779899998568,
+       "gc_ms": 12.93230000010226,
+       "total_ms": 2410.7121999986703,
+       "peak_private_bytes": 493436928,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 137,
+        "fields": 42,
+        "scalar_types": 14
+       },
+       "entity_batch": null,
+       "released_roots": 130835,
+       "borrow": null,
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 241,
+       "checkpoints_sha256": "5e467141313587212a54cfc8d4da281477ada5029ded1057685897f7163b7aab",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "2864409cf39d605764a98adf64231503dd43cb8f36d2b34306c81777a3f1ddaa",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1351.8371999525698,
+       "observed_ms": 2286.3871000008658,
+       "gc_ms": 17.592200005310588,
+       "total_ms": 2303.9793000061763,
+       "peak_private_bytes": 511811584,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 137,
+        "fields": 42,
+        "scalar_types": 14
+       },
+       "entity_batch": null,
+       "released_roots": 130833,
+       "borrow": null,
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 241,
+       "checkpoints_sha256": "5e467141313587212a54cfc8d4da281477ada5029ded1057685897f7163b7aab",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "f07aae8d0cc3c222d705e31a912e8e3cc151ef8f8026b8f5e9c01a2451275f5a",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1346.4086000676616,
+       "observed_ms": 2288.114199996926,
+       "gc_ms": 29.07029999914812,
+       "total_ms": 2317.184499996074,
+       "peak_private_bytes": 513241088,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 137,
+        "fields": 42,
+        "scalar_types": 14
+       },
+       "entity_batch": null,
+       "released_roots": 130833,
+       "borrow": null,
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 241,
+       "checkpoints_sha256": "5e467141313587212a54cfc8d4da281477ada5029ded1057685897f7163b7aab",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "776d9df2364fbf1703f91d096eb7d5ae94e8f02fc98c899a78ca2858b463b529",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1335.485100025835,
+       "observed_ms": 2274.0818000020226,
+       "gc_ms": 27.91799999977229,
+       "total_ms": 2301.999800001795,
+       "peak_private_bytes": 514670592,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 137,
+        "fields": 42,
+        "scalar_types": 14
+       },
+       "entity_batch": null,
+       "released_roots": 130833,
+       "borrow": null,
+       "hash_r47": null
+      }
+     ]
+    },
+    {
+     "group": "reader49",
+     "process_seconds": 16.635378999999375,
+     "libraries": {
+      "GameAssembly.dll": "acbf539cc78af4652dbc08af0ec7db081c4aa50635fb0c3ab9f6cc3016b4ded9",
+      "ba-aura-effect-scan.dll": "a4d6ef7a66ee4c15bcbf76c7b062bc32c27cb8e89cde604d91da17e1ce5b4719",
+      "ba-binary-expression.dll": "4d7a7e24a69d3c4aea7c0c3311af6abd6f3d0a040a25b06130c12914f1210c30",
+      "ba-coroutine-cleanup.dll": "edec0a5d18e36aa39a28c5a6b36bdc88ab2f030a79f53702bb11d1354b2483f4",
+      "ba-effect-constraints.dll": "9ae262b09862ba480034a3009157593ec07c259c1cddc437fd768f28fcd7a461",
+      "ba-entity-traversal.dll": "5c9b6e6ebc79837c7ae8c25be1867bdc0b7581b4ed81f414a262ada7eb19d8be",
+      "ba-expiry.dll": "c128a75be6a1f98c47c9bc34c9fc830175f72395820ec94e5d7b06fc1e3d8581",
+      "ba-late-expiry.dll": "9c582908dabe63a0a378fc7a3cdcc7bc74ef9f7a3404642242d21d5dfc8b0e2f",
+      "ba-loop.dll": "002049877546f6343c838aaf5fe23bc158fd03bd3d9f181c5acc2e5081bf7c56",
+      "ba-passive-schedule.dll": "f21635553036b0d0c4fd9db9b0b8eb3580c766a5d33e2d43f4a1e41dcc65416f",
+      "ba-position-center.dll": "b52b4e7172d1bdc6fafdf84f4f805d3a1c9ec1efe45d815676f498381fe9423c",
+      "ba-skill-miss.dll": "02862c2b931af3f777c3ff53556c30909e8ce056c742388e14d2c3db505c8ed6",
+      "ba-status-query.dll": "95ebadf51047145dffd2c0030a4116c23506cf61611ed71e2911c5f6a2a555a2",
+      "baselib.dll": "6dadbb51f576523af2495b25c5b95fa4a901d0f7aa644e975fdef4fcd7eb4e35",
+      "checkpoint49.dll": "f46f64f303f59f376eaf97d93d0933a4b69da3f396e8cb2e008c8a84fa9880e8",
+      "global-metadata.dat": "dabc629e989728a8083ec9eac551e07aa41406d55facd535c071a4dd860ce3b0",
+      "passive2.dll": "423076d2ffc650f6d0b95e0f3a477873638e9272ac86741f2d03d47504587fb5"
+     },
+     "options": [
+      "--experimental-reader-r49",
+      "checkpoint49.dll",
+      "--experimental-borrow-r46",
+      "--experimental-coroutine-closures",
+      "--experimental-status-query",
+      "ba-status-query.dll",
+      "--experimental-position-center",
+      "ba-position-center.dll",
+      "--experimental-passive-schedule",
+      "ba-passive-schedule.dll",
+      "--experimental-expiry",
+      "ba-expiry.dll",
+      "--experimental-binary-expression",
+      "ba-binary-expression.dll",
+      "--experimental-entity-traversal",
+      "ba-entity-traversal.dll",
+      "--experimental-passive-scan",
+      "passive2.dll",
+      "--experimental-aura-effect-scan",
+      "ba-aura-effect-scan.dll",
+      "--experimental-effect-constraints",
+      "ba-effect-constraints.dll",
+      "--experimental-late-expiry",
+      "ba-late-expiry.dll",
+      "--experimental-coroutine-cleanup",
+      "ba-coroutine-cleanup.dll",
+      "--experimental-skill-miss",
+      "ba-skill-miss.dll",
+      "--experimental-indexed-uses",
+      "--experimental-observation-metadata",
+      "--experimental-fast-observation"
+     ],
+     "files_sha256": "2e35d3e390348d25697ee0edbc7954166a16f0e9ea38bc8b50e6cc3145029abe",
+     "rows": [
+      {
+       "warm": false,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 241,
+       "checkpoints_sha256": "5e467141313587212a54cfc8d4da281477ada5029ded1057685897f7163b7aab",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "da367f3ebc69d8bc88d8bd3e2217c0529bb7bc35b23b4272f568f5d85736f03c",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1447.193900065031,
+       "observed_ms": 1690.4041999951005,
+       "gc_ms": 15.461999995750375,
+       "total_ms": 1705.8661999908509,
+       "peak_private_bytes": 492032000,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 57,
+        "fields": 25,
+        "scalar_types": 8
+       },
+       "entity_batch": null,
+       "released_roots": 5921,
+       "borrow": {
+        "checkpoints": 241,
+        "borrowed": 124914,
+        "deferred": true,
+        "compiled": {
+         "sha256": "f46f64f303f59f376eaf97d93d0933a4b69da3f396e8cb2e008c8a84fa9880e8",
+         "reads": 124914
+        }
+       },
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 241,
+       "checkpoints_sha256": "5e467141313587212a54cfc8d4da281477ada5029ded1057685897f7163b7aab",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "c116a8b27c9f73eae5ad0021d81decb347db31b9a5e8951e827c6511e1efa214",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1342.6631999755045,
+       "observed_ms": 1579.332199995406,
+       "gc_ms": 17.231099998753052,
+       "total_ms": 1596.563299994159,
+       "peak_private_bytes": 510611456,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 57,
+        "fields": 25,
+        "scalar_types": 8
+       },
+       "entity_batch": null,
+       "released_roots": 5919,
+       "borrow": {
+        "checkpoints": 241,
+        "borrowed": 124914,
+        "deferred": true,
+        "compiled": {
+         "sha256": "f46f64f303f59f376eaf97d93d0933a4b69da3f396e8cb2e008c8a84fa9880e8",
+         "reads": 124914
+        }
+       },
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 241,
+       "checkpoints_sha256": "5e467141313587212a54cfc8d4da281477ada5029ded1057685897f7163b7aab",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "0f7c184ae5755b11ab62b27cd36331988d9390017bc12792677fd30daa644b6a",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1336.4865000839927,
+       "observed_ms": 1572.4404000065988,
+       "gc_ms": 23.57950000441633,
+       "total_ms": 1596.0199000110151,
+       "peak_private_bytes": 512032768,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 57,
+        "fields": 25,
+        "scalar_types": 8
+       },
+       "entity_batch": null,
+       "released_roots": 5919,
+       "borrow": {
+        "checkpoints": 241,
+        "borrowed": 124914,
+        "deferred": true,
+        "compiled": {
+         "sha256": "f46f64f303f59f376eaf97d93d0933a4b69da3f396e8cb2e008c8a84fa9880e8",
+         "reads": 124914
+        }
+       },
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 241,
+       "checkpoints_sha256": "5e467141313587212a54cfc8d4da281477ada5029ded1057685897f7163b7aab",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "3bb16d0476e9ede4a33632af3cbf16780aef41b8bb7bbcde76dde8a491cea88a",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1340.965699942899,
+       "observed_ms": 1580.4494000039995,
+       "gc_ms": 21.347599998989608,
+       "total_ms": 1601.797000002989,
+       "peak_private_bytes": 513458176,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 57,
+        "fields": 25,
+        "scalar_types": 8
+       },
+       "entity_batch": null,
+       "released_roots": 5919,
+       "borrow": {
+        "checkpoints": 241,
+        "borrowed": 124914,
+        "deferred": true,
+        "compiled": {
+         "sha256": "f46f64f303f59f376eaf97d93d0933a4b69da3f396e8cb2e008c8a84fa9880e8",
+         "reads": 124914
+        }
+       },
+       "hash_r47": null
+      }
+     ]
+    },
+    {
+     "group": "reader49",
+     "process_seconds": 16.8755777999977,
+     "libraries": {
+      "GameAssembly.dll": "acbf539cc78af4652dbc08af0ec7db081c4aa50635fb0c3ab9f6cc3016b4ded9",
+      "ba-aura-effect-scan.dll": "a4d6ef7a66ee4c15bcbf76c7b062bc32c27cb8e89cde604d91da17e1ce5b4719",
+      "ba-binary-expression.dll": "4d7a7e24a69d3c4aea7c0c3311af6abd6f3d0a040a25b06130c12914f1210c30",
+      "ba-coroutine-cleanup.dll": "edec0a5d18e36aa39a28c5a6b36bdc88ab2f030a79f53702bb11d1354b2483f4",
+      "ba-effect-constraints.dll": "9ae262b09862ba480034a3009157593ec07c259c1cddc437fd768f28fcd7a461",
+      "ba-entity-traversal.dll": "5c9b6e6ebc79837c7ae8c25be1867bdc0b7581b4ed81f414a262ada7eb19d8be",
+      "ba-expiry.dll": "c128a75be6a1f98c47c9bc34c9fc830175f72395820ec94e5d7b06fc1e3d8581",
+      "ba-late-expiry.dll": "9c582908dabe63a0a378fc7a3cdcc7bc74ef9f7a3404642242d21d5dfc8b0e2f",
+      "ba-loop.dll": "002049877546f6343c838aaf5fe23bc158fd03bd3d9f181c5acc2e5081bf7c56",
+      "ba-passive-schedule.dll": "f21635553036b0d0c4fd9db9b0b8eb3580c766a5d33e2d43f4a1e41dcc65416f",
+      "ba-position-center.dll": "b52b4e7172d1bdc6fafdf84f4f805d3a1c9ec1efe45d815676f498381fe9423c",
+      "ba-skill-miss.dll": "02862c2b931af3f777c3ff53556c30909e8ce056c742388e14d2c3db505c8ed6",
+      "ba-status-query.dll": "95ebadf51047145dffd2c0030a4116c23506cf61611ed71e2911c5f6a2a555a2",
+      "baselib.dll": "6dadbb51f576523af2495b25c5b95fa4a901d0f7aa644e975fdef4fcd7eb4e35",
+      "checkpoint49.dll": "f46f64f303f59f376eaf97d93d0933a4b69da3f396e8cb2e008c8a84fa9880e8",
+      "global-metadata.dat": "dabc629e989728a8083ec9eac551e07aa41406d55facd535c071a4dd860ce3b0",
+      "passive2.dll": "423076d2ffc650f6d0b95e0f3a477873638e9272ac86741f2d03d47504587fb5"
+     },
+     "options": [
+      "--experimental-reader-r49",
+      "checkpoint49.dll",
+      "--experimental-borrow-r46",
+      "--experimental-coroutine-closures",
+      "--experimental-status-query",
+      "ba-status-query.dll",
+      "--experimental-position-center",
+      "ba-position-center.dll",
+      "--experimental-passive-schedule",
+      "ba-passive-schedule.dll",
+      "--experimental-expiry",
+      "ba-expiry.dll",
+      "--experimental-binary-expression",
+      "ba-binary-expression.dll",
+      "--experimental-entity-traversal",
+      "ba-entity-traversal.dll",
+      "--experimental-passive-scan",
+      "passive2.dll",
+      "--experimental-aura-effect-scan",
+      "ba-aura-effect-scan.dll",
+      "--experimental-effect-constraints",
+      "ba-effect-constraints.dll",
+      "--experimental-late-expiry",
+      "ba-late-expiry.dll",
+      "--experimental-coroutine-cleanup",
+      "ba-coroutine-cleanup.dll",
+      "--experimental-skill-miss",
+      "ba-skill-miss.dll",
+      "--experimental-indexed-uses",
+      "--experimental-observation-metadata",
+      "--experimental-fast-observation"
+     ],
+     "files_sha256": "2e35d3e390348d25697ee0edbc7954166a16f0e9ea38bc8b50e6cc3145029abe",
+     "rows": [
+      {
+       "warm": false,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 241,
+       "checkpoints_sha256": "5e467141313587212a54cfc8d4da281477ada5029ded1057685897f7163b7aab",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "e1938197614f581ba9111dc97cd1e748e204312ee4bff366f670e88c8a6c9629",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1490.7495000297786,
+       "observed_ms": 1737.0577000037883,
+       "gc_ms": 12.81839999865042,
+       "total_ms": 1749.8761000024388,
+       "peak_private_bytes": 492118016,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 57,
+        "fields": 25,
+        "scalar_types": 8
+       },
+       "entity_batch": null,
+       "released_roots": 5921,
+       "borrow": {
+        "checkpoints": 241,
+        "borrowed": 124914,
+        "deferred": true,
+        "compiled": {
+         "sha256": "f46f64f303f59f376eaf97d93d0933a4b69da3f396e8cb2e008c8a84fa9880e8",
+         "reads": 124914
+        }
+       },
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 241,
+       "checkpoints_sha256": "5e467141313587212a54cfc8d4da281477ada5029ded1057685897f7163b7aab",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "706677d95f8dfad0f6c446221c3df527add015b0e33fd298cda9e8a27b4bc019",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1359.123499969428,
+       "observed_ms": 1595.8559999999125,
+       "gc_ms": 17.554600002767984,
+       "total_ms": 1613.4106000026804,
+       "peak_private_bytes": 510697472,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 57,
+        "fields": 25,
+        "scalar_types": 8
+       },
+       "entity_batch": null,
+       "released_roots": 5919,
+       "borrow": {
+        "checkpoints": 241,
+        "borrowed": 124914,
+        "deferred": true,
+        "compiled": {
+         "sha256": "f46f64f303f59f376eaf97d93d0933a4b69da3f396e8cb2e008c8a84fa9880e8",
+         "reads": 124914
+        }
+       },
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 241,
+       "checkpoints_sha256": "5e467141313587212a54cfc8d4da281477ada5029ded1057685897f7163b7aab",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "82bea1f6599d44d637665991afe71ff6b838b7fc20d9047e0a6246a101b0b350",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1378.4220999805257,
+       "observed_ms": 1618.8002999988385,
+       "gc_ms": 26.392799998575356,
+       "total_ms": 1645.1930999974138,
+       "peak_private_bytes": 512122880,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 57,
+        "fields": 25,
+        "scalar_types": 8
+       },
+       "entity_batch": null,
+       "released_roots": 5919,
+       "borrow": {
+        "checkpoints": 241,
+        "borrowed": 124914,
+        "deferred": true,
+        "compiled": {
+         "sha256": "f46f64f303f59f376eaf97d93d0933a4b69da3f396e8cb2e008c8a84fa9880e8",
+         "reads": 124914
+        }
+       },
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 241,
+       "checkpoints_sha256": "5e467141313587212a54cfc8d4da281477ada5029ded1057685897f7163b7aab",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "e8d6c5cf2873993b07efc15c967a034f53659290f00e5c886cc2fc9bdf995333",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1411.3176999308052,
+       "observed_ms": 1657.4544999966747,
+       "gc_ms": 30.14190000249073,
+       "total_ms": 1687.5963999991654,
+       "peak_private_bytes": 513282048,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 57,
+        "fields": 25,
+        "scalar_types": 8
+       },
+       "entity_batch": null,
+       "released_roots": 5919,
+       "borrow": {
+        "checkpoints": 241,
+        "borrowed": 124914,
+        "deferred": true,
+        "compiled": {
+         "sha256": "f46f64f303f59f376eaf97d93d0933a4b69da3f396e8cb2e008c8a84fa9880e8",
+         "reads": 124914
+        }
+       },
+       "hash_r47": null
+      }
+     ]
+    },
+    {
+     "group": "both",
+     "process_seconds": 19.48673360000248,
+     "libraries": {
+      "GameAssembly.dll": "acbf539cc78af4652dbc08af0ec7db081c4aa50635fb0c3ab9f6cc3016b4ded9",
+      "ba-aura-effect-scan.dll": "a4d6ef7a66ee4c15bcbf76c7b062bc32c27cb8e89cde604d91da17e1ce5b4719",
+      "ba-binary-expression.dll": "4d7a7e24a69d3c4aea7c0c3311af6abd6f3d0a040a25b06130c12914f1210c30",
+      "ba-coroutine-cleanup.dll": "edec0a5d18e36aa39a28c5a6b36bdc88ab2f030a79f53702bb11d1354b2483f4",
+      "ba-effect-constraints.dll": "9ae262b09862ba480034a3009157593ec07c259c1cddc437fd768f28fcd7a461",
+      "ba-entity-traversal.dll": "5c9b6e6ebc79837c7ae8c25be1867bdc0b7581b4ed81f414a262ada7eb19d8be",
+      "ba-expiry.dll": "c128a75be6a1f98c47c9bc34c9fc830175f72395820ec94e5d7b06fc1e3d8581",
+      "ba-late-expiry.dll": "9c582908dabe63a0a378fc7a3cdcc7bc74ef9f7a3404642242d21d5dfc8b0e2f",
+      "ba-loop.dll": "002049877546f6343c838aaf5fe23bc158fd03bd3d9f181c5acc2e5081bf7c56",
+      "ba-passive-schedule.dll": "f21635553036b0d0c4fd9db9b0b8eb3580c766a5d33e2d43f4a1e41dcc65416f",
+      "ba-position-center.dll": "b52b4e7172d1bdc6fafdf84f4f805d3a1c9ec1efe45d815676f498381fe9423c",
+      "ba-skill-miss.dll": "02862c2b931af3f777c3ff53556c30909e8ce056c742388e14d2c3db505c8ed6",
+      "ba-status-query.dll": "95ebadf51047145dffd2c0030a4116c23506cf61611ed71e2911c5f6a2a555a2",
+      "baselib.dll": "6dadbb51f576523af2495b25c5b95fa4a901d0f7aa644e975fdef4fcd7eb4e35",
+      "global-metadata.dat": "dabc629e989728a8083ec9eac551e07aa41406d55facd535c071a4dd860ce3b0",
+      "passive2.dll": "423076d2ffc650f6d0b95e0f3a477873638e9272ac86741f2d03d47504587fb5"
+     },
+     "options": [
+      "--experimental-coroutine-closures",
+      "--experimental-status-query",
+      "ba-status-query.dll",
+      "--experimental-position-center",
+      "ba-position-center.dll",
+      "--experimental-passive-schedule",
+      "ba-passive-schedule.dll",
+      "--experimental-expiry",
+      "ba-expiry.dll",
+      "--experimental-binary-expression",
+      "ba-binary-expression.dll",
+      "--experimental-entity-traversal",
+      "ba-entity-traversal.dll",
+      "--experimental-passive-scan",
+      "passive2.dll",
+      "--experimental-aura-effect-scan",
+      "ba-aura-effect-scan.dll",
+      "--experimental-effect-constraints",
+      "ba-effect-constraints.dll",
+      "--experimental-late-expiry",
+      "ba-late-expiry.dll",
+      "--experimental-coroutine-cleanup",
+      "ba-coroutine-cleanup.dll",
+      "--experimental-skill-miss",
+      "ba-skill-miss.dll",
+      "--experimental-indexed-uses",
+      "--experimental-observation-metadata",
+      "--experimental-fast-observation"
+     ],
+     "files_sha256": "4506f9cf2074c7889e60c727f49180b9ab3b8100aa973704308cc3cba8b804f8",
+     "rows": [
+      {
+       "warm": false,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 241,
+       "checkpoints_sha256": "5e467141313587212a54cfc8d4da281477ada5029ded1057685897f7163b7aab",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "35b074e718694d2854a3c25ee7c2d8be0625292891185303e1c629fea8150af2",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1528.6275000180467,
+       "observed_ms": 2513.9398999963305,
+       "gc_ms": 13.06210000620922,
+       "total_ms": 2527.0020000025397,
+       "peak_private_bytes": 492367872,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 137,
+        "fields": 42,
+        "scalar_types": 14
+       },
+       "entity_batch": null,
+       "released_roots": 130835,
+       "borrow": null,
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 241,
+       "checkpoints_sha256": "5e467141313587212a54cfc8d4da281477ada5029ded1057685897f7163b7aab",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "8df3afedf83748892c9177d442f5bb37595d7b93a2624435e85cf8751928cf3b",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1372.7322000049753,
+       "observed_ms": 2320.2971999999136,
+       "gc_ms": 17.487099998106714,
+       "total_ms": 2337.7842999980203,
+       "peak_private_bytes": 510742528,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 137,
+        "fields": 42,
+        "scalar_types": 14
+       },
+       "entity_batch": null,
+       "released_roots": 130833,
+       "borrow": null,
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 241,
+       "checkpoints_sha256": "5e467141313587212a54cfc8d4da281477ada5029ded1057685897f7163b7aab",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "41cf08d176257d896d5b284dc1587d1cdaedd18ea532f89b7f2a7ffdfce1b32f",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1350.9992999897804,
+       "observed_ms": 2292.083400003321,
+       "gc_ms": 26.552800001809373,
+       "total_ms": 2318.6362000051304,
+       "peak_private_bytes": 512176128,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 137,
+        "fields": 42,
+        "scalar_types": 14
+       },
+       "entity_batch": null,
+       "released_roots": 130833,
+       "borrow": null,
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 241,
+       "checkpoints_sha256": "5e467141313587212a54cfc8d4da281477ada5029ded1057685897f7163b7aab",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "aa55ebe0c221372d00d75bd71539ab0f9daf166299c184da5b45ed24dd6020b3",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1366.864399991755,
+       "observed_ms": 2314.4793000028585,
+       "gc_ms": 27.987699999357574,
+       "total_ms": 2342.467000002216,
+       "peak_private_bytes": 513609728,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 137,
+        "fields": 42,
+        "scalar_types": 14
+       },
+       "entity_batch": null,
+       "released_roots": 130833,
+       "borrow": null,
+       "hash_r47": null
+      }
+     ]
+    }
+   ],
+   "warm_ms": {
+    "both": {
+     "n": 6,
+     "median": 2317.910350000602,
+     "minimum": 2301.999800001795,
+     "maximum": 2342.467000002216
+    },
+    "reader49": {
+     "n": 6,
+     "median": 1607.6038000028348,
+     "minimum": 1596.0199000110151,
+     "maximum": 1687.5963999991654
+    }
+   }
+  },
+  "compare": {
+   "cpu_index": 10,
+   "processor": "Intel64 Family 6 Model 106 Stepping 6, GenuineIntel",
+   "python": "3.13.17",
+   "seed": 371,
+   "checkpoint": 600,
+   "rich": false,
+   "repeat": 6,
+   "fixture_sha256": "fbb39331a5b252f1cd570e27abbbb278c44e418c1f934199e412c18c08392660",
+   "plan_sha256": "58fb7b0a42d74ee85ba530336f0698b728d2e675abbf4a15611e697b034cd47c",
+   "order": [
+    "reader49",
+    "both",
+    "both",
+    "reader49"
+   ],
+   "jobs": [
+    {
+     "group": "reader49",
+     "process_seconds": 17.834463400002278,
+     "libraries": {
+      "GameAssembly.dll": "acbf539cc78af4652dbc08af0ec7db081c4aa50635fb0c3ab9f6cc3016b4ded9",
+      "ba-aura-effect-scan.dll": "a4d6ef7a66ee4c15bcbf76c7b062bc32c27cb8e89cde604d91da17e1ce5b4719",
+      "ba-binary-expression.dll": "4d7a7e24a69d3c4aea7c0c3311af6abd6f3d0a040a25b06130c12914f1210c30",
+      "ba-coroutine-cleanup.dll": "edec0a5d18e36aa39a28c5a6b36bdc88ab2f030a79f53702bb11d1354b2483f4",
+      "ba-effect-constraints.dll": "9ae262b09862ba480034a3009157593ec07c259c1cddc437fd768f28fcd7a461",
+      "ba-entity-traversal.dll": "5c9b6e6ebc79837c7ae8c25be1867bdc0b7581b4ed81f414a262ada7eb19d8be",
+      "ba-expiry.dll": "c128a75be6a1f98c47c9bc34c9fc830175f72395820ec94e5d7b06fc1e3d8581",
+      "ba-late-expiry.dll": "9c582908dabe63a0a378fc7a3cdcc7bc74ef9f7a3404642242d21d5dfc8b0e2f",
+      "ba-loop.dll": "002049877546f6343c838aaf5fe23bc158fd03bd3d9f181c5acc2e5081bf7c56",
+      "ba-passive-schedule.dll": "f21635553036b0d0c4fd9db9b0b8eb3580c766a5d33e2d43f4a1e41dcc65416f",
+      "ba-position-center.dll": "b52b4e7172d1bdc6fafdf84f4f805d3a1c9ec1efe45d815676f498381fe9423c",
+      "ba-skill-miss.dll": "02862c2b931af3f777c3ff53556c30909e8ce056c742388e14d2c3db505c8ed6",
+      "ba-status-query.dll": "95ebadf51047145dffd2c0030a4116c23506cf61611ed71e2911c5f6a2a555a2",
+      "baselib.dll": "6dadbb51f576523af2495b25c5b95fa4a901d0f7aa644e975fdef4fcd7eb4e35",
+      "checkpoint49.dll": "f46f64f303f59f376eaf97d93d0933a4b69da3f396e8cb2e008c8a84fa9880e8",
+      "global-metadata.dat": "dabc629e989728a8083ec9eac551e07aa41406d55facd535c071a4dd860ce3b0",
+      "passive2.dll": "423076d2ffc650f6d0b95e0f3a477873638e9272ac86741f2d03d47504587fb5"
+     },
+     "options": [
+      "--experimental-reader-r49",
+      "checkpoint49.dll",
+      "--experimental-borrow-r46",
+      "--experimental-coroutine-closures",
+      "--experimental-status-query",
+      "ba-status-query.dll",
+      "--experimental-position-center",
+      "ba-position-center.dll",
+      "--experimental-passive-schedule",
+      "ba-passive-schedule.dll",
+      "--experimental-expiry",
+      "ba-expiry.dll",
+      "--experimental-binary-expression",
+      "ba-binary-expression.dll",
+      "--experimental-entity-traversal",
+      "ba-entity-traversal.dll",
+      "--experimental-passive-scan",
+      "passive2.dll",
+      "--experimental-aura-effect-scan",
+      "ba-aura-effect-scan.dll",
+      "--experimental-effect-constraints",
+      "ba-effect-constraints.dll",
+      "--experimental-late-expiry",
+      "ba-late-expiry.dll",
+      "--experimental-coroutine-cleanup",
+      "ba-coroutine-cleanup.dll",
+      "--experimental-skill-miss",
+      "ba-skill-miss.dll",
+      "--experimental-indexed-uses",
+      "--experimental-observation-metadata",
+      "--experimental-fast-observation"
+     ],
+     "files_sha256": "754f62f18a47103d7e04ab1ea6a4f04e832fb21219df4e0f9046cfb38db12482",
+     "rows": [
+      {
+       "warm": false,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 13,
+       "checkpoints_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "e68da0814f2e77eaf6cd87b912139dd5cbc8e31748ef43dd9cfdef8a9dda5c19",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1375.1773000039975,
+       "observed_ms": 1401.8456999983755,
+       "gc_ms": 20.32790000521345,
+       "total_ms": 1422.173600003589,
+       "peak_private_bytes": 490934272,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 57,
+        "fields": 25,
+        "scalar_types": 8
+       },
+       "entity_batch": null,
+       "released_roots": 4807,
+       "borrow": {
+        "checkpoints": 13,
+        "borrowed": 6744,
+        "deferred": true,
+        "compiled": {
+         "sha256": "f46f64f303f59f376eaf97d93d0933a4b69da3f396e8cb2e008c8a84fa9880e8",
+         "reads": 6744
+        }
+       },
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 13,
+       "checkpoints_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "97a19c38f537e7003452a0e4bad9c5e02c21331e1b281f78f9856cb7c8ddde4c",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1273.3758999893325,
+       "observed_ms": 1329.2636999976821,
+       "gc_ms": 14.866800003801472,
+       "total_ms": 1344.1305000014836,
+       "peak_private_bytes": 509427712,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 57,
+        "fields": 25,
+        "scalar_types": 8
+       },
+       "entity_batch": null,
+       "released_roots": 4805,
+       "borrow": {
+        "checkpoints": 13,
+        "borrowed": 6744,
+        "deferred": true,
+        "compiled": {
+         "sha256": "f46f64f303f59f376eaf97d93d0933a4b69da3f396e8cb2e008c8a84fa9880e8",
+         "reads": 6744
+        }
+       },
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 13,
+       "checkpoints_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "a316d05ee79e3dc55f66c8417e4e1425af4efb7410ed1936c68e54aa3697a880",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1274.2189000055077,
+       "observed_ms": 1295.6086999984109,
+       "gc_ms": 18.705200003751088,
+       "total_ms": 1314.313900002162,
+       "peak_private_bytes": 510533632,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 57,
+        "fields": 25,
+        "scalar_types": 8
+       },
+       "entity_batch": null,
+       "released_roots": 4805,
+       "borrow": {
+        "checkpoints": 13,
+        "borrowed": 6744,
+        "deferred": true,
+        "compiled": {
+         "sha256": "f46f64f303f59f376eaf97d93d0933a4b69da3f396e8cb2e008c8a84fa9880e8",
+         "reads": 6744
+        }
+       },
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 13,
+       "checkpoints_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "8e59e86248b607225facd24473f15172be06d4b2dfd13ade84a454ce1f6c24b6",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1271.2936000098125,
+       "observed_ms": 1292.6996000023792,
+       "gc_ms": 18.91510000132257,
+       "total_ms": 1311.6147000037017,
+       "peak_private_bytes": 527605760,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 57,
+        "fields": 25,
+        "scalar_types": 8
+       },
+       "entity_batch": null,
+       "released_roots": 4805,
+       "borrow": {
+        "checkpoints": 13,
+        "borrowed": 6744,
+        "deferred": true,
+        "compiled": {
+         "sha256": "f46f64f303f59f376eaf97d93d0933a4b69da3f396e8cb2e008c8a84fa9880e8",
+         "reads": 6744
+        }
+       },
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 13,
+       "checkpoints_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "ca21c54b046f581e20a65e22f669931acde72f6f276d62497a2fe83c3049ab14",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1266.9407000066712,
+       "observed_ms": 1288.1059999999707,
+       "gc_ms": 22.38989999750629,
+       "total_ms": 1310.495899997477,
+       "peak_private_bytes": 527605760,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 57,
+        "fields": 25,
+        "scalar_types": 8
+       },
+       "entity_batch": null,
+       "released_roots": 4805,
+       "borrow": {
+        "checkpoints": 13,
+        "borrowed": 6744,
+        "deferred": true,
+        "compiled": {
+         "sha256": "f46f64f303f59f376eaf97d93d0933a4b69da3f396e8cb2e008c8a84fa9880e8",
+         "reads": 6744
+        }
+       },
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 13,
+       "checkpoints_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "3dfb82ebd930e154ff51f02c7079e9eed919b37960a5a825d40ba1a7fb2253d8",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1277.0595000038156,
+       "observed_ms": 1298.9289999968605,
+       "gc_ms": 20.111200006795116,
+       "total_ms": 1319.0402000036556,
+       "peak_private_bytes": 527605760,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 57,
+        "fields": 25,
+        "scalar_types": 8
+       },
+       "entity_batch": null,
+       "released_roots": 4805,
+       "borrow": {
+        "checkpoints": 13,
+        "borrowed": 6744,
+        "deferred": true,
+        "compiled": {
+         "sha256": "f46f64f303f59f376eaf97d93d0933a4b69da3f396e8cb2e008c8a84fa9880e8",
+         "reads": 6744
+        }
+       },
+       "hash_r47": null
+      }
+     ]
+    },
+    {
+     "group": "both",
+     "process_seconds": 18.661317999998573,
+     "libraries": {
+      "GameAssembly.dll": "acbf539cc78af4652dbc08af0ec7db081c4aa50635fb0c3ab9f6cc3016b4ded9",
+      "ba-aura-effect-scan.dll": "a4d6ef7a66ee4c15bcbf76c7b062bc32c27cb8e89cde604d91da17e1ce5b4719",
+      "ba-binary-expression.dll": "4d7a7e24a69d3c4aea7c0c3311af6abd6f3d0a040a25b06130c12914f1210c30",
+      "ba-coroutine-cleanup.dll": "edec0a5d18e36aa39a28c5a6b36bdc88ab2f030a79f53702bb11d1354b2483f4",
+      "ba-effect-constraints.dll": "9ae262b09862ba480034a3009157593ec07c259c1cddc437fd768f28fcd7a461",
+      "ba-entity-traversal.dll": "5c9b6e6ebc79837c7ae8c25be1867bdc0b7581b4ed81f414a262ada7eb19d8be",
+      "ba-expiry.dll": "c128a75be6a1f98c47c9bc34c9fc830175f72395820ec94e5d7b06fc1e3d8581",
+      "ba-late-expiry.dll": "9c582908dabe63a0a378fc7a3cdcc7bc74ef9f7a3404642242d21d5dfc8b0e2f",
+      "ba-loop.dll": "002049877546f6343c838aaf5fe23bc158fd03bd3d9f181c5acc2e5081bf7c56",
+      "ba-passive-schedule.dll": "f21635553036b0d0c4fd9db9b0b8eb3580c766a5d33e2d43f4a1e41dcc65416f",
+      "ba-position-center.dll": "b52b4e7172d1bdc6fafdf84f4f805d3a1c9ec1efe45d815676f498381fe9423c",
+      "ba-skill-miss.dll": "02862c2b931af3f777c3ff53556c30909e8ce056c742388e14d2c3db505c8ed6",
+      "ba-status-query.dll": "95ebadf51047145dffd2c0030a4116c23506cf61611ed71e2911c5f6a2a555a2",
+      "baselib.dll": "6dadbb51f576523af2495b25c5b95fa4a901d0f7aa644e975fdef4fcd7eb4e35",
+      "global-metadata.dat": "dabc629e989728a8083ec9eac551e07aa41406d55facd535c071a4dd860ce3b0",
+      "passive2.dll": "423076d2ffc650f6d0b95e0f3a477873638e9272ac86741f2d03d47504587fb5"
+     },
+     "options": [
+      "--experimental-coroutine-closures",
+      "--experimental-status-query",
+      "ba-status-query.dll",
+      "--experimental-position-center",
+      "ba-position-center.dll",
+      "--experimental-passive-schedule",
+      "ba-passive-schedule.dll",
+      "--experimental-expiry",
+      "ba-expiry.dll",
+      "--experimental-binary-expression",
+      "ba-binary-expression.dll",
+      "--experimental-entity-traversal",
+      "ba-entity-traversal.dll",
+      "--experimental-passive-scan",
+      "passive2.dll",
+      "--experimental-aura-effect-scan",
+      "ba-aura-effect-scan.dll",
+      "--experimental-effect-constraints",
+      "ba-effect-constraints.dll",
+      "--experimental-late-expiry",
+      "ba-late-expiry.dll",
+      "--experimental-coroutine-cleanup",
+      "ba-coroutine-cleanup.dll",
+      "--experimental-skill-miss",
+      "ba-skill-miss.dll",
+      "--experimental-indexed-uses",
+      "--experimental-observation-metadata",
+      "--experimental-fast-observation"
+     ],
+     "files_sha256": "47a6482035a4d3ccec6a2cbf56ffc33d31fa137c3a044690bef802027a389527",
+     "rows": [
+      {
+       "warm": false,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 13,
+       "checkpoints_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "61a59338db040974f0dfe2dc9402de265c5c734579e923a011b4202ee8cdd5cb",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1425.2425000086077,
+       "observed_ms": 1488.014700000349,
+       "gc_ms": 13.11590000113938,
+       "total_ms": 1501.1306000014883,
+       "peak_private_bytes": 491089920,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 137,
+        "fields": 42,
+        "scalar_types": 14
+       },
+       "entity_batch": null,
+       "released_roots": 11551,
+       "borrow": null,
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 13,
+       "checkpoints_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "72b9e586c942248fee8271116135876256a52a0fd31dd39fa18b6f952364ade1",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1308.1612000023597,
+       "observed_ms": 1368.3749999981956,
+       "gc_ms": 17.551999997522216,
+       "total_ms": 1385.9269999957178,
+       "peak_private_bytes": 509317120,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 137,
+        "fields": 42,
+        "scalar_types": 14
+       },
+       "entity_batch": null,
+       "released_roots": 11549,
+       "borrow": null,
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 13,
+       "checkpoints_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "9fbbfd88251f80cdcf31cad7fdbc586af31bf1ecd2e6d205902e5d99760e175e",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1314.83639999351,
+       "observed_ms": 1374.919800000498,
+       "gc_ms": 26.492999997572042,
+       "total_ms": 1401.41279999807,
+       "peak_private_bytes": 509579264,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 137,
+        "fields": 42,
+        "scalar_types": 14
+       },
+       "entity_batch": null,
+       "released_roots": 11549,
+       "borrow": null,
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 13,
+       "checkpoints_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "8167889bb5ac6170186cbdd517e87285b5a258a9e5ac923c158666daf193615c",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1307.3864999969373,
+       "observed_ms": 1367.5476999997045,
+       "gc_ms": 27.605099996435456,
+       "total_ms": 1395.15279999614,
+       "peak_private_bytes": 509841408,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 137,
+        "fields": 42,
+        "scalar_types": 14
+       },
+       "entity_batch": null,
+       "released_roots": 11549,
+       "borrow": null,
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 13,
+       "checkpoints_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "782ef671fab1c0b1cebeb85da82d6abfb5fa68fd7e46d66c701550a0ac4c3e3a",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1306.5170999980182,
+       "observed_ms": 1366.2273000009009,
+       "gc_ms": 19.889799994416535,
+       "total_ms": 1386.1170999953174,
+       "peak_private_bytes": 510681088,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 137,
+        "fields": 42,
+        "scalar_types": 14
+       },
+       "entity_batch": null,
+       "released_roots": 11549,
+       "borrow": null,
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 13,
+       "checkpoints_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "a5278bdbf7c790c25e561bad4854a6468a7683801b4eee40da44500960a89dcb",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1316.8753999998444,
+       "observed_ms": 1377.6111000042874,
+       "gc_ms": 19.97509999637259,
+       "total_ms": 1397.58620000066,
+       "peak_private_bytes": 510681088,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 137,
+        "fields": 42,
+        "scalar_types": 14
+       },
+       "entity_batch": null,
+       "released_roots": 11549,
+       "borrow": null,
+       "hash_r47": null
+      }
+     ]
+    },
+    {
+     "group": "both",
+     "process_seconds": 18.067600900001707,
+     "libraries": {
+      "GameAssembly.dll": "acbf539cc78af4652dbc08af0ec7db081c4aa50635fb0c3ab9f6cc3016b4ded9",
+      "ba-aura-effect-scan.dll": "a4d6ef7a66ee4c15bcbf76c7b062bc32c27cb8e89cde604d91da17e1ce5b4719",
+      "ba-binary-expression.dll": "4d7a7e24a69d3c4aea7c0c3311af6abd6f3d0a040a25b06130c12914f1210c30",
+      "ba-coroutine-cleanup.dll": "edec0a5d18e36aa39a28c5a6b36bdc88ab2f030a79f53702bb11d1354b2483f4",
+      "ba-effect-constraints.dll": "9ae262b09862ba480034a3009157593ec07c259c1cddc437fd768f28fcd7a461",
+      "ba-entity-traversal.dll": "5c9b6e6ebc79837c7ae8c25be1867bdc0b7581b4ed81f414a262ada7eb19d8be",
+      "ba-expiry.dll": "c128a75be6a1f98c47c9bc34c9fc830175f72395820ec94e5d7b06fc1e3d8581",
+      "ba-late-expiry.dll": "9c582908dabe63a0a378fc7a3cdcc7bc74ef9f7a3404642242d21d5dfc8b0e2f",
+      "ba-loop.dll": "002049877546f6343c838aaf5fe23bc158fd03bd3d9f181c5acc2e5081bf7c56",
+      "ba-passive-schedule.dll": "f21635553036b0d0c4fd9db9b0b8eb3580c766a5d33e2d43f4a1e41dcc65416f",
+      "ba-position-center.dll": "b52b4e7172d1bdc6fafdf84f4f805d3a1c9ec1efe45d815676f498381fe9423c",
+      "ba-skill-miss.dll": "02862c2b931af3f777c3ff53556c30909e8ce056c742388e14d2c3db505c8ed6",
+      "ba-status-query.dll": "95ebadf51047145dffd2c0030a4116c23506cf61611ed71e2911c5f6a2a555a2",
+      "baselib.dll": "6dadbb51f576523af2495b25c5b95fa4a901d0f7aa644e975fdef4fcd7eb4e35",
+      "global-metadata.dat": "dabc629e989728a8083ec9eac551e07aa41406d55facd535c071a4dd860ce3b0",
+      "passive2.dll": "423076d2ffc650f6d0b95e0f3a477873638e9272ac86741f2d03d47504587fb5"
+     },
+     "options": [
+      "--experimental-coroutine-closures",
+      "--experimental-status-query",
+      "ba-status-query.dll",
+      "--experimental-position-center",
+      "ba-position-center.dll",
+      "--experimental-passive-schedule",
+      "ba-passive-schedule.dll",
+      "--experimental-expiry",
+      "ba-expiry.dll",
+      "--experimental-binary-expression",
+      "ba-binary-expression.dll",
+      "--experimental-entity-traversal",
+      "ba-entity-traversal.dll",
+      "--experimental-passive-scan",
+      "passive2.dll",
+      "--experimental-aura-effect-scan",
+      "ba-aura-effect-scan.dll",
+      "--experimental-effect-constraints",
+      "ba-effect-constraints.dll",
+      "--experimental-late-expiry",
+      "ba-late-expiry.dll",
+      "--experimental-coroutine-cleanup",
+      "ba-coroutine-cleanup.dll",
+      "--experimental-skill-miss",
+      "ba-skill-miss.dll",
+      "--experimental-indexed-uses",
+      "--experimental-observation-metadata",
+      "--experimental-fast-observation"
+     ],
+     "files_sha256": "47a6482035a4d3ccec6a2cbf56ffc33d31fa137c3a044690bef802027a389527",
+     "rows": [
+      {
+       "warm": false,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 13,
+       "checkpoints_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "d61b6fd6dba47514a159a1d0c3107e27bf87de0ebb15bf42e28ded4e5827deac",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1370.316799999273,
+       "observed_ms": 1429.4530999977724,
+       "gc_ms": 19.476100002066232,
+       "total_ms": 1448.9291999998386,
+       "peak_private_bytes": 491110400,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 137,
+        "fields": 42,
+        "scalar_types": 14
+       },
+       "entity_batch": null,
+       "released_roots": 11551,
+       "borrow": null,
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 13,
+       "checkpoints_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "dea15a2559f4c29f7565b14e720d53ce44d12b90194086673e52fcfab3d99b09",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1252.3408999913954,
+       "observed_ms": 1311.0634999975446,
+       "gc_ms": 16.142499996931292,
+       "total_ms": 1327.2059999944759,
+       "peak_private_bytes": 509603840,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 137,
+        "fields": 42,
+        "scalar_types": 14
+       },
+       "entity_batch": null,
+       "released_roots": 11549,
+       "borrow": null,
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 13,
+       "checkpoints_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "4543dbd3c3e309df1f1e2ef8b2c69966d7f964dc00232cae470ccac17d37a64f",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1307.1084000039264,
+       "observed_ms": 1366.5125999978045,
+       "gc_ms": 22.267100001045037,
+       "total_ms": 1388.7796999988495,
+       "peak_private_bytes": 509865984,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 137,
+        "fields": 42,
+        "scalar_types": 14
+       },
+       "entity_batch": null,
+       "released_roots": 11549,
+       "borrow": null,
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 13,
+       "checkpoints_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "0cb1f2ac6e175d929ff3576305dd213b26964f5f26b70a3466d9d98d0a4e25ce",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1268.627599994943,
+       "observed_ms": 1328.2627000007778,
+       "gc_ms": 15.545700000075158,
+       "total_ms": 1343.808400000853,
+       "peak_private_bytes": 510128128,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 137,
+        "fields": 42,
+        "scalar_types": 14
+       },
+       "entity_batch": null,
+       "released_roots": 11549,
+       "borrow": null,
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 13,
+       "checkpoints_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "be94642a9d5a2b820acf062b52ea76ff356727a9852908e6f3c68b8222fd16da",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1265.959099990141,
+       "observed_ms": 1325.165400005062,
+       "gc_ms": 18.524200000683777,
+       "total_ms": 1343.689600005746,
+       "peak_private_bytes": 510705664,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 137,
+        "fields": 42,
+        "scalar_types": 14
+       },
+       "entity_batch": null,
+       "released_roots": 11549,
+       "borrow": null,
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 13,
+       "checkpoints_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "7ecb9ec5431110234ac415780c57a9402eab4a8631478ae082c7ca60f35f996f",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1257.8298000225914,
+       "observed_ms": 1316.8081999974675,
+       "gc_ms": 16.594799999438692,
+       "total_ms": 1333.4029999969061,
+       "peak_private_bytes": 510705664,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 137,
+        "fields": 42,
+        "scalar_types": 14
+       },
+       "entity_batch": null,
+       "released_roots": 11549,
+       "borrow": null,
+       "hash_r47": null
+      }
+     ]
+    },
+    {
+     "group": "reader49",
+     "process_seconds": 18.26410300000134,
+     "libraries": {
+      "GameAssembly.dll": "acbf539cc78af4652dbc08af0ec7db081c4aa50635fb0c3ab9f6cc3016b4ded9",
+      "ba-aura-effect-scan.dll": "a4d6ef7a66ee4c15bcbf76c7b062bc32c27cb8e89cde604d91da17e1ce5b4719",
+      "ba-binary-expression.dll": "4d7a7e24a69d3c4aea7c0c3311af6abd6f3d0a040a25b06130c12914f1210c30",
+      "ba-coroutine-cleanup.dll": "edec0a5d18e36aa39a28c5a6b36bdc88ab2f030a79f53702bb11d1354b2483f4",
+      "ba-effect-constraints.dll": "9ae262b09862ba480034a3009157593ec07c259c1cddc437fd768f28fcd7a461",
+      "ba-entity-traversal.dll": "5c9b6e6ebc79837c7ae8c25be1867bdc0b7581b4ed81f414a262ada7eb19d8be",
+      "ba-expiry.dll": "c128a75be6a1f98c47c9bc34c9fc830175f72395820ec94e5d7b06fc1e3d8581",
+      "ba-late-expiry.dll": "9c582908dabe63a0a378fc7a3cdcc7bc74ef9f7a3404642242d21d5dfc8b0e2f",
+      "ba-loop.dll": "002049877546f6343c838aaf5fe23bc158fd03bd3d9f181c5acc2e5081bf7c56",
+      "ba-passive-schedule.dll": "f21635553036b0d0c4fd9db9b0b8eb3580c766a5d33e2d43f4a1e41dcc65416f",
+      "ba-position-center.dll": "b52b4e7172d1bdc6fafdf84f4f805d3a1c9ec1efe45d815676f498381fe9423c",
+      "ba-skill-miss.dll": "02862c2b931af3f777c3ff53556c30909e8ce056c742388e14d2c3db505c8ed6",
+      "ba-status-query.dll": "95ebadf51047145dffd2c0030a4116c23506cf61611ed71e2911c5f6a2a555a2",
+      "baselib.dll": "6dadbb51f576523af2495b25c5b95fa4a901d0f7aa644e975fdef4fcd7eb4e35",
+      "checkpoint49.dll": "f46f64f303f59f376eaf97d93d0933a4b69da3f396e8cb2e008c8a84fa9880e8",
+      "global-metadata.dat": "dabc629e989728a8083ec9eac551e07aa41406d55facd535c071a4dd860ce3b0",
+      "passive2.dll": "423076d2ffc650f6d0b95e0f3a477873638e9272ac86741f2d03d47504587fb5"
+     },
+     "options": [
+      "--experimental-reader-r49",
+      "checkpoint49.dll",
+      "--experimental-borrow-r46",
+      "--experimental-coroutine-closures",
+      "--experimental-status-query",
+      "ba-status-query.dll",
+      "--experimental-position-center",
+      "ba-position-center.dll",
+      "--experimental-passive-schedule",
+      "ba-passive-schedule.dll",
+      "--experimental-expiry",
+      "ba-expiry.dll",
+      "--experimental-binary-expression",
+      "ba-binary-expression.dll",
+      "--experimental-entity-traversal",
+      "ba-entity-traversal.dll",
+      "--experimental-passive-scan",
+      "passive2.dll",
+      "--experimental-aura-effect-scan",
+      "ba-aura-effect-scan.dll",
+      "--experimental-effect-constraints",
+      "ba-effect-constraints.dll",
+      "--experimental-late-expiry",
+      "ba-late-expiry.dll",
+      "--experimental-coroutine-cleanup",
+      "ba-coroutine-cleanup.dll",
+      "--experimental-skill-miss",
+      "ba-skill-miss.dll",
+      "--experimental-indexed-uses",
+      "--experimental-observation-metadata",
+      "--experimental-fast-observation"
+     ],
+     "files_sha256": "754f62f18a47103d7e04ab1ea6a4f04e832fb21219df4e0f9046cfb38db12482",
+     "rows": [
+      {
+       "warm": false,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 13,
+       "checkpoints_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "d2da5e054b49b8227eb80a79f7f60dd94497bbd46f2904ec41b33d5b8a68b681",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1390.4763000173261,
+       "observed_ms": 1416.3069000060204,
+       "gc_ms": 12.936500002979301,
+       "total_ms": 1429.2434000089997,
+       "peak_private_bytes": 490921984,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 57,
+        "fields": 25,
+        "scalar_types": 8
+       },
+       "entity_batch": null,
+       "released_roots": 4807,
+       "borrow": {
+        "checkpoints": 13,
+        "borrowed": 6744,
+        "deferred": true,
+        "compiled": {
+         "sha256": "f46f64f303f59f376eaf97d93d0933a4b69da3f396e8cb2e008c8a84fa9880e8",
+         "reads": 6744
+        }
+       },
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 13,
+       "checkpoints_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "30f8b2b9906dfa2199ba0eea1a24204ab3f4b3f54b8f1ba5b6857a0b43c2c144",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1284.9625000017113,
+       "observed_ms": 1307.8616999991937,
+       "gc_ms": 17.416000002413057,
+       "total_ms": 1325.2777000016067,
+       "peak_private_bytes": 509153280,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 57,
+        "fields": 25,
+        "scalar_types": 8
+       },
+       "entity_batch": null,
+       "released_roots": 4805,
+       "borrow": {
+        "checkpoints": 13,
+        "borrowed": 6744,
+        "deferred": true,
+        "compiled": {
+         "sha256": "f46f64f303f59f376eaf97d93d0933a4b69da3f396e8cb2e008c8a84fa9880e8",
+         "reads": 6744
+        }
+       },
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 13,
+       "checkpoints_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "eb4e6d3288197b6a9b339ef813af5bdef23056b89b7ed7d625e38070cc91b52d",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1288.940599974012,
+       "observed_ms": 1312.3349000015878,
+       "gc_ms": 25.590199998987373,
+       "total_ms": 1337.9251000005752,
+       "peak_private_bytes": 509415424,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 57,
+        "fields": 25,
+        "scalar_types": 8
+       },
+       "entity_batch": null,
+       "released_roots": 4805,
+       "borrow": {
+        "checkpoints": 13,
+        "borrowed": 6744,
+        "deferred": true,
+        "compiled": {
+         "sha256": "f46f64f303f59f376eaf97d93d0933a4b69da3f396e8cb2e008c8a84fa9880e8",
+         "reads": 6744
+        }
+       },
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 13,
+       "checkpoints_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "b3e3678af0392d8ac84268c71179e8ae772bff45198c3b6e4ff8713d3116d08d",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1288.9091000106419,
+       "observed_ms": 1312.1799000000465,
+       "gc_ms": 28.129999998782296,
+       "total_ms": 1340.3098999988288,
+       "peak_private_bytes": 509677568,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 57,
+        "fields": 25,
+        "scalar_types": 8
+       },
+       "entity_batch": null,
+       "released_roots": 4805,
+       "borrow": {
+        "checkpoints": 13,
+        "borrowed": 6744,
+        "deferred": true,
+        "compiled": {
+         "sha256": "f46f64f303f59f376eaf97d93d0933a4b69da3f396e8cb2e008c8a84fa9880e8",
+         "reads": 6744
+        }
+       },
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 13,
+       "checkpoints_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "5bd0e9e7fe34374bf8ba1d8dee1d7e34016cd79a53f666d464a2a7a67a6bd268",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1295.118400012143,
+       "observed_ms": 1318.6396999954013,
+       "gc_ms": 20.20200000697514,
+       "total_ms": 1338.8417000023765,
+       "peak_private_bytes": 510517248,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 57,
+        "fields": 25,
+        "scalar_types": 8
+       },
+       "entity_batch": null,
+       "released_roots": 4805,
+       "borrow": {
+        "checkpoints": 13,
+        "borrowed": 6744,
+        "deferred": true,
+        "compiled": {
+         "sha256": "f46f64f303f59f376eaf97d93d0933a4b69da3f396e8cb2e008c8a84fa9880e8",
+         "reads": 6744
+        }
+       },
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 13,
+       "checkpoints_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "7cb1b88658e2b396e74efdf309d0c9fa215c5d9f21f05848daf9a876db25c905",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1297.770600009244,
+       "observed_ms": 1321.3842999975896,
+       "gc_ms": 20.503699997789226,
+       "total_ms": 1341.8879999953788,
+       "peak_private_bytes": 510517248,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 57,
+        "fields": 25,
+        "scalar_types": 8
+       },
+       "entity_batch": null,
+       "released_roots": 4805,
+       "borrow": {
+        "checkpoints": 13,
+        "borrowed": 6744,
+        "deferred": true,
+        "compiled": {
+         "sha256": "f46f64f303f59f376eaf97d93d0933a4b69da3f396e8cb2e008c8a84fa9880e8",
+         "reads": 6744
+        }
+       },
+       "hash_r47": null
+      }
+     ]
+    }
+   ],
+   "warm_ms": {
+    "reader49": {
+     "n": 10,
+     "median": 1331.601400001091,
+     "minimum": 1310.495899997477,
+     "maximum": 1344.1305000014836
+    },
+    "both": {
+     "n": 10,
+     "median": 1386.0220499955176,
+     "minimum": 1327.2059999944759,
+     "maximum": 1401.41279999807
+    }
+   }
+  },
+  "confirm": {
+   "cpu_index": 10,
+   "processor": "Intel64 Family 6 Model 106 Stepping 6, GenuineIntel",
+   "python": "3.13.17",
+   "seed": 371,
+   "checkpoint": 600,
+   "rich": false,
+   "repeat": 6,
+   "fixture_sha256": "fbb39331a5b252f1cd570e27abbbb278c44e418c1f934199e412c18c08392660",
+   "plan_sha256": "58fb7b0a42d74ee85ba530336f0698b728d2e675abbf4a15611e697b034cd47c",
+   "order": [
+    "both",
+    "reader49",
+    "reader49",
+    "both"
+   ],
+   "jobs": [
+    {
+     "group": "both",
+     "process_seconds": 17.918256299999484,
+     "libraries": {
+      "GameAssembly.dll": "acbf539cc78af4652dbc08af0ec7db081c4aa50635fb0c3ab9f6cc3016b4ded9",
+      "ba-aura-effect-scan.dll": "a4d6ef7a66ee4c15bcbf76c7b062bc32c27cb8e89cde604d91da17e1ce5b4719",
+      "ba-binary-expression.dll": "4d7a7e24a69d3c4aea7c0c3311af6abd6f3d0a040a25b06130c12914f1210c30",
+      "ba-coroutine-cleanup.dll": "edec0a5d18e36aa39a28c5a6b36bdc88ab2f030a79f53702bb11d1354b2483f4",
+      "ba-effect-constraints.dll": "9ae262b09862ba480034a3009157593ec07c259c1cddc437fd768f28fcd7a461",
+      "ba-entity-traversal.dll": "5c9b6e6ebc79837c7ae8c25be1867bdc0b7581b4ed81f414a262ada7eb19d8be",
+      "ba-expiry.dll": "c128a75be6a1f98c47c9bc34c9fc830175f72395820ec94e5d7b06fc1e3d8581",
+      "ba-late-expiry.dll": "9c582908dabe63a0a378fc7a3cdcc7bc74ef9f7a3404642242d21d5dfc8b0e2f",
+      "ba-loop.dll": "002049877546f6343c838aaf5fe23bc158fd03bd3d9f181c5acc2e5081bf7c56",
+      "ba-passive-schedule.dll": "f21635553036b0d0c4fd9db9b0b8eb3580c766a5d33e2d43f4a1e41dcc65416f",
+      "ba-position-center.dll": "b52b4e7172d1bdc6fafdf84f4f805d3a1c9ec1efe45d815676f498381fe9423c",
+      "ba-skill-miss.dll": "02862c2b931af3f777c3ff53556c30909e8ce056c742388e14d2c3db505c8ed6",
+      "ba-status-query.dll": "95ebadf51047145dffd2c0030a4116c23506cf61611ed71e2911c5f6a2a555a2",
+      "baselib.dll": "6dadbb51f576523af2495b25c5b95fa4a901d0f7aa644e975fdef4fcd7eb4e35",
+      "global-metadata.dat": "dabc629e989728a8083ec9eac551e07aa41406d55facd535c071a4dd860ce3b0",
+      "passive2.dll": "423076d2ffc650f6d0b95e0f3a477873638e9272ac86741f2d03d47504587fb5"
+     },
+     "options": [
+      "--experimental-coroutine-closures",
+      "--experimental-status-query",
+      "ba-status-query.dll",
+      "--experimental-position-center",
+      "ba-position-center.dll",
+      "--experimental-passive-schedule",
+      "ba-passive-schedule.dll",
+      "--experimental-expiry",
+      "ba-expiry.dll",
+      "--experimental-binary-expression",
+      "ba-binary-expression.dll",
+      "--experimental-entity-traversal",
+      "ba-entity-traversal.dll",
+      "--experimental-passive-scan",
+      "passive2.dll",
+      "--experimental-aura-effect-scan",
+      "ba-aura-effect-scan.dll",
+      "--experimental-effect-constraints",
+      "ba-effect-constraints.dll",
+      "--experimental-late-expiry",
+      "ba-late-expiry.dll",
+      "--experimental-coroutine-cleanup",
+      "ba-coroutine-cleanup.dll",
+      "--experimental-skill-miss",
+      "ba-skill-miss.dll",
+      "--experimental-indexed-uses",
+      "--experimental-observation-metadata",
+      "--experimental-fast-observation"
+     ],
+     "files_sha256": "47a6482035a4d3ccec6a2cbf56ffc33d31fa137c3a044690bef802027a389527",
+     "rows": [
+      {
+       "warm": false,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 13,
+       "checkpoints_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "e09635d50b32393cbebe37e0cd42978ae6791de0bffaa943fe12df881f3eb1c3",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1373.9293000107864,
+       "observed_ms": 1432.960500002082,
+       "gc_ms": 20.794300005945843,
+       "total_ms": 1453.7548000080278,
+       "peak_private_bytes": 492015616,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 137,
+        "fields": 42,
+        "scalar_types": 14
+       },
+       "entity_batch": null,
+       "released_roots": 11551,
+       "borrow": null,
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 13,
+       "checkpoints_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "d165ccde47aa3b035a3d6083890ec3035947877c7b867f8f26e6b2eabf35b718",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1281.3473000060185,
+       "observed_ms": 1340.1088000027812,
+       "gc_ms": 14.62339999852702,
+       "total_ms": 1354.7322000013082,
+       "peak_private_bytes": 510509056,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 137,
+        "fields": 42,
+        "scalar_types": 14
+       },
+       "entity_batch": null,
+       "released_roots": 11549,
+       "borrow": null,
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 13,
+       "checkpoints_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "314c4279e351a1a876ee218262f49bf3866b2c31fc03a613746b4dee726e518d",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1269.5245000068098,
+       "observed_ms": 1327.9548999998951,
+       "gc_ms": 22.095799999078736,
+       "total_ms": 1350.0506999989739,
+       "peak_private_bytes": 510771200,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 137,
+        "fields": 42,
+        "scalar_types": 14
+       },
+       "entity_batch": null,
+       "released_roots": 11549,
+       "borrow": null,
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 13,
+       "checkpoints_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "b1b00ed319a1e5d8dc271f32a00349c8cf8a6f964ed06e6830344452215d0d8b",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1262.6701000044704,
+       "observed_ms": 1321.0712000000058,
+       "gc_ms": 15.504999995755497,
+       "total_ms": 1336.5761999957613,
+       "peak_private_bytes": 511610880,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 137,
+        "fields": 42,
+        "scalar_types": 14
+       },
+       "entity_batch": null,
+       "released_roots": 11549,
+       "borrow": null,
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 13,
+       "checkpoints_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "0e4abb91b138ee921bccffb99b59676193f6c7b2adb5b0b3c89e928c3f786003",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1257.610400003614,
+       "observed_ms": 1315.7325000065612,
+       "gc_ms": 15.95350000570761,
+       "total_ms": 1331.6860000122688,
+       "peak_private_bytes": 512188416,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 137,
+        "fields": 42,
+        "scalar_types": 14
+       },
+       "entity_batch": null,
+       "released_roots": 11549,
+       "borrow": null,
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 13,
+       "checkpoints_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "4be570c6767e48711538afe1a8cc77a1b4bb06afc9cd42cc5e3f956d662d5ad1",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1266.1319999751868,
+       "observed_ms": 1324.6601999999257,
+       "gc_ms": 18.079200002830476,
+       "total_ms": 1342.7394000027562,
+       "peak_private_bytes": 512188416,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 137,
+        "fields": 42,
+        "scalar_types": 14
+       },
+       "entity_batch": null,
+       "released_roots": 11549,
+       "borrow": null,
+       "hash_r47": null
+      }
+     ]
+    },
+    {
+     "group": "reader49",
+     "process_seconds": 17.652274000000034,
+     "libraries": {
+      "GameAssembly.dll": "acbf539cc78af4652dbc08af0ec7db081c4aa50635fb0c3ab9f6cc3016b4ded9",
+      "ba-aura-effect-scan.dll": "a4d6ef7a66ee4c15bcbf76c7b062bc32c27cb8e89cde604d91da17e1ce5b4719",
+      "ba-binary-expression.dll": "4d7a7e24a69d3c4aea7c0c3311af6abd6f3d0a040a25b06130c12914f1210c30",
+      "ba-coroutine-cleanup.dll": "edec0a5d18e36aa39a28c5a6b36bdc88ab2f030a79f53702bb11d1354b2483f4",
+      "ba-effect-constraints.dll": "9ae262b09862ba480034a3009157593ec07c259c1cddc437fd768f28fcd7a461",
+      "ba-entity-traversal.dll": "5c9b6e6ebc79837c7ae8c25be1867bdc0b7581b4ed81f414a262ada7eb19d8be",
+      "ba-expiry.dll": "c128a75be6a1f98c47c9bc34c9fc830175f72395820ec94e5d7b06fc1e3d8581",
+      "ba-late-expiry.dll": "9c582908dabe63a0a378fc7a3cdcc7bc74ef9f7a3404642242d21d5dfc8b0e2f",
+      "ba-loop.dll": "002049877546f6343c838aaf5fe23bc158fd03bd3d9f181c5acc2e5081bf7c56",
+      "ba-passive-schedule.dll": "f21635553036b0d0c4fd9db9b0b8eb3580c766a5d33e2d43f4a1e41dcc65416f",
+      "ba-position-center.dll": "b52b4e7172d1bdc6fafdf84f4f805d3a1c9ec1efe45d815676f498381fe9423c",
+      "ba-skill-miss.dll": "02862c2b931af3f777c3ff53556c30909e8ce056c742388e14d2c3db505c8ed6",
+      "ba-status-query.dll": "95ebadf51047145dffd2c0030a4116c23506cf61611ed71e2911c5f6a2a555a2",
+      "baselib.dll": "6dadbb51f576523af2495b25c5b95fa4a901d0f7aa644e975fdef4fcd7eb4e35",
+      "checkpoint49.dll": "f46f64f303f59f376eaf97d93d0933a4b69da3f396e8cb2e008c8a84fa9880e8",
+      "global-metadata.dat": "dabc629e989728a8083ec9eac551e07aa41406d55facd535c071a4dd860ce3b0",
+      "passive2.dll": "423076d2ffc650f6d0b95e0f3a477873638e9272ac86741f2d03d47504587fb5"
+     },
+     "options": [
+      "--experimental-reader-r49",
+      "checkpoint49.dll",
+      "--experimental-borrow-r46",
+      "--experimental-coroutine-closures",
+      "--experimental-status-query",
+      "ba-status-query.dll",
+      "--experimental-position-center",
+      "ba-position-center.dll",
+      "--experimental-passive-schedule",
+      "ba-passive-schedule.dll",
+      "--experimental-expiry",
+      "ba-expiry.dll",
+      "--experimental-binary-expression",
+      "ba-binary-expression.dll",
+      "--experimental-entity-traversal",
+      "ba-entity-traversal.dll",
+      "--experimental-passive-scan",
+      "passive2.dll",
+      "--experimental-aura-effect-scan",
+      "ba-aura-effect-scan.dll",
+      "--experimental-effect-constraints",
+      "ba-effect-constraints.dll",
+      "--experimental-late-expiry",
+      "ba-late-expiry.dll",
+      "--experimental-coroutine-cleanup",
+      "ba-coroutine-cleanup.dll",
+      "--experimental-skill-miss",
+      "ba-skill-miss.dll",
+      "--experimental-indexed-uses",
+      "--experimental-observation-metadata",
+      "--experimental-fast-observation"
+     ],
+     "files_sha256": "754f62f18a47103d7e04ab1ea6a4f04e832fb21219df4e0f9046cfb38db12482",
+     "rows": [
+      {
+       "warm": false,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 13,
+       "checkpoints_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "29072077deb7cb7c925625cae6e868c462d9d7502a8e5dbd132556af4ad20ddc",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1354.1503999949782,
+       "observed_ms": 1378.389999998035,
+       "gc_ms": 10.761400000774302,
+       "total_ms": 1389.1513999988092,
+       "peak_private_bytes": 490905600,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 57,
+        "fields": 25,
+        "scalar_types": 8
+       },
+       "entity_batch": null,
+       "released_roots": 4807,
+       "borrow": {
+        "checkpoints": 13,
+        "borrowed": 6744,
+        "deferred": true,
+        "compiled": {
+         "sha256": "f46f64f303f59f376eaf97d93d0933a4b69da3f396e8cb2e008c8a84fa9880e8",
+         "reads": 6744
+        }
+       },
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 13,
+       "checkpoints_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "700acde42d1fc0a3e1d9187bb06f30dcd793a7c91affd3064eda3ef15dd2ff9a",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1254.131400019105,
+       "observed_ms": 1275.7629999978235,
+       "gc_ms": 14.648899996245746,
+       "total_ms": 1290.4118999940692,
+       "peak_private_bytes": 509132800,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 57,
+        "fields": 25,
+        "scalar_types": 8
+       },
+       "entity_batch": null,
+       "released_roots": 4805,
+       "borrow": {
+        "checkpoints": 13,
+        "borrowed": 6744,
+        "deferred": true,
+        "compiled": {
+         "sha256": "f46f64f303f59f376eaf97d93d0933a4b69da3f396e8cb2e008c8a84fa9880e8",
+         "reads": 6744
+        }
+       },
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 13,
+       "checkpoints_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "57a1bfd5a2e71dbc27a90331e31a93ebaa0cd7e777cf8e24465f869af0d49558",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1257.8055999911157,
+       "observed_ms": 1279.1930999956094,
+       "gc_ms": 25.68279999832157,
+       "total_ms": 1304.875899993931,
+       "peak_private_bytes": 509988864,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 57,
+        "fields": 25,
+        "scalar_types": 8
+       },
+       "entity_batch": null,
+       "released_roots": 4805,
+       "borrow": {
+        "checkpoints": 13,
+        "borrowed": 6744,
+        "deferred": true,
+        "compiled": {
+         "sha256": "f46f64f303f59f376eaf97d93d0933a4b69da3f396e8cb2e008c8a84fa9880e8",
+         "reads": 6744
+        }
+       },
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 13,
+       "checkpoints_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "bc3be2b0e75376640438887a4e7e9812b68f33d775eb2eabad59ef80ce4dad15",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1258.734299975913,
+       "observed_ms": 1280.4862999983015,
+       "gc_ms": 15.604899999743793,
+       "total_ms": 1296.0911999980453,
+       "peak_private_bytes": 510255104,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 57,
+        "fields": 25,
+        "scalar_types": 8
+       },
+       "entity_batch": null,
+       "released_roots": 4805,
+       "borrow": {
+        "checkpoints": 13,
+        "borrowed": 6744,
+        "deferred": true,
+        "compiled": {
+         "sha256": "f46f64f303f59f376eaf97d93d0933a4b69da3f396e8cb2e008c8a84fa9880e8",
+         "reads": 6744
+        }
+       },
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 13,
+       "checkpoints_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "11b0f9284a9dd84835188328ae75fa39d1d5e116fda7dd63f1641fe84304834c",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1260.3128999980981,
+       "observed_ms": 1282.0543999987422,
+       "gc_ms": 16.005700003006496,
+       "total_ms": 1298.0601000017487,
+       "peak_private_bytes": 510255104,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 57,
+        "fields": 25,
+        "scalar_types": 8
+       },
+       "entity_batch": null,
+       "released_roots": 4805,
+       "borrow": {
+        "checkpoints": 13,
+        "borrowed": 6744,
+        "deferred": true,
+        "compiled": {
+         "sha256": "f46f64f303f59f376eaf97d93d0933a4b69da3f396e8cb2e008c8a84fa9880e8",
+         "reads": 6744
+        }
+       },
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 13,
+       "checkpoints_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "c6f8332913eb6e1825ff2365000870daa8885226897bd9531c25f90ecdad1c9f",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1268.1889000014053,
+       "observed_ms": 1289.6732000008342,
+       "gc_ms": 19.477500005450565,
+       "total_ms": 1309.1507000062848,
+       "peak_private_bytes": 510517248,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 57,
+        "fields": 25,
+        "scalar_types": 8
+       },
+       "entity_batch": null,
+       "released_roots": 4805,
+       "borrow": {
+        "checkpoints": 13,
+        "borrowed": 6744,
+        "deferred": true,
+        "compiled": {
+         "sha256": "f46f64f303f59f376eaf97d93d0933a4b69da3f396e8cb2e008c8a84fa9880e8",
+         "reads": 6744
+        }
+       },
+       "hash_r47": null
+      }
+     ]
+    },
+    {
+     "group": "reader49",
+     "process_seconds": 18.1800024999975,
+     "libraries": {
+      "GameAssembly.dll": "acbf539cc78af4652dbc08af0ec7db081c4aa50635fb0c3ab9f6cc3016b4ded9",
+      "ba-aura-effect-scan.dll": "a4d6ef7a66ee4c15bcbf76c7b062bc32c27cb8e89cde604d91da17e1ce5b4719",
+      "ba-binary-expression.dll": "4d7a7e24a69d3c4aea7c0c3311af6abd6f3d0a040a25b06130c12914f1210c30",
+      "ba-coroutine-cleanup.dll": "edec0a5d18e36aa39a28c5a6b36bdc88ab2f030a79f53702bb11d1354b2483f4",
+      "ba-effect-constraints.dll": "9ae262b09862ba480034a3009157593ec07c259c1cddc437fd768f28fcd7a461",
+      "ba-entity-traversal.dll": "5c9b6e6ebc79837c7ae8c25be1867bdc0b7581b4ed81f414a262ada7eb19d8be",
+      "ba-expiry.dll": "c128a75be6a1f98c47c9bc34c9fc830175f72395820ec94e5d7b06fc1e3d8581",
+      "ba-late-expiry.dll": "9c582908dabe63a0a378fc7a3cdcc7bc74ef9f7a3404642242d21d5dfc8b0e2f",
+      "ba-loop.dll": "002049877546f6343c838aaf5fe23bc158fd03bd3d9f181c5acc2e5081bf7c56",
+      "ba-passive-schedule.dll": "f21635553036b0d0c4fd9db9b0b8eb3580c766a5d33e2d43f4a1e41dcc65416f",
+      "ba-position-center.dll": "b52b4e7172d1bdc6fafdf84f4f805d3a1c9ec1efe45d815676f498381fe9423c",
+      "ba-skill-miss.dll": "02862c2b931af3f777c3ff53556c30909e8ce056c742388e14d2c3db505c8ed6",
+      "ba-status-query.dll": "95ebadf51047145dffd2c0030a4116c23506cf61611ed71e2911c5f6a2a555a2",
+      "baselib.dll": "6dadbb51f576523af2495b25c5b95fa4a901d0f7aa644e975fdef4fcd7eb4e35",
+      "checkpoint49.dll": "f46f64f303f59f376eaf97d93d0933a4b69da3f396e8cb2e008c8a84fa9880e8",
+      "global-metadata.dat": "dabc629e989728a8083ec9eac551e07aa41406d55facd535c071a4dd860ce3b0",
+      "passive2.dll": "423076d2ffc650f6d0b95e0f3a477873638e9272ac86741f2d03d47504587fb5"
+     },
+     "options": [
+      "--experimental-reader-r49",
+      "checkpoint49.dll",
+      "--experimental-borrow-r46",
+      "--experimental-coroutine-closures",
+      "--experimental-status-query",
+      "ba-status-query.dll",
+      "--experimental-position-center",
+      "ba-position-center.dll",
+      "--experimental-passive-schedule",
+      "ba-passive-schedule.dll",
+      "--experimental-expiry",
+      "ba-expiry.dll",
+      "--experimental-binary-expression",
+      "ba-binary-expression.dll",
+      "--experimental-entity-traversal",
+      "ba-entity-traversal.dll",
+      "--experimental-passive-scan",
+      "passive2.dll",
+      "--experimental-aura-effect-scan",
+      "ba-aura-effect-scan.dll",
+      "--experimental-effect-constraints",
+      "ba-effect-constraints.dll",
+      "--experimental-late-expiry",
+      "ba-late-expiry.dll",
+      "--experimental-coroutine-cleanup",
+      "ba-coroutine-cleanup.dll",
+      "--experimental-skill-miss",
+      "ba-skill-miss.dll",
+      "--experimental-indexed-uses",
+      "--experimental-observation-metadata",
+      "--experimental-fast-observation"
+     ],
+     "files_sha256": "2e35d3e390348d25697ee0edbc7954166a16f0e9ea38bc8b50e6cc3145029abe",
+     "rows": [
+      {
+       "warm": false,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 13,
+       "checkpoints_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "60c9590630eba998bd79e726903d116d17c72621c63b3f33899a974b1e26f29e",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1386.128899997857,
+       "observed_ms": 1411.396399998921,
+       "gc_ms": 13.421799994830508,
+       "total_ms": 1424.8181999937515,
+       "peak_private_bytes": 490881024,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 57,
+        "fields": 25,
+        "scalar_types": 8
+       },
+       "entity_batch": null,
+       "released_roots": 4807,
+       "borrow": {
+        "checkpoints": 13,
+        "borrowed": 6744,
+        "deferred": true,
+        "compiled": {
+         "sha256": "f46f64f303f59f376eaf97d93d0933a4b69da3f396e8cb2e008c8a84fa9880e8",
+         "reads": 6744
+        }
+       },
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 13,
+       "checkpoints_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "56bd2718bd45b8ca4c4417e7c22452bdd8e41991d4abc358d3ed4115eb9c6111",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1276.4114999881713,
+       "observed_ms": 1298.9081000050646,
+       "gc_ms": 17.547800001921132,
+       "total_ms": 1316.4559000069858,
+       "peak_private_bytes": 509108224,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 57,
+        "fields": 25,
+        "scalar_types": 8
+       },
+       "entity_batch": null,
+       "released_roots": 4805,
+       "borrow": {
+        "checkpoints": 13,
+        "borrowed": 6744,
+        "deferred": true,
+        "compiled": {
+         "sha256": "f46f64f303f59f376eaf97d93d0933a4b69da3f396e8cb2e008c8a84fa9880e8",
+         "reads": 6744
+        }
+       },
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 13,
+       "checkpoints_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "25da3c22315d789aabd4929cdf3298a0ac4e95c73b180887a7a5fc98aa65f80f",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1287.573200002953,
+       "observed_ms": 1310.365700002876,
+       "gc_ms": 25.75809999689227,
+       "total_ms": 1336.1237999997684,
+       "peak_private_bytes": 509374464,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 57,
+        "fields": 25,
+        "scalar_types": 8
+       },
+       "entity_batch": null,
+       "released_roots": 4805,
+       "borrow": {
+        "checkpoints": 13,
+        "borrowed": 6744,
+        "deferred": true,
+        "compiled": {
+         "sha256": "f46f64f303f59f376eaf97d93d0933a4b69da3f396e8cb2e008c8a84fa9880e8",
+         "reads": 6744
+        }
+       },
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 13,
+       "checkpoints_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "c55509f0cb3c41d0c73c84242339b6987e0eb157f7d2d03e6131573ef24b4a47",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1285.3821000026073,
+       "observed_ms": 1308.411400001205,
+       "gc_ms": 18.60799999849405,
+       "total_ms": 1327.019399999699,
+       "peak_private_bytes": 509636608,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 57,
+        "fields": 25,
+        "scalar_types": 8
+       },
+       "entity_batch": null,
+       "released_roots": 4805,
+       "borrow": {
+        "checkpoints": 13,
+        "borrowed": 6744,
+        "deferred": true,
+        "compiled": {
+         "sha256": "f46f64f303f59f376eaf97d93d0933a4b69da3f396e8cb2e008c8a84fa9880e8",
+         "reads": 6744
+        }
+       },
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 13,
+       "checkpoints_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "2246d65d2759dd405e36b7b0df87d50b5311796e1b4a67491c4355f0f3db244c",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1297.229800016794,
+       "observed_ms": 1320.6224000023212,
+       "gc_ms": 19.645000000309665,
+       "total_ms": 1340.267400002631,
+       "peak_private_bytes": 510476288,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 57,
+        "fields": 25,
+        "scalar_types": 8
+       },
+       "entity_batch": null,
+       "released_roots": 4805,
+       "borrow": {
+        "checkpoints": 13,
+        "borrowed": 6744,
+        "deferred": true,
+        "compiled": {
+         "sha256": "f46f64f303f59f376eaf97d93d0933a4b69da3f396e8cb2e008c8a84fa9880e8",
+         "reads": 6744
+        }
+       },
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 13,
+       "checkpoints_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "9fd0bcdef20d2f74c24fea5c0122581a6bfce4c2a83bb5790198b3acf04dda6f",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1296.6291000047931,
+       "observed_ms": 1320.2438000007533,
+       "gc_ms": 20.303199999034405,
+       "total_ms": 1340.5469999997877,
+       "peak_private_bytes": 510476288,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 57,
+        "fields": 25,
+        "scalar_types": 8
+       },
+       "entity_batch": null,
+       "released_roots": 4805,
+       "borrow": {
+        "checkpoints": 13,
+        "borrowed": 6744,
+        "deferred": true,
+        "compiled": {
+         "sha256": "f46f64f303f59f376eaf97d93d0933a4b69da3f396e8cb2e008c8a84fa9880e8",
+         "reads": 6744
+        }
+       },
+       "hash_r47": null
+      }
+     ]
+    },
+    {
+     "group": "both",
+     "process_seconds": 18.334635699997307,
+     "libraries": {
+      "GameAssembly.dll": "acbf539cc78af4652dbc08af0ec7db081c4aa50635fb0c3ab9f6cc3016b4ded9",
+      "ba-aura-effect-scan.dll": "a4d6ef7a66ee4c15bcbf76c7b062bc32c27cb8e89cde604d91da17e1ce5b4719",
+      "ba-binary-expression.dll": "4d7a7e24a69d3c4aea7c0c3311af6abd6f3d0a040a25b06130c12914f1210c30",
+      "ba-coroutine-cleanup.dll": "edec0a5d18e36aa39a28c5a6b36bdc88ab2f030a79f53702bb11d1354b2483f4",
+      "ba-effect-constraints.dll": "9ae262b09862ba480034a3009157593ec07c259c1cddc437fd768f28fcd7a461",
+      "ba-entity-traversal.dll": "5c9b6e6ebc79837c7ae8c25be1867bdc0b7581b4ed81f414a262ada7eb19d8be",
+      "ba-expiry.dll": "c128a75be6a1f98c47c9bc34c9fc830175f72395820ec94e5d7b06fc1e3d8581",
+      "ba-late-expiry.dll": "9c582908dabe63a0a378fc7a3cdcc7bc74ef9f7a3404642242d21d5dfc8b0e2f",
+      "ba-loop.dll": "002049877546f6343c838aaf5fe23bc158fd03bd3d9f181c5acc2e5081bf7c56",
+      "ba-passive-schedule.dll": "f21635553036b0d0c4fd9db9b0b8eb3580c766a5d33e2d43f4a1e41dcc65416f",
+      "ba-position-center.dll": "b52b4e7172d1bdc6fafdf84f4f805d3a1c9ec1efe45d815676f498381fe9423c",
+      "ba-skill-miss.dll": "02862c2b931af3f777c3ff53556c30909e8ce056c742388e14d2c3db505c8ed6",
+      "ba-status-query.dll": "95ebadf51047145dffd2c0030a4116c23506cf61611ed71e2911c5f6a2a555a2",
+      "baselib.dll": "6dadbb51f576523af2495b25c5b95fa4a901d0f7aa644e975fdef4fcd7eb4e35",
+      "global-metadata.dat": "dabc629e989728a8083ec9eac551e07aa41406d55facd535c071a4dd860ce3b0",
+      "passive2.dll": "423076d2ffc650f6d0b95e0f3a477873638e9272ac86741f2d03d47504587fb5"
+     },
+     "options": [
+      "--experimental-coroutine-closures",
+      "--experimental-status-query",
+      "ba-status-query.dll",
+      "--experimental-position-center",
+      "ba-position-center.dll",
+      "--experimental-passive-schedule",
+      "ba-passive-schedule.dll",
+      "--experimental-expiry",
+      "ba-expiry.dll",
+      "--experimental-binary-expression",
+      "ba-binary-expression.dll",
+      "--experimental-entity-traversal",
+      "ba-entity-traversal.dll",
+      "--experimental-passive-scan",
+      "passive2.dll",
+      "--experimental-aura-effect-scan",
+      "ba-aura-effect-scan.dll",
+      "--experimental-effect-constraints",
+      "ba-effect-constraints.dll",
+      "--experimental-late-expiry",
+      "ba-late-expiry.dll",
+      "--experimental-coroutine-cleanup",
+      "ba-coroutine-cleanup.dll",
+      "--experimental-skill-miss",
+      "ba-skill-miss.dll",
+      "--experimental-indexed-uses",
+      "--experimental-observation-metadata",
+      "--experimental-fast-observation"
+     ],
+     "files_sha256": "3b04e7d84428855be0ebe8f91b212cac777c48c67c7f2311b428e4c2be72c63f",
+     "rows": [
+      {
+       "warm": false,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 13,
+       "checkpoints_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "f4cd40386349c0d756e38ffe663846ba8ce16fa476447d9209c7a595faf19d5b",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1397.9739999995218,
+       "observed_ms": 1457.6282000052743,
+       "gc_ms": 14.039899993804283,
+       "total_ms": 1471.6680999990785,
+       "peak_private_bytes": 492134400,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 137,
+        "fields": 42,
+        "scalar_types": 14
+       },
+       "entity_batch": null,
+       "released_roots": 11551,
+       "borrow": null,
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 13,
+       "checkpoints_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "b1c356f6dbaff313f064a7898c077ef55afb0e98954ccd34b8324fade904fee7",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1301.6373999998905,
+       "observed_ms": 1361.5592000060133,
+       "gc_ms": 17.087400003219955,
+       "total_ms": 1378.6466000092332,
+       "peak_private_bytes": 510361600,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 137,
+        "fields": 42,
+        "scalar_types": 14
+       },
+       "entity_batch": null,
+       "released_roots": 11549,
+       "borrow": null,
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 13,
+       "checkpoints_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "e5ac836bcf7dbb04e77f6951ec9585fe0955addfde48fbf4a173c3ff4c885628",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1291.3868999967235,
+       "observed_ms": 1350.8648999995785,
+       "gc_ms": 20.197900004859548,
+       "total_ms": 1371.062800004438,
+       "peak_private_bytes": 510623744,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 137,
+        "fields": 42,
+        "scalar_types": 14
+       },
+       "entity_batch": null,
+       "released_roots": 11549,
+       "borrow": null,
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 13,
+       "checkpoints_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "4c0a8b9a1b8fbb9293ff55a923ef506da46e54f1b6afea9fcbe461a61eb81625",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1291.1625999986427,
+       "observed_ms": 1351.0195999988355,
+       "gc_ms": 18.282500001078006,
+       "total_ms": 1369.3020999999135,
+       "peak_private_bytes": 510885888,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 137,
+        "fields": 42,
+        "scalar_types": 14
+       },
+       "entity_batch": null,
+       "released_roots": 11549,
+       "borrow": null,
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 13,
+       "checkpoints_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "7d1cf7c24bde4836c6b4ddccef2f1865afe7996f13e254c0dae863e6fd9b17a5",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1259.1997000272386,
+       "observed_ms": 1317.7202000006218,
+       "gc_ms": 16.533100002561696,
+       "total_ms": 1334.2533000031835,
+       "peak_private_bytes": 511725568,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 137,
+        "fields": 42,
+        "scalar_types": 14
+       },
+       "entity_batch": null,
+       "released_roots": 11549,
+       "borrow": null,
+       "hash_r47": null
+      },
+      {
+       "warm": true,
+       "updates": 7200,
+       "accepted": 52,
+       "frames_logged": 13,
+       "checkpoints_sha256": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+       "inputs_sha256": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+       "casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+       "report_sha256": "7b74c8a078d707d365e92d36f54c6ad1cf3b0f7f726cb5d28d256450dbec32ef",
+       "worker_mask": 1024,
+       "standalone": true,
+       "host_compute_ms": 1252.61980000505,
+       "observed_ms": 1311.4222000003792,
+       "gc_ms": 16.630899997835513,
+       "total_ms": 1328.0530999982147,
+       "peak_private_bytes": 511725568,
+       "polling": {
+        "enabled": true,
+        "indexed": 137,
+        "fallback": 0
+       },
+       "metadata": {
+        "enabled": true,
+        "fast": true,
+        "methods": 137,
+        "fields": 42,
+        "scalar_types": 14
+       },
+       "entity_batch": null,
+       "released_roots": 11549,
+       "borrow": null,
+       "hash_r47": null
+      }
+     ]
+    }
+   ],
+   "warm_ms": {
+    "both": {
+     "n": 10,
+     "median": 1346.395050000865,
+     "minimum": 1328.0530999982147,
+     "maximum": 1378.6466000092332
+    },
+    "reader49": {
+     "n": 10,
+     "median": 1312.8033000066353,
+     "minimum": 1290.4118999940692,
+     "maximum": 1340.5469999997877
+    }
+   }
+  }
+ },
+ "equivalence": {
+  "matched": true,
+  "cpu": 6,
+  "reference_index_sha256": "3a3b04b34f903241413cdc2056ceaa4e4561a513cd3594bed48a0905f09b8971",
+  "protocol": "Pinned R40 native logs vs R49 compiled checkpoint reader",
+  "original_exe_loaded": false,
+  "unity_player_loaded": false,
+  "runner_sha256": "a547de0ff726b71c037e57c07d7d203503bd091e15bb7bb21e93631c937ac811",
+  "verifier_sha256": "1cc441e795e0b328e63cea25a78b6f5d0d06a57eb38eac8e0089a42a1e4663be",
+  "helper_sha256": {
+   "--experimental-status-query": "95ebadf51047145dffd2c0030a4116c23506cf61611ed71e2911c5f6a2a555a2",
+   "--experimental-position-center": "b52b4e7172d1bdc6fafdf84f4f805d3a1c9ec1efe45d815676f498381fe9423c",
+   "--experimental-passive-schedule": "f21635553036b0d0c4fd9db9b0b8eb3580c766a5d33e2d43f4a1e41dcc65416f",
+   "--experimental-expiry": "c128a75be6a1f98c47c9bc34c9fc830175f72395820ec94e5d7b06fc1e3d8581",
+   "--experimental-binary-expression": "4d7a7e24a69d3c4aea7c0c3311af6abd6f3d0a040a25b06130c12914f1210c30",
+   "--experimental-entity-traversal": "5c9b6e6ebc79837c7ae8c25be1867bdc0b7581b4ed81f414a262ada7eb19d8be",
+   "--experimental-passive-scan": "423076d2ffc650f6d0b95e0f3a477873638e9272ac86741f2d03d47504587fb5",
+   "--experimental-aura-effect-scan": "a4d6ef7a66ee4c15bcbf76c7b062bc32c27cb8e89cde604d91da17e1ce5b4719",
+   "--experimental-effect-constraints": "9ae262b09862ba480034a3009157593ec07c259c1cddc437fd768f28fcd7a461",
+   "--experimental-late-expiry": "9c582908dabe63a0a378fc7a3cdcc7bc74ef9f7a3404642242d21d5dfc8b0e2f",
+   "--experimental-coroutine-cleanup": "edec0a5d18e36aa39a28c5a6b36bdc88ab2f030a79f53702bb11d1354b2483f4",
+   "--experimental-skill-miss": "02862c2b931af3f777c3ff53556c30909e8ce056c742388e14d2c3db505c8ed6",
+   "--experimental-reader-r49": "f46f64f303f59f376eaf97d93d0933a4b69da3f396e8cb2e008c8a84fa9880e8"
+  },
+  "cases": [
+   {
+    "seed": 371,
+    "stage": "1122107",
+    "frames": 7200,
+    "casts": 52,
+    "raw_native": 52,
+    "controls": 0,
+    "native_affinity_mask": 64,
+    "candidate_affinity_mask": 64,
+    "matched": true,
+    "stride": 1,
+    "states": 7201,
+    "coverage": "every_frame",
+    "deferred_gc": false,
+    "fixture_sha256": "fbb39331a5b252f1cd570e27abbbb278c44e418c1f934199e412c18c08392660",
+    "plan_sha256": "58fb7b0a42d74ee85ba530336f0698b728d2e675abbf4a15611e697b034cd47c",
+    "runtime_tables_sha256": "ea7c7201a49c870e61348e6583052dc43bffe97a0c12827c219d54e5ec74cd17",
+    "observations": {
+     "stats": false,
+     "buffs": true,
+     "internals": true,
+     "support": true,
+     "queues": true,
+     "world": false,
+     "boss_state": true
+    },
+    "boss_final": {
+     "CurrentBattlePlayerDamage": "32651415",
+     "RaidBossHPRate": "7563",
+     "RaidBossAIPhase": "0",
+     "TotalGroggyPoint": "28274773",
+     "GroggyProgressValue": "28274773",
+     "MaxGroggyPoint": "80400000",
+     "GroggyCount": "0"
+    },
+    "skill_polling": {
+     "enabled": true,
+     "indexed": 137,
+     "fallback": 0
+    },
+    "observation_metadata": {
+     "enabled": true,
+     "fast": true,
+     "methods": 57,
+     "fields": 25,
+     "scalar_types": 8
+    },
+    "accepted_casts_sha256": "8af7dfe26fde4d19605515a891917958e6d0a9f926a8b0d320178a826c784f69",
+    "decompressed_sha256": "c5c6f464fb4ff5704c6a75f28978506964dc0288ed87689f4164e7cdc94cf0fc",
+    "native_raw_sha256": {
+     "process.json": "9b9621e938314c1751f8a39a43389303314ffd4705a3ae2b2bac07f801f1a57c",
+     "configuration.json": "65c2f6ac25d1ecfc074477028bd9b1564a804050ec6d17e0915b376036153f67",
+     "report.json": "d0ace3440e4e4571821fa1dd0924a49a6240cf5e834d84703b6a3bba04663bf5",
+     "manifest.json": "9a9c42462f798271731fee26add4db0c22c7b66863754dc8a60878949e1434c4",
+     "inputs.jsonl": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+     "stdout.jsonl": "cd2ee6b63b8f1c23dcdd29ec24d9f6c9f7ad483cc9a2faacfe71c3ab4af25594",
+     "checkpoints.jsonl.gz": "99625eabea1cf9828317c930638ea18da088022e562df799afaebb37b9235f13"
+    },
+    "candidate_raw_sha256": {
+     "process.json": "9b9621e938314c1751f8a39a43389303314ffd4705a3ae2b2bac07f801f1a57c",
+     "configuration.json": "6b49ace7efc7b86f5e86fe8beb5066aa801c9abb9d4ca2542a48a538f3c6ca49",
+     "report.json": "344e5dd0fb3fffe79fb556dfdc276a26c2a54b5ad8c6ec0e304fd9811ed97f04",
+     "manifest.json": "3bfc2b578c48ea6d19855639a2a7834b73f29bf86446b8b1ed676a51163af9e7",
+     "inputs.jsonl": "bc123a7c79c5099a63136fa9be23b2f287036cd234e599716e2a74a73b573f8b",
+     "stdout.jsonl": "d1ebe9a48556c02a200779664b6b6aba688c994931c86105e185f8b4edd19e8a",
+     "checkpoints.jsonl.gz": "043570ebf2fe28fb55c8bc75c3a73d5311ad7fddd51669d43a313d72bf33ef50"
+    },
+    "borrowed_checkpoint": {
+     "checkpoints": 7201,
+     "borrowed": 30984915,
+     "deferred": false,
+     "compiled": {
+      "sha256": "f46f64f303f59f376eaf97d93d0933a4b69da3f396e8cb2e008c8a84fa9880e8",
+      "reads": 30984915
+     }
+    }
+   },
+   {
+    "seed": 609,
+    "stage": "1122107",
+    "frames": 6245,
+    "casts": 39,
+    "raw_native": 39,
+    "controls": 0,
+    "native_affinity_mask": 64,
+    "candidate_affinity_mask": 64,
+    "matched": true,
+    "stride": 30,
+    "states": 210,
+    "coverage": "sampled",
+    "deferred_gc": true,
+    "fixture_sha256": "fbb39331a5b252f1cd570e27abbbb278c44e418c1f934199e412c18c08392660",
+    "plan_sha256": "c44836c111340716a91ce2bf881c5463fac0a67ca0fa0c776aac490781ffe331",
+    "runtime_tables_sha256": "ea7c7201a49c870e61348e6583052dc43bffe97a0c12827c219d54e5ec74cd17",
+    "observations": {
+     "stats": false,
+     "buffs": true,
+     "internals": true,
+     "support": true,
+     "queues": true,
+     "world": false,
+     "boss_state": true
+    },
+    "boss_final": {
+     "CurrentBattlePlayerDamage": "8649368",
+     "RaidBossHPRate": "9354",
+     "RaidBossAIPhase": "0",
+     "TotalGroggyPoint": "6304970",
+     "GroggyProgressValue": "6304970",
+     "MaxGroggyPoint": "80400000",
+     "GroggyCount": "0"
+    },
+    "skill_polling": {
+     "enabled": true,
+     "indexed": 104,
+     "fallback": 0
+    },
+    "observation_metadata": {
+     "enabled": true,
+     "fast": true,
+     "methods": 57,
+     "fields": 25,
+     "scalar_types": 8
+    },
+    "accepted_casts_sha256": "234d5a29f411604e62ee86e25be7b518d95369a0c27db8be1be3b0fa7fbe128c",
+    "decompressed_sha256": "58a7c13d187b2c69480c89a9ef6faeb7f1974051a6c7a6e569f3ffc4dbfb6231",
+    "native_raw_sha256": {
+     "process.json": "9b9621e938314c1751f8a39a43389303314ffd4705a3ae2b2bac07f801f1a57c",
+     "configuration.json": "9fc18c2274d177cbc503d7acb1861d0571a9ff9df06de6d3529d0c442e29d14f",
+     "report.json": "b1ea5782147d11a2d34f182bef24bc236392a48c1badd1eb40c79f22f3c1cab9",
+     "manifest.json": "725aa0feec960f26ca069984c73f0c09c77a4b8c14ee32e1170f7468cd4cb4c4",
+     "inputs.jsonl": "9a8129e8674fca4860ed4873e37ebd4be836537e38c78f604131988da333f83a",
+     "stdout.jsonl": "7a78f54681aad7dcf22a7e14f08afd40104bf982fe32b83912a44f9b64a9145c",
+     "checkpoints.jsonl.gz": "46508f936e3d38a8f07f9f314c898f249400c0a3c23742cdc90640d1e28c621c"
+    },
+    "candidate_raw_sha256": {
+     "process.json": "9b9621e938314c1751f8a39a43389303314ffd4705a3ae2b2bac07f801f1a57c",
+     "configuration.json": "c07d7372886becb070733e80f8a41f6f65b21c918de952e1512d722f00becfa0",
+     "report.json": "9f5cac98975fd39b5a3ab43f5c87fa71a413950e8ddf4fdb9ed52f44695ea8ec",
+     "manifest.json": "dee9458f942eec18862dec5efdbed04907d6f4ac9647e70d7d567625c7f3d24d",
+     "inputs.jsonl": "9a8129e8674fca4860ed4873e37ebd4be836537e38c78f604131988da333f83a",
+     "stdout.jsonl": "2e4862d112e5aa37574c5c23599b5d44e5731eec45b4cf9251972e72ec459ece",
+     "checkpoints.jsonl.gz": "0c24bc0c3549a4edff824a1d9559c017a408f50b63d3147580610ae6a8ca938e"
+    },
+    "borrowed_checkpoint": {
+     "checkpoints": 210,
+     "borrowed": 859006,
+     "deferred": true,
+     "compiled": {
+      "sha256": "f46f64f303f59f376eaf97d93d0933a4b69da3f396e8cb2e008c8a84fa9880e8",
+      "reads": 859006
+     }
+    }
+   },
+   {
+    "seed": 932,
+    "stage": "1122107",
+    "frames": 7200,
+    "casts": 50,
+    "raw_native": 50,
+    "controls": 0,
+    "native_affinity_mask": 64,
+    "candidate_affinity_mask": 64,
+    "matched": true,
+    "stride": 30,
+    "states": 241,
+    "coverage": "sampled",
+    "deferred_gc": true,
+    "fixture_sha256": "fbb39331a5b252f1cd570e27abbbb278c44e418c1f934199e412c18c08392660",
+    "plan_sha256": "5b97fd3f173c15e27b0bdf18c7b476134b0c6ba9f20750a08cc06e564b302845",
+    "runtime_tables_sha256": "ea7c7201a49c870e61348e6583052dc43bffe97a0c12827c219d54e5ec74cd17",
+    "observations": {
+     "stats": false,
+     "buffs": true,
+     "internals": true,
+     "support": true,
+     "queues": true,
+     "world": false,
+     "boss_state": true
+    },
+    "boss_final": {
+     "CurrentBattlePlayerDamage": "6682153",
+     "RaidBossHPRate": "9501",
+     "RaidBossAIPhase": "0",
+     "TotalGroggyPoint": "5120640",
+     "GroggyProgressValue": "5120640",
+     "MaxGroggyPoint": "80400000",
+     "GroggyCount": "0"
+    },
+    "skill_polling": {
+     "enabled": true,
+     "indexed": 130,
+     "fallback": 0
+    },
+    "observation_metadata": {
+     "enabled": true,
+     "fast": true,
+     "methods": 57,
+     "fields": 25,
+     "scalar_types": 8
+    },
+    "accepted_casts_sha256": "f5d8817079c342d2c0208324fa84d8b5535ab5e87bb063d3c9099dc4cd490de1",
+    "decompressed_sha256": "5aa1496dc3f8c5ae0e5241de112df661e2c8a8a707f2732c1304a9b5749e50ef",
+    "native_raw_sha256": {
+     "process.json": "9b9621e938314c1751f8a39a43389303314ffd4705a3ae2b2bac07f801f1a57c",
+     "configuration.json": "eb0a1682f47e88d3412eee44e2f543cfca1cf17f59a2a4d80b9058877538e58d",
+     "report.json": "914831f7a68f51e5574615c2383efb6f922da923aa7b5b3f50e2079762633278",
+     "manifest.json": "0a25a476c67f6f8994db320c4fee0c1f4a57f0153f81da311dba789b6ce9eaca",
+     "inputs.jsonl": "d4ab4ecb83e75333d7195c6090ba6cea21a810f1e5df08e795c6ea8cedb42f75",
+     "stdout.jsonl": "76a32df55ea57b709d92fbb836b1de6e77864fde119bef1889c0889e255983b1",
+     "checkpoints.jsonl.gz": "938bd34b185786302dad583d0a7d1289bbd221d45f992c1b5d35b3bb11caceb8"
+    },
+    "candidate_raw_sha256": {
+     "process.json": "9b9621e938314c1751f8a39a43389303314ffd4705a3ae2b2bac07f801f1a57c",
+     "configuration.json": "7e58c46ae6098438099463538ac7437965ec0e8f91bd099fe8c6bbc4a8399274",
+     "report.json": "14ffee401d5a55b8d4d05f250382d281c45cbfb6bc7b4eec20fc4f32e44628cf",
+     "manifest.json": "c01a84a61b359013b50831a454335c26c7acdd32bbad276fecad1a3f6425e887",
+     "inputs.jsonl": "d4ab4ecb83e75333d7195c6090ba6cea21a810f1e5df08e795c6ea8cedb42f75",
+     "stdout.jsonl": "5a17d82df9e0e6550e13ca2049dc2078ba490a97a74908df414d3d1efda37c4a",
+     "checkpoints.jsonl.gz": "a9a25f39ea510ab48e5f58d41511417c9f40b9eb6ab0475b0483dbf506158bbe"
+    },
+    "borrowed_checkpoint": {
+     "checkpoints": 241,
+     "borrowed": 958764,
+     "deferred": true,
+     "compiled": {
+      "sha256": "f46f64f303f59f376eaf97d93d0933a4b69da3f396e8cb2e008c8a84fa9880e8",
+      "reads": 958764
+     }
+    }
+   },
+   {
+    "seed": 314159,
+    "stage": "24",
+    "frames": 3588,
+    "casts": 3,
+    "raw_native": 3,
+    "controls": 0,
+    "native_affinity_mask": 64,
+    "candidate_affinity_mask": 64,
+    "matched": true,
+    "stride": 30,
+    "states": 121,
+    "coverage": "sampled",
+    "deferred_gc": true,
+    "fixture_sha256": "6fa684094589174b48c5bf7611ae4cf5e134da7bb110e374ef9b4c96997fdb05",
+    "plan_sha256": "85e6f6ecae1a22fb21b89a50824359be76225749cee352116f1897c99882fd08",
+    "runtime_tables_sha256": "ed830efc91e98589c5879a56860c16d59e12a20860befdaaee552dec6a17ced4",
+    "observations": {
+     "stats": false,
+     "buffs": true,
+     "internals": true,
+     "support": true,
+     "queues": true,
+     "world": false,
+     "boss_state": true
+    },
+    "boss_final": {
+     "CurrentBattlePlayerDamage": "2534649",
+     "RaidBossHPRate": "0",
+     "RaidBossAIPhase": "10",
+     "TotalGroggyPoint": "0",
+     "GroggyProgressValue": "0",
+     "MaxGroggyPoint": "800000",
+     "GroggyCount": "0"
+    },
+    "skill_polling": {
+     "enabled": true,
+     "indexed": 9,
+     "fallback": 0
+    },
+    "observation_metadata": {
+     "enabled": true,
+     "fast": true,
+     "methods": 71,
+     "fields": 25,
+     "scalar_types": 10
+    },
+    "accepted_casts_sha256": "960ffd9f327014484003130177a26b4191a4dcbc90069db016e62e93f6a15e2a",
+    "decompressed_sha256": "3580fd4fa0c9fc8f6981210fb3d1dcc0f9d2bf44d0d32e6c1e5d5c3cea803435",
+    "native_raw_sha256": {
+     "process.json": "9b9621e938314c1751f8a39a43389303314ffd4705a3ae2b2bac07f801f1a57c",
+     "configuration.json": "971b1dddf125a267affd7b3f02e7c1617b4c4970c66215209fcdf8873dedba54",
+     "report.json": "f3e0181127e0a3ffca0655410f4b3476c80bc24a1c448800b07c38cdc5654cbe",
+     "manifest.json": "454674ca5fd30e24a19510138d5902b168384aaf9206520593d435038b5b21f5",
+     "inputs.jsonl": "9d2d62d8f34f58e47465006758f48fc786c38d7640c5e0b869560caec83eb0bc",
+     "stdout.jsonl": "596ede7b880dabad73198ea0e97b24517a11c0310f7fe26be086d6e0fdb08d59",
+     "checkpoints.jsonl.gz": "2dede805607a93d79524dd4ca33047f97acf5e9c101d01eb37b08ba3b58bd5e2"
+    },
+    "candidate_raw_sha256": {
+     "process.json": "9b9621e938314c1751f8a39a43389303314ffd4705a3ae2b2bac07f801f1a57c",
+     "configuration.json": "b157bb14ee3690c20d507dc570e9b20673205d2b632f425de998af816b255ce9",
+     "report.json": "c977c804a8334339062542dde06aea04b1ffc8ce800d54beddcee6b98c68cfba",
+     "manifest.json": "d3b201e32c40925ff09040ebcd244f212b43c13f038706a8dd7247c81b21394c",
+     "inputs.jsonl": "9d2d62d8f34f58e47465006758f48fc786c38d7640c5e0b869560caec83eb0bc",
+     "stdout.jsonl": "c4a677a772b66cb11bc995ff178c58aefac3b8102536327c4c0c5cc4dd126fdb",
+     "checkpoints.jsonl.gz": "bd15c210614e86541e1d1bb4ac7f01d2ff2f6fa94981ff492f318c1fc3a08125"
+    },
+    "borrowed_checkpoint": {
+     "checkpoints": 121,
+     "borrowed": 250013,
+     "deferred": true,
+     "compiled": {
+      "sha256": "f46f64f303f59f376eaf97d93d0933a4b69da3f396e8cb2e008c8a84fa9880e8",
+      "reads": 250013
+     }
+    }
+   }
+  ],
+  "failures": []
+ },
+ "diagnostic": {
+  "371": {
+   "report_sha256": "344e5dd0fb3fffe79fb556dfdc276a26c2a54b5ad8c6ec0e304fd9811ed97f04",
+   "original_sha256": "d0ace3440e4e4571821fa1dd0924a49a6240cf5e834d84703b6a3bba04663bf5",
+   "original": {
+    "summary": {
+     "EndType": {
+      "value": 2,
+      "label": "TimeOut"
+     },
+     "EndFrame": 7200,
+     "Winner": {
+      "value": 2,
+      "label": "Group02"
+     }
+    },
+    "battle": {
+     "CurrentFrame": 7200,
+     "CurrentGameTimeFrame": 7200,
+     "RemainGameTimeFrame": 0,
+     "IsPlayerWin": true,
+     "StageId": "1122107"
+    },
+    "boss": {
+     "CurrentBattlePlayerDamage": "32651415",
+     "RaidBossHPRate": "7563",
+     "RaidBossAIPhase": "0",
+     "TotalGroggyPoint": "28274773",
+     "GroggyProgressValue": "28274773",
+     "MaxGroggyPoint": "80400000",
+     "GroggyCount": "0"
+    }
+   },
+   "candidate": {
+    "summary": {
+     "EndType": {
+      "value": 2,
+      "label": "TimeOut"
+     },
+     "EndFrame": 7200,
+     "Winner": {
+      "value": 2,
+      "label": "Group02"
+     }
+    },
+    "battle": {
+     "CurrentFrame": 7200,
+     "CurrentGameTimeFrame": 7200,
+     "RemainGameTimeFrame": 0,
+     "IsPlayerWin": true,
+     "StageId": "1122107"
+    },
+    "boss": {
+     "CurrentBattlePlayerDamage": "32651415",
+     "RaidBossHPRate": "7563",
+     "RaidBossAIPhase": "0",
+     "TotalGroggyPoint": "28274773",
+     "GroggyProgressValue": "28274773",
+     "MaxGroggyPoint": "80400000",
+     "GroggyCount": "0"
+    }
+   },
+   "progress": [
+    1754.64,
+    false,
+    {
+     "remainingHPRate": 7563,
+     "damage": 32651415,
+     "durationFrames": 7200
+    }
+   ],
+   "timings_ms": {
+    "load": 8262.75830000668,
+    "initialize": 152.2497999976622,
+    "compute_with_host_calls": 3563.1206000980455,
+    "battle_with_observation": 107094.86599999946
+   }
+  },
+  "609": {
+   "report_sha256": "9f5cac98975fd39b5a3ab43f5c87fa71a413950e8ddf4fdb9ed52f44695ea8ec",
+   "original_sha256": "b1ea5782147d11a2d34f182bef24bc236392a48c1badd1eb40c79f22f3c1cab9",
+   "original": {
+    "summary": {
+     "EndType": {
+      "value": 1,
+      "label": "AllNearlyDead"
+     },
+     "EndFrame": 6245,
+     "Winner": {
+      "value": 2,
+      "label": "Group02"
+     }
+    },
+    "battle": {
+     "CurrentFrame": 6245,
+     "CurrentGameTimeFrame": 6245,
+     "RemainGameTimeFrame": 955,
+     "IsPlayerWin": false,
+     "StageId": "1122107"
+    },
+    "boss": {
+     "CurrentBattlePlayerDamage": "8649368",
+     "RaidBossHPRate": "9354",
+     "RaidBossAIPhase": "0",
+     "TotalGroggyPoint": "6304970",
+     "GroggyProgressValue": "6304970",
+     "MaxGroggyPoint": "80400000",
+     "GroggyCount": "0"
+    }
+   },
+   "candidate": {
+    "summary": {
+     "EndType": {
+      "value": 1,
+      "label": "AllNearlyDead"
+     },
+     "EndFrame": 6245,
+     "Winner": {
+      "value": 2,
+      "label": "Group02"
+     }
+    },
+    "battle": {
+     "CurrentFrame": 6245,
+     "CurrentGameTimeFrame": 6245,
+     "RemainGameTimeFrame": 955,
+     "IsPlayerWin": false,
+     "StageId": "1122107"
+    },
+    "boss": {
+     "CurrentBattlePlayerDamage": "8649368",
+     "RaidBossHPRate": "9354",
+     "RaidBossAIPhase": "0",
+     "TotalGroggyPoint": "6304970",
+     "GroggyProgressValue": "6304970",
+     "MaxGroggyPoint": "80400000",
+     "GroggyCount": "0"
+    }
+   },
+   "progress": [
+    465.12,
+    false,
+    {
+     "remainingHPRate": 9354,
+     "damage": 8649368,
+     "durationFrames": 7200
+    }
+   ],
+   "timings_ms": {
+    "load": 8120.163799998409,
+    "initialize": 155.2196000047843,
+    "compute_with_host_calls": 1298.8496999678318,
+    "battle_with_observation": 4273.505599994678
+   }
+  },
+  "932": {
+   "report_sha256": "14ffee401d5a55b8d4d05f250382d281c45cbfb6bc7b4eec20fc4f32e44628cf",
+   "original_sha256": "914831f7a68f51e5574615c2383efb6f922da923aa7b5b3f50e2079762633278",
+   "original": {
+    "summary": {
+     "EndType": {
+      "value": 2,
+      "label": "TimeOut"
+     },
+     "EndFrame": 7200,
+     "Winner": {
+      "value": 2,
+      "label": "Group02"
+     }
+    },
+    "battle": {
+     "CurrentFrame": 7200,
+     "CurrentGameTimeFrame": 7200,
+     "RemainGameTimeFrame": 0,
+     "IsPlayerWin": true,
+     "StageId": "1122107"
+    },
+    "boss": {
+     "CurrentBattlePlayerDamage": "6682153",
+     "RaidBossHPRate": "9501",
+     "RaidBossAIPhase": "0",
+     "TotalGroggyPoint": "5120640",
+     "GroggyProgressValue": "5120640",
+     "MaxGroggyPoint": "80400000",
+     "GroggyCount": "0"
+    }
+   },
+   "candidate": {
+    "summary": {
+     "EndType": {
+      "value": 2,
+      "label": "TimeOut"
+     },
+     "EndFrame": 7200,
+     "Winner": {
+      "value": 2,
+      "label": "Group02"
+     }
+    },
+    "battle": {
+     "CurrentFrame": 7200,
+     "CurrentGameTimeFrame": 7200,
+     "RemainGameTimeFrame": 0,
+     "IsPlayerWin": true,
+     "StageId": "1122107"
+    },
+    "boss": {
+     "CurrentBattlePlayerDamage": "6682153",
+     "RaidBossHPRate": "9501",
+     "RaidBossAIPhase": "0",
+     "TotalGroggyPoint": "5120640",
+     "GroggyProgressValue": "5120640",
+     "MaxGroggyPoint": "80400000",
+     "GroggyCount": "0"
+    }
+   },
+   "progress": [
+    359.28,
+    false,
+    {
+     "remainingHPRate": 9501,
+     "damage": 6682153,
+     "durationFrames": 7200
+    }
+   ],
+   "timings_ms": {
+    "load": 8007.774900004733,
+    "initialize": 138.03899999766145,
+    "compute_with_host_calls": 1438.1727999716531,
+    "battle_with_observation": 4667.712599999504
+   }
+  },
+  "314159": {
+   "report_sha256": "c977c804a8334339062542dde06aea04b1ffc8ce800d54beddcee6b98c68cfba",
+   "original_sha256": "f3e0181127e0a3ffca0655410f4b3476c80bc24a1c448800b07c38cdc5654cbe",
+   "original": {
+    "summary": {
+     "EndType": {
+      "value": 4,
+      "label": "Clear"
+     },
+     "EndFrame": 3588,
+     "Winner": {
+      "value": 1,
+      "label": "Group01"
+     }
+    },
+    "battle": {
+     "CurrentFrame": 3588,
+     "CurrentGameTimeFrame": 3588,
+     "RemainGameTimeFrame": 3612,
+     "IsPlayerWin": true,
+     "StageId": "24"
+    },
+    "boss": {
+     "CurrentBattlePlayerDamage": "2534649",
+     "RaidBossHPRate": "0",
+     "RaidBossAIPhase": "10",
+     "TotalGroggyPoint": "0",
+     "GroggyProgressValue": "0",
+     "MaxGroggyPoint": "800000",
+     "GroggyCount": "0"
+    }
+   },
+   "candidate": {
+    "summary": {
+     "EndType": {
+      "value": 4,
+      "label": "Clear"
+     },
+     "EndFrame": 3588,
+     "Winner": {
+      "value": 1,
+      "label": "Group01"
+     }
+    },
+    "battle": {
+     "CurrentFrame": 3588,
+     "CurrentGameTimeFrame": 3588,
+     "RemainGameTimeFrame": 3612,
+     "IsPlayerWin": true,
+     "StageId": "24"
+    },
+    "boss": {
+     "CurrentBattlePlayerDamage": "2534649",
+     "RaidBossHPRate": "0",
+     "RaidBossAIPhase": "10",
+     "TotalGroggyPoint": "0",
+     "GroggyProgressValue": "0",
+     "MaxGroggyPoint": "800000",
+     "GroggyCount": "0"
+    }
+   },
+   "progress": [
+    10812,
+    true,
+    {
+     "remainingHPRate": 0,
+     "damage": 2534649,
+     "durationFrames": 7200
+    }
+   ],
+   "timings_ms": {
+    "load": 8024.5471999951405,
+    "initialize": 134.52130000223406,
+    "compute_with_host_calls": 290.08329995849635,
+    "battle_with_observation": 1182.255499996245
+   }
+  }
+ },
+ "computed": {
+  "frequent": {
+   "both": {
+    "n": 6,
+    "released": 130833.0,
+    "borrowed": 0.0,
+    "total_ms": 2317.9104,
+    "host_compute_ms": 1351.4182,
+    "gc_ms": 27.2354,
+    "other_ms": 941.3948,
+    "cold_ms": [
+     2410.7122,
+     2527.002
+    ],
+    "non_compute_ms": 967.0758,
+    "warm_range_ms": [
+     2301.9998,
+     2342.467
+    ]
+   },
+   "reader49": {
+    "n": 6,
+    "released": 5919.0,
+    "borrowed": 124914.0,
+    "total_ms": 1607.6038,
+    "host_compute_ms": 1350.8933,
+    "gc_ms": 22.4636,
+    "other_ms": 238.1081,
+    "cold_ms": [
+     1705.8662,
+     1749.8761
+    ],
+    "non_compute_ms": 260.1823,
+    "warm_range_ms": [
+     1596.0199,
+     1687.5964
+    ]
+   },
+   "reduction_pct": 30.644
+  },
+  "compare": {
+   "reader49": {
+    "n": 10,
+    "released": 4805.0,
+    "borrowed": 6744.0,
+    "total_ms": 1331.6014,
+    "host_compute_ms": 1281.011,
+    "gc_ms": 20.1566,
+    "other_ms": 23.085,
+    "cold_ms": [
+     1422.1736,
+     1429.2434
+    ],
+    "non_compute_ms": 43.6392,
+    "warm_range_ms": [
+     1310.4959,
+     1344.1305
+    ]
+   },
+   "both": {
+    "n": 10,
+    "released": 11549.0,
+    "borrowed": 0.0,
+    "total_ms": 1386.022,
+    "host_compute_ms": 1306.8128,
+    "gc_ms": 19.207,
+    "other_ms": 59.6727,
+    "cold_ms": [
+     1501.1306,
+     1448.9292
+    ],
+    "non_compute_ms": 78.6829,
+    "warm_range_ms": [
+     1327.206,
+     1401.4128
+    ]
+   },
+   "reduction_pct": 3.926
+  },
+  "confirm": {
+   "both": {
+    "n": 10,
+    "released": 11549.0,
+    "borrowed": 0.0,
+    "total_ms": 1346.3951,
+    "host_compute_ms": 1267.8282,
+    "gc_ms": 16.8592,
+    "other_ms": 58.6449,
+    "cold_ms": [
+     1453.7548,
+     1471.6681
+    ],
+    "non_compute_ms": 76.0204,
+    "warm_range_ms": [
+     1328.0531,
+     1378.6466
+    ]
+   },
+   "reader49": {
+    "n": 10,
+    "released": 4805.0,
+    "borrowed": 6744.0,
+    "total_ms": 1312.8033,
+    "host_compute_ms": 1272.3002,
+    "gc_ms": 19.0428,
+    "other_ms": 22.1243,
+    "cold_ms": [
+     1389.1514,
+     1424.8182
+    ],
+    "non_compute_ms": 41.2996,
+    "warm_range_ms": [
+     1290.4119,
+     1340.547
+    ]
+   },
+   "reduction_pct": 2.495
+  }
+ }
+}

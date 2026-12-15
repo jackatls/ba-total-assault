@@ -878,7 +878,16 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
         if not args.release_observation_roots or not obs.fast:
             raise ValueError('Borrowed checkpoints require fast observation and temporary root release')
         from borrow_r46 import BorrowedCheckpoint
-        reader = BorrowedCheckpoint(obs, gc_window is not None)
+        reader_path = getattr(args, 'experimental_reader_r49', None)
+        if reader_path:
+            if type(obs) is not FastObservation:
+                raise ValueError('R49 requires the ordinary fast observation class')
+            from compiled_r49 import CompiledCheckpoint
+            reader = CompiledCheckpoint(obs, gc_window is not None, reader_path)
+        else:
+            reader = BorrowedCheckpoint(obs, gc_window is not None)
+    elif getattr(args, 'experimental_reader_r49', None):
+        raise ValueError('R49 requires the R46 borrowed observation scope')
     batch = NativeBatch(runtime, battle, args.game / 'ba-loop.dll', args.engine == 'native-direct', args.engine == 'native-profile') if args.engine != 'python' else None
     if gc_window:
         gc_window.begin(runtime)
@@ -1059,6 +1068,8 @@ if __name__ == '__main__':
                         help='Memoize the exact pure hash service by content for one standalone round')
     parser.add_argument('--experimental-hash-shadow', action='store_true',
                         help='Recompute all R47 hits using the original service and compare')
+    parser.add_argument('--experimental-reader-r49', type=Path, metavar='DLL',
+                        help='Use a CPython 3.13 native checkpoint reader inside an R46 scope')
     parser.add_argument('--experimental-borrow-r46', action='store_true',
                         help='Borrow temporary objects only during each collection-free observation')
     parser.add_argument('--experimental-dirty-r45', type=Path, metavar='DLL',
@@ -1149,7 +1160,7 @@ if __name__ == '__main__':
                                      args.experimental_effect_constraints, args.experimental_late_expiry,
                                      args.experimental_skill_miss, args.experimental_coroutine_cleanup,
                                      args.experimental_effect_compaction, args.experimental_dirty_r45,
-                                     args.experimental_hash_r47) if path),
+                                     args.experimental_hash_r47, args.experimental_reader_r49) if path),
                  *data_files(args),
                  *sorted(args.game.rglob('*')), *sorted(Path(__file__).parent.glob('*.py'))]
         manifest = [{'path': str(path.resolve()), 'bytes': path.stat().st_size,

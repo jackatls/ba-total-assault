@@ -71,6 +71,11 @@ def prepare(args):
         extra.extend(['--experimental-hash-r47', str(lib)])
     if args.borrow_r46:
         extra.append('--experimental-borrow-r46')
+    if args.reader_r49:
+        lib = args.reader_r49.resolve(strict=True)
+        require(digest(lib) == args.reader_sha256 and b'PyInit_checkpoint49' in lib.read_bytes(),
+                'wrong R49 checkpoint reader')
+        extra.extend(['--experimental-reader-r49', str(lib)])
     config = R40['parse'](['--local-root', str(root), '--cpu', str(args.cpu), *extra,
                            '--output', str(args.output), '--candidate', 'custom',
                            '--experimental-passive-scan', str(library), '--experimental-fast-observation'])
@@ -86,6 +91,8 @@ def prepare(args):
         expected['--experimental-dirty-r45'] = args.dirty_sha256
     if args.hash_r47:
         expected['--experimental-hash-r47'] = args.hash_sha256
+    if args.reader_r49:
+        expected['--experimental-reader-r49'] = args.reader_sha256
     for case in matrix['cases']:
         seed = case['seed']
         ref = refs[seed]
@@ -164,6 +171,14 @@ def check_case(out, matrix, case, ref, audit_only, expected_sha256, entity_sha25
                 and borrow['deferred'] == case['defer_native_gc'], 'borrowed checkpoint verification failed')
     else:
         require(not borrow, 'unexpected borrowed checkpoint reader')
+    compiled = (borrow or {}).get('compiled')
+    flags = case['commands']['custom']
+    if '--experimental-reader-r49' in flags:
+        lib = Path(flags[flags.index('--experimental-reader-r49')+1])
+        require(compiled and compiled['reads'] > 0 and compiled['sha256'] == digest(lib),
+                'unverified R49 checkpoint reader')
+    else:
+        require(not compiled, 'unexpected R49 checkpoint reader')
     dirty = reports[1].get('dirty_r45')
     if '--experimental-dirty-r45' in case['commands']['custom']:
         lib = case['commands']['custom'][case['commands']['custom'].index('--experimental-dirty-r45') + 1]
@@ -203,6 +218,8 @@ def main():
     p.add_argument('--borrow-r46', action='store_true')
     p.add_argument('--hash-r47', type=Path)
     p.add_argument('--hash-sha256', type=str.lower)
+    p.add_argument('--reader-r49', type=Path)
+    p.add_argument('--reader-sha256', type=str.lower)
     p.add_argument('--expected-sha256', type=str.lower, default=EXPECTED_DLL,
                    help='exact digest of an explicit --passive build, defaults to the published R41 digest')
     p.add_argument('--cpu', type=int, default=6)
@@ -216,6 +233,9 @@ def main():
         p.error('a non-default digest requires an explicit --passive path')
     if (args.entity_r44 is None) != (args.entity_sha256 is None):
         p.error('--entity-r44 and --entity-sha256 must be provided together')
+    if args.reader_r49 or args.reader_sha256:
+        if not (args.reader_r49 and args.reader_sha256 and args.borrow_r46) or args.hash_r47:
+            p.error('R49 requires --reader-r49, --reader-sha256 and --borrow-r46, without R47')
     if args.hash_r47 or args.hash_sha256:
         if not (args.hash_r47 and args.hash_sha256 and args.output) or any(
                 (args.entity_r44, args.dirty_r45)):
@@ -237,7 +257,9 @@ def main():
         args.output.mkdir(parents=True, exist_ok=False)
         write(args.output / 'matrix.json', matrix)
     evidence = dict(matched=False, cpu=args.cpu, reference_index_sha256=digest(INDEX),
-                    protocol=('Pinned R40 native logs vs R48 content hashes and borrowed checkpoints'
+                    protocol=('Pinned R40 native logs vs R49 compiled checkpoint reader'
+                              if args.reader_r49 else
+                              'Pinned R40 native logs vs R48 content hashes and borrowed checkpoints'
                               if args.hash_r47 and args.borrow_r46 else
                               'Pinned R40 native logs vs R47 content hashes, passive and fast observations'
                               if args.hash_r47 else

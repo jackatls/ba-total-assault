@@ -42,6 +42,12 @@ def series_flags(group, args):
         if args.passive_r40 and passive.read_bytes() == args.passive_r40.read_bytes():
             raise ValueError('R41 and R40 library images must differ')
         group = 'both'
+    if group == 'reader49':
+        lib = args.reader_r49
+        if not lib or b'PyInit_checkpoint49' not in lib.read_bytes():
+            raise ValueError('Supply the compiled checkpoint extension via --reader-r49')
+        argv += ['--experimental-reader-r49', str(lib.resolve(strict=True))]
+        group = 'borrow46'
     if group == 'combined48':
         argv.append('--experimental-borrow-r46')
         group = 'hash47'
