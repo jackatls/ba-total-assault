@@ -6,6 +6,7 @@ from unittest import TestCase
 from unittest.mock import Mock
 
 from native_query_r51 import LiveQueries
+from native_templates_r52 import TemplateQueries
 from update_profiles import BASE
 from update_r40 import search_options, series_flags
 
@@ -37,6 +38,37 @@ class QueryProfiles(TestCase):
                 if isinstance(value,Path):
                     result.append(str(value))
             self.assertCountEqual(result,series_flags(profile,a))
+
+    def test_template_flags(self):
+        a=self.args
+        a.templates_r52=a.helpers/'templates52.dll'
+        a.templates_r52.write_bytes(b'ba_bind_templates52')
+        opt=search_options('templates52',a.helpers,None,a.passive_r40,a.query_r51,
+                           a.reader_r49,a.templates_r52)
+        self.assertEqual(opt['experimental_templates_r52'],a.templates_r52.resolve())
+        self.assertEqual(opt['experimental_reader_r49'],a.reader_r49.resolve())
+        self.assertTrue(opt['experimental_borrow_r46'])
+        expected=[]
+        for key,value in opt.items():
+            expected.append('--'+key.replace('_','-'))
+            if isinstance(value,Path):
+                expected.append(str(value))
+        self.assertCountEqual(expected,series_flags('templates52',a))
+        self.assertRaises(ValueError,search_options,'joint51',a.helpers,None,a.passive_r40,
+                          a.query_r51,a.reader_r49,a.templates_r52)
+        a.templates_r52.write_bytes(b'ba_bind_templates52 ba_templates_check52')
+        self.assertRaises(ValueError,series_flags,'templates52',a)
+        self.assertRaises(ValueError,search_options,'templates52',a.helpers,None,a.passive_r40,
+                          a.query_r51,a.reader_r49,a.templates_r52)
+
+    def test_template_checks(self):
+        q=object.__new__(TemplateQueries)
+        q.sha='test'
+        for i in (1,7,15,23,31):
+            q.snapshot=Mock(side_effect=lambda c:c.__setitem__(i,1))
+            self.assertRaises(RuntimeError,q.report)
+        q.snapshot=None
+        self.assertEqual(q.report(),dict(sha256='test',shadow=False))
 
     def test_shadow_excluded(self):
         a=self.args

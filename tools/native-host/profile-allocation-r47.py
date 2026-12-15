@@ -27,9 +27,10 @@ def main():
     p.add_argument('--out',type=Path,required=True)
     p.add_argument('--zig',type=Path,required=True)
     p.add_argument('--cpu',type=int,default=8)
-    p.add_argument('--arm',choices=('both','hash47'),default='both')
+    p.add_argument('--arm',choices=('both','hash47','joint51','templates52'),default='both')
     p.add_argument('--paths',action='store_true',help='R48 sampled allocation paths')
     args=p.parse_args()
+    if not __debug__: p.error('Assertions required')
     root=args.out.resolve()
     root.mkdir()
     for source in HERE.glob('*.py'):
@@ -75,6 +76,14 @@ def main():
                   classes=len(records),total=sum(r['count'] for r in records),
                   payload=sum(r['bytes'] for r in records),groups=kinds.most_common(15),
                   top=records[:25],sha256=B['digest']((out/'allocation.json').read_bytes()))
+        if args.arm in ('joint51','templates52'):
+            assert r['completed'] and r['updates']==7200 and r['accepted_steps']==52
+            assert not r['original_exe_loaded'] and not r['unity_player_loaded']
+            assert r['query_r51']==ref['query_r51'] and r['borrowed_checkpoint']==ref['borrow']
+            assert r['templates_r52']==ref.get('templates_r52')
+            assert bool(r['templates_r52'])==(args.arm=='templates52')
+            item.update(query=r['query_r51'],reader=r['borrowed_checkpoint']['compiled'],
+                        templates=r['templates_r52'],arm=args.arm)
         summary.append(item)
         print(i,item['total'],item['payload'],item['classes'])
     B['save'](root/'summary.json',summary)

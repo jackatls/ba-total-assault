@@ -41,7 +41,22 @@ def checkpoint_extension(path):
     return lib
 
 
-def search_options(group, helpers=None, batch=None, passive=None, query=None, reader=None):
+def template_library(path):
+    lib = Path(path).resolve(strict=True) if path else None
+    binary = lib.read_bytes() if lib else b''
+    if (b'ba_bind_templates52' not in binary or b'ba_templates_check52' in binary
+            or b'ba_templates_control52' in binary):
+        raise ValueError('R52 requires the non-diagnostic template library')
+    return lib
+
+
+def search_options(group, helpers=None, batch=None, passive=None, query=None, reader=None, templates=None):
+    if group == 'templates52':
+        selected = search_options('joint51', helpers, batch, passive, query, reader)
+        selected['experimental_templates_r52'] = template_library(templates)
+        return selected
+    if templates:
+        raise ValueError('Choose templates52 to use the template helper')
     if group not in ('query51', 'joint51'):
         if query or reader:
             raise ValueError('Select query51 or joint51 to use the additional search helpers')
@@ -72,6 +87,9 @@ def series_flags(group, args):
         if args.passive_r40 and passive.read_bytes() == args.passive_r40.read_bytes():
             raise ValueError('R41 and R40 library images must differ')
         group = 'both'
+    if group == 'templates52':
+        argv += ['--experimental-templates-r52', str(template_library(args.templates_r52))]
+        group = 'joint51'
     live = group in ('query51', 'joint51')
     if live:
         group = 'reader49' if group == 'joint51' else 'both'

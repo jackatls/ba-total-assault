@@ -685,6 +685,10 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
             from native_dirty_r45 import DirtyWindow
             runtime.dirty_window = DirtyWindow(runtime, args.game, dirty_path)
         dirty = runtime.dirty_window
+    templates_path = getattr(args, 'experimental_templates_r52', None)
+    if templates_path and not reuse_data:
+        from native_templates_r52 import TemplateQueries
+        runtime.templates_r52 = TemplateQueries(runtime, args.game, templates_path)
     status_query = getattr(args, 'experimental_status_query', None)
     if status_query and not reuse_data:
         from native_update import install_status_query
@@ -988,6 +992,8 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
     hash_report = memo.end() if memo else None
     queries = getattr(runtime, 'live_queries', None)
     query_report = queries.report() if queries else None
+    templates = getattr(runtime, 'templates_r52', None)
+    template_report = templates.report() if templates else None
     controls.finish()
     program_result = controller.finish(state) if controller is not None else None
     if controller is not None:
@@ -1024,7 +1030,9 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
                   profile_tsc_buckets=batch.profile if batch else None,
                   timing_is_diagnostic=args.engine == 'native-profile' or args.profile_wait or args.trace or batch_counts is not None
                                        or getattr(obs, 'history_shadow', False) or hash_shadow
-                                       or bool(query_report and query_report['shadow']),
+                                       or bool(query_report and query_report['shadow'])
+                                       or bool(template_report and template_report['shadow']),
+                  templates_r52=template_report,
                   query_r51=query_report,
                   hash_r47=hash_report,
                   entity_batch=batch_counts,
@@ -1072,6 +1080,8 @@ if __name__ == '__main__':
                         help='Memoize the exact pure hash service by content for one standalone round')
     parser.add_argument('--experimental-hash-shadow', action='store_true',
                         help='Recompute all R47 hits using the original service and compare')
+    parser.add_argument('--experimental-templates-r52', type=Path, metavar='DLL',
+                        help='R52 typed effect template lookups in the standalone worker')
     parser.add_argument('--experimental-reader-r49', type=Path, metavar='DLL',
                         help='Use a CPython 3.13 native checkpoint reader inside an R46 scope')
     parser.add_argument('--experimental-borrow-r46', action='store_true',
@@ -1164,7 +1174,8 @@ if __name__ == '__main__':
                                      args.experimental_effect_constraints, args.experimental_late_expiry,
                                      args.experimental_skill_miss, args.experimental_coroutine_cleanup,
                                      args.experimental_effect_compaction, args.experimental_dirty_r45,
-                                     args.experimental_hash_r47, args.experimental_reader_r49) if path),
+                                     args.experimental_hash_r47, args.experimental_reader_r49,
+                                     args.experimental_templates_r52) if path),
                  *data_files(args),
                  *sorted(args.game.rglob('*')), *sorted(Path(__file__).parent.glob('*.py'))]
         manifest = [{'path': str(path.resolve()), 'bytes': path.stat().st_size,
