@@ -136,7 +136,7 @@ def validate_trace(row,ref,pinned):
     return list(score_native_result(row['final'],True,'raid-progress',row['final']['boss']))
 
 
-def validate_job(job,i,j,arm,prev,pinned,*,steps=None):
+def validate_job(job,i,j,arm,prev,pinned,*,steps=None,filters=None):
     assert (i,j,arm)==(job['block'],job['position'],job['arm'])
     rows=samples(job)
     assert len(rows)==7
@@ -147,7 +147,8 @@ def validate_job(job,i,j,arm,prev,pinned,*,steps=None):
         assert r['worker_mask']==1024 and r['standalone'] and r['warm']==bool(idx)
         assert r['updates']==7200 and r['frames_logged']==13 and r['accepted']==52
         assert r.get('steps_r54')==(ref.get('steps_r54') if steps is None else steps)
-        for k in (*TOKEN,'query_r51','borrow','control_r60','filters_r58','marks_r55','released_roots'):
+        assert r.get('filters_r58')==(ref.get('filters_r58') if filters is None else filters)
+        for k in (*TOKEN,'query_r51','borrow','control_r60','marks_r55','released_roots'):
             assert r.get(k)==ref.get(k),k
         if arm in ('C','D'):
             check_stack(r,pinned,ref['pools_r59'])

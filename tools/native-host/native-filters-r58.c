@@ -201,3 +201,7 @@ API int ba_bind_filters58(Ref base) {
     }
     return 1;
 }
+
+#ifdef BA_ROSTERS
+#include "native-rosters-r70.h"
+#endif

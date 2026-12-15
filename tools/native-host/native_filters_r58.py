@@ -47,12 +47,19 @@ class Filters:
         if not lib.ba_bind_filters58(base):
             raise RuntimeError('R58 bind failed')
         self.trace=getattr(lib,'ba_trace58',None)
+        self.rosters=None
+        if hasattr(lib,'ba_bind_rosters70'):
+            from native_rosters_r70 import install
+            self.rosters=install(lib,base,runtime.mark_window)
         if self.trace:
             self.trace.argtypes,self.trace.restype=[C.POINTER(C.c_uint64)],None
         write_code(base+START,dispatch(C.cast(lib.ba_filters58,P).value))
 
     def report(self):
         report=dict(sha256=self.sha,diagnostic=bool(self.trace))
+        if self.rosters:
+            from native_rosters_r70 import report as roster_report
+            report.update(diagnostic=True,rosters=roster_report(self.rosters))
         if self.trace:
             width=len(FIELDS)
             data=(C.c_uint64*(11*width))()
