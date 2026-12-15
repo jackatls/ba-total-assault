@@ -17,14 +17,14 @@ T,J='stats61','control60'
 KEY='stats_r61'
 
 
-def shadow(run):
+def shadow(run,key=KEY):
     r=read(run/'report.json')
     assert r['completed'] and r['worker_affinity_mask']==256 and r['timing_is_diagnostic']
     assert not r['original_exe_loaded'] and not r['unity_player_loaded']
     with gzip.open(run/'checkpoints.jsonl.gz','rb') as f:
         states=hashlib.file_digest(f,'sha256').hexdigest()
     return dict(report=digest(run/'report.json'),frames=r['updates'],accepted=r['accepted_steps'],
-                warm=r['reused_data'],helper=r[KEY],
+                warm=r['reused_data'],helper=r[key],
                 token=[states,digest(run/'inputs.jsonl'),signature(r['casts'])])
 
 
@@ -118,10 +118,10 @@ def allocations(run):
                 target=dict(target),split=dict(split),sites=dict(sites))
 
 
-def allocation_report(rows,events,helper,token):
+def allocation_report(rows,events,helper,token,key=KEY):
     counters={name:Counter() for name in ('groups','tagged','target','split','sites')}
     for i,row in enumerate(rows):
-        assert row['token']==token and row[KEY]==helper
+        assert row['token']==token and row[key]==helper
         assert row['classes']==events[i]['events']['class_hash']
         assert 0<sum(row['groups'].values())<16384
         n=sum(v for k,v in row['groups'].items() if 'target' in k.split('+'))

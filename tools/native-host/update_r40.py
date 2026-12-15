@@ -92,7 +92,25 @@ def stats_library(path):
     return lib
 
 
-def search_options(group, helpers=None, batch=None, passive=None, query=None, reader=None, templates=None, steps=None, reserve=None, filters=None, pools=None, stats=None):
+
+def aura_library(path):
+    lib = Path(path).resolve(strict=True) if path else None
+    binary = lib.read_bytes() if lib else b''
+    if (b'ba_bind_aura62' not in binary or b'ba_apply62' not in binary or
+            b'ba_aura_counts62' in binary):
+        raise ValueError('R62 requires the non-diagnostic aura library')
+    return lib
+
+
+def search_options(group, helpers=None, batch=None, passive=None, query=None, reader=None, templates=None, steps=None, reserve=None, filters=None, pools=None, stats=None, aura=None):
+    if group == 'aura62':
+        if stats:
+            raise ValueError('Use control60 without R61 for aura62')
+        selected = search_options('control60', helpers, batch, passive, query, reader, templates, steps, reserve, filters, pools)
+        selected['experimental_aura_r62'] = aura_library(aura)
+        return selected
+    if aura:
+        raise ValueError('Use aura62 for the duplicate aura helper')
     if group == 'stats61':
         selected = search_options('control60', helpers, batch, passive, query, reader, templates, steps, reserve, filters, pools)
         selected['experimental_stats_r61'] = stats_library(stats)
@@ -156,6 +174,9 @@ def series_flags(group, args):
     passive = args.passive_r40
     if group == 'stats61':
         argv += ['--experimental-stats-r61', str(stats_library(args.stats_r61))]
+        group = 'control60'
+    if group == 'aura62':
+        argv += ['--experimental-aura-r62', str(aura_library(args.aura_r62))]
         group = 'control60'
     if group == 'control60':
         argv.append('--experimental-control-r60')

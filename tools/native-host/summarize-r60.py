@@ -74,7 +74,7 @@ def probes(root,arms=(J,T),extra=None):
     return g
 
 
-def check_probes(p,token,step,query,filters,pools,control,arms=(J,T),reference=REF):
+def check_probes(p,token,step,query,filters,pools,control,arms=(J,T),reference=REF,check_events=None):
     J,T=arms
     prev=read(reference)['probes']
     cpu=Counter()
@@ -92,7 +92,12 @@ def check_probes(p,token,step,query,filters,pools,control,arms=(J,T),reference=R
             assert row['pools']==pools and row['control']==(None if name=='pools59' else control)
             if name=='census':
                 e=row['events']
-                assert e==prev['census'][i]['events'] and e['frames']==7200
+                baseline=prev['census'][i]['events']
+                assert e['frames']==7200
+                if check_events is None:
+                    assert e==baseline
+                else:
+                    check_events(i,baseline,e)
                 events.append(e)
             elif name=='cpu':
                 c=row['hits']
