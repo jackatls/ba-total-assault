@@ -676,6 +676,18 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
     elif hash_shadow:
         raise ValueError('R47 shadow requires --experimental-hash-r47')
     dirty_path = getattr(args, 'experimental_dirty_r45', None)
+    use_marks = getattr(args, 'experimental_marks_r55', False)
+    count_marks = getattr(args, 'count_marks_r55', False)
+    marks = None
+    if count_marks and not use_marks:
+        raise ValueError('Counting R55 requires --experimental-marks-r55')
+    if use_marks:
+        if dirty_path or args.engine not in ('native-direct', 'native-profile') or args.checkpoint_frames > 600:
+            raise ValueError('R55 requires offline batches of at most 600 frames without R45')
+        if not reuse_data:
+            from native_marks_r55 import MarkWindow
+            runtime.mark_window = MarkWindow(runtime, args.game, count_marks)
+        marks = runtime.mark_window
     dirty = None
     dirty_batches = 0
     if dirty_path:
@@ -970,6 +982,8 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
                     if dirty:
                         advanced = dirty.advance(batch, advance_count, gc_window is not None)
                         dirty_batches += 1
+                    elif marks:
+                        advanced = marks.advance(batch, advance_count, gc_window is not None)
                     else:
                         advanced = batch.advance(advance_count)
                     updates += advanced.advanced
@@ -1041,7 +1055,8 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
                                        or getattr(obs, 'history_shadow', False) or hash_shadow
                                        or bool(query_report and query_report['shadow'])
                                        or bool(template_report and template_report['shadow'])
-                                       or bool(steps_trace) or bool(steps_report and steps_report['diagnostic']),
+                                       or count_marks or bool(steps_trace) or bool(steps_report and steps_report['diagnostic']),
+                  marks_r55=marks.report(gc_window is not None) if marks else None,
                   steps_r54=steps_report, steps_trace_r54=steps_trace,
                   templates_r52=template_report,
                   query_r51=query_report,
@@ -1099,6 +1114,10 @@ if __name__ == '__main__':
                         help='Use a CPython 3.13 native checkpoint reader inside an R46 scope')
     parser.add_argument('--experimental-borrow-r46', action='store_true',
                         help='Borrow temporary objects only during each collection-free observation')
+    parser.add_argument('--experimental-marks-r55', action='store_true',
+                        help='Use the two checked R55 dirty mark sites only in deferred native batches')
+    parser.add_argument('--count-marks-r55', action='store_true',
+                        help='Diagnostic R55 repeated mark counters, excluded from timing')
     parser.add_argument('--experimental-dirty-r45', type=Path, metavar='DLL',
                         help='Offline experiment reusing already set page marks inside collection-free batches')
     parser.add_argument('--experimental-enum-labels', choices=('shadow', 'live'),

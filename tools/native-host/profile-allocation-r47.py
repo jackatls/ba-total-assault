@@ -27,7 +27,7 @@ def main():
     p.add_argument('--out',type=Path,required=True)
     p.add_argument('--zig',type=Path,required=True)
     p.add_argument('--cpu',type=int,default=8)
-    p.add_argument('--arm',choices=('both','hash47','joint51','templates52'),default='both')
+    p.add_argument('--arm',choices=('both','hash47','joint51','templates52','steps54','marks55'),default='both')
     p.add_argument('--paths',action='store_true',help='R48 sampled allocation paths')
     args=p.parse_args()
     if not __debug__: p.error('Assertions required')
@@ -46,6 +46,10 @@ def main():
     ready = time.perf_counter()''')
     text=replace(text,'                        advanced = batch.advance(advance_count)',
                  '                        advanced = probe.advance(batch, advance_count)')
+    text=replace(text,'                        advanced = marks.advance(batch, advance_count, gc_window is not None)',
+                 '''                        from types import SimpleNamespace
+                        traced_batch = SimpleNamespace(advance=lambda n: probe.advance(batch, n))
+                        advanced = marks.advance(traced_batch, advance_count, gc_window is not None)''')
     text=replace(text,'    controls.finish()','    probe.finish(args.output)\n    controls.finish()')
     path.write_bytes(text.encode())
     subprocess.run([args.zig,'cc','-O3','-Wall','-Wextra','-Werror','-shared','-target','x86_64-windows-gnu',
@@ -76,14 +80,23 @@ def main():
                   classes=len(records),total=sum(r['count'] for r in records),
                   payload=sum(r['bytes'] for r in records),groups=kinds.most_common(15),
                   top=records[:25],sha256=B['digest']((out/'allocation.json').read_bytes()))
-        if args.arm in ('joint51','templates52'):
+        if args.arm in ('joint51','templates52','steps54','marks55'):
             assert r['completed'] and r['updates']==7200 and r['accepted_steps']==52
             assert not r['original_exe_loaded'] and not r['unity_player_loaded']
             assert r['query_r51']==ref['query_r51'] and r['borrowed_checkpoint']==ref['borrow']
             assert r['templates_r52']==ref.get('templates_r52')
             assert bool(r['templates_r52'])==(args.arm=='templates52')
+            assert r.get('steps_r54')==ref.get('steps_r54')
+            assert bool(r.get('steps_r54'))==(args.arm in ('steps54','marks55'))
             item.update(query=r['query_r51'],reader=r['borrowed_checkpoint']['compiled'],
                         templates=r['templates_r52'],arm=args.arm)
+            if args.arm in ('steps54','marks55'): item.update(steps=r['steps_r54'])
+            if args.arm=='marks55':
+                from native_marks_r55 import check_report
+                item['marks']=check_report(r.get('marks_r55'),True)
+                assert item['marks']==ref['marks_r55']
+            else:
+                assert r.get('marks_r55') is None
         summary.append(item)
         print(i,item['total'],item['payload'],item['classes'])
     B['save'](root/'summary.json',summary)

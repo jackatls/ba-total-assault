@@ -53,6 +53,10 @@ class QueryProfiles(TestCase):
             if isinstance(value,Path):
                 expected.append(str(value))
         self.assertCountEqual(expected,series_flags('steps54',a))
+        marked=search_options('marks55',a.helpers,None,a.passive_r40,a.query_r51,
+                              a.reader_r49,steps=a.steps_r54)
+        self.assertEqual(marked,dict(opts,experimental_marks_r55=True))
+        self.assertCountEqual(expected+['--experimental-marks-r55'],series_flags('marks55',a))
         self.assertRaises(ValueError,search_options,'joint51',a.helpers,None,a.passive_r40,
                           a.query_r51,a.reader_r49,steps=a.steps_r54)
         self.assertRaises(ValueError,search_options,'steps54',a.helpers,None,a.passive_r40,

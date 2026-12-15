@@ -56,6 +56,8 @@ def main():
     text=once(text,'    ready = time.perf_counter()',BEGIN+'\n    ready = time.perf_counter()')
     text=once(text,'                        advanced = batch.advance(advance_count)',
         '                        probe45.ba_sample_area(2)\n                        advanced = batch.advance(advance_count)\n                        probe45.ba_sample_area(1)')
+    mark_line='                        advanced = marks.advance(batch, advance_count, gc_window is not None)'
+    text=once(text,mark_line,'                        probe45.ba_sample_area(2)\n'+mark_line+'\n                        probe45.ba_sample_area(1)')
     text=once(text,'    controls.finish()',END+(PATHS50 if args.paths else '')+'\n    controls.finish()')
     path.write_bytes(text.encode())
     extra=['-DBA_PATHS50','-lpsapi'] if args.paths else []
@@ -64,8 +66,8 @@ def main():
     B['pin'](args.cpu)
     source=B['read'](args.baseline/'series.json')['jobs'][0]
     arm=source['group']
-    if arm not in ('both','reader49','joint51','templates52') or (not args.paths and arm!='both'):
-        raise ValueError('Use R40 both, or reader49/joint51/templates52 with --paths')
+    if arm not in ('both','reader49','joint51','templates52','steps54','marks55') or (not args.paths and arm!='both'):
+        raise ValueError('Use R40 both, or reader49/joint51/templates52/steps54/marks55 with --paths')
     cmd=B['read'](args.baseline/f'01-{arm}.command.json')
     ref=source['rows'][0]
     cmd[:3]=[sys.executable,'-B',str(path)]
@@ -96,12 +98,19 @@ def main():
             compiled=(r.get('borrowed_checkpoint') or {}).get('compiled')
             assert bool(compiled)==(arm!='both')
             if compiled: assert compiled==ref['borrow']['compiled']
-            for key,lib,enabled in [('query_r51','query51.dll',arm in ('joint51','templates52')),
-                                    ('templates_r52','templates52.dll',arm=='templates52')]:
+            if arm=='marks55':
+                from native_marks_r55 import check_report
+                assert check_report(r.get('marks_r55'),True)==ref['marks_r55']
+            else:
+                assert r.get('marks_r55') is None
+            for key,lib,enabled in [('query_r51','query51.dll',arm in ('joint51','templates52','steps54','marks55')),
+                                    ('templates_r52','templates52.dll',arm=='templates52'),
+                                    ('steps_r54','steps54.dll',arm in ('steps54','marks55'))]:
                 value=r.get(key)
                 assert value==ref.get(key) and bool(value)==enabled
                 if enabled:
-                    assert not value['shadow'] and value['sha256']==source['libraries'][lib]
+                    field='diagnostic' if key=='steps_r54' else 'shadow'
+                    assert not value[field] and value['sha256']==source['libraries'][lib]
             traces=B['read'](out/'cpu-paths.json')
             assert sum(n for *_,n in traces)==totals[1]
             per_run[-1].update(paths_sha256=B['digest']((out/'cpu-paths.json').read_bytes()),

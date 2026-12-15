@@ -74,7 +74,10 @@ def parse(argv=None):
     p.add_argument('--experimental-support-effect-snapshot', action='store_true')
     p.add_argument('--experimental-fast-observation', action='store_true')
     p.add_argument('--experimental-borrow-r46', action='store_true')
+    p.add_argument('--experimental-marks-r55', action='store_true')
     a = p.parse_args(argv)
+    if a.experimental_marks_r55 and not a.experimental_fast_observation:
+        p.error('R55 requires a custom fast observation group')
     if a.experimental_borrow_r46 and not a.experimental_fast_observation:
         p.error('borrowed checkpoints require --experimental-fast-observation')
     root = a.local_root.resolve()
@@ -115,6 +118,8 @@ def profiles(a):
             custom['experimental_fast_observation'] = True
         if getattr(a, 'experimental_borrow_r46', False):
             custom['experimental_borrow_r46'] = True
+        if getattr(a, 'experimental_marks_r55', False):
+            custom['experimental_marks_r55'] = True
         result['custom'] = custom
     return result
 

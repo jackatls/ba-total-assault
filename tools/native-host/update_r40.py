@@ -59,12 +59,16 @@ def steps_library(path):
 
 
 def search_options(group, helpers=None, batch=None, passive=None, query=None, reader=None, templates=None, steps=None):
+    if group == 'marks55':
+        selected = search_options('steps54', helpers, batch, passive, query, reader, templates, steps)
+        selected['experimental_marks_r55'] = True
+        return selected
     if group == 'steps54':
         selected = search_options('joint51', helpers, batch, passive, query, reader, templates)
         selected['experimental_steps_r54'] = steps_library(steps)
         return selected
     if steps:
-        raise ValueError('Choose steps54 to use the coroutine helper')
+        raise ValueError('Choose steps54 or marks55 to use the coroutine helper')
     if group == 'templates52':
         selected = search_options('joint51', helpers, batch, passive, query, reader)
         selected['experimental_templates_r52'] = template_library(templates)
@@ -88,6 +92,9 @@ def search_options(group, helpers=None, batch=None, passive=None, query=None, re
 def series_flags(group, args):
     argv = []
     passive = args.passive_r40
+    if group == 'marks55':
+        argv.append('--experimental-marks-r55')
+        group = 'steps54'
     if group == 'enums':
         argv += ['--experimental-enum-labels', 'live']
         group = 'history'

@@ -91,6 +91,8 @@ def prepare(args):
         lib = steps_library(args.steps_r54)
         require(digest(lib) == args.steps_sha256, 'wrong R54 coroutine helper')
         extra.extend(['--experimental-steps-r54', str(lib)])
+    if args.marks_r55:
+        extra.append('--experimental-marks-r55')
     config = R40['parse'](['--local-root', str(root), '--cpu', str(args.cpu), *extra,
                            '--output', str(args.output), '--candidate', 'custom',
                            '--experimental-passive-scan', str(library), '--experimental-fast-observation'])
@@ -221,6 +223,12 @@ def check_case(out, matrix, case, ref, audit_only, expected_sha256, entity_sha25
                 'unverified R49 checkpoint reader')
     else:
         require(not compiled, 'unexpected R49 checkpoint reader')
+    marks = reports[1].get('marks_r55')
+    if '--experimental-marks-r55' in flags:
+        from native_marks_r55 import check_report
+        check_report(marks,case['defer_native_gc'])
+    else:
+        require(not marks, 'unexpected R55 marks')
     dirty = reports[1].get('dirty_r45')
     if '--experimental-dirty-r45' in case['commands']['custom']:
         lib = case['commands']['custom'][case['commands']['custom'].index('--experimental-dirty-r45') + 1]
@@ -244,6 +252,7 @@ def check_case(out, matrix, case, ref, audit_only, expected_sha256, entity_sha25
                 decompressed_sha256=b['decompressed_sha256'], native_raw_sha256=a['raw_sha256'],
                 candidate_raw_sha256=b['raw_sha256'], **({'dirty_r45': dirty} if dirty else {}),
                 **({'steps_r54': steps} if steps else {}),
+                **({'marks_r55': marks} if marks else {}),
                 **({'templates_r52': templates} if templates else {}),
                 **({'query_r51': query} if query else {}),
                 **({'borrowed_checkpoint': borrow} if borrow else {}),
@@ -271,6 +280,7 @@ def main():
     p.add_argument('--templates-sha256', type=str.lower)
     p.add_argument('--steps-r54', type=Path)
     p.add_argument('--steps-sha256', type=str.lower)
+    p.add_argument('--marks-r55', action='store_true')
     p.add_argument('--expected-sha256', type=str.lower, default=EXPECTED_DLL,
                    help='exact digest of an explicit --passive build, defaults to the published R41 digest')
     p.add_argument('--cpu', type=int, default=6)
@@ -284,6 +294,8 @@ def main():
         p.error('a non-default digest requires an explicit --passive path')
     if (args.entity_r44 is None) != (args.entity_sha256 is None):
         p.error('--entity-r44 and --entity-sha256 must be provided together')
+    if args.marks_r55 and not args.steps_r54:
+        p.error('R55 requires the steps54 configuration')
     if args.steps_r54 or args.steps_sha256:
         if not (args.steps_r54 and args.steps_sha256 and args.query_r51 and args.reader_r49) or args.templates_r52:
             p.error('R54 requires --steps-r54 and --steps-sha256 on joint51 alone')
@@ -318,7 +330,9 @@ def main():
         args.output.mkdir(parents=True, exist_ok=False)
         write(args.output / 'matrix.json', matrix)
     evidence = dict(matched=False, cpu=args.cpu, reference_index_sha256=digest(INDEX),
-                    protocol=('Pinned R40 native logs vs R54 live coroutine iteration on joint51'
+                    protocol=('Pinned R40 native logs vs R55 scoped page marks on steps54'
+                              if args.marks_r55 else
+                              'Pinned R40 native logs vs R54 live coroutine iteration on joint51'
                               if args.steps_r54 else
                               'Pinned R40 native logs vs R52 live template queries on joint51'
                               if args.templates_r52 else

@@ -89,7 +89,8 @@ def sample(path, args, index):
                 polling=r['skill_polling'], metadata=r['observation_metadata'],
                 entity_batch=r.get('entity_batch'), released_roots=r['native_roots']['released_observations'],
                 borrow=r.get('borrowed_checkpoint'), hash_r47=r.get('hash_r47'), query_r51=r.get('query_r51'),
-                templates_r52=r.get('templates_r52'), steps_r54=r.get('steps_r54'))
+                templates_r52=r.get('templates_r52'), steps_r54=r.get('steps_r54'),
+                marks_r55=r.get('marks_r55'))
 
 
 def run(args):
@@ -131,13 +132,13 @@ def run(args):
         if group == 'stream44':
             lib = args.entity_r44.resolve()
             require(libraries.get(lib.name) == digest(lib.read_bytes()), 'Live schedule library mismatch')
-        if group in R40 or group in ('host', 'stream44', 'dirty45', 'borrow46', 'hash47', 'combined48', 'reader49', 'query51', 'joint51', 'templates52', 'steps54', 'r41', 'history', 'enums'):
+        if group in R40 or group in ('host', 'stream44', 'dirty45', 'borrow46', 'hash47', 'combined48', 'reader49', 'query51', 'joint51', 'templates52', 'steps54', 'marks55', 'r41', 'history', 'enums'):
             path_used = Path(flags[flags.index('--experimental-passive-scan') + 1])
             require(libraries.get(path_used.name) == digest(path_used.read_bytes()), 'Passive library mismatch')
         rows = [sample(path if args.repeat == 1 else path / f'run-{i+1:03}', args, i)
                 for i in range(args.repeat)]
         for row in rows:
-            require(row['metadata'].get('fast', False) == (group in ('observe', 'both', 'stream44', 'dirty45', 'borrow46', 'hash47', 'combined48', 'reader49', 'query51', 'joint51', 'templates52', 'steps54', 'r41', 'history', 'enums')),
+            require(row['metadata'].get('fast', False) == (group in ('observe', 'both', 'stream44', 'dirty45', 'borrow46', 'hash47', 'combined48', 'reader49', 'query51', 'joint51', 'templates52', 'steps54', 'marks55', 'r41', 'history', 'enums')),
                     'Fast observation mismatch')
             memo = row.get('hash_r47')
             require(bool(memo) == (group in ('hash47', 'combined48')), 'Wrong hash path')
@@ -147,9 +148,14 @@ def run(args):
                         and not memo['shadow'] and not memo['mismatches'] and not memo['checked']
                         and memo['text_hits'] + memo['bytes_hits'] > 0, 'Inactive R47 hash path')
             borrow = row.get('borrow')
-            require(bool(borrow) == (group in ('borrow46', 'combined48', 'reader49', 'joint51', 'templates52', 'steps54')), 'Wrong checkpoint scope')
+            require(bool(borrow) == (group in ('borrow46', 'combined48', 'reader49', 'joint51', 'templates52', 'steps54', 'marks55')), 'Wrong checkpoint scope')
+            if group == 'marks55':
+                from native_marks_r55 import check_report
+                check_report(row.get('marks_r55'), True)
+            else:
+                require(row.get('marks_r55') is None, 'Unexpected R55 mark operation')
             steps = row.get('steps_r54')
-            require(bool(steps)==(group=='steps54'), 'Wrong coroutine iteration mode')
+            require(bool(steps)==(group in ('steps54','marks55')), 'Wrong coroutine iteration mode')
             if steps:
                 lib = args.steps_r54.resolve(strict=True)
                 require(not steps['diagnostic'] and steps['sha256']==libraries[lib.name]==digest(lib.read_bytes()),
@@ -161,13 +167,13 @@ def run(args):
                 require(not templates['shadow'] and templates['sha256'] == libraries[lib.name] ==
                         digest(lib.read_bytes()), 'R52 library mismatch')
             query = row.get('query_r51')
-            require(bool(query) == (group in ('query51', 'joint51', 'templates52', 'steps54')), 'Wrong live query mode')
+            require(bool(query) == (group in ('query51', 'joint51', 'templates52', 'steps54', 'marks55')), 'Wrong live query mode')
             if query:
                 lib = args.query_r51.resolve(strict=True)
                 require(not query['shadow'] and query['sha256'] == libraries[lib.name] ==
                         digest(lib.read_bytes()), 'R51 library mismatch')
             compiled = (borrow or {}).get('compiled')
-            require(bool(compiled) == (group in ('reader49', 'joint51', 'templates52', 'steps54')), 'Wrong compiled checkpoint mode')
+            require(bool(compiled) == (group in ('reader49', 'joint51', 'templates52', 'steps54', 'marks55')), 'Wrong compiled checkpoint mode')
             if compiled:
                 lib = args.reader_r49.resolve(strict=True)
                 require(compiled['reads'] > 0 and compiled['sha256'] == libraries[lib.name] ==
@@ -225,5 +231,5 @@ if __name__ == '__main__':
     p.add_argument('--repeat', type=int, default=4)
     p.add_argument('--checkpoint', type=int, default=600)
     p.add_argument('--rich', action='store_true')
-    p.add_argument('--order', nargs='+', choices=(*GROUPS, 'stream44', 'dirty45', 'borrow46', 'hash47', 'combined48', 'reader49', 'query51', 'joint51', 'templates52', 'steps54', 'r41', 'history', 'enums'), default=['legacy', 'host', 'host', 'legacy'])
+    p.add_argument('--order', nargs='+', choices=(*GROUPS, 'stream44', 'dirty45', 'borrow46', 'hash47', 'combined48', 'reader49', 'query51', 'joint51', 'templates52', 'steps54', 'marks55', 'r41', 'history', 'enums'), default=['legacy', 'host', 'host', 'legacy'])
     run(p.parse_args())
