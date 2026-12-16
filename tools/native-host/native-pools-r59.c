@@ -34,6 +34,42 @@ static uint64_t pending;
 static volatile DWORD owner;
 static DWORD worker;
 
+#ifdef BA_TOTALS_R80
+/* Standalone, no concurrent stats dump. The object total is diagnostic.
+ * Do not delay any mark, allocation, profiler event or GC byte accounting. */
+static LONG64 unreported;
+static int grouped=1;
+API int ba_mode80(int enable) {
+    if (owner || !worker || worker!=GetCurrentThreadId() || pending || unreported ||
+        (enable!=0 && enable!=1)) return 0;
+    grouped=enable;
+    return 1;
+}
+
+#ifdef BA_COUNT_R80
+static uint64_t fast_objects,settled,commits,immediate,callbacks;
+API int ba_audit80(uint64_t *out) {
+    if (!out || owner || worker!=GetCurrentThreadId() || pending || unreported) return 0;
+    out[0]=fast_objects; out[1]=settled; out[2]=commits;
+    out[3]=immediate; out[4]=callbacks;
+    fast_objects=settled=commits=immediate=callbacks=0;
+    return 1;
+}
+#define COUNT80(key,n) (key+=(n))
+#else
+#define COUNT80(key,n) ((void)0)
+#endif
+
+static inline void settle(void) {
+    if (unreported) {
+        InterlockedExchangeAdd64(heap.objects,unreported);
+        COUNT80(settled,unreported);
+        COUNT80(commits,1);
+        unreported=0;
+    }
+}
+#endif
+
 #ifdef BA_POOL_TRACE
 typedef struct {
     uint64_t windows, loads, empty, flushes, taken, billed, bytes, typed, atomic, excluded,
@@ -71,6 +107,9 @@ API int ba_open59(void) {
 /* Only under heap.lock. Allocation bytes are batched, never prepaid for
  * unused blocks. Publish before a refill, a public slow path or a GC exit. */
 static inline void publish(void) {
+#ifdef BA_TOTALS_R80
+    settle();
+#endif
     if (pending) {
         *heap.allocated+=pending;
         ADD(billed,pending);
@@ -198,8 +237,24 @@ API void *ba_object59(void *klass) {
         memset((unsigned char *)item+8,0,end-8);
         ADD(atomic,1);
     }
+#ifdef BA_TOTALS_R80
+    COUNT80(fast_objects,1);
+    if (grouped) {
+        ++unreported;
+        if (!(*heap.events&0x80)) return item;
+        settle();
+    } else {
+        InterlockedIncrement64(heap.objects);
+        COUNT80(immediate,1);
+        if (!(*heap.events&0x80)) return item;
+    }
+    COUNT80(callbacks,1);
+    heap.notify(item,klass);
+    ADD(notifications,1);
+#else
     InterlockedIncrement64(heap.objects);
     if (*heap.events&0x80) { heap.notify(item,klass); ADD(notifications,1); }
+#endif
     return item;
 slow:
     drain();
