@@ -38,7 +38,10 @@ class HashWindow:
                              for rva, _, _, _ in SITES))
         kernel = C.WinDLL('kernel32', use_last_error=True)
         page = allocate_near_image(kernel, base)
-        self.queues = None
+        self.queries = self.queues = None
+        if hasattr(lib, 'ba_bind85'):
+            from native_keys_r85 import QueryWindow
+            self.queries = QueryWindow(base, lib, page)
         if hasattr(lib, 'ba_bind84'):
             from native_remove_r84 import RemovalWindow
             self.queues = RemovalWindow(base, lib, page)
@@ -59,12 +62,16 @@ class HashWindow:
             write_code(src, code)
         if self.queues:
             self.queues.select('full')
+        if self.queries:
+            self.queries.select('full')
 
     def begin(self, shadow):
         if self.events:
             self.events.begin()
         if self.queues:
             self.queues.begin()
+        if self.queries:
+            self.queries.begin()
         self.shadow = shadow
         if not self.lib.ba_hash_begin47(int(shadow)):
             raise RuntimeError('Overlapping hash scopes')

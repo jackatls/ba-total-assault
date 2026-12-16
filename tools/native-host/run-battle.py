@@ -1168,6 +1168,7 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
                 gc_window.check()
     hash_report = memo.end() if memo else None
     removal_report = memo.queues.finish(args.output) if memo and memo.queues else None
+    skill_key_report = memo.queries.finish() if memo and memo.queries else None
     queries = getattr(runtime, 'live_queries', None)
     query_report = queries.report() if queries else None
     templates = getattr(runtime, 'templates_r52', None)
@@ -1221,6 +1222,7 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
                                        or getattr(obs, 'history_shadow', False) or hash_shadow
                                        or bool(memo and memo.events and memo.events.shadow)
                                        or bool(memo and memo.queues and memo.queues.diagnostic)
+                                       or bool(memo and memo.queries and memo.queries.diagnostic)
                                        or bool(query_report and query_report['shadow'])
                                        or bool(template_report and template_report['shadow'])
                                        or count_marks or bool(reserve and reserve.trace)
@@ -1252,6 +1254,7 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
                   hash_r47=hash_report,
                   digest_r83=memo.event_report if memo else None,
                   remove_r84=removal_report,
+                  keys_r85=skill_key_report,
                   entity_batch=batch_counts,
                   dirty_r45=(dict(sha256=dirty.sha, batches=dirty_batches, deferred=gc_window is not None)
                              if dirty else None),
