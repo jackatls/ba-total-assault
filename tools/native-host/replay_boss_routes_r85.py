@@ -55,6 +55,9 @@ def replay(local,dest,arm,lib,kind,item,launch,*,steps=None,store=None):
     assert (r['hash_r47']['sha256'] if r['hash_r47'] else None)==expected
     if arm=='lists':
         assert r['lists_r89']==dict(sha256=expected,mode=2,diagnostic=False)
+    if arm=='frame':
+        assert 0<r['frame_r91']['frames']<=r['updates']
+        assert r['frame_r91']==dict(sha256=expected,mode=1,diagnostic=False,frames=r['frame_r91']['frames'])
     if steps:
         assert r['steps_r54']==dict(sha256=digest(steps),diagnostic=False)
     if store:
