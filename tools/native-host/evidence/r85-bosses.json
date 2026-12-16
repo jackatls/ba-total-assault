@@ -1,0 +1,2964 @@
+{
+ "unresolved": {
+  "queries": [
+   "EN0013BlueCorePassive03",
+   "EN0013RedCorePassive03"
+  ],
+  "log": "d61524f1716932044ff7932db2f7af2d3591c1b259fd4642995d818a9018a018",
+  "source": "3b26e44b3d7a15b0632d9c637fccdb1ba457fdece46d8a5b97c246609696f5e4"
+ },
+ "index": "d7ca9cf212e099daddc2e01c7f87077b861ee9eb0f5646a8b27d03b86f311e39",
+ "library": "d9a6c973cec319cd893bb98a859af4d9618578bbe49f2c0d4e873a3e4081e7da",
+ "openings": [
+  {
+   "stage": "8",
+   "group": "Binah",
+   "difficulty": {
+    "value": 7,
+    "label": "Lunatic"
+   },
+   "fixture": "29db7688c0d700924b5622a146ef5adba825a5e55193ab55404a2ca7ce34e98b",
+   "plan": {
+    "schemaVersion": 1,
+    "stageId": "8",
+    "requireWin": false,
+    "timeoutMs": 600000,
+    "steps": [
+     {
+      "atFrame": 274,
+      "latestFrame": 334,
+      "card": {
+       "characterId": "16016"
+      },
+      "nativeInput": {
+       "InputPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuidePosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuideDirection": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "AutoTargeting": true,
+       "IsAutoUse": false,
+       "IsIgnoreCoolTime": false,
+       "IsEmpty": false,
+       "SelectTargets": null
+      }
+     }
+    ]
+   },
+   "runs": {
+    "native": {
+     "report": "bce95e768d42e996d4c3268c91fc927f97e7185e065753394fc7ab493fc60862",
+     "trace": "eb167b1fa70b8174e4a4baeedb1db781803ba6f362e2596eea22a14e691d5cf7",
+     "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+     "helper": null
+    },
+    "fast": {
+     "report": "5aea071d63ac76a6afaaebf24e2f01dea2ce3f81adfb771d74fd1bc10d3028bb",
+     "trace": "eb167b1fa70b8174e4a4baeedb1db781803ba6f362e2596eea22a14e691d5cf7",
+     "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+     "helper": "d9a6c973cec319cd893bb98a859af4d9618578bbe49f2c0d4e873a3e4081e7da"
+    }
+   },
+   "trace": {
+    "sha": "eb167b1fa70b8174e4a4baeedb1db781803ba6f362e2596eea22a14e691d5cf7",
+    "frames": 950,
+    "count": 33,
+    "opening": [
+     "10007",
+     "20040",
+     "16016"
+    ]
+   },
+   "accepted": [
+    {
+     "step": 0,
+     "plannedFrame": 274,
+     "inputFrame": 274,
+     "actual": {
+      "frame": "276",
+      "characterId": "16016",
+      "cost": 2.0,
+      "level": 5
+     }
+    }
+   ],
+   "end": "AllNearlyDead",
+   "damage": "165467",
+   "completed": true
+  },
+  {
+   "stage": "1017",
+   "group": "Chesed_Outdoor",
+   "difficulty": {
+    "value": 6,
+    "label": "Torment"
+   },
+   "fixture": "c82520a3f7b1b05b1f8a83ffdcecdd28004e34bdf0f697ccee8b3541143845d7",
+   "plan": {
+    "schemaVersion": 1,
+    "stageId": "1017",
+    "requireWin": false,
+    "timeoutMs": 600000,
+    "steps": [
+     {
+      "atFrame": 274,
+      "latestFrame": 334,
+      "card": {
+       "characterId": "16016"
+      },
+      "nativeInput": {
+       "InputPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuidePosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuideDirection": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "AutoTargeting": true,
+       "IsAutoUse": false,
+       "IsIgnoreCoolTime": false,
+       "IsEmpty": false,
+       "SelectTargets": null
+      }
+     }
+    ]
+   },
+   "runs": {
+    "native": {
+     "report": "2ce53baa5107edcc8400206947c485e41c30a0b340633d399bb64366e7e5b172",
+     "trace": "004df7b18f2a020cffc985b885ad6d2d79da3e04a3fb2ae06a9f8b0c4f277c1e",
+     "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+     "helper": null
+    },
+    "fast": {
+     "report": "92929e118e8233fa3a2de2fae47447cd706a050b6071943322805d7f9fd10d32",
+     "trace": "004df7b18f2a020cffc985b885ad6d2d79da3e04a3fb2ae06a9f8b0c4f277c1e",
+     "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+     "helper": "d9a6c973cec319cd893bb98a859af4d9618578bbe49f2c0d4e873a3e4081e7da"
+    }
+   },
+   "trace": {
+    "sha": "004df7b18f2a020cffc985b885ad6d2d79da3e04a3fb2ae06a9f8b0c4f277c1e",
+    "frames": 1171,
+    "count": 41,
+    "opening": [
+     "10007",
+     "20040",
+     "16016"
+    ]
+   },
+   "accepted": [
+    {
+     "step": 0,
+     "plannedFrame": 274,
+     "inputFrame": 274,
+     "actual": {
+      "frame": "276",
+      "characterId": "16016",
+      "cost": 2.0,
+      "level": 5
+     }
+    }
+   ],
+   "end": "AllNearlyDead",
+   "damage": "0",
+   "completed": true
+  },
+  {
+   "stage": "88",
+   "group": "EN0005",
+   "difficulty": {
+    "value": 7,
+    "label": "Lunatic"
+   },
+   "fixture": "a5df493862256449d4eb97d2f4701e9aabff36172d03df697e09d02092aa620b",
+   "plan": {
+    "schemaVersion": 1,
+    "stageId": "88",
+    "requireWin": false,
+    "timeoutMs": 600000,
+    "steps": [
+     {
+      "atFrame": 274,
+      "latestFrame": 334,
+      "card": {
+       "characterId": "16016"
+      },
+      "nativeInput": {
+       "InputPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuidePosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuideDirection": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "AutoTargeting": true,
+       "IsAutoUse": false,
+       "IsIgnoreCoolTime": false,
+       "IsEmpty": false,
+       "SelectTargets": null
+      }
+     }
+    ]
+   },
+   "runs": {
+    "native": {
+     "report": "31d27cf961cd067dd16188cacb0f8445892af94d160520d623785cbd601078a1",
+     "trace": "cd82df27e2c9a083f7e60e9f646cce5d9c7d7e89bbd417808aa1378bf7d5929a",
+     "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+     "helper": null
+    },
+    "fast": {
+     "report": "6d12c08358c35e475e477e0c5283860b2f53dc562e25d0e9d794006d1f0bb75f",
+     "trace": "cd82df27e2c9a083f7e60e9f646cce5d9c7d7e89bbd417808aa1378bf7d5929a",
+     "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+     "helper": "d9a6c973cec319cd893bb98a859af4d9618578bbe49f2c0d4e873a3e4081e7da"
+    }
+   },
+   "trace": {
+    "sha": "cd82df27e2c9a083f7e60e9f646cce5d9c7d7e89bbd417808aa1378bf7d5929a",
+    "frames": 2052,
+    "count": 70,
+    "opening": [
+     "10007",
+     "20040",
+     "16016"
+    ]
+   },
+   "accepted": [
+    {
+     "step": 0,
+     "plannedFrame": 274,
+     "inputFrame": 274,
+     "actual": {
+      "frame": "276",
+      "characterId": "16016",
+      "cost": 2.0,
+      "level": 5
+     }
+    }
+   ],
+   "end": "AllNearlyDead",
+   "damage": "718553",
+   "completed": true
+  },
+  {
+   "stage": "1111408",
+   "group": "EN0006",
+   "difficulty": {
+    "value": 7,
+    "label": "Lunatic"
+   },
+   "fixture": "eef0367566629a161cf547b8b401d3be94899365464511b8cb5906afa9bdb9df",
+   "plan": {
+    "schemaVersion": 1,
+    "stageId": "1111408",
+    "requireWin": false,
+    "timeoutMs": 600000,
+    "steps": [
+     {
+      "atFrame": 274,
+      "latestFrame": 334,
+      "card": {
+       "characterId": "16016"
+      },
+      "nativeInput": {
+       "InputPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuidePosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuideDirection": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "AutoTargeting": true,
+       "IsAutoUse": false,
+       "IsIgnoreCoolTime": false,
+       "IsEmpty": false,
+       "SelectTargets": null
+      }
+     }
+    ]
+   },
+   "runs": {
+    "native": {
+     "report": "bd51cbcf51a1e18cb0bd2830aa4e330c494c9f4c1b3ba32148499fff2bbbed85",
+     "trace": "ab52198289436c8f5c623e87bb7ddaf64db1c857857b75ceef08b9fb2803f93f",
+     "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+     "helper": null
+    },
+    "fast": {
+     "report": "ad1691e9fa1104a4fcb7765dd500c7334f2456afe23db488990beecd1a0d686f",
+     "trace": "ab52198289436c8f5c623e87bb7ddaf64db1c857857b75ceef08b9fb2803f93f",
+     "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+     "helper": "d9a6c973cec319cd893bb98a859af4d9618578bbe49f2c0d4e873a3e4081e7da"
+    }
+   },
+   "trace": {
+    "sha": "ab52198289436c8f5c623e87bb7ddaf64db1c857857b75ceef08b9fb2803f93f",
+    "frames": 3168,
+    "count": 107,
+    "opening": [
+     "10007",
+     "20040",
+     "16016"
+    ]
+   },
+   "accepted": [
+    {
+     "step": 0,
+     "plannedFrame": 274,
+     "inputFrame": 274,
+     "actual": {
+      "frame": "276",
+      "characterId": "16016",
+      "cost": 2.0,
+      "level": 5
+     }
+    }
+   ],
+   "end": "AllNearlyDead",
+   "damage": "338472",
+   "completed": true
+  },
+  {
+   "stage": "1122108",
+   "group": "EN0010",
+   "difficulty": {
+    "value": 7,
+    "label": "Lunatic"
+   },
+   "fixture": "5b7b1c4e617aa177004f9a3e8d6f97997f8a97a9d6b81611bd1b819ffd8913b9",
+   "plan": {
+    "schemaVersion": 1,
+    "stageId": "1122108",
+    "requireWin": false,
+    "timeoutMs": 600000,
+    "steps": [
+     {
+      "atFrame": 248,
+      "latestFrame": 308,
+      "card": {
+       "characterId": "16016"
+      },
+      "nativeInput": {
+       "InputPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuidePosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuideDirection": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "AutoTargeting": true,
+       "IsAutoUse": false,
+       "IsIgnoreCoolTime": false,
+       "IsEmpty": false,
+       "SelectTargets": null
+      }
+     }
+    ]
+   },
+   "runs": {
+    "native": {
+     "report": "8f7f942dc4990f5791f8126cc4107e68d408fa442489c9397f84e8b9f666bac9",
+     "trace": "f373987ed368077f32a8014b222f927b363760e54add22ed01b8ff698b3a0468",
+     "inputs": "698cf94226f888075df9c05b5139e12eebf7779120af88203c4c6a0ede400728",
+     "helper": null
+    },
+    "fast": {
+     "report": "46850d4d7f3a983c0cf56998fbee66db40563b785689a781fe02ba3583f06a0c",
+     "trace": "f373987ed368077f32a8014b222f927b363760e54add22ed01b8ff698b3a0468",
+     "inputs": "698cf94226f888075df9c05b5139e12eebf7779120af88203c4c6a0ede400728",
+     "helper": "d9a6c973cec319cd893bb98a859af4d9618578bbe49f2c0d4e873a3e4081e7da"
+    }
+   },
+   "trace": {
+    "sha": "f373987ed368077f32a8014b222f927b363760e54add22ed01b8ff698b3a0468",
+    "frames": 2903,
+    "count": 98,
+    "opening": [
+     "10007",
+     "20040",
+     "16016"
+    ]
+   },
+   "accepted": [
+    {
+     "step": 0,
+     "plannedFrame": 248,
+     "inputFrame": 248,
+     "actual": {
+      "frame": "250",
+      "characterId": "16016",
+      "cost": 2.0,
+      "level": 5
+     }
+    }
+   ],
+   "end": "AllNearlyDead",
+   "damage": "294603",
+   "completed": true
+  },
+  {
+   "stage": "1141308",
+   "group": "EN0022",
+   "difficulty": {
+    "value": 7,
+    "label": "Lunatic"
+   },
+   "fixture": "3935144e30d7e793da6696e9bbde2392d919a766947e336f82203739b5585d0f",
+   "plan": {
+    "schemaVersion": 1,
+    "stageId": "1141308",
+    "requireWin": false,
+    "timeoutMs": 600000,
+    "steps": [
+     {
+      "atFrame": 274,
+      "latestFrame": 334,
+      "card": {
+       "characterId": "16016"
+      },
+      "nativeInput": {
+       "InputPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuidePosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuideDirection": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "AutoTargeting": true,
+       "IsAutoUse": false,
+       "IsIgnoreCoolTime": false,
+       "IsEmpty": false,
+       "SelectTargets": null
+      }
+     }
+    ]
+   },
+   "runs": {
+    "native": {
+     "report": "60d830b1e39e40b9003378b35789bc79a3affac6e2060a1dccd5076a25ab82c3",
+     "trace": "ddf6770bb4a3500fa210be4557d3462412c3ec82fa811a2951ea1c80ca544fc2",
+     "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+     "helper": null
+    },
+    "fast": {
+     "report": "cb66b378594a62b6cc6113225a89bef0a4225aa6f008d2ee64967ccb94bf6080",
+     "trace": "ddf6770bb4a3500fa210be4557d3462412c3ec82fa811a2951ea1c80ca544fc2",
+     "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+     "helper": "d9a6c973cec319cd893bb98a859af4d9618578bbe49f2c0d4e873a3e4081e7da"
+    }
+   },
+   "trace": {
+    "sha": "ddf6770bb4a3500fa210be4557d3462412c3ec82fa811a2951ea1c80ca544fc2",
+    "frames": 554,
+    "count": 20,
+    "opening": [
+     "10007",
+     "20040",
+     "16016"
+    ]
+   },
+   "accepted": [
+    {
+     "step": 0,
+     "plannedFrame": 274,
+     "inputFrame": 274,
+     "actual": {
+      "frame": "276",
+      "characterId": "16016",
+      "cost": 2.0,
+      "level": 5
+     }
+    }
+   ],
+   "end": "AllNearlyDead",
+   "damage": "14828",
+   "completed": true
+  },
+  {
+   "stage": "78",
+   "group": "Goz",
+   "difficulty": {
+    "value": 7,
+    "label": "Lunatic"
+   },
+   "fixture": "0c2dc25d9a1fb28f4f0b77e910d9eeba268a5d6f3738e2b800e3ddaf88a6dbdd",
+   "plan": {
+    "schemaVersion": 1,
+    "stageId": "78",
+    "requireWin": false,
+    "timeoutMs": 600000,
+    "steps": [
+     {
+      "atFrame": 274,
+      "latestFrame": 334,
+      "card": {
+       "characterId": "16016"
+      },
+      "nativeInput": {
+       "InputPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuidePosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuideDirection": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "AutoTargeting": true,
+       "IsAutoUse": false,
+       "IsIgnoreCoolTime": false,
+       "IsEmpty": false,
+       "SelectTargets": null
+      }
+     }
+    ]
+   },
+   "runs": {
+    "native": {
+     "report": "7f6ccf19120a582003b5c35e0634c3cf66a703a62674a3d717cf86c5588863a3",
+     "trace": "c4b3fb9d2b244b7e05062ff6de8b52a10272746a781d0bf905b343c4c89b7735",
+     "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+     "helper": null
+    },
+    "fast": {
+     "report": "e1172938ec465d96be0e0309214e0b61dfdbfd56873ace8df3583096b0932538",
+     "trace": "c4b3fb9d2b244b7e05062ff6de8b52a10272746a781d0bf905b343c4c89b7735",
+     "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+     "helper": "d9a6c973cec319cd893bb98a859af4d9618578bbe49f2c0d4e873a3e4081e7da"
+    }
+   },
+   "trace": {
+    "sha": "c4b3fb9d2b244b7e05062ff6de8b52a10272746a781d0bf905b343c4c89b7735",
+    "frames": 1072,
+    "count": 37,
+    "opening": [
+     "10007",
+     "20040",
+     "16016"
+    ]
+   },
+   "accepted": [
+    {
+     "step": 0,
+     "plannedFrame": 274,
+     "inputFrame": 274,
+     "actual": {
+      "frame": "276",
+      "characterId": "16016",
+      "cost": 2.0,
+      "level": 5
+     }
+    }
+   ],
+   "end": "AllNearlyDead",
+   "damage": "0",
+   "completed": true
+  },
+  {
+   "stage": "1038",
+   "group": "Hieronymus_Street",
+   "difficulty": {
+    "value": 7,
+    "label": "Lunatic"
+   },
+   "fixture": "44eb40c6e96eee933c4b0c58fc2e5256d26a0b156568df711d4145bb8f21b50c",
+   "plan": {
+    "schemaVersion": 1,
+    "stageId": "1038",
+    "requireWin": false,
+    "timeoutMs": 600000,
+    "steps": [
+     {
+      "atFrame": 274,
+      "latestFrame": 334,
+      "card": {
+       "characterId": "16016"
+      },
+      "nativeInput": {
+       "InputPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuidePosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuideDirection": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "AutoTargeting": true,
+       "IsAutoUse": false,
+       "IsIgnoreCoolTime": false,
+       "IsEmpty": false,
+       "SelectTargets": null
+      }
+     }
+    ]
+   },
+   "runs": {
+    "native": {
+     "report": "438026b255cd6659c9a8642388479fb1a2de4a4b1c2b8a715cc547192e90b0a4",
+     "trace": "b10f4a15074aab1caf66f35751883f9fc9543d369c683cad355d4e592f0c107c",
+     "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+     "helper": null
+    },
+    "fast": {
+     "report": "cf9dd65693b5babc4b4cfc75cccac2ebe0d606d42b72b4ba1cc88d03170248ee",
+     "trace": "b10f4a15074aab1caf66f35751883f9fc9543d369c683cad355d4e592f0c107c",
+     "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+     "helper": "d9a6c973cec319cd893bb98a859af4d9618578bbe49f2c0d4e873a3e4081e7da"
+    }
+   },
+   "trace": {
+    "sha": "b10f4a15074aab1caf66f35751883f9fc9543d369c683cad355d4e592f0c107c",
+    "frames": 2634,
+    "count": 89,
+    "opening": [
+     "10007",
+     "20040",
+     "16016"
+    ]
+   },
+   "accepted": [
+    {
+     "step": 0,
+     "plannedFrame": 274,
+     "inputFrame": 274,
+     "actual": {
+      "frame": "276",
+      "characterId": "16016",
+      "cost": 2.0,
+      "level": 5
+     }
+    }
+   ],
+   "end": "AllNearlyDead",
+   "damage": "140016",
+   "completed": true
+  },
+  {
+   "stage": "1102208",
+   "group": "HoverCraft",
+   "difficulty": {
+    "value": 7,
+    "label": "Lunatic"
+   },
+   "fixture": "7718acf1e1766c91f81758db800b15d5eecc0da4d2c456fb3160928523afe795",
+   "plan": {
+    "schemaVersion": 1,
+    "stageId": "1102208",
+    "requireWin": false,
+    "timeoutMs": 600000,
+    "steps": [
+     {
+      "atFrame": 274,
+      "latestFrame": 334,
+      "card": {
+       "characterId": "16016"
+      },
+      "nativeInput": {
+       "InputPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuidePosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuideDirection": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "AutoTargeting": true,
+       "IsAutoUse": false,
+       "IsIgnoreCoolTime": false,
+       "IsEmpty": false,
+       "SelectTargets": null
+      }
+     }
+    ]
+   },
+   "runs": {
+    "native": {
+     "report": "ed58b144a86bb21a74bf6e0fe66aafbb68048fa36544e8c1ace37150b0a89aec",
+     "trace": "4ed87283bf74c663e7baaf3a62716c024ef2ac79933e6a62f0412b8a5158af9c",
+     "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+     "helper": null
+    },
+    "fast": {
+     "report": "b9a15325831b488686504dae8b12c0b9d68dae37d8442eeedfc43d769f295d40",
+     "trace": "4ed87283bf74c663e7baaf3a62716c024ef2ac79933e6a62f0412b8a5158af9c",
+     "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+     "helper": "d9a6c973cec319cd893bb98a859af4d9618578bbe49f2c0d4e873a3e4081e7da"
+    }
+   },
+   "trace": {
+    "sha": "4ed87283bf74c663e7baaf3a62716c024ef2ac79933e6a62f0412b8a5158af9c",
+    "frames": 1132,
+    "count": 39,
+    "opening": [
+     "10007",
+     "20040",
+     "16016"
+    ]
+   },
+   "accepted": [
+    {
+     "step": 0,
+     "plannedFrame": 274,
+     "inputFrame": 274,
+     "actual": {
+      "frame": "276",
+      "characterId": "16016",
+      "cost": 2.0,
+      "level": 5
+     }
+    }
+   ],
+   "end": "AllNearlyDead",
+   "damage": "334067",
+   "completed": true
+  },
+  {
+   "stage": "1048",
+   "group": "Kaitenger_Street",
+   "difficulty": {
+    "value": 7,
+    "label": "Lunatic"
+   },
+   "fixture": "fc78d938823914866ad2465c23c26cd32fe3faa8867b1b4cde95abd85b56e888",
+   "plan": {
+    "schemaVersion": 1,
+    "stageId": "1048",
+    "requireWin": false,
+    "timeoutMs": 600000,
+    "steps": [
+     {
+      "atFrame": 274,
+      "latestFrame": 334,
+      "card": {
+       "characterId": "16016"
+      },
+      "nativeInput": {
+       "InputPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuidePosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuideDirection": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "AutoTargeting": true,
+       "IsAutoUse": false,
+       "IsIgnoreCoolTime": false,
+       "IsEmpty": false,
+       "SelectTargets": null
+      }
+     }
+    ]
+   },
+   "runs": {
+    "native": {
+     "report": "1e2bd67d35a6d097e9512b7435cf3c4ba219c526ea2c1d041c75d2c48e5526b5",
+     "trace": "18d1c6d7811a35f9db8c110a952c33b80088c1bd70845db95aa1fb06c14a5641",
+     "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+     "helper": null
+    },
+    "fast": {
+     "report": "2ff64a124bccdc096ce33679dd0faec0fdac2c54d7282c0984169b54dd50184e",
+     "trace": "18d1c6d7811a35f9db8c110a952c33b80088c1bd70845db95aa1fb06c14a5641",
+     "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+     "helper": "d9a6c973cec319cd893bb98a859af4d9618578bbe49f2c0d4e873a3e4081e7da"
+    }
+   },
+   "trace": {
+    "sha": "18d1c6d7811a35f9db8c110a952c33b80088c1bd70845db95aa1fb06c14a5641",
+    "frames": 1188,
+    "count": 41,
+    "opening": [
+     "10007",
+     "20040",
+     "16016"
+    ]
+   },
+   "accepted": [
+    {
+     "step": 0,
+     "plannedFrame": 274,
+     "inputFrame": 274,
+     "actual": {
+      "frame": "276",
+      "characterId": "16016",
+      "cost": 2.0,
+      "level": 5
+     }
+    }
+   ],
+   "end": "AllNearlyDead",
+   "damage": "347619",
+   "completed": true
+  },
+  {
+   "stage": "1058",
+   "group": "Perorozilla_Outdoor",
+   "difficulty": {
+    "value": 7,
+    "label": "Lunatic"
+   },
+   "fixture": "fd0b0c3dc3e70010e2329308c99c1af1667638fe0ff3c08f056530afeada4795",
+   "plan": {
+    "schemaVersion": 1,
+    "stageId": "1058",
+    "requireWin": false,
+    "timeoutMs": 600000,
+    "steps": [
+     {
+      "atFrame": 274,
+      "latestFrame": 334,
+      "card": {
+       "characterId": "16016"
+      },
+      "nativeInput": {
+       "InputPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuidePosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuideDirection": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "AutoTargeting": true,
+       "IsAutoUse": false,
+       "IsIgnoreCoolTime": false,
+       "IsEmpty": false,
+       "SelectTargets": null
+      }
+     }
+    ]
+   },
+   "runs": {
+    "native": {
+     "report": "632a1e389afa2b5063baa14f11993025a9b0f26d63a1f6e9a982ff6f6c9b6bf2",
+     "trace": "e64293333b346e8c86abaa592ff0a247ddb04cbea47ee2340769101905ea5a26",
+     "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+     "helper": null
+    },
+    "fast": {
+     "report": "f2e6681f2f84080e558ec2ceae2910055383cd3cd744c0ecc2229875533c4b5c",
+     "trace": "e64293333b346e8c86abaa592ff0a247ddb04cbea47ee2340769101905ea5a26",
+     "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+     "helper": "d9a6c973cec319cd893bb98a859af4d9618578bbe49f2c0d4e873a3e4081e7da"
+    }
+   },
+   "trace": {
+    "sha": "e64293333b346e8c86abaa592ff0a247ddb04cbea47ee2340769101905ea5a26",
+    "frames": 1666,
+    "count": 57,
+    "opening": [
+     "10007",
+     "20040",
+     "16016"
+    ]
+   },
+   "accepted": [
+    {
+     "step": 0,
+     "plannedFrame": 274,
+     "inputFrame": 274,
+     "actual": {
+      "frame": "276",
+      "characterId": "16016",
+      "cost": 2.0,
+      "level": 5
+     }
+    }
+   ],
+   "end": "AllNearlyDead",
+   "damage": "228565",
+   "completed": true
+  },
+  {
+   "stage": "27",
+   "group": "ShiroKuro",
+   "difficulty": {
+    "value": 6,
+    "label": "Torment"
+   },
+   "fixture": "dd5f554db54f3e692038f483c2e1db549b64f6b8ac8274f604f56a4ff8b74054",
+   "plan": {
+    "schemaVersion": 1,
+    "stageId": "27",
+    "requireWin": false,
+    "timeoutMs": 600000,
+    "steps": [
+     {
+      "atFrame": 274,
+      "latestFrame": 334,
+      "card": {
+       "characterId": "16016"
+      },
+      "nativeInput": {
+       "InputPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuidePosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuideDirection": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "AutoTargeting": true,
+       "IsAutoUse": false,
+       "IsIgnoreCoolTime": false,
+       "IsEmpty": false,
+       "SelectTargets": null
+      }
+     }
+    ]
+   },
+   "runs": {
+    "native": {
+     "report": "678a8e42b797a6b0b8d27252bb0ede84c6fe9086ff1ec3067097c89f3e564206",
+     "trace": "1a1ed079a42de5f89792f6bf3f8ac4a3ec71d995377555b9f749ff5806b87795",
+     "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+     "helper": null
+    },
+    "fast": {
+     "report": "450425b54e03a18333b59ccc8e8440f00a8fdb0a468f18029131728e5d47e5d5",
+     "trace": "1a1ed079a42de5f89792f6bf3f8ac4a3ec71d995377555b9f749ff5806b87795",
+     "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+     "helper": "d9a6c973cec319cd893bb98a859af4d9618578bbe49f2c0d4e873a3e4081e7da"
+    }
+   },
+   "trace": {
+    "sha": "1a1ed079a42de5f89792f6bf3f8ac4a3ec71d995377555b9f749ff5806b87795",
+    "frames": 1721,
+    "count": 59,
+    "opening": [
+     "10007",
+     "20040",
+     "16016"
+    ]
+   },
+   "accepted": [
+    {
+     "step": 0,
+     "plannedFrame": 274,
+     "inputFrame": 274,
+     "actual": {
+      "frame": "276",
+      "characterId": "16016",
+      "cost": 2.0,
+      "level": 5
+     }
+    }
+   ],
+   "end": "AllNearlyDead",
+   "damage": "644534",
+   "completed": true
+  },
+  {
+   "stage": "2012407",
+   "group": "Binah_Outdoor_ElasticArmor",
+   "difficulty": {
+    "value": 6,
+    "label": "Torment"
+   },
+   "fixture": "cd25b2fe9b3ed14f29f53289a95bc5a5991eadfbdf72078e92caf3d6557ff22a",
+   "plan": {
+    "schemaVersion": 1,
+    "stageId": "2012407",
+    "requireWin": false,
+    "timeoutMs": 600000,
+    "steps": [
+     {
+      "atFrame": 274,
+      "latestFrame": 334,
+      "card": {
+       "characterId": "16016"
+      },
+      "nativeInput": {
+       "InputPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuidePosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuideDirection": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "AutoTargeting": true,
+       "IsAutoUse": false,
+       "IsIgnoreCoolTime": false,
+       "IsEmpty": false,
+       "SelectTargets": null
+      }
+     }
+    ]
+   },
+   "runs": {
+    "native": {
+     "report": "a6e844421cd350cc012254ea52c1a18481975fb08ae4dc0dd0c44bd2e887b683",
+     "trace": "478b8154c7cd16f736b90288ae06c3cae627afc46ce9f62132e7c59067ac3303",
+     "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+     "helper": null
+    },
+    "fast": {
+     "report": "20d27f2518e37e252eaea267fe7dc0d8f0b290429ded5c3abdb70f214dba4914",
+     "trace": "478b8154c7cd16f736b90288ae06c3cae627afc46ce9f62132e7c59067ac3303",
+     "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+     "helper": "d9a6c973cec319cd893bb98a859af4d9618578bbe49f2c0d4e873a3e4081e7da"
+    }
+   },
+   "trace": {
+    "sha": "478b8154c7cd16f736b90288ae06c3cae627afc46ce9f62132e7c59067ac3303",
+    "frames": 1550,
+    "count": 53,
+    "opening": [
+     "10007",
+     "20040",
+     "16016"
+    ]
+   },
+   "accepted": [
+    {
+     "step": 0,
+     "plannedFrame": 274,
+     "inputFrame": 274,
+     "actual": {
+      "frame": "276",
+      "characterId": "16016",
+      "cost": 2.0,
+      "level": 5
+     }
+    }
+   ],
+   "end": "AllNearlyDead",
+   "damage": "249335",
+   "completed": true
+  },
+  {
+   "stage": "2032207",
+   "group": "Chesed_Outdoor_HeavyArmor",
+   "difficulty": {
+    "value": 6,
+    "label": "Torment"
+   },
+   "fixture": "af06ebf3a827015080ceda7942da8dfb624947b16c656ddf6099dc6bdbb32e21",
+   "plan": {
+    "schemaVersion": 1,
+    "stageId": "2032207",
+    "requireWin": false,
+    "timeoutMs": 600000,
+    "steps": [
+     {
+      "atFrame": 274,
+      "latestFrame": 334,
+      "card": {
+       "characterId": "16016"
+      },
+      "nativeInput": {
+       "InputPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuidePosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuideDirection": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "AutoTargeting": true,
+       "IsAutoUse": false,
+       "IsIgnoreCoolTime": false,
+       "IsEmpty": false,
+       "SelectTargets": null
+      }
+     }
+    ]
+   },
+   "runs": {
+    "native": {
+     "report": "b1a35c05bc0f1f34c909265a2aa0a56b7e34c6b6bcaa546940b7066d113f603b",
+     "trace": "e6cf0a59bbeaf0cfea31364cb583bc71f7e37ef8b67166d4378e6fc9471c21b7",
+     "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+     "helper": null
+    },
+    "fast": {
+     "report": "c0779a31e8e81940b73d8e682affcd45b46a2d354927f55b2ffa151f8c55dedc",
+     "trace": "e6cf0a59bbeaf0cfea31364cb583bc71f7e37ef8b67166d4378e6fc9471c21b7",
+     "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+     "helper": "d9a6c973cec319cd893bb98a859af4d9618578bbe49f2c0d4e873a3e4081e7da"
+    }
+   },
+   "trace": {
+    "sha": "e6cf0a59bbeaf0cfea31364cb583bc71f7e37ef8b67166d4378e6fc9471c21b7",
+    "frames": 1171,
+    "count": 41,
+    "opening": [
+     "10007",
+     "20040",
+     "16016"
+    ]
+   },
+   "accepted": [
+    {
+     "step": 0,
+     "plannedFrame": 274,
+     "inputFrame": 274,
+     "actual": {
+      "frame": "276",
+      "characterId": "16016",
+      "cost": 2.0,
+      "level": 5
+     }
+    }
+   ],
+   "end": "AllNearlyDead",
+   "damage": "0",
+   "completed": true
+  },
+  {
+   "stage": "2093207",
+   "group": "EN0005_Indoor_HeavyArmor",
+   "difficulty": {
+    "value": 6,
+    "label": "Torment"
+   },
+   "fixture": "bf3d78f0051bf5f3bf15fec8bd074d0423665f51e417e0a9c1e02ea0e544b22d",
+   "plan": {
+    "schemaVersion": 1,
+    "stageId": "2093207",
+    "requireWin": false,
+    "timeoutMs": 600000,
+    "steps": [
+     {
+      "atFrame": 274,
+      "latestFrame": 334,
+      "card": {
+       "characterId": "16016"
+      },
+      "nativeInput": {
+       "InputPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuidePosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuideDirection": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "AutoTargeting": true,
+       "IsAutoUse": false,
+       "IsIgnoreCoolTime": false,
+       "IsEmpty": false,
+       "SelectTargets": null
+      }
+     }
+    ]
+   },
+   "runs": {
+    "native": {
+     "report": "e1db161454b9f5f7eccd60a13f397478ae9edbf13842027654c9b5e2fff9aeda",
+     "trace": "b27b6e006786bf044118f36a3ae9d6b99401498f77c732a5a321a636c58f67e7",
+     "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+     "helper": null
+    },
+    "fast": {
+     "report": "73451e75005975879260c20a77931733a59e688a9d8003c6f9690996142435df",
+     "trace": "b27b6e006786bf044118f36a3ae9d6b99401498f77c732a5a321a636c58f67e7",
+     "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+     "helper": "d9a6c973cec319cd893bb98a859af4d9618578bbe49f2c0d4e873a3e4081e7da"
+    }
+   },
+   "trace": {
+    "sha": "b27b6e006786bf044118f36a3ae9d6b99401498f77c732a5a321a636c58f67e7",
+    "frames": 2053,
+    "count": 70,
+    "opening": [
+     "10007",
+     "20040",
+     "16016"
+    ]
+   },
+   "accepted": [
+    {
+     "step": 0,
+     "plannedFrame": 274,
+     "inputFrame": 274,
+     "actual": {
+      "frame": "276",
+      "characterId": "16016",
+      "cost": 2.0,
+      "level": 5
+     }
+    }
+   ],
+   "end": "AllNearlyDead",
+   "damage": "500495",
+   "completed": true
+  },
+  {
+   "stage": "2111407",
+   "group": "EN0006_Street_ElasticArmor",
+   "difficulty": {
+    "value": 6,
+    "label": "Torment"
+   },
+   "fixture": "bde90223dd035cd5d38b459f01050dac28d992a79acfb103b621494ced83bf17",
+   "plan": {
+    "schemaVersion": 1,
+    "stageId": "2111407",
+    "requireWin": false,
+    "timeoutMs": 600000,
+    "steps": [
+     {
+      "atFrame": 274,
+      "latestFrame": 334,
+      "card": {
+       "characterId": "16016"
+      },
+      "nativeInput": {
+       "InputPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuidePosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuideDirection": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "AutoTargeting": true,
+       "IsAutoUse": false,
+       "IsIgnoreCoolTime": false,
+       "IsEmpty": false,
+       "SelectTargets": null
+      }
+     }
+    ]
+   },
+   "runs": {
+    "native": {
+     "report": "963d87e30687a43e0117c0baad1b59368c5fdf6edaafeefdb92f57cb246f9e61",
+     "trace": "750664b62230e58041ccc78a04cbb9fcd2027e7451891d3b230fabc3f8d05c29",
+     "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+     "helper": null
+    },
+    "fast": {
+     "report": "bf703ce160e7e8196a9770453a80afebe98bf1213c10ecff158eeea8732afd92",
+     "trace": "750664b62230e58041ccc78a04cbb9fcd2027e7451891d3b230fabc3f8d05c29",
+     "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+     "helper": "d9a6c973cec319cd893bb98a859af4d9618578bbe49f2c0d4e873a3e4081e7da"
+    }
+   },
+   "trace": {
+    "sha": "750664b62230e58041ccc78a04cbb9fcd2027e7451891d3b230fabc3f8d05c29",
+    "frames": 2684,
+    "count": 91,
+    "opening": [
+     "10007",
+     "20040",
+     "16016"
+    ]
+   },
+   "accepted": [
+    {
+     "step": 0,
+     "plannedFrame": 274,
+     "inputFrame": 274,
+     "actual": {
+      "frame": "276",
+      "characterId": "16016",
+      "cost": 2.0,
+      "level": 5
+     }
+    }
+   ],
+   "end": "AllNearlyDead",
+   "damage": "396971",
+   "completed": true
+  },
+  {
+   "stage": "2082107",
+   "group": "Goz_Outdoor_LightArmor",
+   "difficulty": {
+    "value": 6,
+    "label": "Torment"
+   },
+   "fixture": "f003e7658d627df8887bce9f2094d0a05e3f410f2a6c313d2ce90d383d39e790",
+   "plan": {
+    "schemaVersion": 1,
+    "stageId": "2082107",
+    "requireWin": false,
+    "timeoutMs": 600000,
+    "steps": [
+     {
+      "atFrame": 274,
+      "latestFrame": 334,
+      "card": {
+       "characterId": "16016"
+      },
+      "nativeInput": {
+       "InputPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuidePosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuideDirection": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "AutoTargeting": true,
+       "IsAutoUse": false,
+       "IsIgnoreCoolTime": false,
+       "IsEmpty": false,
+       "SelectTargets": null
+      }
+     }
+    ]
+   },
+   "runs": {
+    "native": {
+     "report": "ad3da12b3bbe88b39bc3a656602d72dc7b3e52bc3e1fe583ff80eb9770ce7ed9",
+     "trace": "76092be881c0024b01071a45bb52f9b90bc64671d295273d9f094c942d0f144f",
+     "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+     "helper": null
+    },
+    "fast": {
+     "report": "d61a33a77e1c8bca9dd70f52e0a051dbe167dbb4781d064a7269195e56daec2d",
+     "trace": "76092be881c0024b01071a45bb52f9b90bc64671d295273d9f094c942d0f144f",
+     "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+     "helper": "d9a6c973cec319cd893bb98a859af4d9618578bbe49f2c0d4e873a3e4081e7da"
+    }
+   },
+   "trace": {
+    "sha": "76092be881c0024b01071a45bb52f9b90bc64671d295273d9f094c942d0f144f",
+    "frames": 1881,
+    "count": 64,
+    "opening": [
+     "10007",
+     "20040",
+     "16016"
+    ]
+   },
+   "accepted": [
+    {
+     "step": 0,
+     "plannedFrame": 274,
+     "inputFrame": 274,
+     "actual": {
+      "frame": "276",
+      "characterId": "16016",
+      "cost": 2.0,
+      "level": 5
+     }
+    }
+   ],
+   "end": "AllNearlyDead",
+   "damage": "738635",
+   "completed": true
+  },
+  {
+   "stage": "2041407",
+   "group": "Hieronymus_Street_ElasticArmor",
+   "difficulty": {
+    "value": 6,
+    "label": "Torment"
+   },
+   "fixture": "3c6cc6ed9c8bdff4f0cd5913be1bbcde22609c5ac3e8f3951ef335054fb4879c",
+   "plan": {
+    "schemaVersion": 1,
+    "stageId": "2041407",
+    "requireWin": false,
+    "timeoutMs": 600000,
+    "steps": [
+     {
+      "atFrame": 274,
+      "latestFrame": 334,
+      "card": {
+       "characterId": "16016"
+      },
+      "nativeInput": {
+       "InputPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuidePosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuideDirection": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "AutoTargeting": true,
+       "IsAutoUse": false,
+       "IsIgnoreCoolTime": false,
+       "IsEmpty": false,
+       "SelectTargets": null
+      }
+     }
+    ]
+   },
+   "runs": {
+    "native": {
+     "report": "1a9bab2ae3e462ff96cc1184b3a8a5f6fcd986533ee4158a2dbca161f0d8f8a0",
+     "trace": "d58bb3dee5007ba56acf1cd78ca321036ad5061de9cc90210b8746d94ab04587",
+     "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+     "helper": null
+    },
+    "fast": {
+     "report": "e8c164efa0c9d5f96d5e9c54b25d57fa2d80229ba1cce2ae6ddb8ad08cd84082",
+     "trace": "d58bb3dee5007ba56acf1cd78ca321036ad5061de9cc90210b8746d94ab04587",
+     "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+     "helper": "d9a6c973cec319cd893bb98a859af4d9618578bbe49f2c0d4e873a3e4081e7da"
+    }
+   },
+   "trace": {
+    "sha": "d58bb3dee5007ba56acf1cd78ca321036ad5061de9cc90210b8746d94ab04587",
+    "frames": 3235,
+    "count": 109,
+    "opening": [
+     "10007",
+     "20040",
+     "16016"
+    ]
+   },
+   "accepted": [
+    {
+     "step": 0,
+     "plannedFrame": 274,
+     "inputFrame": 274,
+     "actual": {
+      "frame": "276",
+      "characterId": "16016",
+      "cost": 2.0,
+      "level": 5
+     }
+    }
+   ],
+   "end": "AllNearlyDead",
+   "damage": "148724",
+   "completed": true
+  },
+  {
+   "stage": "2102407",
+   "group": "HoverCraft_Outdoor_ElasticArmor",
+   "difficulty": {
+    "value": 6,
+    "label": "Torment"
+   },
+   "fixture": "f66bfa5ce3afa1aff6986d18e855703723d92c28f512bbb4dc425df5c0b14fc2",
+   "plan": {
+    "schemaVersion": 1,
+    "stageId": "2102407",
+    "requireWin": false,
+    "timeoutMs": 600000,
+    "steps": [
+     {
+      "atFrame": 274,
+      "latestFrame": 334,
+      "card": {
+       "characterId": "16016"
+      },
+      "nativeInput": {
+       "InputPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuidePosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuideDirection": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "AutoTargeting": true,
+       "IsAutoUse": false,
+       "IsIgnoreCoolTime": false,
+       "IsEmpty": false,
+       "SelectTargets": null
+      }
+     }
+    ]
+   },
+   "runs": {
+    "native": {
+     "report": "99569c99c1c2241f7e3c82289fabcf92cfa7540ffce14f884f0cf558d584784b",
+     "trace": "64d40e3f1eef98b939bb0f02aba7e930c2e481c0004254ed87530e1da0337790",
+     "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+     "helper": null
+    },
+    "fast": {
+     "report": "0e1d57d5b548c0a22548ceed79456c05f0e31ef7968ef552b1b472fa5da0e961",
+     "trace": "64d40e3f1eef98b939bb0f02aba7e930c2e481c0004254ed87530e1da0337790",
+     "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+     "helper": "d9a6c973cec319cd893bb98a859af4d9618578bbe49f2c0d4e873a3e4081e7da"
+    }
+   },
+   "trace": {
+    "sha": "64d40e3f1eef98b939bb0f02aba7e930c2e481c0004254ed87530e1da0337790",
+    "frames": 1146,
+    "count": 40,
+    "opening": [
+     "10007",
+     "20040",
+     "16016"
+    ]
+   },
+   "accepted": [
+    {
+     "step": 0,
+     "plannedFrame": 274,
+     "inputFrame": 274,
+     "actual": {
+      "frame": "276",
+      "characterId": "16016",
+      "cost": 2.0,
+      "level": 5
+     }
+    }
+   ],
+   "end": "AllNearlyDead",
+   "damage": "162502",
+   "completed": true
+  },
+  {
+   "stage": "2052407",
+   "group": "Kaitenger_Outdoor_ElasticArmor",
+   "difficulty": {
+    "value": 6,
+    "label": "Torment"
+   },
+   "fixture": "d925c08807ec1e865edd03c0d75c06bf582bd9bad019f80dcb741f5f0749b7f6",
+   "plan": {
+    "schemaVersion": 1,
+    "stageId": "2052407",
+    "requireWin": false,
+    "timeoutMs": 600000,
+    "steps": [
+     {
+      "atFrame": 274,
+      "latestFrame": 334,
+      "card": {
+       "characterId": "16016"
+      },
+      "nativeInput": {
+       "InputPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuidePosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuideDirection": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "AutoTargeting": true,
+       "IsAutoUse": false,
+       "IsIgnoreCoolTime": false,
+       "IsEmpty": false,
+       "SelectTargets": null
+      }
+     }
+    ]
+   },
+   "runs": {
+    "native": {
+     "report": "2235ac1f81ad57bb1f9585e1a47b453cd47a4a5629f94b59c76d2c88f35d0653",
+     "trace": "f1913901bc3ada423af145f34c08e8d3e0c2d689921ce67dc55e2c5c5985418e",
+     "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+     "helper": null
+    },
+    "fast": {
+     "report": "4d38b7b9639bb914d8a533fb4b6ea8c8d5c92717679d84420b4192108582c587",
+     "trace": "f1913901bc3ada423af145f34c08e8d3e0c2d689921ce67dc55e2c5c5985418e",
+     "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+     "helper": "d9a6c973cec319cd893bb98a859af4d9618578bbe49f2c0d4e873a3e4081e7da"
+    }
+   },
+   "trace": {
+    "sha": "f1913901bc3ada423af145f34c08e8d3e0c2d689921ce67dc55e2c5c5985418e",
+    "frames": 1262,
+    "count": 44,
+    "opening": [
+     "10007",
+     "20040",
+     "16016"
+    ]
+   },
+   "accepted": [
+    {
+     "step": 0,
+     "plannedFrame": 274,
+     "inputFrame": 274,
+     "actual": {
+      "frame": "276",
+      "characterId": "16016",
+      "cost": 2.0,
+      "level": 5
+     }
+    }
+   ],
+   "end": "AllNearlyDead",
+   "damage": "509921",
+   "completed": true
+  },
+  {
+   "stage": "2062207",
+   "group": "Perorozilla_Outdoor_HeavyArmor",
+   "difficulty": {
+    "value": 6,
+    "label": "Torment"
+   },
+   "fixture": "8c93ae045349a7815d122399ac193b69c27d2208779de1d9f411494e4fd11be6",
+   "plan": {
+    "schemaVersion": 1,
+    "stageId": "2062207",
+    "requireWin": false,
+    "timeoutMs": 600000,
+    "steps": [
+     {
+      "atFrame": 274,
+      "latestFrame": 334,
+      "card": {
+       "characterId": "16016"
+      },
+      "nativeInput": {
+       "InputPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuidePosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuideDirection": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "AutoTargeting": true,
+       "IsAutoUse": false,
+       "IsIgnoreCoolTime": false,
+       "IsEmpty": false,
+       "SelectTargets": null
+      }
+     }
+    ]
+   },
+   "runs": {
+    "native": {
+     "report": "6d312d8fd774f34b2b848b21aff9675e5330b354d0bc941d5767bba296c33c66",
+     "trace": "4524e2266e1de122698b01510b774249a5d301f31082611c0adb274836fc150e",
+     "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+     "helper": null
+    },
+    "fast": {
+     "report": "6eb00653199ef10752ad7905fe9a102c6755079d0e582288c64c3157c141c150",
+     "trace": "4524e2266e1de122698b01510b774249a5d301f31082611c0adb274836fc150e",
+     "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+     "helper": "d9a6c973cec319cd893bb98a859af4d9618578bbe49f2c0d4e873a3e4081e7da"
+    }
+   },
+   "trace": {
+    "sha": "4524e2266e1de122698b01510b774249a5d301f31082611c0adb274836fc150e",
+    "frames": 3745,
+    "count": 126,
+    "opening": [
+     "10007",
+     "20040",
+     "16016"
+    ]
+   },
+   "accepted": [
+    {
+     "step": 0,
+     "plannedFrame": 274,
+     "inputFrame": 274,
+     "actual": {
+      "frame": "276",
+      "characterId": "16016",
+      "cost": 2.0,
+      "level": 5
+     }
+    }
+   ],
+   "end": "AllNearlyDead",
+   "damage": "1330962",
+   "completed": true
+  },
+  {
+   "stage": "2023407",
+   "group": "ShiroKuro_Indoor_ElasticArmor",
+   "difficulty": {
+    "value": 6,
+    "label": "Torment"
+   },
+   "fixture": "82b4a837e7ed4a94aeb51601d66a7f466fe9108e6e36439ae4437ae9888cbab7",
+   "plan": {
+    "schemaVersion": 1,
+    "stageId": "2023407",
+    "requireWin": false,
+    "timeoutMs": 600000,
+    "steps": [
+     {
+      "atFrame": 274,
+      "latestFrame": 334,
+      "card": {
+       "characterId": "16016"
+      },
+      "nativeInput": {
+       "InputPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuidePosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuideDirection": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "AutoTargeting": true,
+       "IsAutoUse": false,
+       "IsIgnoreCoolTime": false,
+       "IsEmpty": false,
+       "SelectTargets": null
+      }
+     }
+    ]
+   },
+   "runs": {
+    "native": {
+     "report": "ef98bfa048c76620bb16ec4b12a03eb25a59ab793a0bdfea59d4a0ea0a9ed96e",
+     "trace": "47a0e34a8577043d47d08bb8274ffd922fcf2939b27288e2928363bb592c4ad7",
+     "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+     "helper": null
+    },
+    "fast": {
+     "report": "2d3231f3f0cb063cca6befb97ddf4bb538b97d458c06bb1c181ae0998498969e",
+     "trace": "47a0e34a8577043d47d08bb8274ffd922fcf2939b27288e2928363bb592c4ad7",
+     "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+     "helper": "d9a6c973cec319cd893bb98a859af4d9618578bbe49f2c0d4e873a3e4081e7da"
+    }
+   },
+   "trace": {
+    "sha": "47a0e34a8577043d47d08bb8274ffd922fcf2939b27288e2928363bb592c4ad7",
+    "frames": 1721,
+    "count": 59,
+    "opening": [
+     "10007",
+     "20040",
+     "16016"
+    ]
+   },
+   "accepted": [
+    {
+     "step": 0,
+     "plannedFrame": 274,
+     "inputFrame": 274,
+     "actual": {
+      "frame": "276",
+      "characterId": "16016",
+      "cost": 2.0,
+      "level": 5
+     }
+    }
+   ],
+   "end": "AllNearlyDead",
+   "damage": "680317",
+   "completed": true
+  },
+  {
+   "stage": "124",
+   "group": "EN0008",
+   "difficulty": 124,
+   "fixture": "dcdba50f3dd22c388be530e502309bfe6936f22176d64e4078746503cccc0099",
+   "plan": {
+    "schemaVersion": 1,
+    "stageId": "124",
+    "requireWin": false,
+    "timeoutMs": 600000,
+    "steps": [
+     {
+      "atFrame": 189,
+      "latestFrame": 249,
+      "card": {
+       "characterId": "16016"
+      },
+      "nativeInput": {
+       "InputPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuidePosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuideDirection": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "AutoTargeting": true,
+       "IsAutoUse": false,
+       "IsIgnoreCoolTime": false,
+       "IsEmpty": false,
+       "SelectTargets": null
+      }
+     }
+    ]
+   },
+   "runs": {
+    "native": {
+     "report": "4bd62713aec35b18bea29976c8dddacdb484dac917b3051b940f92b2b5ee46d7",
+     "trace": "fd68d2895ae02bcede5952f886d1edc0827e5f2637db19aa437984494bbef0bd",
+     "inputs": "c115d41f4da9ecf385ce8abbb9c5a776dc42572aa8691ae8093d87b63b7d284d",
+     "helper": null
+    },
+    "fast": {
+     "report": "9f75fad893efb210c20c10b5ce017a9c108bcdae0b5106048c2a3280990ec533",
+     "trace": "fd68d2895ae02bcede5952f886d1edc0827e5f2637db19aa437984494bbef0bd",
+     "inputs": "c115d41f4da9ecf385ce8abbb9c5a776dc42572aa8691ae8093d87b63b7d284d",
+     "helper": "d9a6c973cec319cd893bb98a859af4d9618578bbe49f2c0d4e873a3e4081e7da"
+    }
+   },
+   "trace": {
+    "sha": "fd68d2895ae02bcede5952f886d1edc0827e5f2637db19aa437984494bbef0bd",
+    "frames": 2603,
+    "count": 88,
+    "opening": [
+     "20001",
+     "20040",
+     "10105",
+     "16016",
+     "10106"
+    ]
+   },
+   "accepted": [
+    {
+     "step": 0,
+     "plannedFrame": 189,
+     "inputFrame": 189,
+     "actual": {
+      "frame": "191",
+      "characterId": "16016",
+      "cost": 2.0,
+      "level": 5
+     }
+    }
+   ],
+   "end": "AllNearlyDead",
+   "damage": "674247",
+   "completed": true
+  },
+  {
+   "stage": "10124",
+   "group": "EN0009",
+   "difficulty": 124,
+   "fixture": "c137e4e624ae28495b3abee927e1d5cc062bd5208c208b0155c3960e607be75e",
+   "plan": {
+    "schemaVersion": 1,
+    "stageId": "10124",
+    "requireWin": false,
+    "timeoutMs": 600000,
+    "steps": [
+     {
+      "atFrame": 189,
+      "latestFrame": 249,
+      "card": {
+       "characterId": "16016"
+      },
+      "nativeInput": {
+       "InputPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuidePosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuideDirection": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "AutoTargeting": true,
+       "IsAutoUse": false,
+       "IsIgnoreCoolTime": false,
+       "IsEmpty": false,
+       "SelectTargets": null
+      }
+     }
+    ]
+   },
+   "runs": {
+    "native": {
+     "report": "656fc34177fa5ad1a3aa8ab3f2765de7c39d60c232a2ba0047c2d37b3b14bb6d",
+     "trace": "9494fb27d7d96caa006bb3041fdd8fe2c976a20e1924ee65db8f061deea4b42d",
+     "inputs": "c115d41f4da9ecf385ce8abbb9c5a776dc42572aa8691ae8093d87b63b7d284d",
+     "helper": null
+    },
+    "fast": {
+     "report": "4c26fee26d696e5d547a65b832b2c843b3f2e5a64d7065b994a198e4f8f3a1d0",
+     "trace": "9494fb27d7d96caa006bb3041fdd8fe2c976a20e1924ee65db8f061deea4b42d",
+     "inputs": "c115d41f4da9ecf385ce8abbb9c5a776dc42572aa8691ae8093d87b63b7d284d",
+     "helper": "d9a6c973cec319cd893bb98a859af4d9618578bbe49f2c0d4e873a3e4081e7da"
+    }
+   },
+   "trace": {
+    "sha": "9494fb27d7d96caa006bb3041fdd8fe2c976a20e1924ee65db8f061deea4b42d",
+    "frames": 1308,
+    "count": 45,
+    "opening": [
+     "20001",
+     "20040",
+     "10105",
+     "16016",
+     "10106"
+    ]
+   },
+   "accepted": [
+    {
+     "step": 0,
+     "plannedFrame": 189,
+     "inputFrame": 189,
+     "actual": {
+      "frame": "191",
+      "characterId": "16016",
+      "cost": 2.0,
+      "level": 5
+     }
+    }
+   ],
+   "end": "AllNearlyDead",
+   "damage": "102748",
+   "completed": true
+  },
+  {
+   "stage": "30124",
+   "group": "EN0011",
+   "difficulty": 124,
+   "fixture": "905e293e5726bacb14e0d8d3ce068c0b27dc6de8586128cb92b504e2c758c500",
+   "plan": {
+    "schemaVersion": 1,
+    "stageId": "30124",
+    "requireWin": false,
+    "timeoutMs": 600000,
+    "steps": [
+     {
+      "atFrame": 189,
+      "latestFrame": 249,
+      "card": {
+       "characterId": "16016"
+      },
+      "nativeInput": {
+       "InputPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuidePosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuideDirection": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "AutoTargeting": true,
+       "IsAutoUse": false,
+       "IsIgnoreCoolTime": false,
+       "IsEmpty": false,
+       "SelectTargets": null
+      }
+     }
+    ]
+   },
+   "runs": {
+    "native": {
+     "report": "1e8954295bfdb3d9f518597ed4988a3beab9ecd6e56c7b9b1eaaca61052aaeb8",
+     "trace": "9a4b0458b1b2d2ce92376c82e08f3e76e0c149080d3d87024f4ee7226045ada2",
+     "inputs": "c115d41f4da9ecf385ce8abbb9c5a776dc42572aa8691ae8093d87b63b7d284d",
+     "helper": null
+    },
+    "fast": {
+     "report": "79014042c9d291e5f92efa01a470372d143930de1fc45ecee08b55d37964bf41",
+     "trace": "9a4b0458b1b2d2ce92376c82e08f3e76e0c149080d3d87024f4ee7226045ada2",
+     "inputs": "c115d41f4da9ecf385ce8abbb9c5a776dc42572aa8691ae8093d87b63b7d284d",
+     "helper": "d9a6c973cec319cd893bb98a859af4d9618578bbe49f2c0d4e873a3e4081e7da"
+    }
+   },
+   "trace": {
+    "sha": "9a4b0458b1b2d2ce92376c82e08f3e76e0c149080d3d87024f4ee7226045ada2",
+    "frames": 1624,
+    "count": 56,
+    "opening": [
+     "20001",
+     "20040",
+     "10105",
+     "16016",
+     "10106"
+    ]
+   },
+   "accepted": [
+    {
+     "step": 0,
+     "plannedFrame": 189,
+     "inputFrame": 189,
+     "actual": {
+      "frame": "191",
+      "characterId": "16016",
+      "cost": 2.0,
+      "level": 5
+     }
+    }
+   ],
+   "end": "AllNearlyDead",
+   "damage": "247350",
+   "completed": true
+  }
+ ],
+ "excerpts": [
+  {
+   "stage": "2041207",
+   "group": "Hieronymus_Street_HeavyArmor",
+   "difficulty": {
+    "value": 6,
+    "label": "Torment"
+   },
+   "fixture": "e5d3e3fdc72236739f910cec2999d93387548d2b21fd0b1709e58de9e1a36276",
+   "plan": {
+    "schemaVersion": 1,
+    "stageId": "2041207",
+    "requireWin": false,
+    "timeoutMs": 600000,
+    "steps": [
+     {
+      "atFrame": 357,
+      "latestFrame": 417,
+      "card": {
+       "characterId": "20027"
+      },
+      "nativeInput": {
+       "InputPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuidePosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuideDirection": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "AutoTargeting": true,
+       "IsAutoUse": false,
+       "IsIgnoreCoolTime": false,
+       "IsEmpty": false,
+       "SelectTargets": null
+      }
+     }
+    ]
+   },
+   "runs": {
+    "native": {
+     "report": "f8efef143830e39c3c19a5ad848ce65a5df5f00ca3dae2eb5bc61e8e37a74a4b",
+     "trace": "ab43970c0462bab099174e283e7744d1a65f6c6d4e287d0e389a70e05924579a",
+     "inputs": "849a019e1c836388b50cf6660bf37e13eb844229711f7f5c075c666caa0cb513",
+     "helper": null
+    },
+    "fast": {
+     "report": "b8916532af1d18d5bc941188d861c9d0f29a19307da507c78e3cb58f967777f5",
+     "trace": "ab43970c0462bab099174e283e7744d1a65f6c6d4e287d0e389a70e05924579a",
+     "inputs": "849a019e1c836388b50cf6660bf37e13eb844229711f7f5c075c666caa0cb513",
+     "helper": "d9a6c973cec319cd893bb98a859af4d9618578bbe49f2c0d4e873a3e4081e7da"
+    }
+   },
+   "trace": {
+    "sha": "ab43970c0462bab099174e283e7744d1a65f6c6d4e287d0e389a70e05924579a",
+    "frames": 3992,
+    "count": 135,
+    "opening": [
+     "20027",
+     "10007",
+     "20040"
+    ]
+   },
+   "accepted": [
+    {
+     "step": 0,
+     "plannedFrame": 357,
+     "inputFrame": 357,
+     "actual": {
+      "frame": "358",
+      "characterId": "20027",
+      "cost": 3.0,
+      "level": 5
+     }
+    }
+   ],
+   "end": "AllNearlyDead",
+   "damage": "283381",
+   "completed": true,
+   "source": {
+    "bv": "BV1MQSvBuEKJ",
+    "page": 1,
+    "record": "2440b3ec1ec9e8460d353d64945ebf31f518ca87882ea3661dc3a94e89a737cb",
+    "observations": [
+     [
+      "20027",
+      "5.0014753341674805"
+     ]
+    ],
+    "trace": "ab43970c0462bab099174e283e7744d1a65f6c6d4e287d0e389a70e05924579a"
+   }
+  },
+  {
+   "stage": "1122108",
+   "group": "EN0010",
+   "difficulty": {
+    "value": 7,
+    "label": "Lunatic"
+   },
+   "fixture": "68d375bf1bc6714f76f38838f628b1f4afa3c823a3236276310c7f6ebcde61ef",
+   "plan": {
+    "schemaVersion": 1,
+    "stageId": "1122108",
+    "requireWin": false,
+    "timeoutMs": 600000,
+    "steps": [
+     {
+      "atFrame": 248,
+      "latestFrame": 308,
+      "card": {
+       "characterId": "10105"
+      },
+      "nativeInput": {
+       "InputPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuidePosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuideDirection": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "AutoTargeting": true,
+       "IsAutoUse": false,
+       "IsIgnoreCoolTime": false,
+       "IsEmpty": false,
+       "SelectTargets": null
+      }
+     },
+     {
+      "atFrame": 496,
+      "latestFrame": 556,
+      "card": {
+       "characterId": "20027"
+      },
+      "nativeInput": {
+       "InputPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuidePosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuideDirection": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "AutoTargeting": true,
+       "IsAutoUse": false,
+       "IsIgnoreCoolTime": false,
+       "IsEmpty": false,
+       "SelectTargets": null
+      }
+     },
+     {
+      "atFrame": 588,
+      "latestFrame": 648,
+      "card": {
+       "characterId": "20040"
+      },
+      "nativeInput": {
+       "InputPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuidePosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuideDirection": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "AutoTargeting": true,
+       "IsAutoUse": false,
+       "IsIgnoreCoolTime": false,
+       "IsEmpty": false,
+       "SelectTargets": null
+      }
+     }
+    ]
+   },
+   "runs": {
+    "native": {
+     "report": "6d08f36a193955fb5422fdf2b22669743bc74ba985d872b55dab1b0110815d86",
+     "trace": "6948803861dd3e27a95029bad467c4fe430814d71caa253a3796cf09da5981f8",
+     "inputs": "f5acb7cbe505ccc320348821d4cba3314527f4b9f00e8101e7852dc277c93f10",
+     "helper": null
+    },
+    "fast": {
+     "report": "1786210bc8d42687edf2b5aeae57dde40f07a04a1af35e69c4dd73e66e28fcb2",
+     "trace": "6948803861dd3e27a95029bad467c4fe430814d71caa253a3796cf09da5981f8",
+     "inputs": "f5acb7cbe505ccc320348821d4cba3314527f4b9f00e8101e7852dc277c93f10",
+     "helper": "d9a6c973cec319cd893bb98a859af4d9618578bbe49f2c0d4e873a3e4081e7da"
+    }
+   },
+   "trace": {
+    "sha": "6948803861dd3e27a95029bad467c4fe430814d71caa253a3796cf09da5981f8",
+    "frames": 2850,
+    "count": 96,
+    "opening": [
+     "10105",
+     "20027",
+     "20040"
+    ]
+   },
+   "accepted": [
+    {
+     "step": 0,
+     "plannedFrame": 248,
+     "inputFrame": 248,
+     "actual": {
+      "frame": "250",
+      "characterId": "10105",
+      "cost": 1.0,
+      "level": 5
+     }
+    },
+    {
+     "step": 1,
+     "plannedFrame": 496,
+     "inputFrame": 496,
+     "actual": {
+      "frame": "497",
+      "characterId": "20027",
+      "cost": 3.0,
+      "level": 5
+     }
+    },
+    {
+     "step": 2,
+     "plannedFrame": 588,
+     "inputFrame": 588,
+     "actual": {
+      "frame": "589",
+      "characterId": "20040",
+      "cost": 5.0,
+      "level": 5
+     }
+    }
+   ],
+   "end": "AllNearlyDead",
+   "damage": "3359103",
+   "completed": true,
+   "source": {
+    "bv": "BV17GyWBBEb4",
+    "page": 1,
+    "record": "0de6cb0c958a939644ad4daaf0e0cdf05797a42ad0d75692f3472b7a473f3edb",
+    "observations": [
+     [
+      "10105",
+      "3.60459303855896"
+     ],
+     [
+      "20027",
+      "9.909274101257324"
+     ],
+     [
+      "20040",
+      "9.93237590789795"
+     ]
+    ],
+    "trace": "6948803861dd3e27a95029bad467c4fe430814d71caa253a3796cf09da5981f8"
+   }
+  },
+  {
+   "stage": "68",
+   "group": "HOD",
+   "difficulty": {
+    "value": 7,
+    "label": "Lunatic"
+   },
+   "fixture": "8d20562c91b039532761043d6ba38a1a3c01b90e9c5a9154e9f2e5a5165f00ce",
+   "plan": {
+    "schemaVersion": 1,
+    "stageId": "68",
+    "requireWin": false,
+    "timeoutMs": 600000,
+    "steps": [
+     {
+      "atFrame": 357,
+      "latestFrame": 417,
+      "card": {
+       "characterId": "10007"
+      },
+      "nativeInput": {
+       "InputPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuidePosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuideDirection": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "AutoTargeting": true,
+       "IsAutoUse": false,
+       "IsIgnoreCoolTime": false,
+       "IsEmpty": false,
+       "SelectTargets": null
+      }
+     }
+    ]
+   },
+   "runs": {
+    "native": {
+     "report": "034f58d2073298466d37397655527a36d1ee82df20abdbd03dc4acd91c72f94c",
+     "trace": "b0405cd7f4bf053ea07cc17983f889e8698eadd850a82df1579261d8bd4d93a4",
+     "inputs": "dd47b93feb6db6ef646ba8e2e048c85fceeef2a0b9734d5410e76e66728a2e80",
+     "helper": null
+    },
+    "fast": {
+     "report": "49d25856c6044115b6ea39ef25c65312fc4de30248faf9715350880e19931ea7",
+     "trace": "b0405cd7f4bf053ea07cc17983f889e8698eadd850a82df1579261d8bd4d93a4",
+     "inputs": "dd47b93feb6db6ef646ba8e2e048c85fceeef2a0b9734d5410e76e66728a2e80",
+     "helper": "d9a6c973cec319cd893bb98a859af4d9618578bbe49f2c0d4e873a3e4081e7da"
+    }
+   },
+   "trace": {
+    "sha": "b0405cd7f4bf053ea07cc17983f889e8698eadd850a82df1579261d8bd4d93a4",
+    "frames": 3479,
+    "count": 117,
+    "opening": [
+     "10007",
+     "20040",
+     "16016"
+    ]
+   },
+   "accepted": [
+    {
+     "step": 0,
+     "plannedFrame": 357,
+     "inputFrame": 357,
+     "actual": {
+      "frame": "359",
+      "characterId": "10007",
+      "cost": 4.0,
+      "level": 5
+     }
+    }
+   ],
+   "end": "AllNearlyDead",
+   "damage": "24910",
+   "completed": true,
+   "source": {
+    "bv": "BV1NqYQzRETc",
+    "page": 1,
+    "record": "2fbe7676115db3b51aa1ce4e114138d9a86b6ca31943d050ea141badebe87a5d",
+    "observations": [
+     [
+      "10007",
+      "5.0014753341674805"
+     ]
+    ],
+    "trace": "b0405cd7f4bf053ea07cc17983f889e8698eadd850a82df1579261d8bd4d93a4"
+   }
+  },
+  {
+   "stage": "2073407",
+   "group": "HOD_Indoor_ElasticArmor",
+   "difficulty": {
+    "value": 6,
+    "label": "Torment"
+   },
+   "fixture": "ae1bdc2a07eb435c6aee9d229d4992f9bf96dec7d23105f563356ff061a05f8b",
+   "plan": {
+    "schemaVersion": 1,
+    "stageId": "2073407",
+    "requireWin": false,
+    "timeoutMs": 600000,
+    "steps": [
+     {
+      "atFrame": 372,
+      "latestFrame": 432,
+      "card": {
+       "characterId": "10007"
+      },
+      "nativeInput": {
+       "InputPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuidePosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuideDirection": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "AutoTargeting": true,
+       "IsAutoUse": false,
+       "IsIgnoreCoolTime": false,
+       "IsEmpty": false,
+       "SelectTargets": null
+      }
+     }
+    ]
+   },
+   "runs": {
+    "native": {
+     "report": "c8173710c5de1655b9da11446d86b9d3f34f64c58d4a4082053005765b2945e0",
+     "trace": "17caf2e68a5e0b3d5a6e5620c3723b2171029d48396a52786570c6ad41be5f99",
+     "inputs": "e34b5f49b8d0f12acb2e7677953f8eab47b4bd32422bfbb7220c80ab4abbf58f",
+     "helper": null
+    },
+    "fast": {
+     "report": "8aca13c556e4452198aeab72aa5473b9cd90ed41e1f37466a26b4f121bde49af",
+     "trace": "17caf2e68a5e0b3d5a6e5620c3723b2171029d48396a52786570c6ad41be5f99",
+     "inputs": "e34b5f49b8d0f12acb2e7677953f8eab47b4bd32422bfbb7220c80ab4abbf58f",
+     "helper": "d9a6c973cec319cd893bb98a859af4d9618578bbe49f2c0d4e873a3e4081e7da"
+    }
+   },
+   "trace": {
+    "sha": "17caf2e68a5e0b3d5a6e5620c3723b2171029d48396a52786570c6ad41be5f99",
+    "frames": 3824,
+    "count": 129,
+    "opening": [
+     "10007",
+     "20040",
+     "16016"
+    ]
+   },
+   "accepted": [
+    {
+     "step": 0,
+     "plannedFrame": 372,
+     "inputFrame": 372,
+     "actual": {
+      "frame": "374",
+      "characterId": "10007",
+      "cost": 4.0,
+      "level": 5
+     }
+    }
+   ],
+   "end": "AllNearlyDead",
+   "damage": "26390",
+   "completed": true,
+   "source": {
+    "bv": "BV1NqYQzRETc",
+    "page": 1,
+    "record": "d456d48b21fbaf93d1626f610928e9f242beae2205d3a04c8850bb23f5945ec3",
+    "observations": [
+     [
+      "10007",
+      "5.011298656463623"
+     ]
+    ],
+    "trace": "17caf2e68a5e0b3d5a6e5620c3723b2171029d48396a52786570c6ad41be5f99"
+   }
+  },
+  {
+   "stage": "1007",
+   "group": "Binah_Street",
+   "difficulty": {
+    "value": 6,
+    "label": "Torment"
+   },
+   "fixture": "b1121429a7e90103f04faffc4c25f1d5796dbf04e3cd2568422de35819aeb83a",
+   "plan": {
+    "schemaVersion": 1,
+    "stageId": "1007",
+    "requireWin": false,
+    "timeoutMs": 600000,
+    "steps": [
+     {
+      "atFrame": 268,
+      "latestFrame": 328,
+      "card": {
+       "characterId": "20027"
+      },
+      "nativeInput": {
+       "InputPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuidePosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuideDirection": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "AutoTargeting": true,
+       "IsAutoUse": false,
+       "IsIgnoreCoolTime": false,
+       "IsEmpty": false,
+       "SelectTargets": null
+      }
+     }
+    ]
+   },
+   "runs": {
+    "native": {
+     "report": "a8fdbb98d6459130c84502e0440c9f364563e14dc002b9e12e555da6d61f9793",
+     "trace": "06457946e6fbbd3aa168afce96d891a12988682834209c451d5e9dc079aeac2f",
+     "inputs": "5bebc3e4b448c34195e3b423a5be02358d58c305a1e10ede2575421404e9128a",
+     "helper": null
+    },
+    "fast": {
+     "report": "48211cdab8d27486ac991baed5634516c833afc66183569a2e8d11703e6e3000",
+     "trace": "06457946e6fbbd3aa168afce96d891a12988682834209c451d5e9dc079aeac2f",
+     "inputs": "5bebc3e4b448c34195e3b423a5be02358d58c305a1e10ede2575421404e9128a",
+     "helper": "d9a6c973cec319cd893bb98a859af4d9618578bbe49f2c0d4e873a3e4081e7da"
+    }
+   },
+   "trace": {
+    "sha": "06457946e6fbbd3aa168afce96d891a12988682834209c451d5e9dc079aeac2f",
+    "frames": 1550,
+    "count": 53,
+    "opening": [
+     "20027",
+     "10007",
+     "20040"
+    ]
+   },
+   "accepted": [
+    {
+     "step": 0,
+     "plannedFrame": 268,
+     "inputFrame": 268,
+     "actual": {
+      "frame": "269",
+      "characterId": "20027",
+      "cost": 3.0,
+      "level": 5
+     }
+    }
+   ],
+   "end": "AllNearlyDead",
+   "damage": "540932",
+   "completed": true,
+   "source": {
+    "bv": "BV1k4AczeEoG",
+    "page": 1,
+    "record": "fa7d3d756a6baf267e3708ed5d752d042f5dfd20523bd6a6739aecd26e884a06",
+    "observations": [
+     [
+      "20027",
+      "3.5027167797088623"
+     ]
+    ],
+    "trace": "06457946e6fbbd3aa168afce96d891a12988682834209c451d5e9dc079aeac2f",
+    "frame": 163,
+    "battle_time": "02:56.633",
+    "video_sha256": "bedff7cf2833eb99f1e93e345df23e32149a7063fd2cd43baca78c0c9d63610b"
+   }
+  },
+  {
+   "stage": "124",
+   "group": "EN0008",
+   "difficulty": 124,
+   "fixture": "a82b0093223948d9a94b0c51393dd0ab6bc0090c0f6ffd1b0600fe5781f1191c",
+   "plan": {
+    "schemaVersion": 1,
+    "stageId": "124",
+    "requireWin": false,
+    "timeoutMs": 600000,
+    "steps": [
+     {
+      "atFrame": 196,
+      "latestFrame": 256,
+      "card": {
+       "characterId": "20027"
+      },
+      "nativeInput": {
+       "InputPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuidePosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "GuideDirection": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "AutoTargeting": true,
+       "IsAutoUse": false,
+       "IsIgnoreCoolTime": false,
+       "IsEmpty": false,
+       "SelectTargets": null
+      }
+     }
+    ]
+   },
+   "runs": {
+    "native": {
+     "report": "f8ee27fd506cda1c818654b3d2a259c5e2130c025f7e2423ec8ad34c24d4f0df",
+     "trace": "afa3e7fb10221f56f5ce6b1fdf0750382be8f74c8893c600a50d56d9b8d81487",
+     "inputs": "11d41c82c93d14fbe3504d372b86b21d12e68f85ce43242771930f407884d1b0",
+     "helper": null
+    },
+    "fast": {
+     "report": "c75812acec392268b8e80ac688252d4a6e514c78214ba6a60ee79416aafe5362",
+     "trace": "afa3e7fb10221f56f5ce6b1fdf0750382be8f74c8893c600a50d56d9b8d81487",
+     "inputs": "11d41c82c93d14fbe3504d372b86b21d12e68f85ce43242771930f407884d1b0",
+     "helper": "d9a6c973cec319cd893bb98a859af4d9618578bbe49f2c0d4e873a3e4081e7da"
+    }
+   },
+   "trace": {
+    "sha": "afa3e7fb10221f56f5ce6b1fdf0750382be8f74c8893c600a50d56d9b8d81487",
+    "frames": 2603,
+    "count": 88,
+    "opening": [
+     "20027",
+     "20040",
+     "10105",
+     "16016",
+     "10106"
+    ]
+   },
+   "accepted": [
+    {
+     "step": 0,
+     "plannedFrame": 196,
+     "inputFrame": 196,
+     "actual": {
+      "frame": "197",
+      "characterId": "20027",
+      "cost": 3.0,
+      "level": 5
+     }
+    }
+   ],
+   "end": "AllNearlyDead",
+   "damage": "620849",
+   "completed": true,
+   "source": {
+    "bv": "BV1CryczuECT",
+    "page": 1,
+    "record": "f34d6366992245d2800333e0aec86fb8d540852ab8a47c5b598f678a844e206f",
+    "observations": [
+     [
+      "20027",
+      "3.817064046859741"
+     ]
+    ],
+    "trace": "afa3e7fb10221f56f5ce6b1fdf0750382be8f74c8893c600a50d56d9b8d81487",
+    "frame": 343,
+    "battle_time": "04:13.467",
+    "video_sha256": "f7550e2d3c53762480f424ad16285b64350766647bc698cb4e6b88216c84eafd"
+   }
+  }
+ ],
+ "failed": [
+  {
+   "stage": "1131408",
+   "exit_hex": "0xe06d7363",
+   "timeout": false
+  },
+  {
+   "stage": "68",
+   "exit_hex": "0xe06d7363",
+   "timeout": false
+  },
+  {
+   "stage": "2073407",
+   "exit_hex": "0xe06d7363",
+   "timeout": false
+  }
+ ],
+ "prefix": {
+  "stage": "1131408",
+  "group": "EN0013",
+  "difficulty": {
+   "value": 7,
+   "label": "Lunatic"
+  },
+  "fixture": "954c99436c69c82e8c1ef5fc5232a23d0b318454f1f82769eb11f54caeef8953",
+  "plan": {
+   "schemaVersion": 1,
+   "stageId": "1131408",
+   "requireWin": false,
+   "timeoutMs": 600000,
+   "steps": [
+    {
+     "atFrame": 274,
+     "latestFrame": 334,
+     "card": {
+      "characterId": "16016"
+     },
+     "nativeInput": {
+      "InputPosition": {
+       "x": 0.0,
+       "y": 0.0,
+       "z": 0.0
+      },
+      "GuidePosition": {
+       "x": 0.0,
+       "y": 0.0,
+       "z": 0.0
+      },
+      "GuideDirection": {
+       "x": 0.0,
+       "y": 0.0,
+       "z": 0.0
+      },
+      "AutoTargeting": true,
+      "IsAutoUse": false,
+      "IsIgnoreCoolTime": false,
+      "IsEmpty": false,
+      "SelectTargets": null
+     }
+    }
+   ]
+  },
+  "runs": {
+   "native": {
+    "report": "2720cee8988cbdf64b53a51e7082dfbd293507eef225ea251df3ad912ba75145",
+    "trace": "0b4c6ec4b92a0e775e45fbd2579808cf21b1b068d2ac5191bccd87f696b73ac9",
+    "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+    "helper": null
+   },
+   "fast": {
+    "report": "de5f6029bc8cb95bf832338b41dfe8478386307539c4ab11b9d5ab5c4c6b3a84",
+    "trace": "0b4c6ec4b92a0e775e45fbd2579808cf21b1b068d2ac5191bccd87f696b73ac9",
+    "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+    "helper": "d9a6c973cec319cd893bb98a859af4d9618578bbe49f2c0d4e873a3e4081e7da"
+   }
+  },
+  "trace": {
+   "sha": "0b4c6ec4b92a0e775e45fbd2579808cf21b1b068d2ac5191bccd87f696b73ac9",
+   "frames": 300,
+   "count": 11,
+   "opening": [
+    "10007",
+    "20040",
+    "16016"
+   ]
+  },
+  "accepted": [
+   {
+    "step": 0,
+    "plannedFrame": 274,
+    "inputFrame": 274,
+    "actual": {
+     "frame": "276",
+     "characterId": "16016",
+     "cost": 2.0,
+     "level": 5
+    }
+   }
+  ],
+  "end": "None",
+  "damage": "109",
+  "completed": false
+ },
+ "computed": {
+  "groups": 28,
+  "completed": 27,
+  "mode_totals": {
+   "eliminate": 11,
+   "multifloor": 3,
+   "raid": 13
+  },
+  "partial": [
+   "raid",
+   "EN0013"
+  ],
+  "video_groups": 6,
+  "video_casts": 8,
+  "full_pairs": 31,
+  "full_checkpoints": 2195
+ }
+}

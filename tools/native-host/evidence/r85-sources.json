@@ -1,0 +1,81 @@
+{
+ "BV17GyWBBEb4": {
+  "page": 1,
+  "cid": 33507246223,
+  "seconds": 1057,
+  "desc_sha256": "2815a6cac00cfaa6ad9406804897d5c679c7e845f22ba2e490ad126b8142a990",
+  "source": "description",
+  "cues": [
+   [
+    "10105",
+    3.6
+   ],
+   [
+    "20027",
+    9.9
+   ],
+   [
+    "20040",
+    9.9
+   ]
+  ]
+ },
+ "BV1NqYQzRETc": {
+  "page": 1,
+  "cid": 31845909108,
+  "seconds": 568,
+  "desc_sha256": "033a2ac3fdea03a98f0c109adb247bcf6ad30be122d2a1004764f7f4e7ec5007",
+  "source": "description",
+  "cues": [
+   [
+    "10007",
+    5.0
+   ]
+  ]
+ },
+ "BV1MQSvBuEKJ": {
+  "page": 1,
+  "cid": 34389166098,
+  "seconds": 164,
+  "desc_sha256": "d3e20784c3a6a2fe4340391050e57d812c735630cf0a4cc73c743340e4fa5160",
+  "source": "description",
+  "cues": [
+   [
+    "20027",
+    5.0
+   ]
+  ]
+ },
+ "BV1k4AczeEoG": {
+  "page": 1,
+  "cid": 36862099652,
+  "seconds": 263,
+  "desc_sha256": "222043f85501b6d3d4b0b0bc7493e611e16320eb17aac2c8e36570c933eff83f",
+  "source": "machine_reading",
+  "frame": 163,
+  "video_sha256": "bedff7cf2833eb99f1e93e345df23e32149a7063fd2cd43baca78c0c9d63610b",
+  "battle_time": "02:56.633",
+  "cues": [
+   [
+    "20027",
+    3.5
+   ]
+  ]
+ },
+ "BV1CryczuECT": {
+  "page": 1,
+  "cid": 44385832955,
+  "seconds": 420,
+  "desc_sha256": "923db59cd27d2eb95234ad6d2fc25f908ad9b7601c388fdef977b8e59c826468",
+  "source": "machine_reading",
+  "frame": 343,
+  "video_sha256": "f7550e2d3c53762480f424ad16285b64350766647bc698cb4e6b88216c84eafd",
+  "battle_time": "04:13.467",
+  "cues": [
+   [
+    "20027",
+    3.8
+   ]
+  ]
+ }
+}
