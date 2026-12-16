@@ -1,0 +1,119 @@
+[
+ {
+  "warm": false,
+  "normal": {
+   "total": 1956132,
+   "trace": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+   "sha256": "4c92e6db5f0cf6410bcd3872f4804ff518c8cd5b3208d3ab1aba2607d676ec92",
+   "stopwatch": 72966,
+   "events": {
+    "calls": 9088,
+    "hits": 9072,
+    "fills": 16,
+    "bypass": 0,
+    "checked": 0,
+    "mismatches": 0,
+    "trace": 16672170540797655715,
+    "mode": "full",
+    "shadow": false
+   },
+   "filters": "f16a24e0183cbf1227011f07da1f8862dba7870b8ce1e763a5738e976a817510"
+  },
+  "census": {
+   "total": 1674576,
+   "trace": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+   "sha256": "c0e91aea05289cd56bb9fdad9a41234de61ca71dd74c95a9a49c19f217c93013",
+   "stopwatch": 1,
+   "events": {
+    "calls": 9088,
+    "hits": 9071,
+    "fills": 17,
+    "bypass": 0,
+    "checked": 0,
+    "mismatches": 0,
+    "trace": 16672170540797655715,
+    "mode": "full",
+    "shadow": false
+   },
+   "filters": "5b4bcf360061d726c06e6e03720e4d234efbb697c4b68a131fc204187989548b"
+  }
+ },
+ {
+  "warm": true,
+  "normal": {
+   "total": 1932114,
+   "trace": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+   "sha256": "9f0f17cae1ec9431a56d4bf6dfeb0dd37834c7f8c45bc96571223499b1c312f9",
+   "stopwatch": 72966,
+   "events": {
+    "calls": 9088,
+    "hits": 9072,
+    "fills": 16,
+    "bypass": 0,
+    "checked": 0,
+    "mismatches": 0,
+    "trace": 16672170540797655715,
+    "mode": "full",
+    "shadow": false
+   },
+   "filters": "f16a24e0183cbf1227011f07da1f8862dba7870b8ce1e763a5738e976a817510"
+  },
+  "census": {
+   "total": 1650557,
+   "trace": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+   "sha256": "568485b3e4a7782c4701736b03565e46da766d481ea449778da6f8a4312caadf",
+   "stopwatch": 0,
+   "events": {
+    "calls": 9088,
+    "hits": 9071,
+    "fills": 17,
+    "bypass": 0,
+    "checked": 0,
+    "mismatches": 0,
+    "trace": 16672170540797655715,
+    "mode": "full",
+    "shadow": false
+   },
+   "filters": "5b4bcf360061d726c06e6e03720e4d234efbb697c4b68a131fc204187989548b"
+  }
+ },
+ {
+  "warm": true,
+  "normal": {
+   "total": 1932114,
+   "trace": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+   "sha256": "9f0f17cae1ec9431a56d4bf6dfeb0dd37834c7f8c45bc96571223499b1c312f9",
+   "stopwatch": 72966,
+   "events": {
+    "calls": 9088,
+    "hits": 9072,
+    "fills": 16,
+    "bypass": 0,
+    "checked": 0,
+    "mismatches": 0,
+    "trace": 16672170540797655715,
+    "mode": "full",
+    "shadow": false
+   },
+   "filters": "f16a24e0183cbf1227011f07da1f8862dba7870b8ce1e763a5738e976a817510"
+  },
+  "census": {
+   "total": 1650557,
+   "trace": "749e6be2a809994530feaa8def39db9c557181ebada6a1ec012188f7aa4518f5",
+   "sha256": "568485b3e4a7782c4701736b03565e46da766d481ea449778da6f8a4312caadf",
+   "stopwatch": 0,
+   "events": {
+    "calls": 9088,
+    "hits": 9071,
+    "fills": 17,
+    "bypass": 0,
+    "checked": 0,
+    "mismatches": 0,
+    "trace": 16672170540797655715,
+    "mode": "full",
+    "shadow": false
+   },
+   "filters": "5b4bcf360061d726c06e6e03720e4d234efbb697c4b68a131fc204187989548b"
+  }
+ }
+]
