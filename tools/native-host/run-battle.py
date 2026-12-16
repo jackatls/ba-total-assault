@@ -955,6 +955,13 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
         install_interface(runtime,runtime.dll._handle)
     if interface_sites:
         filters.lib.ba_reset73()
+    lists89 = None
+    if memo and hasattr(memo.lib, 'ba_bind89'):
+        if not reuse_data:
+            from native_lists_r89 import Lists
+            runtime.lists89 = Lists(runtime, args.game, memo)
+        lists89 = runtime.lists89
+        lists89.idle()
     round_root_mark = len(runtime.handles)
     if args.trace:
         host.emit(check='trace_ready', pid=os.getpid())
@@ -1224,6 +1231,7 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
                                        or bool(memo and memo.events and memo.events.shadow)
                                        or bool(memo and memo.queues and memo.queues.diagnostic)
                                        or bool(memo and memo.queries and memo.queries.diagnostic)
+                                       or bool(lists89 and lists89.trace)
                                        or bool(query_report and query_report['shadow'])
                                        or bool(template_report and template_report['shadow'])
                                        or bool(store88 and store88.trace)
@@ -1255,6 +1263,7 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
                   query_r51=query_report,
                   hash_r47=hash_report,
                   digest_r83=memo.event_report if memo else None,
+                  lists_r89=lists89.report() if lists89 else None,
                   remove_r84=removal_report,
                   keys_r85=skill_key_report,
                   entity_batch=batch_counts, store_r88=store88.report() if store88 else None,

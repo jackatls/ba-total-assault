@@ -129,6 +129,8 @@ class MarkWindow:
             self.data[0]=0
             if store:=getattr(self,'store88',None):
                 store.end()
+            if audit:=getattr(self,'audit89',None):
+                audit.flush()
             if not deferred:
                 self.enable()
 

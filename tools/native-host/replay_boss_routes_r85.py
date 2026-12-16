@@ -53,6 +53,8 @@ def replay(local,dest,arm,lib,kind,item,launch,*,steps=None,store=None):
     assert not r['timing_is_diagnostic'] and not r['reused_data']
     expected=None if arm=='native' else digest(lib)
     assert (r['hash_r47']['sha256'] if r['hash_r47'] else None)==expected
+    if arm=='lists':
+        assert r['lists_r89']==dict(sha256=expected,mode=2,diagnostic=False)
     if steps:
         assert r['steps_r54']==dict(sha256=digest(steps),diagnostic=False)
     if store:
