@@ -50,6 +50,10 @@ class Keys:
         self.sha=sha256(library)
         self.trace=getattr(lib,'ba_keys_counts66',None)
         entries=[(src,PRODUCERS[g],g==3,'ba_keys_'+KINDS[g]) for src,g in zip(SITES,GROUPS,strict=True)]
+        self.begin79=self.set_trace=None
+        if hasattr(lib,'ba_begin79'):
+            from native_sets_r79 import verify
+            entries.extend(verify(base,self))
         if self.trace:
             self.trace.argtypes,self.trace.restype=[C.POINTER(C.c_uint64)],None
             entries.extend((p+0xa2,scan,True,'ba_seen_'+k)
@@ -68,6 +72,9 @@ class Keys:
 
     def report(self):
         info=dict(sha256=self.sha,diagnostic=bool(self.trace))
+        if self.set_trace:
+            from native_sets_r79 import report
+            info.update(diagnostic=True,sets=report(self.set_trace))
         if self.trace:
             n=len(FIELDS)
             values=(C.c_uint64*(len(KINDS)*n))()

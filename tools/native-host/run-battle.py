@@ -680,7 +680,7 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
             stats_library(args.experimental_stats_r61)
             aura_library(args.experimental_aura_r62)
             layout_library(args.experimental_layout_r63)
-            keys_library(args.experimental_keys_r66)
+            keys_library(args.experimental_keys_r66,allow_set_probe=True)
     hash_path = getattr(args, 'experimental_hash_r47', None)
     hash_shadow = getattr(args, 'experimental_hash_shadow', False)
     memo = None
@@ -894,6 +894,8 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
             from native_keys_r66 import Keys
             runtime.keys66 = Keys(runtime, args.game, keys66_path)
         keys66 = runtime.keys66
+        if keys66.begin79 and keys66.begin79()!=1:
+            raise RuntimeError('R79 requires an idle R55 worker')
     elif getattr(runtime, 'keys66', None):
         raise ValueError('Restart worker before changing R66 profile')
     effect_constraints = getattr(args, 'experimental_effect_constraints', None)
@@ -1214,7 +1216,7 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
                                        or bool(aura62 and aura62.trace)
                                        or bool(iter64 and iter64.trace)
                                        or bool(conditions68 and conditions68.trace)
-                                       or bool(keys66 and keys66.trace)
+                                       or bool(keys66 and (keys66.trace or keys66.set_trace))
                                        or bool(layout63 and layout63.trace)
                                        or bool(steps_trace) or bool(steps_report and steps_report['diagnostic']),
                   reserve_r57=reserve.report() if reserve else None,

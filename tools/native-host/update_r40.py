@@ -113,12 +113,12 @@ def iter_library(path):
         raise ValueError('R64 requires the non-diagnostic reference-list library')
 
 
-def keys_library(path):
+def keys_library(path, *, allow_set_probe=False):
     lib = Path(path).resolve(strict=True) if path else None
     binary = lib.read_bytes() if lib else b''
     if (b'ba_bind_keys66' not in binary or not all(name in binary for name in
             (b'ba_keys_stat', b'ba_keys_dot', b'ba_keys_status', b'ba_keys_immune')) or
-            b'ba_keys_counts66' in binary):
+            b'ba_keys_counts66' in binary or (not allow_set_probe and b'ba_counts79' in binary)):
         raise ValueError('R66 requires the non-diagnostic effect-key library')
     return lib
 

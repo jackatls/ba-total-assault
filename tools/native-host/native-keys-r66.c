@@ -200,3 +200,7 @@ QUERY(stat,STAT)
 QUERY(dot,DOT)
 QUERY(status,STATUS)
 QUERY(immune,IMMUNE)
+
+#ifdef BA_SETS79
+#include "native-sets-r79.h"
+#endif
