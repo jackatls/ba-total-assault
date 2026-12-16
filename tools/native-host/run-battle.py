@@ -898,6 +898,17 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
             raise RuntimeError('R79 requires an idle R55 worker')
     elif getattr(runtime, 'keys66', None):
         raise ValueError('Restart worker before changing R66 profile')
+    static81 = getattr(args, 'experimental_static_r81', None)
+    if static81:
+        if not combined67 or not keys66:
+            raise ValueError('R81 requires combined67 with R79')
+        if not reuse_data:
+            from native_static_r81 import StaticReads
+            runtime.static81 = StaticReads(runtime, keys66, static81)
+        if runtime.static81.mode != static81:
+            raise ValueError('Restart before changing static getter mode')
+    elif getattr(runtime, 'static81', None):
+        raise ValueError('Restart before disabling static getter mode')
     effect_constraints = getattr(args, 'experimental_effect_constraints', None)
     if effect_constraints and not reuse_data:
         from native_effect_constraints import install_effect_constraints
@@ -1227,6 +1238,7 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
                   iter_r64=iter64.report() if iter64 else None,
                   conditions_r68=conditions68.report() if conditions68 else None,
                   keys_r66=keys66.report() if keys66 else None,
+                  static_r81=runtime.static81.report() if static81 else None,
                   layout_r63=layout63.report() if layout63 else None,
                   control_r60=control_reads.report() if control_reads else None,
                   marks_r55=marks.report(gc_window is not None) if marks else None,
@@ -1297,6 +1309,8 @@ if __name__ == '__main__':
                         help='Use checked live integer conditions with the standalone R67 profile')
     parser.add_argument('--experimental-combined-r67', action='store_true',
                         help='Joint standalone experiment with R47, R61, R62, R63 and R66 on control60')
+    parser.add_argument('--experimental-static-r81', choices=('inline','stack'),
+                        help='Use an inline full barrier for generic static reads on R79')
     parser.add_argument('--experimental-keys-r66', type=Path, metavar='DLL',
                         help='Use local key arguments for native scans in the standalone R60 window')
     parser.add_argument('--experimental-layout-r63', type=Path, metavar='PLAN',

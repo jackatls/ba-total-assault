@@ -36,6 +36,10 @@ def evaluate(job):
                               job.get('entity_batch'), job.get('passive_r40'),
                               job.get('query_r51'), job.get('reader_r49'), job.get('templates_r52'), job.get('steps_r54'), job.get('reserve_r57'),
                               job.get('filters_r58'), job.get('pools_r59'), job.get('stats_r61'), job.get('aura_r62'), job.get('layout_r63'), job.get('iter_r64'), job.get('keys_r66'), job.get('hash_r47'), job.get('conditions_r68'))
+    if job.get('static_r81'):
+        if job['update_profile']!='combined67' or job['static_r81'] not in ('stack','inline'):
+            raise ValueError('R81 requires combined67 with R79')
+        settings['experimental_static_r81']=job['static_r81']
     key = (str(Path(job['game']).resolve()), str(Path(job['data']).resolve()), tuple(settings.items()))
     if RUNTIME_KEY is not None and key != RUNTIME_KEY:
         raise RuntimeError('A persistent worker cannot change runtime, data or Update profile')
@@ -121,6 +125,7 @@ def main():
     parser.add_argument('--aura-r62',type=Path,help='Duplicate-only aura elimination on control60')
     parser.add_argument('--iter-r64',type=Path,help='Reference-list reads on control60')
     parser.add_argument('--keys-r66',type=Path,help='Effect-key scans on control60')
+    parser.add_argument('--static-r81',choices=('inline','stack'),help='Inline full read barrier on R79')
     parser.add_argument('--hash-r47',type=Path,help='Content hash library for combined67')
     parser.add_argument('--conditions-r68',type=Path,help='Live integer predicate helper for conditions68')
     parser.add_argument('--layout-r63',type=Path,help='Bulk constant table setup on control60')
@@ -141,6 +146,8 @@ def main():
     settings = search_options(args.update_profile, args.helpers, args.entity_batch, args.passive_r40,
                               args.query_r51, args.reader_r49, args.templates_r52, args.steps_r54, args.reserve_r57,
                               args.filters_r58, args.pools_r59, args.stats_r61, args.aura_r62, args.layout_r63, args.iter_r64, args.keys_r66, args.hash_r47, args.conditions_r68)
+    if args.static_r81 and args.update_profile!='combined67':
+        parser.error('R81 requires combined67 with R79')
     if settings and args.engine != 'native-direct':
         parser.error('Update profiles require native-direct')
     if args.method != 'batch' and (args.genomes or args.count < 256 or not 0 <= args.refine_budget <= args.count-256):
@@ -185,6 +192,7 @@ def main():
             aura_r62=str(args.aura_r62.resolve()) if args.aura_r62 else None,
             iter_r64=str(args.iter_r64.resolve()) if args.iter_r64 else None,
             keys_r66=str(args.keys_r66.resolve()) if args.keys_r66 else None,
+            static_r81=args.static_r81,
             hash_r47=str(args.hash_r47.resolve()) if args.hash_r47 else None,
             conditions_r68=str(args.conditions_r68.resolve()) if args.conditions_r68 else None,
             layout_r63=str(args.layout_r63.resolve()) if args.layout_r63 else None,

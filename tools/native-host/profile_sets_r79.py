@@ -14,9 +14,9 @@ GROUPS=dict(entities={'0x1403010'},effects={'0x1431e40'},passive={'0x12db220'},
             target={'0x131dee0'},set_queries={'0x5a92e80','0x5a9ec50'},timers={'0x15eb930','0x15ec420'})
 
 
-def run(root):
-    work=root/'second'
-    profile=work/'inputs79'
+def run(root,*,work=None,label='79'):
+    work=work or root/'second'
+    profile=work/('inputs'+label)
     profile.mkdir()
     command=read(work/'0-0-D.command.json')
     for arg,alias in (('passive-scan','passive2.dll'),('keys-r66','sets79.dll')):
@@ -32,15 +32,16 @@ def run(root):
     B['save'](profile/'series.json',dict(jobs=[job],order=['combined67']))
     B['save'](profile/'01-combined67.command.json',command)
     subprocess.run([sys.executable,'-B',HERE/'sample-cpu-r45.py','--baseline',profile,
-                    '--out',root/'cpu79','--zig',root.parent/'native-build-tools/ziglang/zig.exe',
+                    '--out',root/('cpu'+label),'--zig',root.parent/'native-build-tools/ziglang/zig.exe',
                     '--repeat','15','--paths','--cpu','8'],check=True)
 
 
-def gather(root):
-    dest=root/'cpu79'
+def gather(root,*,work=None,label='79',groups=None):
+    dest=root/('cpu'+label)
+    work=work or root/'second'
     summary=read(dest/'summary.json')
     assert summary['diagnostic'] and summary['cpu']==8 and summary['arm']=='combined67'
-    ref=read(root/'second/0-0-D/samples.json')[0]
+    ref=read(work/'0-0-D/samples.json')[0]
     raw=[]
     for j,r in enumerate(summary['per_run'],1):
         path=dest/'diag'/f'run-{j:03}'
@@ -52,7 +53,7 @@ def gather(root):
         counts=Counter()
         for mod,pc,stack,n in read(records):
             counts['total']+=n
-            for k,sites in GROUPS.items():
+            for k,sites in (groups or GROUPS).items():
                 if sites.intersection(stack): counts[k]+=n
             if mod in ('sets79.dll','passive2.dll','pools59.dll','filters58.dll'):
                 counts[mod]+=n
