@@ -14,12 +14,12 @@ GROUPS=dict(entities={'0x1403010'},effects={'0x1431e40'},passive={'0x12db220'},
             target={'0x131dee0'},set_queries={'0x5a92e80','0x5a9ec50'},timers={'0x15eb930','0x15ec420'})
 
 
-def run(root,*,work=None,label='79'):
+def run(root,*,work=None,label='79',aliases=()):
     work=work or root/'second'
     profile=work/('inputs'+label)
     profile.mkdir()
     command=read(work/'0-0-D.command.json')
-    for arg,alias in (('passive-scan','passive2.dll'),('keys-r66','sets79.dll')):
+    for arg,alias in (('passive-scan','passive2.dll'),('keys-r66','sets79.dll'),*aliases):
         pos=command.index('--experimental-'+arg)+1
         dest=profile/alias
         shutil.copyfile(command[pos],dest)

@@ -66,6 +66,10 @@ static inline void learn77(Byte *iter,Byte *methods,Byte *value,Byte *phase,Byte
     INC77(LEARN77);
 }
 
+#ifdef BA_MARKS86
+#include "native-marks-r86.h"
+#endif
+
 static inline bool advance77(Byte *entry,Byte *iter,Byte *current,const Timer77 *p) {
     if (word_at(iter,16)!=2 || current!=pointer_at(iter,64)) return false;
     Byte *del=pointer_at(iter,32), *owner=pointer_at(iter,40);
@@ -81,17 +85,33 @@ static inline bool advance77(Byte *entry,Byte *iter,Byte *current,const Timer77 
     HASH77(p->offset);
     HASH77(word_at(current,16));
     INC77(p->offset==24?FIRST77:SECOND77);
+#ifdef BA_MARKS86
+    bool repeated=marked86(iter+24);
+#ifdef BA_STEP_TRACE
+    repeated86+=repeated;
+#endif
+#endif
 #ifdef BA_TIMER_SHADOW
     /* Recompute the full R69 proof. Its shadow calls the real MoveNext
      * exactly once, including the native barrier and state transition. */
     if (!timer69(entry,iter,p->methods,current) || word_at(owner,p->offset)!=next ||
         word_at(entry,24)!=word_at(current,16)-1u) INC77(DIFFER77);
 #else
-    store_word(iter,16,UINT32_MAX);
-    store_word(owner,p->offset,next);
-    memcpy(iter+24,&current,sizeof current);
-    ((Barrier69)(image+0x461d50))(iter+24,current);
-    store_word(iter,16,2);
+#ifdef BA_MARKS86
+    /* No callback or GC in this prefix. Current already equals the value to
+     * publish, the counter cannot alias it, and state leaves and returns to
+     * 2 without observation. Only the owner and entry counters change. */
+    if (repeated) {
+        store_word(owner,p->offset,next);
+    } else
+#endif
+    {
+        store_word(iter,16,UINT32_MAX);
+        store_word(owner,p->offset,next);
+        memcpy(iter+24,&current,sizeof current);
+        ((Barrier69)(image+0x461d50))(iter+24,current);
+        store_word(iter,16,2);
+    }
     store_word(entry,24,word_at(current,16)-1u);
 #ifdef BA_STEP_TRACE
     TICK69(ATTEMPT69);
@@ -102,6 +122,10 @@ static inline bool advance77(Byte *entry,Byte *iter,Byte *current,const Timer77 
 #endif
     return true;
 }
+
+#ifdef BA_COLUMNS87
+#include "native-columns-r87.h"
+#endif
 
 /* The uninterrupted prefix has no calls into gameplay. The only call
  * allowed on a nonterminal increment is the existing runtime write barrier.
@@ -114,6 +138,12 @@ static inline int32_t chain77(Byte *manager,int32_t start,bool late,Byte *phase,
     if (!items || (uint32_t)start>=word_at(items,24)) return start;
     int32_t i=start;
     for (;i>=0;--i) {
+#ifdef BA_COLUMNS87
+        if (late && use86 && i>=WIDTH87-1 && block87(items,i,phase,wait)) {
+            i-=WIDTH87-1;
+            continue;
+        }
+#endif
         Byte *entry=pointer_at(items,32+8*(size_t)i);
         if (!entry) break;
         Byte *iter=pointer_at(entry,16);

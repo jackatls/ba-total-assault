@@ -17,7 +17,7 @@ def corpus(data):
     yield 'partial',data['prefix']
 
 
-def replay(local,dest,arm,lib,kind,item,launch):
+def replay(local,dest,arm,lib,kind,item,launch,*,steps=None):
     stage=item['stage']
     index=read(INDEX)
     row,=[r for mode in MODES for r in index[mode]['results'] if r['stageId']==stage]
@@ -37,6 +37,8 @@ def replay(local,dest,arm,lib,kind,item,launch):
     if kind=='partial': cmd+=['--max-updates',str(item['trace']['frames'])]
     if arm!='native':
         cmd[cmd.index('--experimental-hash-r47')+1]=str(lib)
+    if steps:
+        cmd[cmd.index('--experimental-steps-r54')+1]=str(steps)
     assert digest(Path(cmd[cmd.index('--fixture')+1]))==item['fixture']
     if launch and not dst.exists():
         try: RUN['execute'](cmd,dst)
@@ -49,6 +51,8 @@ def replay(local,dest,arm,lib,kind,item,launch):
     assert not r['timing_is_diagnostic'] and not r['reused_data']
     expected=None if arm=='native' else digest(lib)
     assert (r['hash_r47']['sha256'] if r['hash_r47'] else None)==expected
+    if steps:
+        assert r['steps_r54']==dict(sha256=digest(steps),diagnostic=False)
     assert r['completed']==item['completed'] and r['updates']==item['trace']['frames']
     assert r['casts']==item['accepted'] and digest(dst/'inputs.jsonl')==item['runs']['native']['inputs']
     assert r['final']['boss'].get('CurrentBattlePlayerDamage')==item['damage']

@@ -164,6 +164,8 @@ def series(data,prev,ref,pinned,timer,enabled,*,changed='pools_r59'):
             job=data['jobs'][i*4+j]
             assert job['passive']==ref['helpers']['A' if arm=='A' else 'C']
             steps=None if arm=='A' else timer
+            if changed=='steps_r54' and arm=='D':
+                steps=dict(sha256=data['lib'],diagnostic=False)
             filters=None if arm=='A' else enabled
             active={**pinned,changed:data['lib']} if arm=='D' else pinned
             rows=R67['validate_job'](job,i,j,arm,prev,active,steps=steps,filters=filters)

@@ -34,4 +34,20 @@ def report(lib):
     data=(C.c_uint64*len(FIELDS))()
     mode=fn(data,len(FIELDS))
     if mode not in (0,1): raise RuntimeError('Invalid chain observation mode')
-    return dict(shadow=bool(mode),counts=check(dict(zip(FIELDS,data,strict=True))))
+    result=dict(shadow=bool(mode),counts=check(dict(zip(FIELDS,data,strict=True))))
+    if hasattr(lib,'ba_repeated86'):
+        fn=lib.ba_repeated86
+        fn.argtypes,fn.restype=[],C.c_uint64
+        result['repeated86']=fn()
+        if result['repeated86']>result['counts']['late']:
+            raise RuntimeError('Excess timer mark count')
+    if hasattr(lib,'ba_blocks87'):
+        fn=lib.ba_blocks87
+        fn.argtypes,fn.restype=[C.POINTER(C.c_uint64),C.c_uint],C.c_int
+        data=(C.c_uint64*4)()
+        if not fn(data,4): raise RuntimeError('Missing R87 block observations')
+        attempts,aliases,terminal,blocks=data
+        if aliases+terminal+blocks>attempts or 4*blocks>result['repeated86']:
+            raise RuntimeError('Invalid R87 block counts')
+        result['columns87']=list(data)
+    return result
