@@ -37,7 +37,13 @@ class Stats:
             self.trace.argtypes,self.trace.restype=[C.POINTER(C.c_uint64)],None
         kernel=C.WinDLL('kernel32',use_last_error=True)
         page=allocate_near_image(kernel,base)
-        data=jump(C.cast(lib.ba_lookup61,P).value)
+        self.reads82=None
+        if hasattr(lib,'ba_lookup82'):
+            from native_reads_r82 import ReadSites
+            self.reads82=ReadSites(base,lib,runtime.mark_window)
+            data=self.reads82.trampolines(page,lib)
+        else:
+            data=jump(C.cast(lib.ba_lookup61,P).value)
         C.memmove(page,data,len(data))
         protect=kernel.VirtualProtect
         protect.argtypes,protect.restype=[P,C.c_size_t,C.c_uint32,C.POINTER(C.c_uint32)],C.c_int
@@ -46,8 +52,11 @@ class Stats:
         old=C.c_uint32()
         if not protect(page,4096,0x20,C.byref(old)) or not flush(P(-1),page,len(data)):
             raise C.WinError(C.get_last_error())
-        for site in SITES:
-            write_code(base+site,relative_call(base+site,page))
+        if self.reads82:
+            self.reads82.select('full')
+        else:
+            for site in SITES:
+                write_code(base+site,relative_call(base+site,page))
 
     def report(self):
         info=dict(sha256=self.sha,diagnostic=bool(self.trace))

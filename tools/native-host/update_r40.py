@@ -86,11 +86,11 @@ def pools_library(path):
     return lib
 
 
-def stats_library(path):
+def stats_library(path,*,allow_read_probe=False):
     lib = Path(path).resolve(strict=True) if path else None
     binary = lib.read_bytes() if lib else b''
     if (b'ba_bind_stats61' not in binary or b'ba_lookup61' not in binary or
-            b'ba_stat_counts61' in binary):
+            (b'ba_stat_counts61' in binary and not (allow_read_probe and b'ba_counts82' in binary))):
         raise ValueError('R61 requires the non-diagnostic stat lookup library')
     return lib
 

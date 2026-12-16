@@ -152,7 +152,7 @@ def verify(data):
     return result
 
 
-def series(data,prev,ref,pinned,timer,enabled):
+def series(data,prev,ref,pinned,timer,enabled,*,changed='pools_r59'):
     result=dict(processes=[],blocks=[])
     assert len(data['jobs'])==16
     warm=defaultdict(list)
@@ -165,7 +165,7 @@ def series(data,prev,ref,pinned,timer,enabled):
             assert job['passive']==ref['helpers']['A' if arm=='A' else 'C']
             steps=None if arm=='A' else timer
             filters=None if arm=='A' else enabled
-            active=dict(pinned,pools_r59=data['lib']) if arm=='D' else pinned
+            active={**pinned,changed:data['lib']} if arm=='D' else pinned
             rows=R67['validate_job'](job,i,j,arm,prev,active,steps=steps,filters=filters)
             cold[arm].append(rows[0]['total_ms'])
             warm[arm].extend(rows[1:])

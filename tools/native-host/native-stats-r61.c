@@ -1,4 +1,4 @@
-/* Live StatType -> Int64 lookup for two standalone battle reads.
+/* Live StatType -> Int64 lookup for the standalone battle worker.
  * No entry, bucket, value or battle object survives a call. */
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -75,7 +75,7 @@ static bool ready(Ref method) {
 /* Caller owns a live Dictionary<FlatData.StatType,System.Int64>.
  * The default hash reads all four key bytes then masks bit 31, while
  * EnumEqualityComparer still compares all 32 bits. No result memoization. */
-static inline int lookup(Ref map,uint32_t key,uint64_t *out) {
+static __attribute__((always_inline)) inline int find_stat(Ref map,uint32_t key,uint64_t *out,bool stack) {
     if (ptr(map,0x30)) { COUNT(custom); return -1; }
     Ref buckets=ptr(map,0x10);
     if (!buckets) { *out=0; return 0; }
@@ -90,6 +90,16 @@ static inline int lookup(Ref map,uint32_t key,uint64_t *out) {
         if (word(row,0)==hash) {
             /* Preserve the original default comparer publication fence. */
             Ref comparer=ptr(static_fields,0);
+#ifdef BA_STATS_R82
+            if (stack) {
+                /* The same ordinary-memory ordering as the R81 static load.
+                 * Keep the operand invocation-local. No shared lock word. */
+                uint32_t scratch=0;
+                __asm__ volatile("lock orl $0,%0":"+m"(scratch)::"cc","memory");
+            } else
+#else
+            (void)stack;
+#endif
             _mm_mfence();
             if (!comparer || ptr(comparer,0)!=comparer_type) return -1;
             if (word(row,8)==key) {
@@ -105,6 +115,29 @@ static inline int lookup(Ref map,uint32_t key,uint64_t *out) {
     return 0;
 }
 
+#if defined(BA_STATS_R82) && defined(BA_STATS_SHADOW)
+typedef struct { uint64_t site,reads,hits,order; } Site82;
+static Site82 sites82[16];
+API void ba_counts82(Site82 *out) {
+    memcpy(out,sites82,sizeof(sites82));
+    memset(sites82,0,sizeof(sites82));
+}
+static void count82(uintptr_t site,uint32_t key,int hit,uint64_t value) {
+    for (size_t i=0;i<16;++i) {
+        Site82 *s=sites82+i;
+        if (!s->site) s->site=site;
+        if (s->site!=site) continue;
+        ++s->reads;
+        s->hits+=hit;
+        s->order=(s->order^key)*UINT64_C(1099511628211);
+        s->order=(s->order^hit)*UINT64_C(1099511628211);
+        s->order=(s->order^value)*UINT64_C(1099511628211);
+        return;
+    }
+    COUNT(mismatches);
+}
+#endif
+
 API int ba_bind_stats61(Ref base) {
     if (!base || owner) return 0;
     image=base;
@@ -113,7 +146,8 @@ API int ba_bind_stats61(Ref base) {
     return 1;
 }
 
-API unsigned char ba_lookup61(Ref map,uint32_t key,uint64_t *out,Ref method) {
+static __attribute__((always_inline)) inline unsigned char query(Ref map,uint32_t key,uint64_t *out,
+                                                                 Ref method,bool stack) {
     if (owner!=GetCurrentThreadId()) return original(map,key,out,method);
     COUNT(calls);
     if (!method61 || method61!=method || !map || !out) {
@@ -123,7 +157,7 @@ API unsigned char ba_lookup61(Ref map,uint32_t key,uint64_t *out,Ref method) {
         return hit;
     }
     uint64_t value;
-    int hit=lookup(map,key,&value);
+    int hit=find_stat(map,key,&value,stack);
     if (hit<0) {
 #ifdef BA_STATS_SHADOW
         if (!ptr(map,0x30)) COUNT(layout);
@@ -135,9 +169,21 @@ API unsigned char ba_lookup61(Ref map,uint32_t key,uint64_t *out,Ref method) {
 #ifdef BA_STATS_SHADOW
     unsigned char ref=original(map,key,out,method);
     if (hit!=ref || *out!=value) COUNT(mismatches);
+#ifdef BA_STATS_R82
+    count82((uintptr_t)__builtin_return_address(0)-(uintptr_t)image-5,key,hit,value);
+#endif
     return ref;
 #else
     *out=value;
     return (unsigned char)hit;
 #endif
 }
+
+API unsigned char ba_lookup61(Ref map,uint32_t key,uint64_t *out,Ref method) {
+    return query(map,key,out,method,false);
+}
+#ifdef BA_STATS_R82
+API unsigned char ba_lookup82(Ref map,uint32_t key,uint64_t *out,Ref method) {
+    return query(map,key,out,method,true);
+}
+#endif

@@ -1,6 +1,13 @@
 /* Boundary coverage for the live StatType lookup. No battle timing. */
 #define BA_STATS_SHADOW
 #include "native-stats-r61.c"
+static int lookup(Ref map,uint32_t key,uint64_t *out) {
+#ifdef BA_STATS_R82
+    return find_stat(map,key,out,true);
+#else
+    return find_stat(map,key,out,false);
+#endif
+}
 #undef NDEBUG
 #include <assert.h>
 #include <stdio.h>

@@ -677,7 +677,7 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
                 or args.experimental_iter_r64 or args.experimental_templates_r52):
             raise ValueError('R67 requires the complete standalone combined profile')
         if not reuse_data:
-            stats_library(args.experimental_stats_r61)
+            stats_library(args.experimental_stats_r61,allow_read_probe=True)
             aura_library(args.experimental_aura_r62)
             layout_library(args.experimental_layout_r63)
             keys_library(args.experimental_keys_r66,allow_set_probe=True)
@@ -1234,6 +1234,7 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
                   filters_r58=filters.report() if filters else None,
                   pools_r59=pools.report() if pools else None,
                   stats_r61=stats61.report() if stats61 else None,
+                  reads_r82=stats61.reads82.report() if stats61 and stats61.reads82 else None,
                   aura_r62=aura62.report() if aura62 else None,
                   iter_r64=iter64.report() if iter64 else None,
                   conditions_r68=conditions68.report() if conditions68 else None,
