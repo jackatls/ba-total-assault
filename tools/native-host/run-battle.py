@@ -1199,6 +1199,7 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
     # wrapper, Battle, and batch-context pointers must never be invoked again.
     roots_before_release = len(runtime.handles)
     released_battle_roots = runtime.release_since(round_root_mark) if args.release_battle_roots else 0
+    store88 = getattr(runtime, 'store88', None)
     batch_counts = None
     if counter_start is not None:
         batch_counts = {k: v - counter_start[k] for k, v in batch_counters(traversal_helper).items()}
@@ -1225,6 +1226,7 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
                                        or bool(memo and memo.queries and memo.queries.diagnostic)
                                        or bool(query_report and query_report['shadow'])
                                        or bool(template_report and template_report['shadow'])
+                                       or bool(store88 and store88.trace)
                                        or count_marks or bool(reserve and reserve.trace)
                                        or bool(filters and (filters.trace or filters.rosters or filters.due or filters.route or filters.interface or filters.passive or filters.target))
                                        or bool(pools and pools.trace)
@@ -1255,7 +1257,7 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
                   digest_r83=memo.event_report if memo else None,
                   remove_r84=removal_report,
                   keys_r85=skill_key_report,
-                  entity_batch=batch_counts,
+                  entity_batch=batch_counts, store_r88=store88.report() if store88 else None,
                   dirty_r45=(dict(sha256=dirty.sha, batches=dirty_batches, deferred=gc_window is not None)
                              if dirty else None),
                   native_roots=dict(retained=len(runtime.handles), released_observations=released_roots,

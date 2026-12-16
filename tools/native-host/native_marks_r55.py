@@ -127,6 +127,8 @@ class MarkWindow:
         finally:
             self.data[1]=0
             self.data[0]=0
+            if store:=getattr(self,'store88',None):
+                store.end()
             if not deferred:
                 self.enable()
 

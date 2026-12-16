@@ -41,6 +41,9 @@ def install_entity_traversal(runtime, game, library):
     bind = helper.ba_bind_entity_traversal
     bind.argtypes, bind.restype = [P], None
     bind(base)
+    if hasattr(helper,'ba_bind88'):
+        from native_store_r88 import Store
+        runtime.store88=Store(helper,runtime,base,sha256(library))
     kernel = C.WinDLL('kernel32', use_last_error=True)
     page = allocate_near_image(kernel, base)
     dispatch = jump(C.cast(helper.ba_entity_values, P).value)
@@ -65,6 +68,10 @@ def install_entity_traversal(runtime, game, library):
         code = restore + relative_branch(b'\xe9', address + len(restore), base + resume)
         C.memmove(address, code, len(code))
 
+    edits=[]
+    if hasattr(helper,'ba_bind88'):
+        from native_store_r88 import relays
+        edits=relays(helper,base,page)
     protect = kernel.VirtualProtect
     protect.argtypes, protect.restype = [P, C.c_size_t, C.c_uint32, C.POINTER(C.c_uint32)], C.c_int
     flush = kernel.FlushInstructionCache
@@ -77,5 +84,9 @@ def install_entity_traversal(runtime, game, library):
         address = base + rva
         branch = relative_branch(b'\x0f\x84', address + 8, page + index * 16)
         write_code(address, relative_call(address, dispatches[index - 1]) + b'\x48\x85\xc0' + branch)
+    if hasattr(helper,'ba_bind88'):
+        for addr,code in edits:
+            write_code(addr,code)
+        name='ordered_entity_store_r88'
     runtime.entity_traversal = helper
     return {'name': name, 'helper_sha256': sha256(library)}

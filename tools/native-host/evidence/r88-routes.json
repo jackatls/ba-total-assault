@@ -1,0 +1,824 @@
+[
+  {
+    "kind": "opening",
+    "stage": "8",
+    "arm": "store",
+    "lib": "bf1f2e19e7a08024e3161fa0364555870311d0ee46bc19a4a2e7174259c055dc",
+    "report": "23a17350e35c88dd2975f3c9b0ae3f18ec5db64373fc1b2f5b37e7abcd6a67bd",
+    "trace": "eb167b1fa70b8174e4a4baeedb1db781803ba6f362e2596eea22a14e691d5cf7",
+    "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+    "frames": 950,
+    "completed": true,
+    "accepted": [
+      {
+        "step": 0,
+        "plannedFrame": 274,
+        "inputFrame": 274,
+        "actual": {
+          "frame": "276",
+          "characterId": "16016",
+          "cost": 2.0,
+          "level": 5
+        }
+      }
+    ],
+    "store": "8a13fb44ab167d89038c46041a2a235b29265b5a8bb9d95ccd079e585b704653"
+  },
+  {
+    "kind": "opening",
+    "stage": "1017",
+    "arm": "store",
+    "lib": "bf1f2e19e7a08024e3161fa0364555870311d0ee46bc19a4a2e7174259c055dc",
+    "report": "dbf2d2e65cf8822b88ea09a4bf9670ab47771f35cad0a669f0f3906a7c241179",
+    "trace": "004df7b18f2a020cffc985b885ad6d2d79da3e04a3fb2ae06a9f8b0c4f277c1e",
+    "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+    "frames": 1171,
+    "completed": true,
+    "accepted": [
+      {
+        "step": 0,
+        "plannedFrame": 274,
+        "inputFrame": 274,
+        "actual": {
+          "frame": "276",
+          "characterId": "16016",
+          "cost": 2.0,
+          "level": 5
+        }
+      }
+    ],
+    "store": "8a13fb44ab167d89038c46041a2a235b29265b5a8bb9d95ccd079e585b704653"
+  },
+  {
+    "kind": "opening",
+    "stage": "88",
+    "arm": "store",
+    "lib": "bf1f2e19e7a08024e3161fa0364555870311d0ee46bc19a4a2e7174259c055dc",
+    "report": "95e8ca08123d5af2d6cb42bcdc61e596e895934544f33b2eb49e3e3edc9b1971",
+    "trace": "cd82df27e2c9a083f7e60e9f646cce5d9c7d7e89bbd417808aa1378bf7d5929a",
+    "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+    "frames": 2052,
+    "completed": true,
+    "accepted": [
+      {
+        "step": 0,
+        "plannedFrame": 274,
+        "inputFrame": 274,
+        "actual": {
+          "frame": "276",
+          "characterId": "16016",
+          "cost": 2.0,
+          "level": 5
+        }
+      }
+    ],
+    "store": "8a13fb44ab167d89038c46041a2a235b29265b5a8bb9d95ccd079e585b704653"
+  },
+  {
+    "kind": "opening",
+    "stage": "1111408",
+    "arm": "store",
+    "lib": "bf1f2e19e7a08024e3161fa0364555870311d0ee46bc19a4a2e7174259c055dc",
+    "report": "d17b220f7791082ef8d25823828c85226e8ee3b17c3dd8fe84db7041042da1cb",
+    "trace": "ab52198289436c8f5c623e87bb7ddaf64db1c857857b75ceef08b9fb2803f93f",
+    "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+    "frames": 3168,
+    "completed": true,
+    "accepted": [
+      {
+        "step": 0,
+        "plannedFrame": 274,
+        "inputFrame": 274,
+        "actual": {
+          "frame": "276",
+          "characterId": "16016",
+          "cost": 2.0,
+          "level": 5
+        }
+      }
+    ],
+    "store": "8a13fb44ab167d89038c46041a2a235b29265b5a8bb9d95ccd079e585b704653"
+  },
+  {
+    "kind": "opening",
+    "stage": "1122108",
+    "arm": "store",
+    "lib": "bf1f2e19e7a08024e3161fa0364555870311d0ee46bc19a4a2e7174259c055dc",
+    "report": "af2d3c02795587d563a4967de959ad196a4c62cf963ad57335fe0452ec0c07ff",
+    "trace": "f373987ed368077f32a8014b222f927b363760e54add22ed01b8ff698b3a0468",
+    "inputs": "698cf94226f888075df9c05b5139e12eebf7779120af88203c4c6a0ede400728",
+    "frames": 2903,
+    "completed": true,
+    "accepted": [
+      {
+        "step": 0,
+        "plannedFrame": 248,
+        "inputFrame": 248,
+        "actual": {
+          "frame": "250",
+          "characterId": "16016",
+          "cost": 2.0,
+          "level": 5
+        }
+      }
+    ],
+    "store": "8a13fb44ab167d89038c46041a2a235b29265b5a8bb9d95ccd079e585b704653"
+  },
+  {
+    "kind": "opening",
+    "stage": "1141308",
+    "arm": "store",
+    "lib": "bf1f2e19e7a08024e3161fa0364555870311d0ee46bc19a4a2e7174259c055dc",
+    "report": "d697fcfe1103af072505070571327a1d820fbd139e9cab0725b1a41d0354f5e8",
+    "trace": "ddf6770bb4a3500fa210be4557d3462412c3ec82fa811a2951ea1c80ca544fc2",
+    "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+    "frames": 554,
+    "completed": true,
+    "accepted": [
+      {
+        "step": 0,
+        "plannedFrame": 274,
+        "inputFrame": 274,
+        "actual": {
+          "frame": "276",
+          "characterId": "16016",
+          "cost": 2.0,
+          "level": 5
+        }
+      }
+    ],
+    "store": "8a13fb44ab167d89038c46041a2a235b29265b5a8bb9d95ccd079e585b704653"
+  },
+  {
+    "kind": "opening",
+    "stage": "78",
+    "arm": "store",
+    "lib": "bf1f2e19e7a08024e3161fa0364555870311d0ee46bc19a4a2e7174259c055dc",
+    "report": "9f5e5e3d9ee6f06b0a8cfa2532c96bb9f3ae65a9be92300b41de237cf27ddfb3",
+    "trace": "c4b3fb9d2b244b7e05062ff6de8b52a10272746a781d0bf905b343c4c89b7735",
+    "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+    "frames": 1072,
+    "completed": true,
+    "accepted": [
+      {
+        "step": 0,
+        "plannedFrame": 274,
+        "inputFrame": 274,
+        "actual": {
+          "frame": "276",
+          "characterId": "16016",
+          "cost": 2.0,
+          "level": 5
+        }
+      }
+    ],
+    "store": "8a13fb44ab167d89038c46041a2a235b29265b5a8bb9d95ccd079e585b704653"
+  },
+  {
+    "kind": "opening",
+    "stage": "1038",
+    "arm": "store",
+    "lib": "bf1f2e19e7a08024e3161fa0364555870311d0ee46bc19a4a2e7174259c055dc",
+    "report": "a4c24e38c188a3b576eb7d11bfed736c47f0f2ea906716f6aeb9aab08655d22a",
+    "trace": "b10f4a15074aab1caf66f35751883f9fc9543d369c683cad355d4e592f0c107c",
+    "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+    "frames": 2634,
+    "completed": true,
+    "accepted": [
+      {
+        "step": 0,
+        "plannedFrame": 274,
+        "inputFrame": 274,
+        "actual": {
+          "frame": "276",
+          "characterId": "16016",
+          "cost": 2.0,
+          "level": 5
+        }
+      }
+    ],
+    "store": "8a13fb44ab167d89038c46041a2a235b29265b5a8bb9d95ccd079e585b704653"
+  },
+  {
+    "kind": "opening",
+    "stage": "1102208",
+    "arm": "store",
+    "lib": "bf1f2e19e7a08024e3161fa0364555870311d0ee46bc19a4a2e7174259c055dc",
+    "report": "fde1fd53f91ebf17082219af6a6aabe173f40e4538ce6d748b9952e2873f948a",
+    "trace": "4ed87283bf74c663e7baaf3a62716c024ef2ac79933e6a62f0412b8a5158af9c",
+    "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+    "frames": 1132,
+    "completed": true,
+    "accepted": [
+      {
+        "step": 0,
+        "plannedFrame": 274,
+        "inputFrame": 274,
+        "actual": {
+          "frame": "276",
+          "characterId": "16016",
+          "cost": 2.0,
+          "level": 5
+        }
+      }
+    ],
+    "store": "8a13fb44ab167d89038c46041a2a235b29265b5a8bb9d95ccd079e585b704653"
+  },
+  {
+    "kind": "opening",
+    "stage": "1048",
+    "arm": "store",
+    "lib": "bf1f2e19e7a08024e3161fa0364555870311d0ee46bc19a4a2e7174259c055dc",
+    "report": "f2ad860b6f2d8e123fa927fa8306862924c667b3240d2e537a8d833de1d4e822",
+    "trace": "18d1c6d7811a35f9db8c110a952c33b80088c1bd70845db95aa1fb06c14a5641",
+    "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+    "frames": 1188,
+    "completed": true,
+    "accepted": [
+      {
+        "step": 0,
+        "plannedFrame": 274,
+        "inputFrame": 274,
+        "actual": {
+          "frame": "276",
+          "characterId": "16016",
+          "cost": 2.0,
+          "level": 5
+        }
+      }
+    ],
+    "store": "8a13fb44ab167d89038c46041a2a235b29265b5a8bb9d95ccd079e585b704653"
+  },
+  {
+    "kind": "opening",
+    "stage": "1058",
+    "arm": "store",
+    "lib": "bf1f2e19e7a08024e3161fa0364555870311d0ee46bc19a4a2e7174259c055dc",
+    "report": "297b0b37ceb1d77c9c58269486650798e4c03b146c8e9c41b872c1a673a709de",
+    "trace": "e64293333b346e8c86abaa592ff0a247ddb04cbea47ee2340769101905ea5a26",
+    "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+    "frames": 1666,
+    "completed": true,
+    "accepted": [
+      {
+        "step": 0,
+        "plannedFrame": 274,
+        "inputFrame": 274,
+        "actual": {
+          "frame": "276",
+          "characterId": "16016",
+          "cost": 2.0,
+          "level": 5
+        }
+      }
+    ],
+    "store": "8a13fb44ab167d89038c46041a2a235b29265b5a8bb9d95ccd079e585b704653"
+  },
+  {
+    "kind": "opening",
+    "stage": "27",
+    "arm": "store",
+    "lib": "bf1f2e19e7a08024e3161fa0364555870311d0ee46bc19a4a2e7174259c055dc",
+    "report": "a9d06d26acda0e4b5d20d186417742d3cb19a7889032e9846e3196212ffdff90",
+    "trace": "1a1ed079a42de5f89792f6bf3f8ac4a3ec71d995377555b9f749ff5806b87795",
+    "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+    "frames": 1721,
+    "completed": true,
+    "accepted": [
+      {
+        "step": 0,
+        "plannedFrame": 274,
+        "inputFrame": 274,
+        "actual": {
+          "frame": "276",
+          "characterId": "16016",
+          "cost": 2.0,
+          "level": 5
+        }
+      }
+    ],
+    "store": "8a13fb44ab167d89038c46041a2a235b29265b5a8bb9d95ccd079e585b704653"
+  },
+  {
+    "kind": "opening",
+    "stage": "2012407",
+    "arm": "store",
+    "lib": "bf1f2e19e7a08024e3161fa0364555870311d0ee46bc19a4a2e7174259c055dc",
+    "report": "ff603961091430f0c7e697c89b9d80aa8e2c8db466291d2554ddf8c1a4a1bd13",
+    "trace": "478b8154c7cd16f736b90288ae06c3cae627afc46ce9f62132e7c59067ac3303",
+    "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+    "frames": 1550,
+    "completed": true,
+    "accepted": [
+      {
+        "step": 0,
+        "plannedFrame": 274,
+        "inputFrame": 274,
+        "actual": {
+          "frame": "276",
+          "characterId": "16016",
+          "cost": 2.0,
+          "level": 5
+        }
+      }
+    ],
+    "store": "8a13fb44ab167d89038c46041a2a235b29265b5a8bb9d95ccd079e585b704653"
+  },
+  {
+    "kind": "opening",
+    "stage": "2032207",
+    "arm": "store",
+    "lib": "bf1f2e19e7a08024e3161fa0364555870311d0ee46bc19a4a2e7174259c055dc",
+    "report": "646c531529fa596589b6ca4d1104683f18f3d0e1a55adb4b247ad2d81ad9ebed",
+    "trace": "e6cf0a59bbeaf0cfea31364cb583bc71f7e37ef8b67166d4378e6fc9471c21b7",
+    "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+    "frames": 1171,
+    "completed": true,
+    "accepted": [
+      {
+        "step": 0,
+        "plannedFrame": 274,
+        "inputFrame": 274,
+        "actual": {
+          "frame": "276",
+          "characterId": "16016",
+          "cost": 2.0,
+          "level": 5
+        }
+      }
+    ],
+    "store": "8a13fb44ab167d89038c46041a2a235b29265b5a8bb9d95ccd079e585b704653"
+  },
+  {
+    "kind": "opening",
+    "stage": "2093207",
+    "arm": "store",
+    "lib": "bf1f2e19e7a08024e3161fa0364555870311d0ee46bc19a4a2e7174259c055dc",
+    "report": "58ca50699f03591cef5d4ad5bfbd44b061e03965a8fa0cdabbb50f85c45882bb",
+    "trace": "b27b6e006786bf044118f36a3ae9d6b99401498f77c732a5a321a636c58f67e7",
+    "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+    "frames": 2053,
+    "completed": true,
+    "accepted": [
+      {
+        "step": 0,
+        "plannedFrame": 274,
+        "inputFrame": 274,
+        "actual": {
+          "frame": "276",
+          "characterId": "16016",
+          "cost": 2.0,
+          "level": 5
+        }
+      }
+    ],
+    "store": "8a13fb44ab167d89038c46041a2a235b29265b5a8bb9d95ccd079e585b704653"
+  },
+  {
+    "kind": "opening",
+    "stage": "2111407",
+    "arm": "store",
+    "lib": "bf1f2e19e7a08024e3161fa0364555870311d0ee46bc19a4a2e7174259c055dc",
+    "report": "b333163d7680b3023d49663ca64cbe998a29cac96906b0454d837ecf18404b25",
+    "trace": "750664b62230e58041ccc78a04cbb9fcd2027e7451891d3b230fabc3f8d05c29",
+    "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+    "frames": 2684,
+    "completed": true,
+    "accepted": [
+      {
+        "step": 0,
+        "plannedFrame": 274,
+        "inputFrame": 274,
+        "actual": {
+          "frame": "276",
+          "characterId": "16016",
+          "cost": 2.0,
+          "level": 5
+        }
+      }
+    ],
+    "store": "8a13fb44ab167d89038c46041a2a235b29265b5a8bb9d95ccd079e585b704653"
+  },
+  {
+    "kind": "opening",
+    "stage": "2082107",
+    "arm": "store",
+    "lib": "bf1f2e19e7a08024e3161fa0364555870311d0ee46bc19a4a2e7174259c055dc",
+    "report": "1081248b5ca7ef6bcb7415495e6ac13b961de26ecb2e21ebb05ea051b1011be5",
+    "trace": "76092be881c0024b01071a45bb52f9b90bc64671d295273d9f094c942d0f144f",
+    "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+    "frames": 1881,
+    "completed": true,
+    "accepted": [
+      {
+        "step": 0,
+        "plannedFrame": 274,
+        "inputFrame": 274,
+        "actual": {
+          "frame": "276",
+          "characterId": "16016",
+          "cost": 2.0,
+          "level": 5
+        }
+      }
+    ],
+    "store": "8a13fb44ab167d89038c46041a2a235b29265b5a8bb9d95ccd079e585b704653"
+  },
+  {
+    "kind": "opening",
+    "stage": "2041407",
+    "arm": "store",
+    "lib": "bf1f2e19e7a08024e3161fa0364555870311d0ee46bc19a4a2e7174259c055dc",
+    "report": "642bd71d10cd093922d1e46af0a5c9b6d5ae6831faf6cb1599f2c1c02f9eb565",
+    "trace": "d58bb3dee5007ba56acf1cd78ca321036ad5061de9cc90210b8746d94ab04587",
+    "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+    "frames": 3235,
+    "completed": true,
+    "accepted": [
+      {
+        "step": 0,
+        "plannedFrame": 274,
+        "inputFrame": 274,
+        "actual": {
+          "frame": "276",
+          "characterId": "16016",
+          "cost": 2.0,
+          "level": 5
+        }
+      }
+    ],
+    "store": "8a13fb44ab167d89038c46041a2a235b29265b5a8bb9d95ccd079e585b704653"
+  },
+  {
+    "kind": "opening",
+    "stage": "2102407",
+    "arm": "store",
+    "lib": "bf1f2e19e7a08024e3161fa0364555870311d0ee46bc19a4a2e7174259c055dc",
+    "report": "22c739bbcf54c2dc7170722f7c73b44405cd115c1c4740bcd5206e68839be5c6",
+    "trace": "64d40e3f1eef98b939bb0f02aba7e930c2e481c0004254ed87530e1da0337790",
+    "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+    "frames": 1146,
+    "completed": true,
+    "accepted": [
+      {
+        "step": 0,
+        "plannedFrame": 274,
+        "inputFrame": 274,
+        "actual": {
+          "frame": "276",
+          "characterId": "16016",
+          "cost": 2.0,
+          "level": 5
+        }
+      }
+    ],
+    "store": "8a13fb44ab167d89038c46041a2a235b29265b5a8bb9d95ccd079e585b704653"
+  },
+  {
+    "kind": "opening",
+    "stage": "2052407",
+    "arm": "store",
+    "lib": "bf1f2e19e7a08024e3161fa0364555870311d0ee46bc19a4a2e7174259c055dc",
+    "report": "17c0a3a059a5042c8e64b4b5a4d5bf9dd4247c13da146539014957fcbe3e4a25",
+    "trace": "f1913901bc3ada423af145f34c08e8d3e0c2d689921ce67dc55e2c5c5985418e",
+    "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+    "frames": 1262,
+    "completed": true,
+    "accepted": [
+      {
+        "step": 0,
+        "plannedFrame": 274,
+        "inputFrame": 274,
+        "actual": {
+          "frame": "276",
+          "characterId": "16016",
+          "cost": 2.0,
+          "level": 5
+        }
+      }
+    ],
+    "store": "8a13fb44ab167d89038c46041a2a235b29265b5a8bb9d95ccd079e585b704653"
+  },
+  {
+    "kind": "opening",
+    "stage": "2062207",
+    "arm": "store",
+    "lib": "bf1f2e19e7a08024e3161fa0364555870311d0ee46bc19a4a2e7174259c055dc",
+    "report": "79805086dd12e142ea982767b733dc58f53fb23a073cf6768a8652b4abc0d4d5",
+    "trace": "4524e2266e1de122698b01510b774249a5d301f31082611c0adb274836fc150e",
+    "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+    "frames": 3745,
+    "completed": true,
+    "accepted": [
+      {
+        "step": 0,
+        "plannedFrame": 274,
+        "inputFrame": 274,
+        "actual": {
+          "frame": "276",
+          "characterId": "16016",
+          "cost": 2.0,
+          "level": 5
+        }
+      }
+    ],
+    "store": "8a13fb44ab167d89038c46041a2a235b29265b5a8bb9d95ccd079e585b704653"
+  },
+  {
+    "kind": "opening",
+    "stage": "2023407",
+    "arm": "store",
+    "lib": "bf1f2e19e7a08024e3161fa0364555870311d0ee46bc19a4a2e7174259c055dc",
+    "report": "107c526a36d58116129b6304ff6ed096544858c60b79141bceab97e0a3077e79",
+    "trace": "47a0e34a8577043d47d08bb8274ffd922fcf2939b27288e2928363bb592c4ad7",
+    "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+    "frames": 1721,
+    "completed": true,
+    "accepted": [
+      {
+        "step": 0,
+        "plannedFrame": 274,
+        "inputFrame": 274,
+        "actual": {
+          "frame": "276",
+          "characterId": "16016",
+          "cost": 2.0,
+          "level": 5
+        }
+      }
+    ],
+    "store": "8a13fb44ab167d89038c46041a2a235b29265b5a8bb9d95ccd079e585b704653"
+  },
+  {
+    "kind": "opening",
+    "stage": "124",
+    "arm": "store",
+    "lib": "bf1f2e19e7a08024e3161fa0364555870311d0ee46bc19a4a2e7174259c055dc",
+    "report": "83d7def000392747d743ef3052c41a1f09b38a83e8d1e0528c89a74a03227ad1",
+    "trace": "fd68d2895ae02bcede5952f886d1edc0827e5f2637db19aa437984494bbef0bd",
+    "inputs": "c115d41f4da9ecf385ce8abbb9c5a776dc42572aa8691ae8093d87b63b7d284d",
+    "frames": 2603,
+    "completed": true,
+    "accepted": [
+      {
+        "step": 0,
+        "plannedFrame": 189,
+        "inputFrame": 189,
+        "actual": {
+          "frame": "191",
+          "characterId": "16016",
+          "cost": 2.0,
+          "level": 5
+        }
+      }
+    ],
+    "store": "8a13fb44ab167d89038c46041a2a235b29265b5a8bb9d95ccd079e585b704653"
+  },
+  {
+    "kind": "opening",
+    "stage": "10124",
+    "arm": "store",
+    "lib": "bf1f2e19e7a08024e3161fa0364555870311d0ee46bc19a4a2e7174259c055dc",
+    "report": "4e49d9295c9226c27c66c57e1d1a12f2c211b405e0f0b3c0d3ed586fa7e9ee68",
+    "trace": "9494fb27d7d96caa006bb3041fdd8fe2c976a20e1924ee65db8f061deea4b42d",
+    "inputs": "c115d41f4da9ecf385ce8abbb9c5a776dc42572aa8691ae8093d87b63b7d284d",
+    "frames": 1308,
+    "completed": true,
+    "accepted": [
+      {
+        "step": 0,
+        "plannedFrame": 189,
+        "inputFrame": 189,
+        "actual": {
+          "frame": "191",
+          "characterId": "16016",
+          "cost": 2.0,
+          "level": 5
+        }
+      }
+    ],
+    "store": "8a13fb44ab167d89038c46041a2a235b29265b5a8bb9d95ccd079e585b704653"
+  },
+  {
+    "kind": "opening",
+    "stage": "30124",
+    "arm": "store",
+    "lib": "bf1f2e19e7a08024e3161fa0364555870311d0ee46bc19a4a2e7174259c055dc",
+    "report": "f3c1e3ccd859251180d5d7bae6bb9f65f20c3714a72dcc13db80bdebfd729468",
+    "trace": "9a4b0458b1b2d2ce92376c82e08f3e76e0c149080d3d87024f4ee7226045ada2",
+    "inputs": "c115d41f4da9ecf385ce8abbb9c5a776dc42572aa8691ae8093d87b63b7d284d",
+    "frames": 1624,
+    "completed": true,
+    "accepted": [
+      {
+        "step": 0,
+        "plannedFrame": 189,
+        "inputFrame": 189,
+        "actual": {
+          "frame": "191",
+          "characterId": "16016",
+          "cost": 2.0,
+          "level": 5
+        }
+      }
+    ],
+    "store": "8a13fb44ab167d89038c46041a2a235b29265b5a8bb9d95ccd079e585b704653"
+  },
+  {
+    "kind": "video",
+    "stage": "2041207",
+    "arm": "store",
+    "lib": "bf1f2e19e7a08024e3161fa0364555870311d0ee46bc19a4a2e7174259c055dc",
+    "report": "60a66513003897b1f5c8e365747ce765ed1cad4afeaf3c4c2f32c3e4f747c988",
+    "trace": "ab43970c0462bab099174e283e7744d1a65f6c6d4e287d0e389a70e05924579a",
+    "inputs": "849a019e1c836388b50cf6660bf37e13eb844229711f7f5c075c666caa0cb513",
+    "frames": 3992,
+    "completed": true,
+    "accepted": [
+      {
+        "step": 0,
+        "plannedFrame": 357,
+        "inputFrame": 357,
+        "actual": {
+          "frame": "358",
+          "characterId": "20027",
+          "cost": 3.0,
+          "level": 5
+        }
+      }
+    ],
+    "store": "8a13fb44ab167d89038c46041a2a235b29265b5a8bb9d95ccd079e585b704653"
+  },
+  {
+    "kind": "video",
+    "stage": "1122108",
+    "arm": "store",
+    "lib": "bf1f2e19e7a08024e3161fa0364555870311d0ee46bc19a4a2e7174259c055dc",
+    "report": "e69f3ecc9028a1d4e567ad2e17746ef0fc027d5353d8585d5518d8ef7e43e449",
+    "trace": "6948803861dd3e27a95029bad467c4fe430814d71caa253a3796cf09da5981f8",
+    "inputs": "f5acb7cbe505ccc320348821d4cba3314527f4b9f00e8101e7852dc277c93f10",
+    "frames": 2850,
+    "completed": true,
+    "accepted": [
+      {
+        "step": 0,
+        "plannedFrame": 248,
+        "inputFrame": 248,
+        "actual": {
+          "frame": "250",
+          "characterId": "10105",
+          "cost": 1.0,
+          "level": 5
+        }
+      },
+      {
+        "step": 1,
+        "plannedFrame": 496,
+        "inputFrame": 496,
+        "actual": {
+          "frame": "497",
+          "characterId": "20027",
+          "cost": 3.0,
+          "level": 5
+        }
+      },
+      {
+        "step": 2,
+        "plannedFrame": 588,
+        "inputFrame": 588,
+        "actual": {
+          "frame": "589",
+          "characterId": "20040",
+          "cost": 5.0,
+          "level": 5
+        }
+      }
+    ],
+    "store": "8a13fb44ab167d89038c46041a2a235b29265b5a8bb9d95ccd079e585b704653"
+  },
+  {
+    "kind": "video",
+    "stage": "68",
+    "arm": "store",
+    "lib": "bf1f2e19e7a08024e3161fa0364555870311d0ee46bc19a4a2e7174259c055dc",
+    "report": "8372242de938054f04ee50537255dec4f8b6a9ed0c163279a5445d4e833eac4b",
+    "trace": "b0405cd7f4bf053ea07cc17983f889e8698eadd850a82df1579261d8bd4d93a4",
+    "inputs": "dd47b93feb6db6ef646ba8e2e048c85fceeef2a0b9734d5410e76e66728a2e80",
+    "frames": 3479,
+    "completed": true,
+    "accepted": [
+      {
+        "step": 0,
+        "plannedFrame": 357,
+        "inputFrame": 357,
+        "actual": {
+          "frame": "359",
+          "characterId": "10007",
+          "cost": 4.0,
+          "level": 5
+        }
+      }
+    ],
+    "store": "8a13fb44ab167d89038c46041a2a235b29265b5a8bb9d95ccd079e585b704653"
+  },
+  {
+    "kind": "video",
+    "stage": "2073407",
+    "arm": "store",
+    "lib": "bf1f2e19e7a08024e3161fa0364555870311d0ee46bc19a4a2e7174259c055dc",
+    "report": "6a43fcb58ba0915dec68c07ba83b4f21f88410d2c633e54038c214fd4e627492",
+    "trace": "17caf2e68a5e0b3d5a6e5620c3723b2171029d48396a52786570c6ad41be5f99",
+    "inputs": "e34b5f49b8d0f12acb2e7677953f8eab47b4bd32422bfbb7220c80ab4abbf58f",
+    "frames": 3824,
+    "completed": true,
+    "accepted": [
+      {
+        "step": 0,
+        "plannedFrame": 372,
+        "inputFrame": 372,
+        "actual": {
+          "frame": "374",
+          "characterId": "10007",
+          "cost": 4.0,
+          "level": 5
+        }
+      }
+    ],
+    "store": "8a13fb44ab167d89038c46041a2a235b29265b5a8bb9d95ccd079e585b704653"
+  },
+  {
+    "kind": "video",
+    "stage": "1007",
+    "arm": "store",
+    "lib": "bf1f2e19e7a08024e3161fa0364555870311d0ee46bc19a4a2e7174259c055dc",
+    "report": "35d66e722418ca36d261d0e5455832d8faa2d22aa40e09615db84739628edcbd",
+    "trace": "06457946e6fbbd3aa168afce96d891a12988682834209c451d5e9dc079aeac2f",
+    "inputs": "5bebc3e4b448c34195e3b423a5be02358d58c305a1e10ede2575421404e9128a",
+    "frames": 1550,
+    "completed": true,
+    "accepted": [
+      {
+        "step": 0,
+        "plannedFrame": 268,
+        "inputFrame": 268,
+        "actual": {
+          "frame": "269",
+          "characterId": "20027",
+          "cost": 3.0,
+          "level": 5
+        }
+      }
+    ],
+    "store": "8a13fb44ab167d89038c46041a2a235b29265b5a8bb9d95ccd079e585b704653"
+  },
+  {
+    "kind": "video",
+    "stage": "124",
+    "arm": "store",
+    "lib": "bf1f2e19e7a08024e3161fa0364555870311d0ee46bc19a4a2e7174259c055dc",
+    "report": "d3c22915bf54d5d7d00775daac30ba19c5102879bea7d9b026282e0ec06fd80d",
+    "trace": "afa3e7fb10221f56f5ce6b1fdf0750382be8f74c8893c600a50d56d9b8d81487",
+    "inputs": "11d41c82c93d14fbe3504d372b86b21d12e68f85ce43242771930f407884d1b0",
+    "frames": 2603,
+    "completed": true,
+    "accepted": [
+      {
+        "step": 0,
+        "plannedFrame": 196,
+        "inputFrame": 196,
+        "actual": {
+          "frame": "197",
+          "characterId": "20027",
+          "cost": 3.0,
+          "level": 5
+        }
+      }
+    ],
+    "store": "8a13fb44ab167d89038c46041a2a235b29265b5a8bb9d95ccd079e585b704653"
+  },
+  {
+    "kind": "partial",
+    "stage": "1131408",
+    "arm": "store",
+    "lib": "bf1f2e19e7a08024e3161fa0364555870311d0ee46bc19a4a2e7174259c055dc",
+    "report": "e68d9f7064bf36adbd1c9b3332052f286f0bc54d49b34aeadbcc83cfe06f1cbe",
+    "trace": "0b4c6ec4b92a0e775e45fbd2579808cf21b1b068d2ac5191bccd87f696b73ac9",
+    "inputs": "3d72070aa98a3e6436bf319fd7c535dbbda981b1234d6752e8c59f3e1a51c0ac",
+    "frames": 300,
+    "completed": false,
+    "accepted": [
+      {
+        "step": 0,
+        "plannedFrame": 274,
+        "inputFrame": 274,
+        "actual": {
+          "frame": "276",
+          "characterId": "16016",
+          "cost": 2.0,
+          "level": 5
+        }
+      }
+    ],
+    "store": "8a13fb44ab167d89038c46041a2a235b29265b5a8bb9d95ccd079e585b704653"
+  }
+]
