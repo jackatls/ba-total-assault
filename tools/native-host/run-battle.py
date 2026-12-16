@@ -1218,6 +1218,7 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
                   profile_tsc_buckets=batch.profile if batch else None,
                   timing_is_diagnostic=args.engine == 'native-profile' or args.profile_wait or args.trace or batch_counts is not None
                                        or getattr(obs, 'history_shadow', False) or hash_shadow
+                                       or bool(memo and memo.events and memo.events.shadow)
                                        or bool(query_report and query_report['shadow'])
                                        or bool(template_report and template_report['shadow'])
                                        or count_marks or bool(reserve and reserve.trace)
@@ -1247,6 +1248,7 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
                   templates_r52=template_report,
                   query_r51=query_report,
                   hash_r47=hash_report,
+                  digest_r83=memo.event_report if memo else None,
                   entity_batch=batch_counts,
                   dirty_r45=(dict(sha256=dirty.sha, batches=dirty_batches, deferred=gc_window is not None)
                              if dirty else None),

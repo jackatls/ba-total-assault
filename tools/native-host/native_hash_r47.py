@@ -25,8 +25,12 @@ class HashWindow:
             if (not body.startswith(PROLOGUE) or hashlib.sha256(body).hexdigest() != digest
                     or C.string_at(base + unwind, len(UNWIND)) != UNWIND):
                 raise RuntimeError('Unrecognized offline hash service')
+        self.events = self.event_report = None
         self.sha = sha256(path)
         lib = self.lib = C.CDLL(str(path.resolve(strict=True)))
+        if hasattr(lib, 'ba_digest_bind83'):
+            from native_digest_r83 import EventDigests
+            self.events = EventDigests(base, lib)
         lib.ba_hash_bind47.argtypes, lib.ba_hash_bind47.restype = [P, P], None
         lib.ba_hash_begin47.argtypes, lib.ba_hash_begin47.restype = [C.c_int], C.c_int
         lib.ba_hash_end47.argtypes, lib.ba_hash_end47.restype = [C.POINTER(C.c_uint64)], None
@@ -51,6 +55,8 @@ class HashWindow:
             write_code(src, code)
 
     def begin(self, shadow):
+        if self.events:
+            self.events.begin()
         self.shadow = shadow
         if not self.lib.ba_hash_begin47(int(shadow)):
             raise RuntimeError('Overlapping hash scopes')
@@ -58,6 +64,8 @@ class HashWindow:
     def end(self):
         values = (C.c_uint64 * len(NAMES))()
         self.lib.ba_hash_end47(values)
+        if self.events:
+            self.event_report = self.events.end()
         result = dict(zip(NAMES, values))
         if result['mismatches'] or (self.shadow and
                 result['checked'] != result['text_hits'] + result['bytes_hits']):
