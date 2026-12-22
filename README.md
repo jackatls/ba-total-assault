@@ -1,6 +1,8 @@
 # 蔚蓝档案总力战：模拟、调轴与真实键鼠回放
 
-这是 **`feature/raid-axis-control` 打轴开发分支**，维护原引擎加速演算、固定轴生成、世界线分叉、图像识别与 Windows 真实键鼠回放。
+当前分支 **`feature/offline-student-roster`** 提供 [Windows 离线换队说明](tools/native-host/ROSTER.md) 和 [270 人战斗数据包](tools/native-host/data/BA-Team-270-bank.zip)。解压数据包后是 `bank/`。已有本分支代码时，可在仓库根目录执行 `python -B tools/native-host/roster.py . --list` 自动校验并解压。没有原生运行库也能查询学生。离线跑局另需 20261204 版运行库，路径和校验值见换队说明。
+
+下文保留 `feature/raid-axis-control` 的调轴开发记录。
 
 私服部署、账号初始化、一键启动器和网络兼容请看 [`master` 分支的搭建说明](https://github.com/jackatls/ba-total-assault/blob/master/README.md)。本分支继承已有私服代码，后续打轴改动在这里独立提交。
 

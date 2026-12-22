@@ -17,6 +17,52 @@ from student_team import team as members_in
 from verify_offline_rosters import ARCHIVE_SHA, NAME
 
 HOST = Path(__file__).resolve().parent
+BUNDLED_BANK = HOST / "data" / "BA-Team-270-bank.zip"
+BANK_SHA = "87300dec2d4c55e707ff77f11859dec8636093383a9be30f608ff0e6fa018ced"
+
+
+def install_bank(source, dest):
+    """Extract the pin-checked snapshot on the destination volume, with no in-place merge."""
+    if dest.exists() or dest.is_symlink():
+        raise FileExistsError(f"Choose an unused directory for the bank: {dest}")
+    if not source.is_file() or sha(source) != BANK_SHA:
+        raise ValueError(f"Missing or mismatched roster data: {source} (expected SHA-256 {BANK_SHA})")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="roster-", dir=dest.parent) as tmp:
+        staging = Path(tmp) / "bank"
+        with zipfile.ZipFile(source) as archive:
+            for entry in archive.infolist():
+                parts = entry.filename.split("/")
+                if (len(parts) < 2 or parts[0] != "bank" or
+                        any(p in ("", ".", "..") or "\\" in p or ":" in p for p in parts)):
+                    raise ValueError(f"Invalid roster path: {entry.filename}")
+                target = staging.joinpath(*parts[1:])
+                target.parent.mkdir(parents=True, exist_ok=True)
+                with archive.open(entry) as data, target.open("xb") as f:
+                    shutil.copyfileobj(data, f)
+        if sha(staging / "profiles.db") != rd(staging / "profiles.json")["sha256"]:
+            raise ValueError("Mismatched roster profiles")
+        heroes = sorted(hero for hero, *_ in students(staging))
+        if len(heroes) != 270 or heroes != sorted(rd(staging / "all-potential/proof.json")["ids"]):
+            raise ValueError("Incomplete roster snapshot")
+        staging.rename(dest)
+    print(f"Installed {len(heroes)} students in {dest}", file=sys.stderr)
+
+
+def resolve_bank(checkout, explicit=None):
+    if explicit is not None:
+        bank = explicit.resolve()
+        if not bank.is_dir():
+            raise FileNotFoundError(f"Missing --bank directory: {bank}")
+        return bank
+    original = checkout / ".local/team-expansion-01/captured"
+    if original.is_dir():
+        return original
+    portable = checkout / "bank"
+    if portable.is_dir():
+        return portable
+    install_bank(BUNDLED_BANK, original)
+    return original
 
 
 def opening(graph, selected):
@@ -173,8 +219,15 @@ def main():
     if not __debug__ or args.repeat < 1 or (args.checkpoint is not None and args.checkpoint < 1):
         p.error("Use normal Python and positive repeat/stride values")
     local = args.checkout.resolve() / ".local"
-    bank = (args.bank or local / "team-expansion-01/captured").resolve()
+    bank = resolve_bank(args.checkout.resolve(), args.bank)
     archive = local / "private-release" / (NAME + ".zip")
+    if not archive.is_file():
+        if args.list:
+            for hero, row, name, gaps in students(bank):
+                print(hero, "Main" if row == 1 else "Support", name, "absent keys", gaps)
+            print(f"Listed bank only. Scene and battle runtime missing: {archive}", file=sys.stderr)
+            return
+        p.error(f"Student data found at {bank}. Supply the offline runtime: {archive} (SHA-256 {ARCHIVE_SHA})")
     if sha(archive) != ARCHIVE_SHA:
         raise ValueError("Wrong release ZIP")
     with zipfile.ZipFile(archive) as z:

@@ -6,7 +6,7 @@ from pathlib import Path
 
 from additional_effects import inspect
 from archive_students import unpack
-from roster import opening, students
+from roster import BUNDLED_BANK, install_bank, opening, resolve_bank, students
 from student_team import fields, node, num, update_references
 
 
@@ -36,6 +36,40 @@ def graph():
 
 
 class RosterTests(unittest.TestCase):
+    def test_existing_roster_is_never_replaced(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            local = root / ".local/team-expansion-01/captured"
+            portable = root / "bank"
+            portable.mkdir()
+            self.assertEqual(resolve_bank(root), portable)
+            local.mkdir(parents=True)
+            self.assertEqual(resolve_bank(root), local)
+            self.assertEqual(resolve_bank(root, portable), portable.resolve())
+            with self.assertRaises(FileNotFoundError):
+                resolve_bank(root, root / "typo")
+            with self.assertRaises(FileExistsError):
+                install_bank(BUNDLED_BANK, local)
+
+    def test_reject_incomplete_download_before_writing(self):
+        with tempfile.TemporaryDirectory() as td:
+            source = Path(td) / "wrong.zip"
+            source.write_bytes(b"partial download")
+            target = Path(td) / "bank"
+            with self.assertRaises(ValueError):
+                install_bank(source, target)
+            self.assertFalse(target.exists())
+
+    def test_bundled_roster_without_runtime(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            bank = resolve_bank(root)
+            self.assertEqual(resolve_bank(root), bank)
+            ids = {hero for hero, *_ in students(bank)}
+            self.assertEqual(len(ids), 270)
+            self.assertIn(10122, ids)
+            self.assertTrue((bank / "10122/dao-CH0294Ex01.json").is_file())
+
     def test_permutation_preserves_initial_order_and_slot_leader(self):
         g = graph()
         update_references(g, {1: 2, 2: 1}, {57: 81, 81: 57})

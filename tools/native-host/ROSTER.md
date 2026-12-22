@@ -1,5 +1,25 @@
 # Windows 离线换队
 
+## 在另一台机器补齐学生数据
+
+已装好离线程序时，下载 [BA-Team-270-bank.zip](data/BA-Team-270-bank.zip)，解压到一个新目录。顶层是 `bank/`，从中可直接看到 `profiles.db`、`10122/` 和 `compressed/`。保留原目录，避免混用不同版本。用 `--bank` 指向这个新目录里的 `bank`。压缩包为 29,125,273 字节，SHA-256 为 `87300dec2d4c55e707ff77f11859dec8636093383a9be30f608ff0e6fa018ced`。内含 270 位学生的技能依赖、冻结战斗面板和关联数据，版本限制见下文。
+
+新克隆此分支时，在仓库根目录用 Python 3.11 或更高版本运行以下命令。
+
+```powershell
+python -B tools/native-host/roster.py . --list
+```
+
+优先使用明确传入的 `--bank`，其后依次查找原采集目录 `.local/team-expansion-01/captured` 和根目录 `bank`。均不存在时，程序校验分支中的压缩包，解压并核对面板及 270 人清单，最后将完整目录放入 `.local/team-expansion-01/captured`。不会覆盖已有采集。自行解压时，263 人各自放在 `compressed/<ID>.zip`，另 7 人是展开的数字目录。
+
+只有学生包时，`--list` 可列出 270 人。跑局还需要已有的 `.local/private-release/BA-Offline-Windows-x64-20261204.zip`，SHA-256 为 `efd60dace04b2096d0ac7a109715a0ef1211821694a92fcf4559706b1d62efc8`。该运行库未随学生包上传。已有完整 BA-Team 目录时，可把下面的点号换成 BA-Team 路径。
+
+```powershell
+python -B tools/native-host/roster.py . --scene raid-8 --replace 10007 10122 --plan tools/native-host/examples/roster-mika-second.json --output runs/mika-second
+```
+
+泳装未花的 `skillIndex` 写在 `steps` 的每个步骤中，和 `card`、`nativeInput` 同级。初始状态选 0 [直接攻击](examples/roster-mika-attack.json)，选 1 切换。切换后的下一次使用可以选 0 [攻击](examples/roster-mika-second.json)，也可选 1 [解除](examples/roster-mika-cancel.json)。编号依赖当前卡牌状态，其他学生的选项需查看各自的技能数据。
+
 基于 `release/native-host-offline-20261204` 的 `d9149fc`。旧包里 85 个场景共用了两套队伍，合计 10 个不同学生。场景数量不能说明可换队的人数。新入口另读冻结的账号战斗面板和原生依赖库。
 
 ## 直接使用本机独立目录
