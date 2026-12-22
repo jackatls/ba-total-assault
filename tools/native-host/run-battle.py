@@ -217,6 +217,20 @@ class Observation:
                          for i, slot in enumerate(self.items(self.call(manager, 'get_Hand')))],
                 'deck': [self.card(card) for card in self.items(self.call(manager, 'get_Deck'))], 'ui': []}
 
+    def numeric_logs(self, wrapper):
+        group = self.call(self.call(wrapper, 'get_Summary'), 'get_Group01Summary')
+        result = []
+        for lane in ('Heroes', 'Supporters'):
+            for hero in self.items(self.call(group, 'get_' + lane)):
+                if self.r.method(self.r.object_class(hero), b'get_Value', 0):
+                    hero = self.call(hero, 'get_Value')
+                logs = self.call(hero, 'get_GivenNumericLogs')
+                entries = [self.props(log, ['EntityType', 'Category', 'Source', 'CalculatedSum',
+                                           'AppliedSum', 'Count', 'CriticalCount']) for log in self.items(logs)]
+                result.append(dict(lane=lane, characterId=self.scalar(self.call(hero, 'get_CharacterId')),
+                                   observed=bool(logs), given=entries))
+        return result
+
     def skill_uses(self, wrapper):
         summary = self.call(wrapper, 'get_Summary')
         costs = self.call(self.call(summary, 'get_Group01Summary'), 'get_SkillCostSummary')
@@ -310,10 +324,12 @@ class Observation:
         owner = self.call(card, 'get_OwnerEntity')
         if self.scalar(self.call(card, 'get_State'))['value'] not in (1, 7) or not self.scalar(self.call(owner, 'get_Alive')):
             return None
-        if self.scalar(self.call(card, 'get_BaseCostLength')) != 1:
-            raise RuntimeError('Multi-input skill not supported')
-        zero = C.c_int32(0)
-        cost = self.scalar(self.call(card, 'GetBaseCost', [C.addressof(zero)]))
+        length = self.scalar(self.call(card, 'get_BaseCostLength'))
+        index = step.get('skillIndex', 0 if length == 1 else None)
+        if type(index) is not int or not 0 <= index < length:
+            raise ValueError('Select a valid skillIndex explicitly for a choice card')
+        choice = C.c_int32(index)
+        cost = self.scalar(self.call(card, 'GetBaseCost', [C.addressof(choice)]))
         if self.scalar(self.field(manager, COST_FIELDS[2])) < cost:
             return None
         target = step.get('target', {})
@@ -330,8 +346,19 @@ class Observation:
         inputs = r.keep(r.object_new(list_class))
         r.call(list_class, '.ctor', inputs)
         self.call(inputs, 'Add', [info])
+        if length > 1:
+            # The selected option is a card input. Leave the native cost, target,
+            # cooldown, acceptance and effects to the game.
+            selected = self.field(card, 'SelectedSkillIndex')
+            if self.typename(selected) != 'System.Int32':
+                raise ValueError('Unsupported selection field type')
+            definition = r.field(r.object_class(card), b'SelectedSkillIndex')
+            r.field_set(card, definition, C.addressof(choice))
+            if self.scalar(self.field(card, 'SelectedSkillIndex')) != index:
+                raise RuntimeError('Card option readback mismatch')
         self.call(card, 'ReceiveInput', [inputs])
         return {'atFrame': self.scalar(self.call(battle, 'get_CurrentFrame')), 'characterId': str(step['card']['characterId']),
+                **({'skillIndex': index} if length > 1 else {}),
                 'target': target, 'resolvedWorld': world, 'nativeInput': native_input,
                 'inputMode': 'raw-native' if 'nativeInput' in step else 'legacy-target',
                 'resolvedEntityId': self.scalar(self.call(entity, 'get_EntityId')) if entity else None}
@@ -466,8 +493,19 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
     fixture = json.loads(args.fixture.read_text(encoding='utf-8'))
     setting = runtime.restore(fixture)
     if not reuse_data:
+        count=fixture.get('offlineEffectRows',0)
+        if type(count) is not int or not 0<=count<=1000000:
+            raise ValueError('Invalid offline effect inventory')
+        runtime.effect_rows=count
+        runtime.confirmed_missing_effects=fixture.get('offlineObservedAbsentEffects', [])
+        if (not isinstance(runtime.confirmed_missing_effects, list) or
+                any(not isinstance(pair, list) or len(pair)!=2 or not isinstance(pair[0], str)
+                    or type(pair[1]) is not int or not 1<=pair[1]<=100 for pair in runtime.confirmed_missing_effects)):
+            raise ValueError('Invalid native effect absence inventory')
         for path in data_files(args):
             runtime.register_data_row(json.loads(path.read_text(encoding='utf-8')))
+        if count and runtime.effect_count!=count:
+            raise ValueError('Offline effect inventory differs from supplied data')
     runtime.bootstrap_repository()
     if not reuse_data:
         # Keep shared data and the first initial-setting graph rooted. Later
@@ -545,7 +583,12 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
     if gc_window:
         gc_window.begin(runtime)
     updates, compute_seconds, step_index, inputs, casts, pending = 0, 0.0, 0, [], [], None
-    with (args.output / 'checkpoints.jsonl').open('x', encoding='utf-8') as log:
+    if getattr(args, 'compress_checkpoints', False):
+        import gzip
+        stream = gzip.open(args.output / 'checkpoints.jsonl.gz', 'xt', encoding='utf-8', compresslevel=2)
+    else:
+        stream = (args.output / 'checkpoints.jsonl').open('x', encoding='utf-8')
+    with stream as log:
         state = obs.state(wrapper, battle)
         if args.release_observation_roots:
             released_roots += runtime.release_since(observation_mark)
@@ -629,6 +672,8 @@ def run_round(args, runtime=None, controller=None, gc_window=None):
             if gc_window:
                 gc_window.check()
     controls.finish()
+    if getattr(args, 'numeric_logs', False):
+        (args.output / 'numeric-logs.json').write_text(json.dumps(obs.numeric_logs(wrapper), indent=2), encoding='utf-8')
     program_result = controller.finish(state) if controller is not None else None
     if controller is not None:
         inputs, casts, step_index = controller.inputs, controller.casts, len(controller.casts)
@@ -688,6 +733,8 @@ if __name__ == '__main__':
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--max-updates', type=int, help='Host safety budget; default is original duration plus 600 updates')
     parser.add_argument('--checkpoint-frames', type=int, default=300)
+    parser.add_argument('--compress-checkpoints', action='store_true')
+    parser.add_argument('--numeric-logs', action='store_true', help='Read native per-character applied totals by source at battle end')
     parser.add_argument('--worker', action='store_true')
     parser.add_argument('--trace', action='store_true')
     parser.add_argument('--plan', type=Path)

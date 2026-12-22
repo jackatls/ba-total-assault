@@ -1,0 +1,953 @@
+{
+  "archive_sha256": "efd60dace04b2096d0ac7a109715a0ef1211821694a92fcf4559706b1d62efc8",
+  "bank_version": "1.96.485453",
+  "scope": "Unassisted Geburah TM roster coverage plus selected native EX and control tests. No claim of client equivalence for substituted teams.",
+  "students": 270,
+  "battles": 48,
+  "updates": 100786,
+  "cases": {
+    "binah": {
+      "scene": "raid-8",
+      "seed": 371,
+      "students": [
+        10105,
+        10122,
+        10106,
+        16016,
+        20027,
+        20040
+      ],
+      "frames": 950,
+      "accepted": 1,
+      "checkpoints": {
+        "count": 33,
+        "sha256": "c2a8083fb766e17b3fbb68924a6e3d3f571105dde174c52ac0672daeb63e8978"
+      },
+      "mika_ex_applied": 22097,
+      "casts": [
+        {
+          "frame": "282",
+          "characterId": "10122",
+          "cost": 3.0,
+          "level": 5
+        }
+      ],
+      "repeat_equal": true
+    },
+    "second": {
+      "scene": "raid-8",
+      "seed": 371,
+      "students": [
+        10105,
+        10122,
+        10106,
+        16016,
+        20027,
+        20040
+      ],
+      "frames": 950,
+      "accepted": 2,
+      "checkpoints": {
+        "count": 33,
+        "sha256": "490db38b888e1630d1e719eba8687c4a9c84781cb4e496d41f5375ce1b0aa3c9"
+      },
+      "mika_ex_applied": 22096,
+      "casts": [
+        {
+          "frame": "282",
+          "characterId": "10122",
+          "cost": 1.0,
+          "level": 5
+        },
+        {
+          "frame": "452",
+          "characterId": "10122",
+          "cost": 4.0,
+          "level": 1
+        }
+      ]
+    },
+    "cancel": {
+      "scene": "raid-8",
+      "seed": 371,
+      "students": [
+        10105,
+        10122,
+        10106,
+        16016,
+        20027,
+        20040
+      ],
+      "frames": 950,
+      "accepted": 2,
+      "checkpoints": {
+        "count": 33,
+        "sha256": "146f39af1bd5188276a05ec65e46a999c68d875014e549f21ff4e55cf9f78e4d"
+      },
+      "mika_ex_applied": 0,
+      "casts": [
+        {
+          "frame": "282",
+          "characterId": "10122",
+          "cost": 1.0,
+          "level": 5
+        },
+        {
+          "frame": "452",
+          "characterId": "10122",
+          "cost": 0.0,
+          "level": 1
+        }
+      ]
+    },
+    "elim": {
+      "scene": "eliminate-2012207",
+      "seed": 371,
+      "students": [
+        10105,
+        10122,
+        10106,
+        16016,
+        20027,
+        20008
+      ],
+      "frames": 1913,
+      "accepted": 1,
+      "checkpoints": {
+        "count": 65,
+        "sha256": "c2753224cf5bac0be700a1014e31ac0d9335342be3cdf1f09b62a69d6cd55afc"
+      },
+      "mika_ex_applied": 24693,
+      "casts": [
+        {
+          "frame": "282",
+          "characterId": "10122",
+          "cost": 3.0,
+          "level": 5
+        }
+      ]
+    },
+    "multi": {
+      "scene": "multifloor-31124",
+      "seed": 371,
+      "students": [
+        10105,
+        10122,
+        10106,
+        16016,
+        10000,
+        10001,
+        20027,
+        20040,
+        20000,
+        20001
+      ],
+      "frames": 1471,
+      "accepted": 0,
+      "checkpoints": {
+        "count": 51,
+        "sha256": "6bbaa0abb2cdae300637bfa2cc6cf2260a617c121dfb22b0481208d1c61f2d94"
+      }
+    },
+    "orig": {
+      "scene": "raid-geburah-tm-52ex",
+      "seed": 371,
+      "students": [
+        10105,
+        10007,
+        10106,
+        16016,
+        20027,
+        20040
+      ],
+      "frames": 7200,
+      "accepted": 52,
+      "checkpoints": {
+        "count": 241,
+        "sha256": "44b8421d0af180da5cab8e4507c3d6bc4480ac6d3b3ddaa8bce0c800314b9348"
+      },
+      "release_checkpoints_equal": true
+    },
+    "absent": {
+      "scene": "raid-geburah-tm-52ex",
+      "seed": 371,
+      "students": [
+        10105,
+        10007,
+        10106,
+        16016,
+        20027,
+        20051
+      ],
+      "frames": 3103,
+      "accepted": 0,
+      "checkpoints": {
+        "count": 105,
+        "sha256": "3daf23a04fa2f317e0af66a76a91686c992428b6295a42b38400056e9747f837"
+      }
+    },
+    "gear": {
+      "scene": "raid-geburah-tm-52ex",
+      "seed": 371,
+      "students": [
+        10105,
+        10000,
+        10001,
+        16016,
+        20027,
+        20040
+      ],
+      "frames": 3119,
+      "accepted": 0,
+      "checkpoints": {
+        "count": 105,
+        "sha256": "d82f279acbf8867dc4797a6d3afcf6660f45b540c868d6c9b0fa31992d22cdb5"
+      }
+    },
+    "opening": {
+      "scene": "raid-8",
+      "seed": 371,
+      "students": [
+        10105,
+        10122,
+        10106,
+        16016,
+        20027,
+        20008
+      ],
+      "frames": 950,
+      "accepted": 1,
+      "checkpoints": {
+        "count": 33,
+        "sha256": "174ee0391f3bedc4b3baf6eeea55818eae89245539a9cee0b1221350f9a4f44a"
+      },
+      "hand_at_frame_60": [
+        10122,
+        20008,
+        16016
+      ]
+    }
+  },
+  "coverage": [
+    {
+      "students": [
+        10000,
+        10003,
+        10106,
+        10006,
+        20027,
+        20000
+      ],
+      "frames": 1969,
+      "checkpoints": {
+        "count": 5,
+        "sha256": "5b508242d7f614347cb005b85663e9d50076ac88b08e8bd492f8c5ad930f6381"
+      }
+    },
+    {
+      "students": [
+        10001,
+        10007,
+        10004,
+        16016,
+        20001,
+        20040
+      ],
+      "frames": 3119,
+      "checkpoints": {
+        "count": 7,
+        "sha256": "0b90086a55a3eff0c8cf8700ce0ebb713a0e84f7239bc16bd0d953cfdd134f42"
+      }
+    },
+    {
+      "students": [
+        10009,
+        10012,
+        10015,
+        10018,
+        20003,
+        20006
+      ],
+      "frames": 1541,
+      "checkpoints": {
+        "count": 4,
+        "sha256": "e048c43bcee08253969dd404f8f3ea70a5e7330daa59da4d8bc7c86019cef765"
+      }
+    },
+    {
+      "students": [
+        10010,
+        10013,
+        10016,
+        10019,
+        20004,
+        20007
+      ],
+      "frames": 2038,
+      "checkpoints": {
+        "count": 5,
+        "sha256": "0982b4ab09ebd47e8feb878cea5d15f3524410d709bee0501a6b6043f23822eb"
+      }
+    },
+    {
+      "students": [
+        10011,
+        10014,
+        10017,
+        10020,
+        20008,
+        20011
+      ],
+      "frames": 1713,
+      "checkpoints": {
+        "count": 4,
+        "sha256": "07b5684ac2327c2e697e56ffbe0ac53b429a70241f4b5282df017f18e632e782"
+      }
+    },
+    {
+      "students": [
+        10021,
+        10024,
+        10027,
+        10030,
+        20009,
+        20012
+      ],
+      "frames": 1713,
+      "checkpoints": {
+        "count": 4,
+        "sha256": "7702ba10010e1f13da15f8db92078ead9a6cc774787d9471b5351b8013e208f9"
+      }
+    },
+    {
+      "students": [
+        10022,
+        10025,
+        10028,
+        10031,
+        20010,
+        20013
+      ],
+      "frames": 1887,
+      "checkpoints": {
+        "count": 5,
+        "sha256": "21d3811c73eea47eacd03ffcdf7e886d48efd6c14bb67dac7471a14d6bed566c"
+      }
+    },
+    {
+      "students": [
+        10023,
+        10026,
+        10029,
+        10032,
+        20014,
+        20017
+      ],
+      "frames": 3113,
+      "checkpoints": {
+        "count": 7,
+        "sha256": "df682fd4a945676b4902de668face72b0ecd2a3955c78053e7b7b34a0631f893"
+      }
+    },
+    {
+      "students": [
+        10033,
+        10036,
+        10039,
+        10042,
+        20015,
+        20018
+      ],
+      "frames": 1647,
+      "checkpoints": {
+        "count": 4,
+        "sha256": "6bee0b0b0b344e1afbce379d402936718856ba1af9cc3e0d8c901551c836cf75"
+      }
+    },
+    {
+      "students": [
+        10034,
+        10037,
+        10040,
+        10043,
+        20016,
+        20019
+      ],
+      "frames": 1969,
+      "checkpoints": {
+        "count": 5,
+        "sha256": "4805ae4e5328734fd411b690acd215b8e318f578b8fc64450941c4f0fcfe8624"
+      }
+    },
+    {
+      "students": [
+        10035,
+        10038,
+        10041,
+        10044,
+        20020,
+        20023
+      ],
+      "frames": 2247,
+      "checkpoints": {
+        "count": 5,
+        "sha256": "ebc639bf9c8d938059537bbdcc7c864215a08b500bbbd04169be351b5ef9614f"
+      }
+    },
+    {
+      "students": [
+        10045,
+        10048,
+        10051,
+        10054,
+        20021,
+        20024
+      ],
+      "frames": 1131,
+      "checkpoints": {
+        "count": 3,
+        "sha256": "eccb725740f497ca6ea980753cb3045c019818d82a9c7ea423592de6713297e9"
+      }
+    },
+    {
+      "students": [
+        10046,
+        10049,
+        10052,
+        10055,
+        20022,
+        20025
+      ],
+      "frames": 1697,
+      "checkpoints": {
+        "count": 4,
+        "sha256": "1be41bbbf632ef8f563cfa14899b8a02093bd9b11aa11612eea3359a54eb8cc6"
+      }
+    },
+    {
+      "students": [
+        10047,
+        10050,
+        10053,
+        10056,
+        20026,
+        20029
+      ],
+      "frames": 1287,
+      "checkpoints": {
+        "count": 4,
+        "sha256": "80791cb00397be3b755952a723b97452326bf878cab5c31a14c13869e913d141"
+      }
+    },
+    {
+      "students": [
+        10057,
+        10060,
+        10063,
+        10066,
+        20030,
+        20033
+      ],
+      "frames": 1570,
+      "checkpoints": {
+        "count": 4,
+        "sha256": "355b999628eeec12855572586460317ea5737ba8a885cb61e3df680886317296"
+      }
+    },
+    {
+      "students": [
+        10058,
+        10061,
+        10064,
+        10067,
+        20028,
+        20031
+      ],
+      "frames": 2020,
+      "checkpoints": {
+        "count": 5,
+        "sha256": "f989bf3641fe3e6993e7653bfe18851e3e67dbf67bd10b80849832354508abb3"
+      }
+    },
+    {
+      "students": [
+        10059,
+        10062,
+        10065,
+        10068,
+        20032,
+        20035
+      ],
+      "frames": 3103,
+      "checkpoints": {
+        "count": 7,
+        "sha256": "2de5d3b08320df3ec0e98386c036a628cc4c10413193db90b94608e3d92311d3"
+      }
+    },
+    {
+      "students": [
+        10069,
+        10072,
+        10075,
+        10078,
+        20036,
+        20039
+      ],
+      "frames": 1969,
+      "checkpoints": {
+        "count": 5,
+        "sha256": "52c0995fc5834a8e2679e6bed0ab40a5d34080d8888955fbd19aa6be6ff87d0c"
+      }
+    },
+    {
+      "students": [
+        10070,
+        10073,
+        10076,
+        10079,
+        20034,
+        20037
+      ],
+      "frames": 1969,
+      "checkpoints": {
+        "count": 5,
+        "sha256": "c6b9847b3b5f83011762dd023348c2131a3070a76346280a3d30c053b6bf3599"
+      }
+    },
+    {
+      "students": [
+        10071,
+        10074,
+        10077,
+        10080,
+        20038,
+        20041
+      ],
+      "frames": 2249,
+      "checkpoints": {
+        "count": 5,
+        "sha256": "d71e8917cff21b998e137d7ba2c13251065950861104057c617c83a995a81088"
+      }
+    },
+    {
+      "students": [
+        10081,
+        10084,
+        10087,
+        10090,
+        20042,
+        20045
+      ],
+      "frames": 1570,
+      "checkpoints": {
+        "count": 4,
+        "sha256": "5487e82304f477b0168ab7515246b013f71aa73f5b4adc8931c4ea083b8ac54b"
+      }
+    },
+    {
+      "students": [
+        10082,
+        10085,
+        10088,
+        10091,
+        20043,
+        20046
+      ],
+      "frames": 1550,
+      "checkpoints": {
+        "count": 4,
+        "sha256": "021ca1d16593fb9f485129d450930682196440e3ccd798caa8ac3cda51346214"
+      }
+    },
+    {
+      "students": [
+        10083,
+        10086,
+        10089,
+        10092,
+        20044,
+        20047
+      ],
+      "frames": 1767,
+      "checkpoints": {
+        "count": 4,
+        "sha256": "09495c0aa6f9581445671c9e59f391c3bfcdb3c61631a6a026da755289c277cb"
+      }
+    },
+    {
+      "students": [
+        10093,
+        10096,
+        10100,
+        10103,
+        20048,
+        20051
+      ],
+      "frames": 1570,
+      "checkpoints": {
+        "count": 4,
+        "sha256": "9c55c8412895590f477b4dcd5f6c1e5356a6143cf0685d046e3826ebab4b0cf9"
+      }
+    },
+    {
+      "students": [
+        10094,
+        10097,
+        10101,
+        10104,
+        20049,
+        20052
+      ],
+      "frames": 1969,
+      "checkpoints": {
+        "count": 5,
+        "sha256": "a9f84d83f3fd516c7bcaf9068030c1e72766e193e4a8efc7800ac9fc1360ccd2"
+      }
+    },
+    {
+      "students": [
+        10095,
+        10098,
+        10102,
+        10108,
+        20050,
+        20053
+      ],
+      "frames": 3280,
+      "checkpoints": {
+        "count": 7,
+        "sha256": "257a60c162e5b13e4f45de153100b8c80a32fb0d372eb07bea2f78b701dd7adb"
+      }
+    },
+    {
+      "students": [
+        10105,
+        10002,
+        10005,
+        10008,
+        20002,
+        20005
+      ],
+      "frames": 3112,
+      "checkpoints": {
+        "count": 7,
+        "sha256": "78b14e0753a5e2caf32204be32debcbbfaf71dd7bf2885425d7d595b438dc4c4"
+      }
+    },
+    {
+      "students": [
+        10107,
+        10110,
+        10113,
+        10116,
+        20055,
+        20058
+      ],
+      "frames": 1557,
+      "checkpoints": {
+        "count": 4,
+        "sha256": "cbe6b140a5f5028ad92596bf8d5d887c26ed1f9732971fa8ac78bd98e9893211"
+      }
+    },
+    {
+      "students": [
+        10109,
+        10112,
+        10115,
+        10118,
+        20054,
+        20057
+      ],
+      "frames": 1550,
+      "checkpoints": {
+        "count": 4,
+        "sha256": "0ff01d6ae60895baea16a7b0c6bdf434790e54e2405ace3fc9054fb78a335d0d"
+      }
+    },
+    {
+      "students": [
+        10111,
+        10114,
+        10117,
+        10120,
+        20056,
+        20059
+      ],
+      "frames": 2009,
+      "checkpoints": {
+        "count": 5,
+        "sha256": "f7ad93e03bc81a65a95fc3a5a04ee6e6f9b41f581acac1f6a54febc8614afbfd"
+      }
+    },
+    {
+      "students": [
+        10119,
+        10122,
+        10125,
+        10128,
+        23000,
+        23003
+      ],
+      "frames": 830,
+      "checkpoints": {
+        "count": 3,
+        "sha256": "74b095171951dbfee182655fbff513f8fdd1ffaa5d746e36de0beefc881c494f"
+      }
+    },
+    {
+      "students": [
+        10121,
+        10124,
+        10127,
+        10130,
+        20060,
+        23002
+      ],
+      "frames": 1167,
+      "checkpoints": {
+        "count": 3,
+        "sha256": "e4bc58526defdeef1c030cadccb90132c1ad8b1080f70effde8528480165f4e0"
+      }
+    },
+    {
+      "students": [
+        10123,
+        10126,
+        10129,
+        10132,
+        23001,
+        23004
+      ],
+      "frames": 4439,
+      "checkpoints": {
+        "count": 9,
+        "sha256": "6c954034284ba30fe6418046ae784eefd1521d267456c34651a6cb43a347fe17"
+      }
+    },
+    {
+      "students": [
+        10131,
+        10134,
+        10137,
+        10140,
+        23006,
+        26000
+      ],
+      "frames": 3103,
+      "checkpoints": {
+        "count": 7,
+        "sha256": "273174a094cd95858b8666e022d1b06f2917f5a86f66750c003350abb0bce6ff"
+      }
+    },
+    {
+      "students": [
+        10133,
+        10136,
+        10139,
+        10142,
+        23005,
+        23008
+      ],
+      "frames": 1969,
+      "checkpoints": {
+        "count": 5,
+        "sha256": "10eb9d77b9a002fb53fd1217d38b1ab13156003deaaaa180825d48ff8da5024e"
+      }
+    },
+    {
+      "students": [
+        10135,
+        10138,
+        10141,
+        10145,
+        23007,
+        26001
+      ],
+      "frames": 1969,
+      "checkpoints": {
+        "count": 5,
+        "sha256": "5a85707bdc17c0bd9ed62775a7fe07cdc808cdf9a31df20ed21947f8846140cf"
+      }
+    },
+    {
+      "students": [
+        10143,
+        10147,
+        13001,
+        13004,
+        26003,
+        26006
+      ],
+      "frames": 1570,
+      "checkpoints": {
+        "count": 4,
+        "sha256": "c8f0a60de88256ec1380c56ca3ac135e4b52702a9e142aa3f21a17b1681a986f"
+      }
+    },
+    {
+      "students": [
+        10146,
+        13000,
+        13003,
+        13006,
+        26002,
+        26005
+      ],
+      "frames": 1969,
+      "checkpoints": {
+        "count": 5,
+        "sha256": "b9a4a5e6e59bccb71ff2c8c4879cc54fdb1c865769f84120e127cfdb9ee3e5ea"
+      }
+    },
+    {
+      "students": [
+        10148,
+        13002,
+        13005,
+        13008,
+        26004,
+        26007
+      ],
+      "frames": 2127,
+      "checkpoints": {
+        "count": 5,
+        "sha256": "7c2f4d487a5279cdd854face4776ab8ba93326b576470d65e6f7155dd19bb9a2"
+      }
+    },
+    {
+      "students": [
+        13007,
+        13010,
+        13013,
+        16001,
+        26009,
+        26012
+      ],
+      "frames": 2679,
+      "checkpoints": {
+        "count": 6,
+        "sha256": "25fc7fc4d87131f77b466c3299eeefde5121a5f5e7057c31f222cf0e83ed7885"
+      }
+    },
+    {
+      "students": [
+        13009,
+        13012,
+        16000,
+        16003,
+        26008,
+        26011
+      ],
+      "frames": 2605,
+      "checkpoints": {
+        "count": 6,
+        "sha256": "0abba3818f25958fa8dc06c50888803e20ef69aa50f9bb2e06fbc141af584c00"
+      }
+    },
+    {
+      "students": [
+        13011,
+        13014,
+        16002,
+        16005,
+        26010,
+        26013
+      ],
+      "frames": 1550,
+      "checkpoints": {
+        "count": 4,
+        "sha256": "02ac1ca5d32c2d691fa5e0467515ad2b00512c70573992ed1b654c7638ae415e"
+      }
+    },
+    {
+      "students": [
+        16004,
+        16007,
+        16010,
+        16013,
+        26015,
+        20040
+      ],
+      "frames": 1558,
+      "checkpoints": {
+        "count": 4,
+        "sha256": "4849fb7cc45dddb226849422c477a37d428b8f116f16ab8cf20a4838e8e21f85"
+      }
+    },
+    {
+      "students": [
+        16006,
+        16009,
+        16012,
+        16015,
+        26014,
+        20040
+      ],
+      "frames": 1570,
+      "checkpoints": {
+        "count": 4,
+        "sha256": "a8762de07d3440f2dde88485a4f5ac9a537181d92437229ae92b5ba737fdd9a9"
+      }
+    },
+    {
+      "students": [
+        16008,
+        16011,
+        16014,
+        16017,
+        26016,
+        20040
+      ],
+      "frames": 2487,
+      "checkpoints": {
+        "count": 6,
+        "sha256": "ab42f9d833e919f594ce960398e82b6531b29d7de3734f16f193f816c32ebf87"
+      }
+    },
+    {
+      "students": [
+        16018,
+        10007,
+        10106,
+        16016,
+        20027,
+        20040
+      ],
+      "frames": 3103,
+      "checkpoints": {
+        "count": 7,
+        "sha256": "921894cac3810bcf6a36935ec7edd0592c4cb6a69e7de0a632d402766ac02ff1"
+      }
+    },
+    {
+      "students": [
+        16019,
+        10007,
+        10106,
+        16016,
+        20027,
+        20040
+      ],
+      "frames": 3103,
+      "checkpoints": {
+        "count": 7,
+        "sha256": "509ac72a8533f635cde0c738ae2450c418de0ae724acddfedd0d4abd2924caf6"
+      }
+    },
+    {
+      "students": [
+        16020,
+        10007,
+        10106,
+        16016,
+        20027,
+        20040
+      ],
+      "frames": 3103,
+      "checkpoints": {
+        "count": 7,
+        "sha256": "351a9fa4e831880f5381964d8e7b622eee2597ead4f6315f7490b11283c0cf11"
+      }
+    }
+  ]
+}

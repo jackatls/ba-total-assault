@@ -16,6 +16,37 @@ function runtimeData(action,options={}) {
     const reader=collectionEntries(ref(group,'_dictionary')).entries.map(e=>e.value).find(o=>typeName(a.objectClass(o))===name);
     if(!reader)throw Error('REPOSITORY_READER_NOT_FOUND');return reader;
   }
+  if(action==='exportLogicEffects'){
+    // Use the original reader for both the level lookup and its typed cache key.
+    const requests=options.requests;
+    if(!Array.isArray(requests)||!requests.length||requests.length>12||
+       requests.some(e=>typeof e?.group!=='string'||!/^[A-Za-z0-9_]{1,160}$/.test(e.group)||
+          !Number.isInteger(e.level)||e.level<1||e.level>100))throw Error('EFFECT_ROW_SELECTION');
+    const repository='MX.GameData.Repository.LogicEffectDAORepository';
+    const reader=repositoryReader(repository);
+    const lookup=typedMethod(a.objectClass(reader),'TryGetLogicEffectData',
+      ['System.String','System.Int32','MX.GameData.DAO.Battle.LogicEffectDAO&']);
+    const found=new Set(),missingKeys=[];
+    for(const e of requests){
+      const out=Memory.alloc(Process.pointerSize);out.writePointer(ptr(0));
+      const name=a.stringNew(Memory.allocUtf8String(e.group));
+      const ok=bool(invokeMethod(lookup,reader,[name,val('i32',e.level),out]));
+      if(ok===out.readPointer().isNull())throw Error('EFFECT_LOOKUP_INCONSISTENT');
+      if(ok)found.add(e.group+'@'+e.level);else missingKeys.push(e);
+    }
+    const source=fieldObject(reader,'lruCache');
+    const rows=[];
+    for(const entry of collectionEntries(ref(source,'cache')).entries){
+      const key=text(fieldObject(entry.key,'Item1'))+'@'+scalar(fieldObject(entry.key,'Item2'));
+      if(!found.delete(key))continue;
+      const effect=fieldObject(entry.value,'Item2');
+      rows.push({...exportInitialSetting(effect,{dataRow:true}),selection:{
+        repository,field:'lruCache',kind:'lru',capacity:scalar(fieldObject(source,'capacity')),
+        key:exportInitialSetting(entry.key,{dataRow:true})}});
+    }
+    if(found.size)throw Error('EFFECT_LOOKUP_NOT_CACHED '+found.size);
+    return {format:'ba-managed-data-field-v1',rows,missingKeys,source:'LogicEffectDAORepository.TryGetLogicEffectData',sensitiveLocalOnly:true};
+  }
   if(action==='probeSkillLogic'||action==='exportSkillLogic'){
     if(typeof options.key!=='string'||!/^[A-Za-z0-9_]{1,128}$/.test(options.key))throw Error('SKILL_LOGIC_KEY_SELECTION');
     const reader=repositoryReader('MX.GameData.Repository.SkillLogicDAORepository');

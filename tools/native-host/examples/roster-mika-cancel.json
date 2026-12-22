@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "requireWin": false,
+  "timeoutMs": 600000,
+  "steps": [
+    {
+      "atFrame": 280,
+      "latestFrame": 310,
+      "card": {
+        "characterId": "10122"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "GuidePosition": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "GuideDirection": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      },
+      "skillIndex": 1
+    },
+    {
+      "atFrame": 450,
+      "latestFrame": 480,
+      "card": {
+        "characterId": "10122"
+      },
+      "nativeInput": {
+        "InputPosition": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "GuidePosition": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "GuideDirection": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "AutoTargeting": true,
+        "IsAutoUse": false,
+        "IsIgnoreCoolTime": false,
+        "IsEmpty": false,
+        "SelectTargets": null
+      },
+      "skillIndex": 1
+    }
+  ]
+}

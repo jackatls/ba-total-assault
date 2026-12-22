@@ -31,6 +31,10 @@ class Runtime:
         self.dll = C.WinDLL(str(image))
         self.handles, self.types, self.services = [], {}, {}
         self.repository, self.readers = None, {}
+        self.effect_rows = 0
+        self.effect_count = 0
+        self.confirmed_missing_effects = []
+        self.effect_entries = []
         self.api('set_data_dir', None, C.c_char_p)(str(directory / 'BlueArchive_Data/il2cpp_data').encode())
         if not self.api('init', C.c_int, C.c_char_p)(b'BAInitialSettingHost'):
             raise RuntimeError('IL2CPP init failed')
@@ -331,6 +335,50 @@ class Runtime:
             emit(check='native_dictionary_rehash',passed=True,dictionaries=dictionaries)
         return result
 
+    def index_effects(self, repository):
+        """Provide the native repository with a backing index when absent levels were observed.
+
+        A null LRU hit reports success and would change execution. Use the original Cache
+        and lookup methods, then verify both positive and negative service responses.
+        """
+        klass = self.object_class(repository)
+        cache_field = self.field(klass, b'cache')
+        array_type = self.api('class_from_type', P, P)(self.api('field_get_type', P, P)(cache_field))
+        count = len(self.effect_entries)
+        cache = self.keep(self.array_new(array_type, count))
+        method = self.method(klass, b'Cache', 1)
+        param = self.api('method_get_param', P, P, C.c_uint32)(method, 0)
+        managed = self.keep(self.api('type_get_object', P, P)(param))
+        args = self.keep(self.call(self.object_class(managed), 'GetGenericArguments', managed))
+        if self.api('array_length', C.c_size_t, P)(args) != 1:
+            raise ValueError('Unexpected effect index element signature')
+        tuple_type = self.api('class_from_system_type', P, P)(P.from_address(args + 32).value)
+        indexed = self.keep(self.api('array_new', P, P, C.c_size_t)(tuple_type, count))
+        width = self.element_size(self.object_class(indexed))
+        offset = self.api('field_get_offset', C.c_size_t, P)
+        if (width != 16 or self.element_size(array_type) != 8 or
+                offset(self.field(tuple_type, b'Item1')) != 16 or offset(self.field(tuple_type, b'Item2')) != 24):
+            raise ValueError('Unexpected effect index layout')
+        for i, (value, _, _) in enumerate(self.effect_entries):
+            self.barrier(cache, cache + 32 + i * 8, value)
+            address = indexed + 32 + i * width
+            self.barrier(indexed, address, value)
+            C.c_int32.from_address(address + 8).value = i
+        self.field_set_object(repository, cache_field, cache)
+        self.call(klass, 'Cache', repository, [indexed])
+        def read(group, level):
+            level_arg, result = C.c_int32(level), P()
+            ok = self.call(klass, 'TryGetLogicEffectData', repository,
+                           [self.string(group), C.addressof(level_arg), C.addressof(result)])
+            return C.c_bool.from_address(self.unbox(ok)).value, result.value
+        for expected, group, level in self.effect_entries:
+            if read(group, level) != (True, expected):
+                raise RuntimeError('Positive effect lookup mismatch')
+        for group, level in self.confirmed_missing_effects:
+            if read(group, level) != (False, None):
+                raise RuntimeError('Negative effect lookup mismatch')
+        emit(check='native_effect_index', rows=count, absent=len(self.confirmed_missing_effects))
+
     def register_data_row(self, fixture):
         if fixture['format']=='ba-native-excel-cache-v1':
             selection=fixture['selection']
@@ -408,16 +456,49 @@ class Runtime:
             emit(check='data_field_registered',service=service_name,field=selection['field'])
             return
         dictionary = self.keep(self.api('field_get_value_object', P, P, P)(self.field(self.object_class(service), selection['field'].encode()), service))
+        effect_cache = (selection.get('kind') == 'lru' and self.effect_rows and
+                        service_name == 'MX.GameData.Repository.LogicEffectDAORepository' and
+                        selection['field'] == 'lruCache')
         if selection.get('kind')=='lru':
-            capacity=self.api('field_get_value_object',P,P,P)(self.field(self.object_class(dictionary),b'capacity'),dictionary)
-            if C.c_int32.from_address(self.unbox(capacity)).value!=selection['capacity']:
+            capacity_field=self.field(self.object_class(dictionary),b'capacity')
+            get=self.api('field_get_value_object',P,P,P)
+            def capacity():
+                return C.c_int32.from_address(self.unbox(get(capacity_field,dictionary))).value
+            if effect_cache and self.effect_count:
+                if selection['capacity']!=self.effect_original_capacity or capacity()!=self.effect_capacity:
+                    raise RuntimeError('Inconsistent native effect cache')
+            elif capacity()!=selection['capacity']:
                 raise RuntimeError('Native LRU capacity differs from source')
+            elif effect_cache:
+                # All rows must stay resident: the offline worker has no backing DB on eviction.
+                self.effect_original_capacity=capacity()
+                self.effect_capacity=max(self.effect_rows,self.effect_original_capacity)
+                if self.effect_capacity>self.effect_original_capacity:
+                    limit=C.c_int32(self.effect_capacity)
+                    self.field_set(dictionary,capacity_field,C.addressof(limit))
+                    if capacity()!=limit.value:raise RuntimeError('Effect capacity readback mismatch')
+                emit(check='offline_effect_capacity', native=self.effect_original_capacity, resident=capacity())
         key = self.restore(selection['key'])
         value = self.restore(fixture)
         def argument(obj):
             if not obj: return None
             return self.unbox(obj) if self.is_value(self.object_class(obj)) else obj
         self.call(self.object_class(dictionary), 'Add', dictionary, [argument(key), argument(value)])
+        if effect_cache:
+            if self.confirmed_missing_effects:
+                raw = selection['key']
+                pair = {f['name']: f['value'] for f in raw['nodes'][raw['root']['$ref']]['fields']}
+                level = int.from_bytes(bytes.fromhex(pair['Item2']['hex']), 'little', signed=True)
+                self.effect_entries.append((value, pair['Item1']['value'], level))
+            self.effect_count+=1
+            if self.effect_count==self.effect_rows:
+                cache=get(self.field(self.object_class(dictionary),b'cache'),dictionary)
+                count=self.call(self.object_class(cache),'get_Count',cache)
+                if C.c_int32.from_address(self.unbox(count)).value!=self.effect_rows:
+                    raise RuntimeError('Missing or evicted logic effects')
+                emit(check='offline_effect_readback', rows=self.effect_rows)
+                if self.confirmed_missing_effects:
+                    self.index_effects(service)
         module_type = self.object_class(value) if value else None
         module_name = self.api('class_get_name', C.c_char_p, P)(module_type).decode() if module_type else None
         emit(check='data_row_registered', service=service_name, field=selection['field'], value_type=module_name)

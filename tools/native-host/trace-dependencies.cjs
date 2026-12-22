@@ -8,12 +8,13 @@ const crypto = require('node:crypto');
 const frida = require(process.env.BA_FRIDA_MODULE || 'frida');
 
 async function main() {
-  const [python, runtime, fixture, output, dataDirectory, battleOutput] = process.argv.slice(2);
+  const [python, runtime, fixture, output, dataDirectory, battleOutput, plan] = process.argv.slice(2);
   if (!output) throw Error('Usage: trace-dependencies.cjs python runtime fixture output.jsonl');
   const log = fs.createWriteStream(output, {flags:'wx'});
   const write = row => log.write(JSON.stringify(row)+'\n');
   if(battleOutput) fs.mkdirSync(battleOutput,{recursive:false});
   const command=battleOutput?[path.join(__dirname,'run-battle.py'),'--worker','--trace','--game',runtime,'--fixture',fixture,'--data-dir',dataDirectory,'--output',battleOutput]:[path.join(__dirname,'probe-dependencies.py'),runtime,fixture,'--trace',...(dataDirectory?['--data-dir',dataDirectory]:[])];
+  if (plan && battleOutput) command.push('--plan', plan);
   const child = spawn(python, command,
     {windowsHide:true, stdio:['pipe','pipe','pipe']});
   let workerPid;
@@ -59,6 +60,12 @@ async function main() {
               ...(hasLevel?{level:args[index+1].toInt32()}:{})});
           }});
         }
+        // Read the group and level actually requested by the release host.
+        Interceptor.attach(mod.base.add(0x1a355b0),{onEnter(args){
+          const p=args[1];
+          send({event:'effect_lookup',group:p.isNull()?null:p.add(20).readUtf16String(p.add(16).readS32()),
+                level:args[2].toInt32()});
+        }});
         Interceptor.attach(mod.base.add(0x24299c0),{onEnter(args){
           const string=p=>p.isNull()?null:p.add(20).readUtf16String(p.add(16).readS32());
           this.asset={path:string(args[0]),extension:string(args[1]),flag:args[2].toInt32()};
