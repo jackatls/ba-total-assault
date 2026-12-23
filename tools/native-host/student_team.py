@@ -10,6 +10,7 @@ import os
 import re
 import shutil
 import sqlite3
+import struct
 from pathlib import Path
 
 from collect_student import rd, save, sha
@@ -48,6 +49,77 @@ def team(graph):
 def items(graph, lst):
     keys = fields(lst)
     return [node(graph, it) for it in node(graph, keys["_items"])["items"][: num(keys["_size"])]]
+
+
+def ex_groups(buffer):
+    """Read the EX group vector of a captured CharacterSkillListExcel row."""
+    def u32(offset):
+        return struct.unpack_from("<I", buffer, offset)[0]
+
+    root = u32(0)
+    vt = root - struct.unpack_from("<i", buffer, root)[0]
+    # FlatBuffers field ordinal in the offline host's CharacterSkillListExcel.
+    entry = 4 + 2 * 11
+    if vt < 0 or struct.unpack_from("<H", buffer, vt)[0] < entry + 2:
+        return []
+    offset = struct.unpack_from("<H", buffer, vt + entry)[0]
+    if not offset:
+        return []
+    ptr = root + offset
+    vec = ptr + u32(ptr)
+    size = u32(vec)
+    if size > 10:
+        raise ValueError("Unexpected EX slot vector")
+    names = []
+    for i in range(size):
+        ptr = vec + 4 + 4 * i
+        text = ptr + u32(ptr)
+        end = text + 4 + u32(text)
+        if end >= len(buffer) or buffer[end]:
+            raise ValueError("Invalid EX group string")
+        names.append(buffer[text + 4:end].decode("utf8"))
+    return names
+
+
+def selectable_slots(records, heroes):
+    """Join selectable action DAOs to their parent and child slots in every form."""
+    selectors = {}
+    tables = collections.defaultdict(list)
+    for row in records:
+        if not row.get("nodes"):
+            continue
+        top = node(row, row["root"])
+        kind = top["type"].split(",")[0]
+        if kind == "MX.GameData.DAO.Battle.SelectExSkillActionDAO":
+            d = fields(top)
+            ls = fields(node(row, d["SelectableExSkillList"]))
+            keys = node(row, ls["_items"])["items"][:num(ls["_size"])]
+            selectors[d["SkillDataKey"]["value"]] = {num(v) for v in keys}
+        elif kind == "MX.Data.Excel.CharacterSkillListExcel" and row["selection"].get("field") == "characterSkillDic":
+            key = row["selection"]["key"]
+            hero = num(fields(node(key, key["root"]))["Item1"])
+            if hero in heroes:
+                tables[hero].append(row)
+    if not selectors:
+        return {}
+    result = {}
+    for hero, forms in tables.items():
+        slots, defined = set(), set()
+        for row in forms:
+            table = node(row, fields(node(row, row["root"]))["__p"])
+            bb = node(row, fields(table)["bb"])
+            raw = bytes.fromhex(node(row, fields(bb)["_buffer"])["hex"])
+            for slot, name in enumerate(ex_groups(raw), start=11):
+                if name and name != "EmptySkill":
+                    defined.add(slot)
+                if name in selectors:
+                    slots.add(slot)
+                    slots.update(selectors[name])
+        if not slots <= defined:
+            raise ValueError(f"{hero}: selectable EX refers to an undefined slot")
+        if slots:
+            result[hero] = sorted(slots)
+    return result
 
 
 def dictionary(graph, ref, kv):
@@ -494,6 +566,19 @@ def build(base, bankdir, output, replacements, preset=None, cache=None, link=Fal
             ),
         )
     assert [num(fields(q)["HeroId"]) for q in team(root)] == selected
+    # A level on the selector alone leaves its selected skills at level one.
+    # Recruits inherit their own EX level. Keep original scenario members intact.
+    panel_by_id = {p["new"]: p for p in panels}
+    slots = selectable_slots(known.values(), panel_by_id.keys() - set(ids))
+    for unit in team(root):
+        hero = num(fields(unit)["HeroId"])
+        if hero in slots:
+            summary = panel_by_id[hero]
+            values = dict(summary["skills"])
+            for slot in slots[hero]:
+                values.setdefault(slot, values[11])
+            summary["skills"] = list(values.items())
+            dictionary(root, fields(unit)["SkillLevelTable"], summary["skills"])
     root["restoreVerified"] = False
     observed = {tuple(v) for key, values in skipped if key.endswith("/effectLevels") for v in values}
     if observed:

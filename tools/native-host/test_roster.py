@@ -1,4 +1,5 @@
 import json
+import struct
 import tempfile
 import unittest
 import zipfile
@@ -7,7 +8,7 @@ from pathlib import Path
 from additional_effects import inspect
 from archive_students import unpack
 from roster import BUNDLED_BANK, install_bank, opening, resolve_bank, students
-from student_team import fields, node, num, update_references
+from student_team import ex_groups, fields, node, num, selectable_slots, update_references
 
 
 def value(n):
@@ -36,6 +37,44 @@ def graph():
 
 
 class RosterTests(unittest.TestCase):
+    def test_selectable_slot_join(self):
+        # Non-contiguous options across two forms of the same recruit.
+        def form(groups):
+            raw = bytearray(48 + 4 * len(groups))
+            struct.pack_into("<IHH", raw, 0, 36, 28, 8)
+            struct.pack_into("<H", raw, 30, 4)
+            struct.pack_into("<III", raw, 36, 32, 4, len(groups))
+            for i, name in enumerate(groups):
+                ptr = 48 + 4 * i
+                struct.pack_into("<I", raw, ptr, len(raw) - ptr)
+                raw.extend(struct.pack("<I", len(name)) + name.encode() + bytes(1))
+            self.assertEqual(ex_groups(raw), groups)
+            with self.assertRaises(ValueError):
+                ex_groups(raw[:-1])
+            return dict(root={"$ref": 0}, nodes=[
+                obj(0, "MX.Data.Excel.CharacterSkillListExcel", __p={"$ref": 1}),
+                obj(1, "table", bb={"$ref": 2}),
+                obj(2, "buffer", _buffer={"$ref": 3}),
+                dict(id=3, hex=raw.hex()),
+            ], selection=dict(field="characterSkillDic", key=dict(
+                root={"$ref": 0}, nodes=[obj(0, "tuple", Item1=value(123))])))
+
+        def selector(name, slot):
+            return dict(root={"$ref": 0}, nodes=[
+                obj(0, "MX.GameData.DAO.Battle.SelectExSkillActionDAO",
+                    SelectableExSkillList={"$ref": 1}, SkillDataKey={"value": name}),
+                obj(1, "list", _items={"$ref": 2}, _size=value(1)),
+                dict(id=2, items=[value(slot), value(0)]),
+            ])
+
+        rows = [form(["pick", "EmptySkill", "fire"]), form(["next", "fire"]),
+                selector("pick", 13), selector("next", 12)]
+        self.assertEqual(selectable_slots(rows, {123}), {123: [11, 12, 13]})
+        self.assertEqual(selectable_slots(rows, {456}), {})
+        self.assertEqual(selectable_slots(rows[:2], {123}), {})
+        with self.assertRaises(ValueError):
+            selectable_slots(rows + [selector("pick", 17)], {123})
+
     def test_existing_roster_is_never_replaced(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)

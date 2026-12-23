@@ -94,3 +94,9 @@ python -B trace_effects.py $checkout $bank observed --groups-file examples/roste
 运行时动态请求可从独立宿主的依赖跟踪发现。用 `trace_effects.py $checkout $bank 名称 跟踪文件...` 收集候选组，或通过 `--group` 指定已观察到的组。此次还用到公开的查询清单 [observed-groups](examples/roster-observed-groups.json)。只读原生返回，记录缺失，切勿填造同名或低等级效果。部分字段本来就是空引用，`team.json` 中的 missing 只报告查询情况。
 
 早期故障包括技能缓存容量不足导致行被淘汰、逗号分隔的嵌套组、累计效果的二次触发、掩体和屏障的属性、以及并发退出时的 DLL 锁。当前实现按实际库存注册效果并核对数量。原生表确认不存在的等级使用原生索引验证未命中。往缓存直接塞空值会错误地返回命中，已弃用。运行时文件独立暂存，避免 DLL 跨任务锁定。
+
+### 多选 EX 等级复核
+
+换队构建时，`student_team.py` 从各形态的 `CharacterSkillListExcel` 和 `SelectExSkillActionDAO` 联合取得多选入口和子槽。新加入的学生沿用自己的 EX 等级，保留已有值。原始场景未换人的部分不动。旧版已生成的编队需要重新构建。
+
+仅检查牌面等级和出牌日志会漏掉子技能等级错误。可用 `python -B -m unittest test_roster` 检查跨形态映射，再核对 `team.json` 的 skills、输入的 skillIndex 和原生 effect_lookup。实测水着未花 10122 的两种形态覆盖槽 11 至 16，EX 5 级时攻击效果 `CH0294_Ex02_Effect01` 按 5 级加载。该验证未覆盖所有多选角色和客户端版本。
