@@ -1,0 +1,111 @@
+diff --git a/Shittim-Server.Tests/AttendanceCycleTests.cs b/Shittim-Server.Tests/AttendanceCycleTests.cs
+new file mode 100644
+index 0000000..6b003ad
+--- /dev/null
++++ b/Shittim-Server.Tests/AttendanceCycleTests.cs
+@@ -0,0 +1,53 @@
++using Schale.Data.GameModel;
++using Schale.FlatData;
++using Shittim_Server.Services;
++using Xunit;
++
++namespace Shittim_Server.Tests;
++
++// A full BookSize-10 basic attendance book used to be re-sent with all ten days
++// attended; the retail client's AttendanceService.CalcAttendDay then computes 11 and
++// throws "11 is greater than 10", leaving the lobby black after login.
++public class AttendanceCycleTests
++{
++    private static AttendanceExcelT Book(AttendanceType type = AttendanceType.Basic, long size = 10) =>
++        new AttendanceExcelT { Type = type, BookSize = size };
++
++    private static AttendanceHistoryDBServer History(params long[] days)
++    {
++        var history = new AttendanceHistoryDBServer
++        {
++            AttendedDay = new Dictionary<long, DateTime>(),
++            LastAttendedDay = days.Length == 0 ? 0 : days.Max(),
++            LastAttendedDate = days.Length == 0 ? default : new DateTime(2026, 12, 22, 13, 8, 44, DateTimeKind.Utc),
++        };
++        foreach (var day in days) history.AttendedDay[day] = new DateTime(2026, 12, 1).AddDays(day);
++        return history;
++    }
++
++    [Fact]
++    public void CompletedBasicBookStartsAFreshPass()
++    {
++        var history = History(1, 2, 3, 4, 5, 6, 7, 8, 9, 10);
++
++        Assert.True(AttendanceService.ResetCompletedCycle(Book(), history));
++
++        Assert.Empty(history.AttendedDay!);
++        Assert.Equal(0, history.LastAttendedDay);
++        Assert.Equal(default, history.LastAttendedDate);
++    }
++
++    [Fact]
++    public void PartialOrNonBasicBooksAreLeftAlone()
++    {
++        var partial = History(1, 2, 3, 4, 5, 6, 7, 8, 9);
++        Assert.False(AttendanceService.ResetCompletedCycle(Book(), partial));
++        Assert.Equal(9, partial.AttendedDay!.Count);
++
++        var eventBook = History(1, 2, 3, 4, 5, 6, 7, 8, 9, 10);
++        Assert.False(AttendanceService.ResetCompletedCycle(Book(AttendanceType.Event20Days), eventBook));
++        Assert.Equal(10, eventBook.AttendedDay!.Count);
++
++        Assert.False(AttendanceService.ResetCompletedCycle(Book(), null));
++    }
++}
+diff --git a/Shittim-Server/Services/AttendanceService.cs b/Shittim-Server/Services/AttendanceService.cs
+index e56e300..dcb503e 100644
+--- a/Shittim-Server/Services/AttendanceService.cs
++++ b/Shittim-Server/Services/AttendanceService.cs
+@@ -42,8 +42,11 @@ public class AttendanceService
+     {
+         var now = account.GameSettings.ServerDateTime();
+         var histories = db.GetAccountAttendanceHistories(account.ServerId).ToList();
++        var books = OpenBooks(account, now);
++        foreach (var book in books)
++            ResetCompletedCycle(book, histories.FirstOrDefault(h => h.AttendanceBookUniqueId == book.Id));
+ 
+-        return OpenBooks(account, now)
++        return books
+             .Where(x =>
+             {
+                 var history = histories.FirstOrDefault(h => h.AttendanceBookUniqueId == x.Id);
+@@ -55,10 +58,30 @@ public class AttendanceService
+ 
+     public List<AttendanceHistoryDB> BuildHistories(SchaleDataContext db, AccountDBServer account)
+     {
+-        return db.GetAccountAttendanceHistories(account.ServerId)
+-            .ToList()
+-            .Select(ToWire)
+-            .ToList();
++        var histories = db.GetAccountAttendanceHistories(account.ServerId).ToList();
++        var books = _excelService.GetTable<AttendanceExcelT>().ToDictionary(x => x.Id);
++        foreach (var history in histories)
++            if (books.TryGetValue(history.AttendanceBookUniqueId, out var book))
++                ResetCompletedCycle(book, history);
++
++        return histories.Select(ToWire).ToList();
++    }
++
++    // A finished basic book starts a fresh pass: the official history carries only the
++    // current pass's days. The retail client's AttendanceService.CalcAttendDay computes
++    // AttendedDay.Count + 1 and throws "11 is greater than 10" when a completed
++    // BookSize-10 pass is handed back on login, so drop it before the book is sent.
++    internal static bool ResetCompletedCycle(AttendanceExcelT book, AttendanceHistoryDBServer? history)
++    {
++        if (book.Type != AttendanceType.Basic || history?.AttendedDay is not { Count: > 0 } days)
++            return false;
++        if (days.Count < book.BookSize)
++            return false;
++
++        history.AttendedDay = new Dictionary<long, DateTime>();
++        history.LastAttendedDay = 0;
++        history.LastAttendedDate = default;
++        return true;
+     }
+ 
+     // returns the claimed book's definition plus the updated history row - exactly what the official response carries.
