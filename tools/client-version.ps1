@@ -7,7 +7,7 @@ function Assert-LocalClientVersion([string]$WorkDirectory,$Status){
         if($null -eq $saved){throw 'Empty installation record'}
         if($saved.PSObject.Properties['clientVersion']){
             $expected=$saved.clientVersion
-            if($expected -isnot [string] -or $expected -notin @('1.96.480345','1.96.485453')){
+            if($expected -isnot [string] -or $expected -notin @('1.96.480345','1.96.485453','1.96.491433')){
                 throw 'Unrecognized installation version. Check the existing deployment before starting.'
             }
         }

@@ -13,7 +13,7 @@ $work=$fixture
  $privateDir=Join-Path $fixture 'private'
  [void](New-Item -ItemType Directory -Path $privateDir)
  $state=Join-Path $privateDir 'gateway-key-state.json'
- foreach($version in @('1.96.480345','1.96.485453')){
+ foreach($version in @('1.96.480345','1.96.485453','1.96.491433')){
   @{clientVersion=$version}|ConvertTo-Json|Set-Content -Encoding UTF8 -LiteralPath $state
   Assert-LocalClientVersion $fixture @{gameVersion=$version}
   $other=if($version -eq '1.96.480345'){'1.96.485453'}else{'1.96.480345'}

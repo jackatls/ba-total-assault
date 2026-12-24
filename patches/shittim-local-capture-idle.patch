@@ -1,0 +1,103 @@
+diff --git a/Shittim-Server/Core/GatewaySessionCrypto.cs b/Shittim-Server/Core/GatewaySessionCrypto.cs
+index 446d54b..1814ab6 100644
+--- a/Shittim-Server/Core/GatewaySessionCrypto.cs
++++ b/Shittim-Server/Core/GatewaySessionCrypto.cs
+@@ -18,7 +18,20 @@ namespace Shittim_Server.Core
+     public static class GatewaySessionCryptoBuilder
+     {
+         private const int MaxAesSessions = 32;
+-        private static readonly TimeSpan AesSessionTimeout = TimeSpan.FromMinutes(30);
++        private static readonly TimeSpan AesSessionTimeout = ReadAesSessionTimeout(
++            Environment.GetEnvironmentVariable("SHITTIM_GATEWAY_AES_IDLE_HOURS"));
++
++        // Offline capture can pause a battle for hours without a gateway request.
++        // Keep the upstream default unless the local launcher explicitly opts in.
++        internal static TimeSpan ReadAesSessionTimeout(string? hours)
++        {
++            if (string.IsNullOrWhiteSpace(hours)) return TimeSpan.FromMinutes(30);
++            if (!double.TryParse(hours, System.Globalization.NumberStyles.Float,
++                    System.Globalization.CultureInfo.InvariantCulture, out var value)
++                || !double.IsFinite(value) || value < 0.5 || value > 168)
++                throw new ArgumentException("SHITTIM_GATEWAY_AES_IDLE_HOURS must be between 0.5 and 168.");
++            return TimeSpan.FromHours(value);
++        }
+         private static readonly ConcurrentDictionary<string, StoredGatewayAesCrypto> AesSessions = new();
+ 
+         // Persist the gateway AES sessions across server restarts. A restart wipes these in-memory sessions, and a client already in session-encrypted mode keeps resuming one the server no longer knows.
+@@ -200,7 +213,12 @@ namespace Shittim_Server.Core
+ 
+         private static void PruneAesSessions()
+         {
+-            var cutoff = DateTime.UtcNow - AesSessionTimeout;
++            PruneAesSessions(AesSessionTimeout);
++        }
++
++        internal static void PruneAesSessions(TimeSpan timeout)
++        {
++            var cutoff = DateTime.UtcNow - timeout;
+ 
+             foreach (var pair in AesSessions)
+             {
+diff --git a/Shittim-Server.Tests/GatewayCaptureIdleTests.cs b/Shittim-Server.Tests/GatewayCaptureIdleTests.cs
+new file mode 100644
+--- /dev/null
++++ b/Shittim-Server.Tests/GatewayCaptureIdleTests.cs
+@@ -0,0 +1,58 @@
++using Shittim_Server.Core;
++using Xunit;
++
++namespace Shittim_Server.Tests;
++
++public class GatewayCaptureIdleTests
++{
++    [Fact]
++    public void DefaultStillExpiresAfterThirtyMinutes()
++    {
++        Assert.Equal(TimeSpan.FromMinutes(30), GatewaySessionCryptoBuilder.ReadAesSessionTimeout(null));
++    }
++
++    [Fact]
++    public void LocalCaptureWindowCoversAnOvernightPauseAndRemainsBounded()
++    {
++        var timeout = GatewaySessionCryptoBuilder.ReadAesSessionTimeout("24");
++        Assert.True(TimeSpan.FromHours(12) < timeout);
++        Assert.True(TimeSpan.FromHours(25) > timeout);
++    }
++
++    [Theory]
++    [InlineData("0")]
++    [InlineData("-1")]
++    [InlineData("169")]
++    [InlineData("NaN")]
++    [InlineData("Infinity")]
++    [InlineData("invalid")]
++    public void InvalidTimeoutCannotDisableEviction(string hours)
++    {
++        Assert.Throws<ArgumentException>(() => GatewaySessionCryptoBuilder.ReadAesSessionTimeout(hours));
++    }
++
++    [Fact]
++    public void CaptureSessionSurvivesOldIdleCutoffButStillExpiresAtConfiguredLimit()
++    {
++        var flags = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static;
++        var type = typeof(GatewaySessionCryptoBuilder);
++        var timeout = GatewaySessionCryptoBuilder.ReadAesSessionTimeout("24");
++        var key = System.Security.Cryptography.RandomNumberGenerator.GetBytes(16);
++        var iv = System.Security.Cryptography.RandomNumberGenerator.GetBytes(16);
++        GatewaySessionCryptoBuilder.TouchAes(key, iv);
++        var sessions = (System.Collections.IDictionary)type.GetField("AesSessions", flags)!.GetValue(null)!;
++        object? entry = null;
++        foreach (var value in sessions.Values)
++        {
++            if (((byte[])value!.GetType().GetProperty("Key")!.GetValue(value)!).SequenceEqual(key)) entry = value;
++        }
++        Assert.NotNull(entry);
++        var lastUsed = entry.GetType().GetProperty("LastUsedUtc")!;
++        lastUsed.SetValue(entry, DateTime.UtcNow.AddMinutes(-45));
++        GatewaySessionCryptoBuilder.PruneAesSessions(timeout);
++        Assert.True(sessions.Values.Cast<object>().Contains(entry));
++        lastUsed.SetValue(entry, DateTime.UtcNow.AddHours(-25));
++        GatewaySessionCryptoBuilder.PruneAesSessions(timeout);
++        Assert.False(sessions.Values.Cast<object>().Contains(entry));
++    }
++}
